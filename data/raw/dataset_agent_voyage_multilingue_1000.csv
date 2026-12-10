@@ -1,0 +1,1001 @@
+﻿query_id,query,language,script,is_travel,category,subcategory,intent,locations,dates,source_type,split
+TRV0179,احكيلي على باريس.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,باريس,decembre,synthetic_template,train
+TRV0010,B9addech hotel fi اسطنبول?,tn_lat,Latin,1,accommodation,hotel_price,information_or_search,اسطنبول,decembre,synthetic_template,validation
+TRV0032,Do I need a visa to travel to Hammamet?,en,Latin,1,documents,travel_documents,information_or_search,Hammamet,August,synthetic_template,train
+TRV0234,شنوة الأوراق اللازمة باش نسافر لـ الحمامات؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,الحمامات,decembre,synthetic_template,train
+TRV0199,اعمللي برنامج séjour خمسة أيام في روما.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,janvier,synthetic_template,train
+TRV0469,حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0471,Que peut-on visiter à Sousse ?,fr,Latin,1,activities,museum_attraction,information_or_search,Sousse,août,synthetic_template,validation
+OOS0088,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0620,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,currency_conversion,information_or_search,الحمامات,aout,synthetic_template,validation
+TRV0481,Faut-il un visa pour voyager à Tozeur ?,fr,Latin,1,documents,visa_requirements,information_or_search,Tozeur,janvier,synthetic_template,train
+TRV0005,Famma car wala train men روما l جربة?,tn_lat,Latin,1,transport,flight_price,information_or_search,جربة,decembre,synthetic_template,train
+TRV0421,Que peut-on visiter à Sousse ?,fr,Latin,1,activities,tourist_activities,information_or_search,Sousse,janvier,synthetic_template,train
+TRV0663,ما حالة الطقس الآن في سوسة؟,ar,Arabic,1,weather,weather_forecast,information_or_search,سوسة,مارس,synthetic_template,train
+TRV0110,"Billehi, B9addech hotel fi اسطنبول?",tn_lat,Latin,1,accommodation,hotel_amenities,information_or_search,اسطنبول,mars,synthetic_template,validation
+TRV0661,Quel temps fait-il actuellement à Rome ?,fr,Latin,1,weather,weather_current,information_or_search,Rome,août,synthetic_template,train
+TRV0092,"Please, How much does car rental cost in Djerba?",en,Latin,1,car_rental,car_rental_search,information_or_search,Djerba,March,synthetic_template,train
+TRV0613,ما حالة الطقس الآن في روما؟,ar,Arabic,1,weather,weather_forecast,information_or_search,روما,ديسمبر,synthetic_template,train
+TRV0330,A3tini destination behya lel vacances fi aout.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,باريس,aout,synthetic_template,train
+TRV0219,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,توزر,aout,synthetic_template,validation
+TRV0060,Lawwejli 3la hotel fi روما fi aout.,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,روما,aout,synthetic_template,validation
+TRV0380,A3tini destination behya lel vacances fi mars.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,جربة,mars,synthetic_template,train
+TRV0534,شنوة الأوراق اللازمة باش نسافر لـ الحمامات؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,الحمامات,decembre,synthetic_template,train
+TRV0649,اعمللي برنامج séjour خمسة أيام في اسطنبول.,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0294,بقداش كراء كرهبة في باريس؟,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,باريس,decembre,synthetic_template,train
+TRV0441,Je veux louer une voiture à Rome.,fr,Latin,1,car_rental,car_rental_search,information_or_search,Rome,juin,synthetic_template,train
+TRV0202,"Please, How much is a plane ticket to Tunis?",en,Latin,1,transport,airport_transfer,information_or_search,Tunis,August,synthetic_template,train
+TRV0045,B9addech kré karhba fi الحمامات?,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0460,Lawwejli 3la hotel fi اسطنبول fi janvier.,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,اسطنبول,janvier,synthetic_template,train
+OOS0049,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+OOS0145,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0572,What can I visit in Sousse?,en,Latin,1,activities,tourist_activities,information_or_search,Sousse,December,synthetic_template,validation
+TRV0427,"Please, Suggest a holiday destination for June.",en,Latin,1,destination,destination_info,information_or_search,Paris,June,synthetic_template,train
+TRV0622,Which museums are worth visiting in Hammamet?,en,Latin,1,activities,tourist_activities,information_or_search,Hammamet,March,synthetic_template,train
+TRV0140,Win nal9a restaurant behi fi الحمامات?,tn_lat,Latin,1,food,local_food,information_or_search,الحمامات,juin,synthetic_template,train
+OOS0095,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0139,عاونّي نكتب سيرة ذاتية.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0490,Chnowa makla mahaliya lezem نجربها fi روما?,tn_lat,Latin,1,food,local_food,information_or_search,روما,aout,synthetic_template,train
+TRV0424,شنوة فما متاحف باهية في الحمامات؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0390,Chnowa makla mahaliya lezem نجربها fi توزر?,tn_lat,Latin,1,food,restaurant_search,information_or_search,توزر,mars,synthetic_template,train
+TRV0288,من فضلك، أين أجد مطعما جيدا في تونس؟,ar,Arabic,1,food,restaurant_search,information_or_search,تونس,جوان,synthetic_template,train
+TRV0253,كم سعر تذكرة الطائرة إلى سوسة؟,ar,Arabic,1,transport,airport_transfer,information_or_search,سوسة,ديسمبر,synthetic_template,train
+TRV0112,What will the weather be like in Paris in June?,en,Latin,1,weather,weather_forecast,information_or_search,Paris,June,synthetic_template,validation
+TRV0606,Est-ce que l’hôtel à Istanbul propose le Wi-Fi et le petit-déjeuner ?,fr,Latin,1,accommodation,hotel_price,information_or_search,Istanbul,juin,synthetic_template,train
+TRV0053,كيف أصل من مطار روما إلى وسط المدينة؟,ar,Arabic,1,transport,flight_search,information_or_search,روما,ديسمبر,synthetic_template,validation
+TRV0118,من فضلك، حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,روما,مارس,synthetic_template,test
+TRV0819,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,اسطنبول,juin,synthetic_template,train
+TRV0153,أبحث عن رحلة من باريس إلى توزر في مارس.,ar,Arabic,1,transport,train_bus,information_or_search,توزر,مارس,synthetic_template,train
+TRV0571,"Bonjour, Que peut-on visiter à Rome ?",fr,Latin,1,activities,museum_attraction,information_or_search,Rome,janvier,synthetic_template,train
+TRV0744,نحب نكري كرهبة في الحمامات.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0772,What can I visit in Djerba?,en,Latin,1,activities,museum_attraction,information_or_search,Djerba,June,synthetic_template,test
+TRV0439,وين نلقى مطعم باهي في اسطنبول؟,tn_ar,Arabic,1,food,local_food,information_or_search,اسطنبول,juin,synthetic_template,train
+TRV0459,بقداش أوتيل في تونس؟,tn_ar,Arabic,1,accommodation,hotel_price,information_or_search,تونس,mars,synthetic_template,train
+TRV0602,How do I get from Sousse airport to the city center?,en,Latin,1,transport,flight_price,information_or_search,Sousse,June,synthetic_template,validation
+TRV0494,بالله، بقداش كراء كرهبة في الحمامات؟,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,الحمامات,janvier,synthetic_template,validation
+TRV0731,Quels documents faut-il pour aller à Tunis ?,fr,Latin,1,documents,visa_requirements,information_or_search,Tunis,août,synthetic_template,train
+TRV0688,ما الأكلات المحلية التي يجب أن أجربها في جربة؟,ar,Arabic,1,food,local_food,information_or_search,جربة,أوت,synthetic_template,train
+TRV0828,أعطني معلومات عن مدينة روما.,ar,Arabic,1,destination,destination_info,information_or_search,روما,مارس,synthetic_template,validation
+TRV0173,ما الأماكن التي يمكن زيارتها في تونس؟,ar,Arabic,1,activities,museum_attraction,information_or_search,تونس,أوت,synthetic_template,validation
+OOS0053,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0618,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,جربة,ديسمبر,synthetic_template,train
+TRV0281,Quels documents faut-il pour aller à Istanbul ?,fr,Latin,1,documents,visa_requirements,information_or_search,Istanbul,janvier,synthetic_template,train
+TRV0360,Lawwejli 3la hotel fi اسطنبول fi decembre.,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0389,شنوة الماكلة المحلية اللي لازم نجربها في اسطنبول؟,tn_ar,Arabic,1,food,local_food,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0567,Convert 200 euros to Tunisian dinars.,en,Latin,1,currency,currency_conversion,information_or_search,Tozeur,December,synthetic_template,test
+TRV0278,اقترح علي وجهة سياحية في جانفي.,ar,Arabic,1,destination,destination_recommendation,information_or_search,جربة,جانفي,synthetic_template,train
+OOS0150,Fasserli photosynthèse.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0830,A3tini destination behya lel vacances fi mars.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,جربة,mars,synthetic_template,train
+TRV0504,بقداش تذكرة طيارة لـ سوسة؟,tn_ar,Arabic,1,transport,airport_transfer,information_or_search,سوسة,aout,synthetic_template,train
+TRV0107,Does the hotel in Paris offer Wi-Fi and breakfast?,en,Latin,1,accommodation,hotel_search,information_or_search,Paris,January,synthetic_template,train
+TRV0809,الأوتيل في توزر فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,توزر,mars,synthetic_template,train
+TRV0739,شنوة الماكلة المحلية اللي لازم نجربها في توزر؟,tn_ar,Arabic,1,food,local_food,information_or_search,توزر,decembre,synthetic_template,validation
+TRV0786,Où trouver un bon restaurant à Istanbul ?,fr,Latin,1,food,restaurant_search,information_or_search,Istanbul,janvier,synthetic_template,validation
+TRV0043,أريد استئجار سيارة في توزر.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,توزر,أوت,synthetic_template,test
+TRV0594,نحب نكري كرهبة في سوسة.,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,سوسة,juin,synthetic_template,train
+TRV0848,ما الميزانية اللازمة للسفر إلى روما في ديسمبر؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,ديسمبر,synthetic_template,train
+TRV0048,من فضلك، ما الميزانية اللازمة للسفر إلى سوسة في مارس؟,ar,Arabic,1,travel_planning,trip_budget,information_or_search,سوسة,مارس,synthetic_template,train
+TRV0102,Find a flight from Tozeur to Istanbul in August.,en,Latin,1,transport,flight_search,information_or_search,Istanbul,August,synthetic_template,validation
+OOS0051,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0575,Chnowa fama musees behin fi اسطنبول?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0324,بالله، شنوة فما متاحف باهية في توزر؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,توزر,janvier,synthetic_template,validation
+OOS0078,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0500,A3melli programme séjour 5 iyem fi جربة.,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,جربة,decembre,synthetic_template,validation
+TRV0334,نحتاج فيزا باش نمشي لـ جربة؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,جربة,decembre,synthetic_template,train
+TRV0084,شنوة الأوراق اللازمة باش نسافر لـ توزر؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,توزر,aout,synthetic_template,train
+OOS0039,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0067,Convert 200 euros to Tunisian dinars.,en,Latin,1,currency,currency_conversion,information_or_search,Hammamet,January,synthetic_template,train
+TRV0758,أبحث عن فندق في الحمامات خلال ديسمبر.,ar,Arabic,1,accommodation,hotel_price,information_or_search,الحمامات,ديسمبر,synthetic_template,test
+TRV0401,Comment aller de l’aéroport de Sousse au centre-ville ?,fr,Latin,1,transport,flight_price,information_or_search,Sousse,janvier,synthetic_template,train
+TRV0508,أبحث عن فندق في جربة خلال أوت.,ar,Arabic,1,accommodation,hotel_amenities,information_or_search,جربة,أوت,synthetic_template,train
+TRV0824,بالله، شنوة نجم نزور في الحمامات؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,الحمامات,mars,synthetic_template,test
+OOS0144,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0260,"Billehi, B9addech hotel fi توزر?",tn_lat,Latin,1,accommodation,hotel_price,information_or_search,توزر,janvier,synthetic_template,train
+TRV0181,Quels documents faut-il pour aller à Tozeur ?,fr,Latin,1,documents,visa_requirements,information_or_search,Tozeur,janvier,synthetic_template,train
+TRV0162,What will the weather be like in Istanbul in March?,en,Latin,1,weather,weather_current,information_or_search,Istanbul,March,synthetic_template,train
+OOS0054,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0513,كيف ستكون حالة الطقس في باريس خلال جانفي؟,ar,Arabic,1,weather,weather_current,information_or_search,باريس,جانفي,synthetic_template,validation
+TRV0587,Which local dishes should I try in Hammamet?,en,Latin,1,food,local_food,information_or_search,Hammamet,August,synthetic_template,validation
+TRV0277,"Please, Suggest a holiday destination for June.",en,Latin,1,destination,destination_info,information_or_search,Djerba,June,synthetic_template,test
+TRV0788,ما الأكلات المحلية التي يجب أن أجربها في جربة؟,ar,Arabic,1,food,restaurant_search,information_or_search,جربة,جوان,synthetic_template,train
+TRV0027,Suggest a holiday destination for January.,en,Latin,1,destination,destination_recommendation,information_or_search,Tunis,January,synthetic_template,train
+OOS0052,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0039,شنوة الماكلة المحلية اللي لازم نجربها في سوسة؟,tn_ar,Arabic,1,food,local_food,information_or_search,سوسة,decembre,synthetic_template,test
+OOS0142,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0233,هل أحتاج إلى تأشيرة للسفر إلى روما؟,ar,Arabic,1,documents,travel_documents,information_or_search,روما,جوان,synthetic_template,validation
+TRV0061,"Bonjour, Quel temps fait-il actuellement à Tunis ?",fr,Latin,1,weather,weather_current,information_or_search,Tunis,mars,synthetic_template,test
+OOS0146,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0473,ما المتاحف التي تنصحني بزيارتها في تونس؟,ar,Arabic,1,activities,tourist_activities,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0681,Quels documents faut-il pour aller à Rome ?,fr,Latin,1,documents,visa_requirements,information_or_search,Rome,juin,synthetic_template,train
+TRV0591,Combien coûte la location d’une voiture à Djerba ?,fr,Latin,1,car_rental,car_rental_price,information_or_search,Djerba,août,synthetic_template,train
+TRV0636,Quels plats locaux dois-je goûter à Tunis ?,fr,Latin,1,food,local_food,information_or_search,Tunis,mars,synthetic_template,validation
+TRV0629,بالله، اعطيني وجهة باهية للعطلة في juin.,tn_ar,Arabic,1,destination,destination_info,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0800,A3melli programme séjour 5 iyem fi الحمامات.,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0754,نحب رحلة من روما لـ جربة في mars.,tn_ar,Arabic,1,transport,train_bus,information_or_search,جربة,mars,synthetic_template,test
+TRV0098,خطط لي رحلة لمدة خمسة أيام إلى روما.,ar,Arabic,1,travel_planning,trip_budget,information_or_search,روما,جانفي,synthetic_template,train
+OOS0068,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0524,شنوة نجم نزور في الحمامات؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0669,بالله، حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,اسطنبول,aout,synthetic_template,train
+OOS0119,كيفاش نتعلم بايثون؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0148,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0668,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,exchange_rate,information_or_search,سوسة,جوان,synthetic_template,validation
+TRV0849,قداش ميزانية نحضّر للسفر لـ توزر في aout؟,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,توزر,aout,synthetic_template,validation
+TRV0340,"Billehi, Chnowa makla mahaliya lezem نجربها fi باريس?",tn_lat,Latin,1,food,local_food,information_or_search,باريس,juin,synthetic_template,train
+TRV0044,بالله، نحب نكري كرهبة في روما.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,روما,decembre,synthetic_template,train
+OOS0046,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0263,من فضلك، كيف ستكون حالة الطقس في الحمامات خلال مارس؟,ar,Arabic,1,weather,weather_current,information_or_search,الحمامات,مارس,synthetic_template,validation
+TRV0279,احكيلي على روما.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,روما,mars,synthetic_template,train
+TRV0369,بالله، حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,روما,decembre,synthetic_template,train
+TRV0689,وين نلقى مطعم باهي في اسطنبول؟,tn_ar,Arabic,1,food,local_food,information_or_search,اسطنبول,juin,synthetic_template,train
+TRV0563,من فضلك، ما حالة الطقس الآن في توزر؟,ar,Arabic,1,weather,weather_forecast,information_or_search,توزر,أوت,synthetic_template,train
+TRV0839,وين نلقى مطعم باهي في جربة؟,tn_ar,Arabic,1,food,local_food,information_or_search,جربة,decembre,synthetic_template,train
+TRV0752,Is there a bus or train from Rome to Tozeur?,en,Latin,1,transport,train_bus,information_or_search,Tozeur,June,synthetic_template,train
+TRV0449,اعمللي برنامج séjour خمسة أيام في سوسة.,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,سوسة,aout,synthetic_template,train
+TRV0544,بالله، نحب نكري كرهبة في توزر.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,توزر,juin,synthetic_template,train
+TRV0121,"Bonjour, Quels sont les musées intéressants à Rome ?",fr,Latin,1,activities,museum_attraction,information_or_search,Rome,mars,synthetic_template,train
+TRV0131,Faut-il un visa pour voyager à Djerba ?,fr,Latin,1,documents,travel_documents,information_or_search,Djerba,décembre,synthetic_template,validation
+TRV0306,Est-ce que l’hôtel à Hammamet propose le Wi-Fi et le petit-déjeuner ?,fr,Latin,1,accommodation,hotel_price,information_or_search,Hammamet,mars,synthetic_template,train
+OOS0043,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0825,Chnowa fama musees behin fi باريس?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,باريس,aout,synthetic_template,train
+OOS0079,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0338,من فضلك، ما الأكلات المحلية التي يجب أن أجربها في توزر؟,ar,Arabic,1,food,restaurant_search,information_or_search,توزر,مارس,synthetic_template,train
+TRV0113,كيف ستكون حالة الطقس في إسطنبول خلال ديسمبر؟,ar,Arabic,1,weather,weather_current,information_or_search,إسطنبول,ديسمبر,synthetic_template,train
+TRV0597,What budget do I need for a trip to Paris in December?,en,Latin,1,travel_planning,itinerary,information_or_search,Paris,December,synthetic_template,train
+TRV0129,احكيلي على توزر.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,توزر,mars,synthetic_template,train
+TRV0679,احكيلي على سوسة.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,سوسة,janvier,synthetic_template,validation
+TRV0286,Quels plats locaux dois-je goûter à Paris ?,fr,Latin,1,food,local_food,information_or_search,Paris,mars,synthetic_template,validation
+TRV0230,A3tini destination behya lel vacances fi janvier.,tn_lat,Latin,1,destination,destination_info,information_or_search,روما,janvier,synthetic_template,validation
+TRV0718,من فضلك، حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,exchange_rate,information_or_search,باريس,ديسمبر,synthetic_template,train
+TRV0414,كيفاش الطقس توة في الحمامات؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,الحمامات,mars,synthetic_template,train
+OOS0066,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0815,Chnowa jaw fi توزر fi janvier?,tn_lat,Latin,1,weather,weather_current,information_or_search,توزر,janvier,synthetic_template,train
+TRV0542,How much does car rental cost in Tozeur?,en,Latin,1,car_rental,car_rental_price,information_or_search,Tozeur,June,synthetic_template,train
+TRV0402,How much is a plane ticket to Sousse?,en,Latin,1,transport,flight_search,information_or_search,Sousse,December,synthetic_template,train
+TRV0287,"Please, Which local dishes should I try in Djerba?",en,Latin,1,food,local_food,information_or_search,Djerba,March,synthetic_template,train
+TRV0246,Quel budget prévoir pour un voyage à Tunis en décembre ?,fr,Latin,1,travel_planning,itinerary,information_or_search,Tunis,décembre,synthetic_template,train
+TRV0557,Does the hotel in Tozeur offer Wi-Fi and breakfast?,en,Latin,1,accommodation,hotel_search,information_or_search,Tozeur,June,synthetic_template,train
+TRV0627,"Please, Tell me about the city of Istanbul.",en,Latin,1,destination,destination_info,information_or_search,Istanbul,December,synthetic_template,validation
+TRV0243,أريد استئجار سيارة في روما.,ar,Arabic,1,car_rental,car_rental_price,information_or_search,روما,جوان,synthetic_template,validation
+TRV0677,Tell me about the city of Tunis.,en,Latin,1,destination,destination_recommendation,information_or_search,Tunis,June,synthetic_template,train
+TRV0105,Famma car wala train men جربة l الحمامات?,tn_lat,Latin,1,transport,airport_transfer,information_or_search,الحمامات,juin,synthetic_template,test
+TRV0065,Chnowa jaw fi اسطنبول fi mars?,tn_lat,Latin,1,weather,weather_forecast,information_or_search,اسطنبول,mars,synthetic_template,test
+TRV0842,I want to rent a car in Sousse.,en,Latin,1,car_rental,car_rental_price,information_or_search,Sousse,March,synthetic_template,validation
+OOS0031,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+OOS0140,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0422,What can I visit in Istanbul?,en,Latin,1,activities,museum_attraction,information_or_search,Istanbul,August,synthetic_template,train
+TRV0178,أعطني معلومات عن مدينة إسطنبول.,ar,Arabic,1,destination,destination_info,information_or_search,إسطنبول,أوت,synthetic_template,train
+TRV0339,شنوة الماكلة المحلية اللي لازم نجربها في باريس؟,tn_ar,Arabic,1,food,local_food,information_or_search,باريس,aout,synthetic_template,train
+TRV0729,اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_info,information_or_search,تونس,janvier,synthetic_template,test
+OOS0001,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0029,اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_info,information_or_search,الحمامات,janvier,synthetic_template,train
+OOS0028,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0196,Organise un séjour de 5 jours à Tozeur.,fr,Latin,1,travel_planning,trip_budget,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0003,كم سعر تذكرة الطائرة إلى إسطنبول؟,ar,Arabic,1,transport,airport_transfer,information_or_search,إسطنبول,جانفي,synthetic_template,test
+TRV0232,Do I need a visa to travel to Tozeur?,en,Latin,1,documents,travel_documents,information_or_search,Tozeur,December,synthetic_template,train
+OOS0038,ما عاصمة اليابان؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0067,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0694,نحب نكري كرهبة في جربة.,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,جربة,juin,synthetic_template,train
+OOS0014,كيفاش نتعلم بايثون؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0359,الأوتيل في تونس فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_amenities,information_or_search,تونس,juin,synthetic_template,test
+TRV0139,وين نلقى مطعم باهي في جربة؟,tn_ar,Arabic,1,food,local_food,information_or_search,جربة,aout,synthetic_template,train
+TRV0763,ما حالة الطقس الآن في باريس؟,ar,Arabic,1,weather,weather_current,information_or_search,باريس,مارس,synthetic_template,train
+TRV0790,Win nal9a restaurant behi fi باريس?,tn_lat,Latin,1,food,restaurant_search,information_or_search,باريس,decembre,synthetic_template,test
+TRV0122,What can I visit in Sousse?,en,Latin,1,activities,museum_attraction,information_or_search,Sousse,August,synthetic_template,test
+TRV0022,Which museums are worth visiting in Tozeur?,en,Latin,1,activities,tourist_activities,information_or_search,Tozeur,March,synthetic_template,train
+TRV0316,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,exchange_rate,information_or_search,Tozeur,mars,synthetic_template,train
+OOS0020,Kifech tekhdem neural network?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0300,"Billehi, 9addech budget n7adher l voyage l باريس fi decembre?",tn_lat,Latin,1,travel_planning,itinerary,information_or_search,باريس,decembre,synthetic_template,train
+OOS0107,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0322,Which museums are worth visiting in Djerba?,en,Latin,1,activities,tourist_activities,information_or_search,Djerba,March,synthetic_template,train
+TRV0496,"Bonjour, Organise un séjour de 5 jours à Paris.",fr,Latin,1,travel_planning,itinerary,information_or_search,Paris,mars,synthetic_template,train
+TRV0396,Quel budget prévoir pour un voyage à Sousse en mars ?,fr,Latin,1,travel_planning,itinerary,information_or_search,Sousse,mars,synthetic_template,train
+TRV0455,"Billehi, Kifech nemchi men matar اسطنبول lel centre-ville?",tn_lat,Latin,1,transport,flight_price,information_or_search,اسطنبول,mars,synthetic_template,train
+TRV0634,شنوة الأوراق اللازمة باش نسافر لـ توزر؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,توزر,mars,synthetic_template,validation
+TRV0480,A3tini destination behya lel vacances fi mars.,tn_lat,Latin,1,destination,destination_info,information_or_search,توزر,mars,synthetic_template,train
+TRV0710,El hotel fi روما fih Wi-Fi w ftour?,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,روما,janvier,synthetic_template,train
+TRV0420,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,روما,janvier,synthetic_template,train
+TRV0644,بقداش كراء كرهبة في الحمامات؟,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0272,Which museums are worth visiting in Paris?,en,Latin,1,activities,tourist_activities,information_or_search,Paris,January,synthetic_template,train
+TRV0665,"Billehi, Chnowa jaw fi توزر fi aout?",tn_lat,Latin,1,weather,weather_forecast,information_or_search,توزر,aout,synthetic_template,test
+TRV0783,هل أحتاج إلى تأشيرة للسفر إلى الحمامات؟,ar,Arabic,1,documents,travel_documents,information_or_search,الحمامات,جانفي,synthetic_template,train
+TRV0222,What can I visit in Tunis?,en,Latin,1,activities,tourist_activities,information_or_search,Tunis,March,synthetic_template,train
+OOS0091,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0109,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0078,اقترح علي وجهة سياحية في جوان.,ar,Arabic,1,destination,destination_info,information_or_search,توزر,جوان,synthetic_template,train
+TRV0728,اقترح علي وجهة سياحية في أوت.,ar,Arabic,1,destination,destination_info,information_or_search,باريس,أوت,synthetic_template,train
+TRV0270,"Billehi, 7awel 200 euro l dinar tounsi.",tn_lat,Latin,1,currency,exchange_rate,information_or_search,الحمامات,decembre,synthetic_template,train
+OOS0082,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0757,Does the hotel in Tozeur offer Wi-Fi and breakfast?,en,Latin,1,accommodation,hotel_amenities,information_or_search,Tozeur,January,synthetic_template,train
+TRV0049,اعمللي برنامج séjour خمسة أيام في الحمامات.,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,الحمامات,juin,synthetic_template,test
+TRV0598,خطط لي رحلة لمدة خمسة أيام إلى توزر.,ar,Arabic,1,travel_planning,itinerary,information_or_search,توزر,ديسمبر,synthetic_template,test
+TRV0532,Which documents do I need to visit Tozeur?,en,Latin,1,documents,visa_requirements,information_or_search,Tozeur,December,synthetic_template,train
+TRV0438,من فضلك، أين أجد مطعما جيدا في روما؟,ar,Arabic,1,food,local_food,information_or_search,روما,أوت,synthetic_template,train
+TRV0418,من فضلك، ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,exchange_rate,information_or_search,الحمامات,جوان,synthetic_template,train
+TRV0069,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,exchange_rate,information_or_search,سوسة,janvier,synthetic_template,validation
+TRV0573,ما المتاحف التي تنصحني بزيارتها في تونس؟,ar,Arabic,1,activities,museum_attraction,information_or_search,تونس,مارس,synthetic_template,train
+TRV0011,"Bonjour, Quelle météo fera-t-il à Paris en août ?",fr,Latin,1,weather,weather_current,information_or_search,Paris,août,synthetic_template,test
+TRV0762,What will the weather be like in Rome in August?,en,Latin,1,weather,weather_forecast,information_or_search,Rome,August,synthetic_template,train
+TRV0673,من فضلك، ما الأماكن التي يمكن زيارتها في سوسة؟,ar,Arabic,1,activities,tourist_activities,information_or_search,سوسة,أوت,synthetic_template,train
+TRV0666,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,exchange_rate,information_or_search,Rome,juin,synthetic_template,train
+TRV0625,Chnowa najem nzour fi سوسة?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,سوسة,janvier,synthetic_template,train
+TRV0059,بقداش أوتيل في اسطنبول؟,tn_ar,Arabic,1,accommodation,hotel_price,information_or_search,اسطنبول,juin,synthetic_template,validation
+TRV0229,احكيلي على باريس.,tn_ar,Arabic,1,destination,destination_info,information_or_search,باريس,decembre,synthetic_template,validation
+TRV0787,Find a good restaurant in Djerba.,en,Latin,1,food,local_food,information_or_search,Djerba,March,synthetic_template,validation
+TRV0443,أريد استئجار سيارة في جربة.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,جربة,جانفي,synthetic_template,validation
+TRV0285,"Billehi, N7taj visa bech nemchi l تونس?",tn_lat,Latin,1,documents,travel_documents,information_or_search,تونس,decembre,synthetic_template,train
+TRV0740,Chnowa makla mahaliya lezem نجربها fi تونس?,tn_lat,Latin,1,food,local_food,information_or_search,تونس,juin,synthetic_template,train
+TRV0239,شنوة الماكلة المحلية اللي لازم نجربها في الحمامات؟,tn_ar,Arabic,1,food,local_food,information_or_search,الحمامات,aout,synthetic_template,test
+TRV0764,كيفاش الطقس توة في سوسة؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,سوسة,juin,synthetic_template,train
+OOS0149,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0063,كيف ستكون حالة الطقس في الحمامات خلال أوت؟,ar,Arabic,1,weather,weather_forecast,information_or_search,الحمامات,أوت,synthetic_template,train
+TRV0562,What will the weather be like in Paris in August?,en,Latin,1,weather,weather_forecast,information_or_search,Paris,August,synthetic_template,train
+TRV0372,Which museums are worth visiting in Sousse?,en,Latin,1,activities,tourist_activities,information_or_search,Sousse,August,synthetic_template,test
+TRV0146,Organise un séjour de 5 jours à Sousse.,fr,Latin,1,travel_planning,trip_budget,information_or_search,Sousse,juin,synthetic_template,train
+OOS0061,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0430,A3tini destination behya lel vacances fi juin.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,باريس,juin,synthetic_template,test
+TRV0596,Organise un séjour de 5 jours à Rome.,fr,Latin,1,travel_planning,itinerary,information_or_search,Rome,janvier,synthetic_template,validation
+TRV0363,كيف ستكون حالة الطقس في الحمامات خلال أوت؟,ar,Arabic,1,weather,weather_current,information_or_search,الحمامات,أوت,synthetic_template,train
+TRV0522,Which museums are worth visiting in Tunis?,en,Latin,1,activities,tourist_activities,information_or_search,Tunis,August,synthetic_template,train
+TRV0138,ما الأكلات المحلية التي يجب أن أجربها في الحمامات؟,ar,Arabic,1,food,local_food,information_or_search,الحمامات,مارس,synthetic_template,train
+TRV0711,Quelle météo fera-t-il à Rome en août ?,fr,Latin,1,weather,weather_current,information_or_search,Rome,août,synthetic_template,train
+TRV0521,Quels sont les musées intéressants à Hammamet ?,fr,Latin,1,activities,museum_attraction,information_or_search,Hammamet,mars,synthetic_template,train
+TRV0799,اعمللي برنامج séjour خمسة أيام في الحمامات.,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0765,Kifech el meteo taw fi جربة?,tn_lat,Latin,1,weather,weather_current,information_or_search,جربة,aout,synthetic_template,train
+TRV0070,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0767,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Istanbul,December,synthetic_template,test
+OOS0074,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0736,Quels plats locaux dois-je goûter à Tozeur ?,fr,Latin,1,food,local_food,information_or_search,Tozeur,décembre,synthetic_template,validation
+TRV0539,وين نلقى مطعم باهي في توزر؟,tn_ar,Arabic,1,food,local_food,information_or_search,توزر,juin,synthetic_template,train
+TRV0026,Présente-moi la ville de Sousse.,fr,Latin,1,destination,destination_info,information_or_search,Sousse,août,synthetic_template,train
+TRV0584,بالله، نحتاج فيزا باش نمشي لـ باريس؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,باريس,juin,synthetic_template,train
+TRV0416,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,currency_conversion,information_or_search,Istanbul,juin,synthetic_template,train
+OOS0071,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0136,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0094,نحب نكري كرهبة في توزر.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,توزر,decembre,synthetic_template,train
+TRV0676,Je cherche une destination pour des vacances en janvier.,fr,Latin,1,destination,destination_info,information_or_search,Paris,janvier,synthetic_template,test
+TRV0836,Où trouver un bon restaurant à Hammamet ?,fr,Latin,1,food,restaurant_search,information_or_search,Hammamet,juin,synthetic_template,validation
+TRV0540,Win nal9a restaurant behi fi تونس?,tn_lat,Latin,1,food,local_food,information_or_search,تونس,janvier,synthetic_template,train
+TRV0447,Plan a five-day trip to Hammamet.,en,Latin,1,travel_planning,trip_budget,information_or_search,Hammamet,January,synthetic_template,test
+TRV0407,"Please, Find me a hotel in Sousse for January.",en,Latin,1,accommodation,hotel_price,information_or_search,Sousse,January,synthetic_template,train
+TRV0256,"Bonjour, Trouve-moi un hôtel à Sousse pour décembre.",fr,Latin,1,accommodation,hotel_amenities,information_or_search,Sousse,décembre,synthetic_template,validation
+TRV0518,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,توزر,ديسمبر,synthetic_template,train
+TRV0101,Combien coûte un billet d’avion pour Tunis ?,fr,Latin,1,transport,train_bus,information_or_search,Tunis,janvier,synthetic_template,train
+TRV0810,B9addech hotel fi روما?,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,روما,mars,synthetic_template,validation
+TRV0509,بالله، الأوتيل في توزر فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_price,information_or_search,توزر,aout,synthetic_template,train
+TRV0077,Tell me about the city of Hammamet.,en,Latin,1,destination,destination_info,information_or_search,Hammamet,August,synthetic_template,validation
+TRV0454,بقداش تذكرة طيارة لـ الحمامات؟,tn_ar,Arabic,1,transport,airport_transfer,information_or_search,الحمامات,decembre,synthetic_template,test
+TRV0798,ما الميزانية اللازمة للسفر إلى الحمامات في مارس؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,الحمامات,مارس,synthetic_template,train
+TRV0159,بالله، الأوتيل في روما فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,روما,decembre,synthetic_template,train
+TRV0491,Combien coûte la location d’une voiture à Sousse ?,fr,Latin,1,car_rental,car_rental_price,information_or_search,Sousse,mars,synthetic_template,test
+OOS0077,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0110,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0693,كم تكلفة كراء سيارة في توزر؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,توزر,جانفي,synthetic_template,train
+TRV0195,B9addech kré karhba fi باريس?,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,باريس,janvier,synthetic_template,train
+OOS0006,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0707,What is the price of a hotel in Tozeur?,en,Latin,1,accommodation,hotel_search,information_or_search,Tozeur,January,synthetic_template,test
+TRV0826,Présente-moi la ville de Sousse.,fr,Latin,1,destination,destination_info,information_or_search,Sousse,juin,synthetic_template,train
+TRV0269,حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,سوسة,decembre,synthetic_template,train
+OOS0114,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0806,"Bonjour, Est-ce que l’hôtel à Tunis propose le Wi-Fi et le petit-déjeuner ?",fr,Latin,1,accommodation,hotel_amenities,information_or_search,Tunis,août,synthetic_template,test
+TRV0194,نحب نكري كرهبة في اسطنبول.,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,اسطنبول,decembre,synthetic_template,train
+OOS0063,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0750,A3melli programme séjour 5 iyem fi باريس.,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,باريس,juin,synthetic_template,train
+TRV0161,"Bonjour, Quel temps fait-il actuellement à Tozeur ?",fr,Latin,1,weather,weather_current,information_or_search,Tozeur,janvier,synthetic_template,validation
+TRV0568,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,سوسة,أوت,synthetic_template,test
+OOS0076,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0838,من فضلك، أين أجد مطعما جيدا في الحمامات؟,ar,Arabic,1,food,local_food,information_or_search,الحمامات,جانفي,synthetic_template,validation
+TRV0088,ما الأكلات المحلية التي يجب أن أجربها في إسطنبول؟,ar,Arabic,1,food,restaurant_search,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0245,B9addech kré karhba fi اسطنبول?,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,اسطنبول,juin,synthetic_template,train
+TRV0208,أبحث عن فندق في سوسة خلال ديسمبر.,ar,Arabic,1,accommodation,hotel_price,information_or_search,سوسة,ديسمبر,synthetic_template,test
+TRV0690,Chnowa makla mahaliya lezem نجربها fi جربة?,tn_lat,Latin,1,food,restaurant_search,information_or_search,جربة,janvier,synthetic_template,validation
+TRV0261,"Bonjour, Quel temps fait-il actuellement à Djerba ?",fr,Latin,1,weather,weather_current,information_or_search,Djerba,mars,synthetic_template,test
+TRV0362,What will the weather be like in Paris in March?,en,Latin,1,weather,weather_current,information_or_search,Paris,March,synthetic_template,train
+TRV0457,Does the hotel in Istanbul offer Wi-Fi and breakfast?,en,Latin,1,accommodation,hotel_price,information_or_search,Istanbul,March,synthetic_template,test
+TRV0007,What is the price of a hotel in Rome?,en,Latin,1,accommodation,hotel_amenities,information_or_search,Rome,August,synthetic_template,train
+TRV0302,"Please, Find a flight from Tunis to Hammamet in March.",en,Latin,1,transport,flight_price,information_or_search,Hammamet,March,synthetic_template,train
+OOS0058,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0738,ما الأكلات المحلية التي يجب أن أجربها في إسطنبول؟,ar,Arabic,1,food,local_food,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0561,Quel temps fait-il actuellement à Tozeur ?,fr,Latin,1,weather,weather_forecast,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0117,What is today's euro to dinar exchange rate?,en,Latin,1,currency,currency_conversion,information_or_search,Hammamet,December,synthetic_template,train
+TRV0727,Tell me about the city of Paris.,en,Latin,1,destination,destination_recommendation,information_or_search,Paris,June,synthetic_template,train
+TRV0464,بالله، كيفاش الطقس توة في باريس؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,باريس,juin,synthetic_template,train
+OOS0137,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0320,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,currency_conversion,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0574,شنوة نجم نزور في باريس؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,باريس,mars,synthetic_template,train
+TRV0768,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,سوسة,جانفي,synthetic_template,train
+TRV0552,How do I get from Paris airport to the city center?,en,Latin,1,transport,flight_search,information_or_search,Paris,March,synthetic_template,train
+TRV0357,What is the price of a hotel in Sousse?,en,Latin,1,accommodation,hotel_price,information_or_search,Sousse,June,synthetic_template,test
+TRV0244,نحب نكري كرهبة في سوسة.,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0157,"Please, Does the hotel in Tunis offer Wi-Fi and breakfast?",en,Latin,1,accommodation,hotel_search,information_or_search,Tunis,December,synthetic_template,test
+TRV0549,قداش ميزانية نحضّر للسفر لـ جربة في aout؟,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,جربة,aout,synthetic_template,train
+TRV0807,"Please, What is the price of a hotel in Rome?",en,Latin,1,accommodation,hotel_search,information_or_search,Rome,December,synthetic_template,train
+TRV0827,Suggest a holiday destination for March.,en,Latin,1,destination,destination_info,information_or_search,Istanbul,March,synthetic_template,train
+TRV0726,Présente-moi la ville de Djerba.,fr,Latin,1,destination,destination_recommendation,information_or_search,Djerba,mars,synthetic_template,validation
+TRV0643,أريد استئجار سيارة في جربة.,ar,Arabic,1,car_rental,car_rental_price,information_or_search,جربة,جوان,synthetic_template,train
+TRV0682,"Please, Which documents do I need to visit Tozeur?",en,Latin,1,documents,travel_documents,information_or_search,Tozeur,August,synthetic_template,train
+TRV0434,نحتاج فيزا باش نمشي لـ الحمامات؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0725,Chnowa fama musees behin fi جربة?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,جربة,juin,synthetic_template,test
+TRV0014,بالله، شنوة الجو في توزر في janvier؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,توزر,janvier,synthetic_template,test
+TRV0683,من فضلك، ما الوثائق اللازمة للسفر إلى جربة؟,ar,Arabic,1,documents,travel_documents,information_or_search,جربة,أوت,synthetic_template,test
+TRV0610,Lawwejli 3la hotel fi روما fi aout.,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,روما,aout,synthetic_template,test
+TRV0076,Présente-moi la ville de Sousse.,fr,Latin,1,destination,destination_recommendation,information_or_search,Sousse,janvier,synthetic_template,train
+TRV0072,Which museums are worth visiting in Rome?,en,Latin,1,activities,museum_attraction,information_or_search,Rome,January,synthetic_template,validation
+TRV0577,Suggest a holiday destination for June.,en,Latin,1,destination,destination_recommendation,information_or_search,Sousse,June,synthetic_template,train
+TRV0659,بالله، الأوتيل في سوسة فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_amenities,information_or_search,سوسة,juin,synthetic_template,validation
+TRV0141,Combien coûte la location d’une voiture à Istanbul ?,fr,Latin,1,car_rental,car_rental_price,information_or_search,Istanbul,août,synthetic_template,train
+TRV0531,"Bonjour, Faut-il un visa pour voyager à Paris ?",fr,Latin,1,documents,visa_requirements,information_or_search,Paris,décembre,synthetic_template,train
+TRV0656,Quel est le prix d’un hôtel à Tunis ?,fr,Latin,1,accommodation,hotel_search,information_or_search,Tunis,juin,synthetic_template,train
+TRV0482,"Please, Do I need a visa to travel to Djerba?",en,Latin,1,documents,travel_documents,information_or_search,Djerba,June,synthetic_template,validation
+TRV0507,"Please, Does the hotel in Paris offer Wi-Fi and breakfast?",en,Latin,1,accommodation,hotel_price,information_or_search,Paris,December,synthetic_template,validation
+TRV0403,هل توجد حافلة أو قطار بين توزر وباريس؟,ar,Arabic,1,transport,airport_transfer,information_or_search,باريس,ديسمبر,synthetic_template,validation
+TRV0840,Win nal9a restaurant behi fi باريس?,tn_lat,Latin,1,food,local_food,information_or_search,باريس,juin,synthetic_template,test
+TRV0176,Je cherche une destination pour des vacances en janvier.,fr,Latin,1,destination,destination_info,information_or_search,Tozeur,janvier,synthetic_template,validation
+TRV0777,Tell me about the city of Rome.,en,Latin,1,destination,destination_recommendation,information_or_search,Rome,June,synthetic_template,train
+TRV0697,Plan a five-day trip to Sousse.,en,Latin,1,travel_planning,itinerary,information_or_search,Sousse,December,synthetic_template,train
+TRV0252,Is there a bus or train from Istanbul to Rome?,en,Latin,1,transport,flight_search,information_or_search,Rome,January,synthetic_template,train
+TRV0811,Quelle météo fera-t-il à Tunis en janvier ?,fr,Latin,1,weather,weather_current,information_or_search,Tunis,janvier,synthetic_template,train
+TRV0653,هل توجد حافلة أو قطار بين تونس وجربة؟,ar,Arabic,1,transport,flight_price,information_or_search,جربة,أوت,synthetic_template,train
+TRV0398,من فضلك، خطط لي رحلة لمدة خمسة أيام إلى إسطنبول.,ar,Arabic,1,travel_planning,trip_budget,information_or_search,إسطنبول,أوت,synthetic_template,train
+TRV0169,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,جربة,decembre,synthetic_template,train
+TRV0684,نحتاج فيزا باش نمشي لـ الحمامات؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0136,Où trouver un bon restaurant à Rome ?,fr,Latin,1,food,restaurant_search,information_or_search,Rome,juin,synthetic_template,test
+OOS0075,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0248,ما الميزانية اللازمة للسفر إلى روما في جانفي؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,جانفي,synthetic_template,test
+OOS0007,Help me write a resume.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0073,ما الأماكن التي يمكن زيارتها في توزر؟,ar,Arabic,1,activities,museum_attraction,information_or_search,توزر,مارس,synthetic_template,validation
+TRV0174,شنوة فما متاحف باهية في روما؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,روما,mars,synthetic_template,train
+TRV0570,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,exchange_rate,information_or_search,جربة,decembre,synthetic_template,train
+TRV0212,What is the weather in Istanbul right now?,en,Latin,1,weather,weather_current,information_or_search,Istanbul,June,synthetic_template,train
+TRV0188,ما الأكلات المحلية التي يجب أن أجربها في سوسة؟,ar,Arabic,1,food,restaurant_search,information_or_search,سوسة,مارس,synthetic_template,train
+TRV0648,ما الميزانية اللازمة للسفر إلى باريس في جانفي؟,ar,Arabic,1,travel_planning,trip_budget,information_or_search,باريس,جانفي,synthetic_template,train
+TRV0058,أبحث عن فندق في الحمامات خلال جوان.,ar,Arabic,1,accommodation,hotel_price,information_or_search,الحمامات,جوان,synthetic_template,train
+TRV0519,بالله، قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,سوسة,aout,synthetic_template,train
+OOS0021,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0075,Chnowa fama musees behin fi سوسة?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,سوسة,juin,synthetic_template,validation
+TRV0054,نحب رحلة من روما لـ اسطنبول في decembre.,tn_ar,Arabic,1,transport,airport_transfer,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0064,بالله، كيفاش الطقس توة في الحمامات؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0220,"Billehi, 9addech taux de change euro/dinar lyoum?",tn_lat,Latin,1,currency,currency_conversion,information_or_search,تونس,juin,synthetic_template,train
+TRV0226,Présente-moi la ville de Hammamet.,fr,Latin,1,destination,destination_recommendation,information_or_search,Hammamet,juin,synthetic_template,train
+TRV0576,Je cherche une destination pour des vacances en août.,fr,Latin,1,destination,destination_recommendation,information_or_search,Djerba,août,synthetic_template,validation
+TRV0505,Famma car wala train men توزر l اسطنبول?,tn_lat,Latin,1,transport,flight_price,information_or_search,اسطنبول,mars,synthetic_template,test
+TRV0533,هل أحتاج إلى تأشيرة للسفر إلى توزر؟,ar,Arabic,1,documents,travel_documents,information_or_search,توزر,أوت,synthetic_template,train
+TRV0737,"Please, Find a good restaurant in Tozeur.",en,Latin,1,food,restaurant_search,information_or_search,Tozeur,March,synthetic_template,train
+TRV0187,"Please, Find a good restaurant in Paris.",en,Latin,1,food,local_food,information_or_search,Paris,August,synthetic_template,train
+TRV0021,"Bonjour, Quels sont les musées intéressants à Djerba ?",fr,Latin,1,activities,museum_attraction,information_or_search,Djerba,décembre,synthetic_template,train
+OOS0012,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0150,9addech budget n7adher l voyage l الحمامات fi juin?,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0538,أين أجد مطعما جيدا في سوسة؟,ar,Arabic,1,food,local_food,information_or_search,سوسة,مارس,synthetic_template,train
+TRV0247,What budget do I need for a trip to Paris in March?,en,Latin,1,travel_planning,trip_budget,information_or_search,Paris,March,synthetic_template,test
+TRV0225,Chnowa najem nzour fi توزر?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,توزر,janvier,synthetic_template,train
+TRV0566,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,exchange_rate,information_or_search,Rome,mars,synthetic_template,train
+TRV0654,كيفاش نمشي من مطار سوسة لوسط المدينة؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,سوسة,juin,synthetic_template,validation
+TRV0635,Chnowa les papiers elli n7tajhom bech nsافر l باريس?,tn_lat,Latin,1,documents,travel_documents,information_or_search,باريس,mars,synthetic_template,train
+TRV0332,Do I need a visa to travel to Rome?,en,Latin,1,documents,travel_documents,information_or_search,Rome,December,synthetic_template,train
+TRV0609,لوّجلي على أوتيل في تونس في janvier.,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,تونس,janvier,synthetic_template,train
+TRV0377,Tell me about the city of Djerba.,en,Latin,1,destination,destination_info,information_or_search,Djerba,December,synthetic_template,train
+TRV0062,What will the weather be like in Hammamet in March?,en,Latin,1,weather,weather_forecast,information_or_search,Hammamet,March,synthetic_template,train
+OOS0024,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0062,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+OOS0008,ما عاصمة اليابان؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0214,كيفاش الطقس توة في روما؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,روما,mars,synthetic_template,train
+TRV0657,Find me a hotel in Hammamet for January.,en,Latin,1,accommodation,hotel_amenities,information_or_search,Hammamet,January,synthetic_template,train
+TRV0198,خطط لي رحلة لمدة خمسة أيام إلى روما.,ar,Arabic,1,travel_planning,trip_budget,information_or_search,روما,جوان,synthetic_template,test
+TRV0529,احكيلي على روما.,tn_ar,Arabic,1,destination,destination_info,information_or_search,روما,decembre,synthetic_template,test
+TRV0267,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Paris,December,synthetic_template,train
+TRV0832,Do I need a visa to travel to Tozeur?,en,Latin,1,documents,travel_documents,information_or_search,Tozeur,January,synthetic_template,train
+TRV0347,Plan a five-day trip to Rome.,en,Latin,1,travel_planning,trip_budget,information_or_search,Rome,June,synthetic_template,train
+TRV0467,Convert 200 euros to Tunisian dinars.,en,Latin,1,currency,exchange_rate,information_or_search,Hammamet,August,synthetic_template,test
+TRV0017,"Please, What is today's euro to dinar exchange rate?",en,Latin,1,currency,currency_conversion,information_or_search,Istanbul,December,synthetic_template,train
+TRV0604,بالله، فما كرهبة ولا تران من الحمامات لـ سوسة؟,tn_ar,Arabic,1,transport,flight_search,information_or_search,سوسة,aout,synthetic_template,validation
+TRV0004,بالله، بقداش تذكرة طيارة لـ جربة؟,tn_ar,Arabic,1,transport,train_bus,information_or_search,جربة,decembre,synthetic_template,test
+TRV0746,Organise un séjour de 5 jours à Paris.,fr,Latin,1,travel_planning,trip_budget,information_or_search,Paris,janvier,synthetic_template,train
+TRV0370,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,توزر,mars,synthetic_template,train
+TRV0554,كيفاش نمشي من مطار الحمامات لوسط المدينة؟,tn_ar,Arabic,1,transport,airport_transfer,information_or_search,الحمامات,aout,synthetic_template,test
+TRV0523,من فضلك، ما الأماكن التي يمكن زيارتها في الحمامات؟,ar,Arabic,1,activities,museum_attraction,information_or_search,الحمامات,جانفي,synthetic_template,test
+TRV0615,Kifech el meteo taw fi سوسة?,tn_lat,Latin,1,weather,weather_forecast,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0844,بقداش كراء كرهبة في اسطنبول؟,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,اسطنبول,decembre,synthetic_template,validation
+TRV0621,Quels sont les musées intéressants à Paris ?,fr,Latin,1,activities,museum_attraction,information_or_search,Paris,décembre,synthetic_template,test
+TRV0057,"Please, Does the hotel in Tozeur offer Wi-Fi and breakfast?",en,Latin,1,accommodation,hotel_search,information_or_search,Tozeur,June,synthetic_template,train
+TRV0329,اعطيني وجهة باهية للعطلة في mars.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0257,Does the hotel in Hammamet offer Wi-Fi and breakfast?,en,Latin,1,accommodation,hotel_price,information_or_search,Hammamet,March,synthetic_template,test
+OOS0040,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0478,من فضلك، اقترح علي وجهة سياحية في جانفي.,ar,Arabic,1,destination,destination_info,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0124,شنوة نجم نزور في جربة؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,جربة,juin,synthetic_template,train
+TRV0781,"Bonjour, Faut-il un visa pour voyager à Paris ?",fr,Latin,1,documents,visa_requirements,information_or_search,Paris,juin,synthetic_template,train
+TRV0837,Which local dishes should I try in Djerba?,en,Latin,1,food,restaurant_search,information_or_search,Djerba,June,synthetic_template,train
+TRV0732,Do I need a visa to travel to Paris?,en,Latin,1,documents,visa_requirements,information_or_search,Paris,March,synthetic_template,train
+TRV0126,Je cherche une destination pour des vacances en août.,fr,Latin,1,destination,destination_info,information_or_search,Istanbul,août,synthetic_template,train
+TRV0766,"Bonjour, Quel est le taux de change euro-dinar aujourd’hui ?",fr,Latin,1,currency,currency_conversion,information_or_search,Paris,août,synthetic_template,train
+TRV0237,Which local dishes should I try in Djerba?,en,Latin,1,food,local_food,information_or_search,Djerba,January,synthetic_template,train
+OOS0113,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0106,Quel est le prix d’un hôtel à Rome ?,fr,Latin,1,accommodation,hotel_search,information_or_search,Rome,août,synthetic_template,train
+TRV0016,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,currency_conversion,information_or_search,Tunis,mars,synthetic_template,validation
+OOS0128,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0628,اقترح علي وجهة سياحية في ديسمبر.,ar,Arabic,1,destination,destination_info,information_or_search,سوسة,ديسمبر,synthetic_template,train
+TRV0068,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,جربة,جوان,synthetic_template,train
+TRV0166,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,exchange_rate,information_or_search,Paris,décembre,synthetic_template,train
+TRV0818,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,الحمامات,جوان,synthetic_template,train
+TRV0365,Kifech el meteo taw fi توزر?,tn_lat,Latin,1,weather,weather_forecast,information_or_search,توزر,decembre,synthetic_template,train
+OOS0026,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0090,Win nal9a restaurant behi fi تونس?,tn_lat,Latin,1,food,local_food,information_or_search,تونس,aout,synthetic_template,validation
+TRV0123,من فضلك، ما المتاحف التي تنصحني بزيارتها في روما؟,ar,Arabic,1,activities,tourist_activities,information_or_search,روما,أوت,synthetic_template,train
+TRV0776,Je cherche une destination pour des vacances en août.,fr,Latin,1,destination,destination_info,information_or_search,Paris,août,synthetic_template,validation
+TRV0617,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Istanbul,August,synthetic_template,validation
+TRV0235,N7taj visa bech nemchi l باريس?,tn_lat,Latin,1,documents,travel_documents,information_or_search,باريس,aout,synthetic_template,train
+TRV0835,Chnowa les papiers elli n7tajhom bech nsافر l الحمامات?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0804,فما كرهبة ولا تران من باريس لـ تونس؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,تونس,aout,synthetic_template,test
+TRV0607,"Please, Find me a hotel in Rome for December.",en,Latin,1,accommodation,hotel_price,information_or_search,Rome,December,synthetic_template,train
+TRV0283,هل أحتاج إلى تأشيرة للسفر إلى تونس؟,ar,Arabic,1,documents,travel_documents,information_or_search,تونس,جانفي,synthetic_template,validation
+TRV0200,A3melli programme séjour 5 iyem fi الحمامات.,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0558,أبحث عن فندق في جربة خلال جانفي.,ar,Arabic,1,accommodation,hotel_price,information_or_search,جربة,جانفي,synthetic_template,train
+TRV0405,Kifech nemchi men matar باريس lel centre-ville?,tn_lat,Latin,1,transport,airport_transfer,information_or_search,باريس,janvier,synthetic_template,train
+OOS0016,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0381,Faut-il un visa pour voyager à Sousse ?,fr,Latin,1,documents,travel_documents,information_or_search,Sousse,décembre,synthetic_template,train
+TRV0841,Combien coûte la location d’une voiture à Rome ?,fr,Latin,1,car_rental,car_rental_search,information_or_search,Rome,août,synthetic_template,train
+TRV0834,نحتاج فيزا باش نمشي لـ سوسة؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,سوسة,decembre,synthetic_template,test
+TRV0595,B9addech kré karhba fi باريس?,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,باريس,mars,synthetic_template,train
+OOS0111,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0833,ما الوثائق اللازمة للسفر إلى إسطنبول؟,ar,Arabic,1,documents,travel_documents,information_or_search,إسطنبول,جوان,synthetic_template,train
+TRV0321,Que peut-on visiter à Djerba ?,fr,Latin,1,activities,museum_attraction,information_or_search,Djerba,janvier,synthetic_template,train
+OOS0023,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0789,شنوة الماكلة المحلية اللي لازم نجربها في جربة؟,tn_ar,Arabic,1,food,restaurant_search,information_or_search,جربة,decembre,synthetic_template,validation
+TRV0128,أعطني معلومات عن مدينة الحمامات.,ar,Arabic,1,destination,destination_info,information_or_search,الحمامات,مارس,synthetic_template,train
+TRV0452,Is there a bus or train from Paris to Sousse?,en,Latin,1,transport,flight_search,information_or_search,Sousse,January,synthetic_template,validation
+OOS0060,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0721,Quels sont les musées intéressants à Paris ?,fr,Latin,1,activities,museum_attraction,information_or_search,Paris,mars,synthetic_template,train
+TRV0210,Lawwejli 3la hotel fi سوسة fi decembre.,tn_lat,Latin,1,accommodation,hotel_amenities,information_or_search,سوسة,decembre,synthetic_template,test
+TRV0375,"Billehi, Chnowa fama musees behin fi الحمامات?",tn_lat,Latin,1,activities,tourist_activities,information_or_search,الحمامات,janvier,synthetic_template,validation
+TRV0293,أريد استئجار سيارة في روما.,ar,Arabic,1,car_rental,car_rental_price,information_or_search,روما,ديسمبر,synthetic_template,train
+TRV0510,"Billehi, El hotel fi توزر fih Wi-Fi w ftour?",tn_lat,Latin,1,accommodation,hotel_search,information_or_search,توزر,juin,synthetic_template,test
+TRV0638,أين أجد مطعما جيدا في روما؟,ar,Arabic,1,food,local_food,information_or_search,روما,مارس,synthetic_template,train
+OOS0036,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0318,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,توزر,مارس,synthetic_template,train
+TRV0313,كيف ستكون حالة الطقس في تونس خلال ديسمبر؟,ar,Arabic,1,weather,weather_forecast,information_or_search,تونس,ديسمبر,synthetic_template,train
+TRV0071,"Bonjour, Quels sont les musées intéressants à Rome ?",fr,Latin,1,activities,tourist_activities,information_or_search,Rome,décembre,synthetic_template,train
+TRV0655,Famma car wala train men سوسة l الحمامات?,tn_lat,Latin,1,transport,flight_search,information_or_search,الحمامات,janvier,synthetic_template,train
+OOS0131,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0015,Chnowa jaw fi اسطنبول fi aout?,tn_lat,Latin,1,weather,weather_forecast,information_or_search,اسطنبول,aout,synthetic_template,train
+TRV0497,Plan a five-day trip to Sousse.,en,Latin,1,travel_planning,trip_budget,information_or_search,Sousse,January,synthetic_template,train
+TRV0646,Organise un séjour de 5 jours à Sousse.,fr,Latin,1,travel_planning,itinerary,information_or_search,Sousse,mars,synthetic_template,train
+TRV0211,Quel temps fait-il actuellement à Istanbul ?,fr,Latin,1,weather,weather_current,information_or_search,Istanbul,décembre,synthetic_template,test
+OOS0135,Fasserli photosynthèse.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0215,Chnowa jaw fi روما fi aout?,tn_lat,Latin,1,weather,weather_forecast,information_or_search,روما,aout,synthetic_template,train
+TRV0631,Quels documents faut-il pour aller à Tozeur ?,fr,Latin,1,documents,visa_requirements,information_or_search,Tozeur,janvier,synthetic_template,train
+TRV0298,ما الميزانية اللازمة للسفر إلى روما في جوان؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,جوان,synthetic_template,train
+OOS0138,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0696,Organise un séjour de 5 jours à Istanbul.,fr,Latin,1,travel_planning,itinerary,information_or_search,Istanbul,août,synthetic_template,train
+TRV0465,Chnowa jaw fi توزر fi juin?,tn_lat,Latin,1,weather,weather_current,information_or_search,توزر,juin,synthetic_template,train
+TRV0350,9addech budget n7adher l voyage l توزر fi aout?,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,توزر,aout,synthetic_template,train
+TRV0089,بالله، شنوة الماكلة المحلية اللي لازم نجربها في جربة؟,tn_ar,Arabic,1,food,local_food,information_or_search,جربة,decembre,synthetic_template,train
+TRV0336,Quels plats locaux dois-je goûter à Rome ?,fr,Latin,1,food,local_food,information_or_search,Rome,mars,synthetic_template,train
+TRV0486,Quels plats locaux dois-je goûter à Istanbul ?,fr,Latin,1,food,restaurant_search,information_or_search,Istanbul,janvier,synthetic_template,test
+OOS0120,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0172,Which museums are worth visiting in Tunis?,en,Latin,1,activities,museum_attraction,information_or_search,Tunis,August,synthetic_template,train
+TRV0586,Quels plats locaux dois-je goûter à Istanbul ?,fr,Latin,1,food,local_food,information_or_search,Istanbul,mars,synthetic_template,test
+TRV0747,"Please, What budget do I need for a trip to Tunis in March?",en,Latin,1,travel_planning,trip_budget,information_or_search,Tunis,March,synthetic_template,train
+TRV0773,ما المتاحف التي تنصحني بزيارتها في توزر؟,ar,Arabic,1,activities,tourist_activities,information_or_search,توزر,أوت,synthetic_template,train
+TRV0148,ما الميزانية اللازمة للسفر إلى تونس في جوان؟,ar,Arabic,1,travel_planning,trip_budget,information_or_search,تونس,جوان,synthetic_template,test
+TRV0205,Nheb vol men باريس l الحمامات fi aout.,tn_lat,Latin,1,transport,flight_search,information_or_search,الحمامات,aout,synthetic_template,validation
+TRV0091,Combien coûte la location d’une voiture à Istanbul ?,fr,Latin,1,car_rental,car_rental_price,information_or_search,Istanbul,décembre,synthetic_template,train
+OOS0126,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0817,What is today's euro to dinar exchange rate?,en,Latin,1,currency,currency_conversion,information_or_search,Tunis,June,synthetic_template,train
+TRV0550,9addech budget n7adher l voyage l سوسة fi aout?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,سوسة,aout,synthetic_template,train
+OOS0083,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0559,لوّجلي على أوتيل في الحمامات في decembre.,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,الحمامات,decembre,synthetic_template,test
+TRV0423,ما المتاحف التي تنصحني بزيارتها في توزر؟,ar,Arabic,1,activities,tourist_activities,information_or_search,توزر,ديسمبر,synthetic_template,validation
+TRV0147,What budget do I need for a trip to Istanbul in January?,en,Latin,1,travel_planning,itinerary,information_or_search,Istanbul,January,synthetic_template,validation
+TRV0238,أين أجد مطعما جيدا في تونس؟,ar,Arabic,1,food,local_food,information_or_search,تونس,ديسمبر,synthetic_template,train
+OOS0102,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0254,كيفاش نمشي من مطار باريس لوسط المدينة؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,باريس,janvier,synthetic_template,test
+TRV0207,Find me a hotel in Djerba for December.,en,Latin,1,accommodation,hotel_amenities,information_or_search,Djerba,December,synthetic_template,train
+TRV0440,Chnowa makla mahaliya lezem نجربها fi باريس?,tn_lat,Latin,1,food,restaurant_search,information_or_search,باريس,janvier,synthetic_template,train
+TRV0116,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,currency_conversion,information_or_search,Djerba,mars,synthetic_template,train
+TRV0201,Je cherche un vol de Djerba vers Tunis en août.,fr,Latin,1,transport,flight_search,information_or_search,Tunis,août,synthetic_template,validation
+TRV0273,ما المتاحف التي تنصحني بزيارتها في توزر؟,ar,Arabic,1,activities,museum_attraction,information_or_search,توزر,أوت,synthetic_template,test
+TRV0275,"Billehi, Chnowa fama musees behin fi الحمامات?",tn_lat,Latin,1,activities,tourist_activities,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0258,كم سعر الفندق في باريس؟,ar,Arabic,1,accommodation,hotel_search,information_or_search,باريس,جوان,synthetic_template,train
+TRV0517,"Please, What is today's euro to dinar exchange rate?",en,Latin,1,currency,currency_conversion,information_or_search,Tozeur,December,synthetic_template,train
+TRV0581,"Bonjour, Quels documents faut-il pour aller à Sousse ?",fr,Latin,1,documents,visa_requirements,information_or_search,Sousse,juin,synthetic_template,train
+TRV0391,Combien coûte la location d’une voiture à Tozeur ?,fr,Latin,1,car_rental,car_rental_search,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0325,Chnowa najem nzour fi اسطنبول?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,اسطنبول,mars,synthetic_template,train
+TRV0492,How much does car rental cost in Paris?,en,Latin,1,car_rental,car_rental_price,information_or_search,Paris,January,synthetic_template,train
+OOS0108,ما عاصمة اليابان؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0453,كم سعر تذكرة الطائرة إلى توزر؟,ar,Arabic,1,transport,flight_search,information_or_search,توزر,ديسمبر,synthetic_template,validation
+TRV0341,Je veux louer une voiture à Rome.,fr,Latin,1,car_rental,car_rental_price,information_or_search,Rome,août,synthetic_template,test
+TRV0055,Famma car wala train men روما l سوسة?,tn_lat,Latin,1,transport,train_bus,information_or_search,سوسة,janvier,synthetic_template,train
+TRV0541,"Bonjour, Combien coûte la location d’une voiture à Istanbul ?",fr,Latin,1,car_rental,car_rental_search,information_or_search,Istanbul,mars,synthetic_template,train
+OOS0141,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0125,Kifech tekhdem neural network?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0820,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,تونس,aout,synthetic_template,train
+OOS0009,كيفاش نتعلم بايثون؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0307,"Please, Find me a hotel in Rome for August.",en,Latin,1,accommodation,hotel_price,information_or_search,Rome,August,synthetic_template,test
+TRV0708,من فضلك، هل يوفر الفندق في الحمامات الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_price,information_or_search,الحمامات,جانفي,synthetic_template,train
+TRV0429,بالله، اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_info,information_or_search,جربة,janvier,synthetic_template,train
+TRV0223,ما المتاحف التي تنصحني بزيارتها في سوسة؟,ar,Arabic,1,activities,tourist_activities,information_or_search,سوسة,ديسمبر,synthetic_template,train
+TRV0535,N7taj visa bech nemchi l جربة?,tn_lat,Latin,1,documents,travel_documents,information_or_search,جربة,janvier,synthetic_template,test
+TRV0419,بالله، قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,اسطنبول,janvier,synthetic_template,test
+TRV0709,بالله، بقداش أوتيل في باريس؟,tn_ar,Arabic,1,accommodation,hotel_amenities,information_or_search,باريس,janvier,synthetic_template,train
+OOS0070,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0779,بالله، اعطيني وجهة باهية للعطلة في mars.,tn_ar,Arabic,1,destination,destination_info,information_or_search,روما,mars,synthetic_template,train
+TRV0297,Plan a five-day trip to Sousse.,en,Latin,1,travel_planning,itinerary,information_or_search,Sousse,March,synthetic_template,train
+TRV0114,شنوة الجو في الحمامات في aout؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,الحمامات,aout,synthetic_template,train
+OOS0106,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0098,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0651,"Bonjour, Comment aller de l’aéroport de Istanbul au centre-ville ?",fr,Latin,1,transport,train_bus,information_or_search,Istanbul,mars,synthetic_template,train
+TRV0580,A3tini destination behya lel vacances fi aout.,tn_lat,Latin,1,destination,destination_info,information_or_search,باريس,aout,synthetic_template,train
+TRV0127,Tell me about the city of Rome.,en,Latin,1,destination,destination_recommendation,information_or_search,Rome,June,synthetic_template,test
+TRV0388,أين أجد مطعما جيدا في إسطنبول؟,ar,Arabic,1,food,restaurant_search,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0135,Chnowa les papiers elli n7tajhom bech nsافر l اسطنبول?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0385,N7taj visa bech nemchi l اسطنبول?,tn_lat,Latin,1,documents,travel_documents,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0778,اقترح علي وجهة سياحية في ديسمبر.,ar,Arabic,1,destination,destination_info,information_or_search,باريس,ديسمبر,synthetic_template,train
+TRV0503,هل توجد حافلة أو قطار بين سوسة وجربة؟,ar,Arabic,1,transport,flight_search,information_or_search,جربة,جانفي,synthetic_template,test
+TRV0291,Je veux louer une voiture à Sousse.,fr,Latin,1,car_rental,car_rental_price,information_or_search,Sousse,janvier,synthetic_template,train
+TRV0024,بالله، شنوة فما متاحف باهية في اسطنبول؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0426,Je cherche une destination pour des vacances en août.,fr,Latin,1,destination,destination_recommendation,information_or_search,Sousse,août,synthetic_template,train
+TRV0642,"Please, How much does car rental cost in Paris?",en,Latin,1,car_rental,car_rental_search,information_or_search,Paris,December,synthetic_template,validation
+TRV0361,"Bonjour, Quel temps fait-il actuellement à Istanbul ?",fr,Latin,1,weather,weather_forecast,information_or_search,Istanbul,août,synthetic_template,train
+OOS0017,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+OOS0124,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0031,Quels documents faut-il pour aller à Rome ?,fr,Latin,1,documents,travel_documents,information_or_search,Rome,août,synthetic_template,train
+OOS0059,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0463,ما حالة الطقس الآن في إسطنبول؟,ar,Arabic,1,weather,weather_current,information_or_search,إسطنبول,جانفي,synthetic_template,train
+TRV0323,ما المتاحف التي تنصحني بزيارتها في إسطنبول؟,ar,Arabic,1,activities,museum_attraction,information_or_search,إسطنبول,جوان,synthetic_template,train
+TRV0299,قداش ميزانية نحضّر للسفر لـ اسطنبول في janvier؟,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,اسطنبول,janvier,synthetic_template,test
+TRV0312,What will the weather be like in Rome in August?,en,Latin,1,weather,weather_current,information_or_search,Rome,August,synthetic_template,train
+TRV0674,شنوة فما متاحف باهية في اسطنبول؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0543,كم تكلفة كراء سيارة في باريس؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,باريس,جوان,synthetic_template,validation
+OOS0080,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0086,Où trouver un bon restaurant à Hammamet ?,fr,Latin,1,food,restaurant_search,information_or_search,Hammamet,mars,synthetic_template,train
+TRV0640,Win nal9a restaurant behi fi تونس?,tn_lat,Latin,1,food,restaurant_search,information_or_search,تونس,juin,synthetic_template,validation
+TRV0499,قداش ميزانية نحضّر للسفر لـ سوسة في mars؟,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,سوسة,mars,synthetic_template,train
+TRV0623,ما الأماكن التي يمكن زيارتها في باريس؟,ar,Arabic,1,activities,tourist_activities,information_or_search,باريس,أوت,synthetic_template,validation
+TRV0034,شنوة الأوراق اللازمة باش نسافر لـ توزر؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,توزر,decembre,synthetic_template,train
+TRV0413,كيف ستكون حالة الطقس في روما خلال مارس؟,ar,Arabic,1,weather,weather_current,information_or_search,روما,مارس,synthetic_template,train
+TRV0262,"Please, What is the weather in Tozeur right now?",en,Latin,1,weather,weather_forecast,information_or_search,Tozeur,August,synthetic_template,train
+TRV0400,9addech budget n7adher l voyage l توزر fi juin?,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,توزر,juin,synthetic_template,test
+OOS0130,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0546,Quel budget prévoir pour un voyage à Rome en décembre ?,fr,Latin,1,travel_planning,itinerary,information_or_search,Rome,décembre,synthetic_template,train
+OOS0100,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0511,Quel temps fait-il actuellement à Rome ?,fr,Latin,1,weather,weather_current,information_or_search,Rome,mars,synthetic_template,train
+OOS0011,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0156,Trouve-moi un hôtel à Tunis pour décembre.,fr,Latin,1,accommodation,hotel_price,information_or_search,Tunis,décembre,synthetic_template,train
+TRV0456,Est-ce que l’hôtel à Tunis propose le Wi-Fi et le petit-déjeuner ?,fr,Latin,1,accommodation,hotel_amenities,information_or_search,Tunis,décembre,synthetic_template,train
+TRV0735,Chnowa les papiers elli n7tajhom bech nsافر l تونس?,tn_lat,Latin,1,documents,travel_documents,information_or_search,تونس,janvier,synthetic_template,train
+TRV0328,اقترح علي وجهة سياحية في مارس.,ar,Arabic,1,destination,destination_recommendation,information_or_search,روما,مارس,synthetic_template,validation
+TRV0775,Chnowa fama musees behin fi روما?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,روما,mars,synthetic_template,validation
+TRV0352,Find a flight from Tozeur to Rome in December.,en,Latin,1,transport,flight_search,information_or_search,Rome,December,synthetic_template,train
+TRV0730,A7kili 3la جربة.,tn_lat,Latin,1,destination,destination_info,information_or_search,جربة,juin,synthetic_template,test
+TRV0488,أين أجد مطعما جيدا في جربة؟,ar,Arabic,1,food,local_food,information_or_search,جربة,أوت,synthetic_template,train
+TRV0399,قداش ميزانية نحضّر للسفر لـ اسطنبول في janvier؟,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,اسطنبول,janvier,synthetic_template,validation
+TRV0555,Famma car wala train men سوسة l جربة?,tn_lat,Latin,1,transport,flight_price,information_or_search,جربة,aout,synthetic_template,train
+TRV0337,Which local dishes should I try in Tunis?,en,Latin,1,food,restaurant_search,information_or_search,Tunis,June,synthetic_template,train
+TRV0431,Quels documents faut-il pour aller à Hammamet ?,fr,Latin,1,documents,travel_documents,information_or_search,Hammamet,juin,synthetic_template,train
+TRV0678,اقترح علي وجهة سياحية في ديسمبر.,ar,Arabic,1,destination,destination_recommendation,information_or_search,إسطنبول,ديسمبر,synthetic_template,train
+TRV0295,Nheb nkari karhba fi تونس.,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,تونس,janvier,synthetic_template,validation
+TRV0066,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,currency_conversion,information_or_search,Tunis,décembre,synthetic_template,test
+TRV0579,احكيلي على جربة.,tn_ar,Arabic,1,destination,destination_info,information_or_search,جربة,janvier,synthetic_template,train
+TRV0660,Lawwejli 3la hotel fi توزر fi janvier.,tn_lat,Latin,1,accommodation,hotel_search,information_or_search,توزر,janvier,synthetic_template,test
+TRV0019,حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,توزر,janvier,synthetic_template,test
+TRV0231,Faut-il un visa pour voyager à Hammamet ?,fr,Latin,1,documents,visa_requirements,information_or_search,Hammamet,janvier,synthetic_template,train
+TRV0227,Tell me about the city of Djerba.,en,Latin,1,destination,destination_recommendation,information_or_search,Djerba,March,synthetic_template,train
+TRV0100,A3melli programme séjour 5 iyem fi الحمامات.,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0801,Je cherche un vol de Sousse vers Istanbul en décembre.,fr,Latin,1,transport,airport_transfer,information_or_search,Istanbul,décembre,synthetic_template,train
+TRV0474,شنوة نجم نزور في باريس؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,باريس,janvier,synthetic_template,train
+TRV0667,"Please, What is today's euro to dinar exchange rate?",en,Latin,1,currency,exchange_rate,information_or_search,Hammamet,December,synthetic_template,train
+TRV0599,اعمللي برنامج séjour خمسة أيام في اسطنبول.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0133,ما الوثائق اللازمة للسفر إلى توزر؟,ar,Arabic,1,documents,travel_documents,information_or_search,توزر,جانفي,synthetic_template,test
+TRV0425,"Billehi, Chnowa najem nzour fi روما?",tn_lat,Latin,1,activities,museum_attraction,information_or_search,روما,mars,synthetic_template,train
+TRV0020,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,exchange_rate,information_or_search,جربة,decembre,synthetic_template,train
+OOS0112,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0417,What is today's euro to dinar exchange rate?,en,Latin,1,currency,currency_conversion,information_or_search,Paris,December,synthetic_template,test
+TRV0822,"Please, Which museums are worth visiting in Rome?",en,Latin,1,activities,museum_attraction,information_or_search,Rome,December,synthetic_template,validation
+TRV0280,A7kili 3la تونس.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,تونس,decembre,synthetic_template,train
+TRV0751,"Bonjour, Je cherche un vol de Sousse vers Tozeur en mars.",fr,Latin,1,transport,train_bus,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0186,Où trouver un bon restaurant à Hammamet ?,fr,Latin,1,food,restaurant_search,information_or_search,Hammamet,janvier,synthetic_template,test
+OOS0045,3aweni nكتب CV.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0047,Plan a five-day trip to Paris.,en,Latin,1,travel_planning,itinerary,information_or_search,Paris,June,synthetic_template,train
+TRV0774,شنوة نجم نزور في سوسة؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0284,نحتاج فيزا باش نمشي لـ جربة؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,جربة,janvier,synthetic_template,train
+OOS0057,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0641,"Bonjour, Combien coûte la location d’une voiture à Paris ?",fr,Latin,1,car_rental,car_rental_search,information_or_search,Paris,janvier,synthetic_template,validation
+OOS0116,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0221,Que peut-on visiter à Istanbul ?,fr,Latin,1,activities,museum_attraction,information_or_search,Istanbul,mars,synthetic_template,train
+TRV0705,Kifech nemchi men matar روما lel centre-ville?,tn_lat,Latin,1,transport,flight_search,information_or_search,روما,mars,synthetic_template,validation
+TRV0588,أين أجد مطعما جيدا في إسطنبول؟,ar,Arabic,1,food,local_food,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0823,من فضلك، ما المتاحف التي تنصحني بزيارتها في سوسة؟,ar,Arabic,1,activities,tourist_activities,information_or_search,سوسة,جانفي,synthetic_template,train
+TRV0051,Combien coûte un billet d’avion pour Tozeur ?,fr,Latin,1,transport,train_bus,information_or_search,Tozeur,août,synthetic_template,test
+TRV0637,Which local dishes should I try in Paris?,en,Latin,1,food,restaurant_search,information_or_search,Paris,June,synthetic_template,test
+TRV0553,هل توجد حافلة أو قطار بين تونس وروما؟,ar,Arabic,1,transport,flight_search,information_or_search,روما,جوان,synthetic_template,validation
+TRV0527,Tell me about the city of Hammamet.,en,Latin,1,destination,destination_info,information_or_search,Hammamet,March,synthetic_template,test
+TRV0714,شنوة الجو في تونس في mars؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,تونس,mars,synthetic_template,validation
+TRV0745,B9addech kré karhba fi الحمامات?,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0585,"Billehi, N7taj visa bech nemchi l روما?",tn_lat,Latin,1,documents,visa_requirements,information_or_search,روما,mars,synthetic_template,test
+TRV0197,"Please, What budget do I need for a trip to Djerba in January?",en,Latin,1,travel_planning,trip_budget,information_or_search,Djerba,January,synthetic_template,train
+TRV0120,"Billehi, 9addech taux de change euro/dinar lyoum?",tn_lat,Latin,1,currency,exchange_rate,information_or_search,اسطنبول,mars,synthetic_template,train
+TRV0444,بقداش كراء كرهبة في روما؟,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,روما,juin,synthetic_template,train
+OOS0035,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0264,كيفاش الطقس توة في جربة؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,جربة,aout,synthetic_template,train
+TRV0189,بالله، وين نلقى مطعم باهي في سوسة؟,tn_ar,Arabic,1,food,restaurant_search,information_or_search,سوسة,janvier,synthetic_template,train
+OOS0055,3aweni nكتب CV.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+OOS0022,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0813,كيف ستكون حالة الطقس في باريس خلال جوان؟,ar,Arabic,1,weather,weather_forecast,information_or_search,باريس,جوان,synthetic_template,test
+TRV0760,B9addech hotel fi باريس?,tn_lat,Latin,1,accommodation,hotel_price,information_or_search,باريس,juin,synthetic_template,test
+TRV0671,Que peut-on visiter à Rome ?,fr,Latin,1,activities,museum_attraction,information_or_search,Rome,janvier,synthetic_template,train
+TRV0081,Quels documents faut-il pour aller à Hammamet ?,fr,Latin,1,documents,travel_documents,information_or_search,Hammamet,janvier,synthetic_template,train
+OOS0018,ساعدني في كتابة سيرة ذاتية.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0392,How much does car rental cost in Paris?,en,Latin,1,car_rental,car_rental_search,information_or_search,Paris,June,synthetic_template,validation
+TRV0733,ما الوثائق اللازمة للسفر إلى تونس؟,ar,Arabic,1,documents,travel_documents,information_or_search,تونس,جوان,synthetic_template,train
+TRV0780,A7kili 3la الحمامات.,tn_lat,Latin,1,destination,destination_info,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0151,"Bonjour, Comment aller de l’aéroport de Hammamet au centre-ville ?",fr,Latin,1,transport,flight_price,information_or_search,Hammamet,décembre,synthetic_template,validation
+TRV0040,Win nal9a restaurant behi fi جربة?,tn_lat,Latin,1,food,local_food,information_or_search,جربة,juin,synthetic_template,train
+TRV0706,Est-ce que l’hôtel à Paris propose le Wi-Fi et le petit-déjeuner ?,fr,Latin,1,accommodation,hotel_amenities,information_or_search,Paris,décembre,synthetic_template,validation
+TRV0796,Quel budget prévoir pour un voyage à Hammamet en août ?,fr,Latin,1,travel_planning,trip_budget,information_or_search,Hammamet,août,synthetic_template,test
+TRV0079,احكيلي على جربة.,tn_ar,Arabic,1,destination,destination_info,information_or_search,جربة,decembre,synthetic_template,test
+OOS0032,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0639,شنوة الماكلة المحلية اللي لازم نجربها في روما؟,tn_ar,Arabic,1,food,restaurant_search,information_or_search,روما,mars,synthetic_template,train
+OOS0122,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0013,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0042,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0633,هل أحتاج إلى تأشيرة للسفر إلى جربة؟,ar,Arabic,1,documents,travel_documents,information_or_search,جربة,مارس,synthetic_template,train
+TRV0846,Organise un séjour de 5 jours à Sousse.,fr,Latin,1,travel_planning,trip_budget,information_or_search,Sousse,août,synthetic_template,test
+TRV0354,فما كرهبة ولا تران من روما لـ تونس؟,tn_ar,Arabic,1,transport,airport_transfer,information_or_search,تونس,decembre,synthetic_template,train
+TRV0282,Which documents do I need to visit Paris?,en,Latin,1,documents,visa_requirements,information_or_search,Paris,June,synthetic_template,train
+TRV0442,How much does car rental cost in Sousse?,en,Latin,1,car_rental,car_rental_price,information_or_search,Sousse,August,synthetic_template,train
+TRV0506,Quel est le prix d’un hôtel à Djerba ?,fr,Latin,1,accommodation,hotel_search,information_or_search,Djerba,août,synthetic_template,train
+TRV0149,بالله، اعمللي برنامج séjour خمسة أيام في جربة.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,جربة,juin,synthetic_template,train
+TRV0130,A3tini destination behya lel vacances fi mars.,tn_lat,Latin,1,destination,destination_info,information_or_search,روما,mars,synthetic_template,test
+TRV0097,Plan a five-day trip to Paris.,en,Latin,1,travel_planning,trip_budget,information_or_search,Paris,December,synthetic_template,train
+TRV0723,ما المتاحف التي تنصحني بزيارتها في روما؟,ar,Arabic,1,activities,museum_attraction,information_or_search,روما,مارس,synthetic_template,train
+TRV0087,Find a good restaurant in Tozeur.,en,Latin,1,food,local_food,information_or_search,Tozeur,June,synthetic_template,train
+TRV0180,A3tini destination behya lel vacances fi janvier.,tn_lat,Latin,1,destination,destination_info,information_or_search,الحمامات,janvier,synthetic_template,test
+TRV0255,Kifech nemchi men matar جربة lel centre-ville?,tn_lat,Latin,1,transport,train_bus,information_or_search,جربة,decembre,synthetic_template,test
+TRV0845,Nheb nkari karhba fi سوسة.,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,سوسة,mars,synthetic_template,train
+TRV0698,خطط لي رحلة لمدة خمسة أيام إلى تونس.,ar,Arabic,1,travel_planning,itinerary,information_or_search,تونس,جانفي,synthetic_template,test
+OOS0129,فسرلي عملية التمثيل الضوئي.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0065,Fasserli photosynthèse.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0701,Comment aller de l’aéroport de Rome au centre-ville ?,fr,Latin,1,transport,flight_price,information_or_search,Rome,décembre,synthetic_template,train
+TRV0611,Quelle météo fera-t-il à Rome en décembre ?,fr,Latin,1,weather,weather_current,information_or_search,Rome,décembre,synthetic_template,train
+TRV0037,Find a good restaurant in Sousse.,en,Latin,1,food,restaurant_search,information_or_search,Sousse,December,synthetic_template,train
+TRV0652,Find a flight from Hammamet to Tozeur in August.,en,Latin,1,transport,train_bus,information_or_search,Tozeur,August,synthetic_template,train
+TRV0305,B9addech billet avion l توزر?,tn_lat,Latin,1,transport,train_bus,information_or_search,توزر,decembre,synthetic_template,train
+TRV0333,هل أحتاج إلى تأشيرة للسفر إلى تونس؟,ar,Arabic,1,documents,visa_requirements,information_or_search,تونس,جوان,synthetic_template,train
+TRV0458,من فضلك، هل يوفر الفندق في جربة الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_search,information_or_search,جربة,مارس,synthetic_template,validation
+TRV0018,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,exchange_rate,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0428,أعطني معلومات عن مدينة سوسة.,ar,Arabic,1,destination,destination_info,information_or_search,سوسة,أوت,synthetic_template,train
+TRV0366,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,currency_conversion,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0301,Combien coûte un billet d’avion pour Tozeur ?,fr,Latin,1,transport,flight_search,information_or_search,Tozeur,juin,synthetic_template,train
+TRV0700,9addech budget n7adher l voyage l سوسة fi decembre?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0274,شنوة نجم نزور في تونس؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,تونس,janvier,synthetic_template,train
+TRV0556,Est-ce que l’hôtel à Sousse propose le Wi-Fi et le petit-déjeuner ?,fr,Latin,1,accommodation,hotel_amenities,information_or_search,Sousse,août,synthetic_template,train
+TRV0025,Chnowa najem nzour fi روما?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,روما,aout,synthetic_template,train
+TRV0304,بقداش تذكرة طيارة لـ جربة؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,جربة,aout,synthetic_template,validation
+OOS0025,Fasserli photosynthèse.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0713,كيف ستكون حالة الطقس في روما خلال أوت؟,ar,Arabic,1,weather,weather_current,information_or_search,روما,أوت,synthetic_template,test
+OOS0072,Help me write a resume.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0379,اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_info,information_or_search,توزر,janvier,synthetic_template,train
+OOS0056,Aide-moi à rédiger un CV.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0052,"Please, Find a flight from Rome to Djerba in January.",en,Latin,1,transport,flight_price,information_or_search,Djerba,January,synthetic_template,train
+TRV0376,Je cherche une destination pour des vacances en décembre.,fr,Latin,1,destination,destination_info,information_or_search,Hammamet,décembre,synthetic_template,train
+TRV0843,أريد استئجار سيارة في سوسة.,ar,Arabic,1,car_rental,car_rental_price,information_or_search,سوسة,ديسمبر,synthetic_template,train
+OOS0143,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0125,Chnowa fama musees behin fi تونس?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,تونس,janvier,synthetic_template,train
+TRV0041,Je veux louer une voiture à Tunis.,fr,Latin,1,car_rental,car_rental_search,information_or_search,Tunis,décembre,synthetic_template,train
+TRV0289,شنوة الماكلة المحلية اللي لازم نجربها في باريس؟,tn_ar,Arabic,1,food,local_food,information_or_search,باريس,juin,synthetic_template,train
+TRV0476,Je cherche une destination pour des vacances en décembre.,fr,Latin,1,destination,destination_recommendation,information_or_search,Sousse,décembre,synthetic_template,train
+TRV0050,A3melli programme séjour 5 iyem fi تونس.,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,تونس,mars,synthetic_template,test
+TRV0784,شنوة الأوراق اللازمة باش نسافر لـ الحمامات؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0722,What can I visit in Djerba?,en,Latin,1,activities,tourist_activities,information_or_search,Djerba,June,synthetic_template,train
+TRV0630,A7kili 3la باريس.,tn_lat,Latin,1,destination,destination_info,information_or_search,باريس,mars,synthetic_template,train
+TRV0528,اقترح علي وجهة سياحية في جوان.,ar,Arabic,1,destination,destination_recommendation,information_or_search,روما,جوان,synthetic_template,train
+TRV0203,أبحث عن رحلة من توزر إلى جربة في جانفي.,ar,Arabic,1,transport,train_bus,information_or_search,جربة,جانفي,synthetic_template,test
+OOS0048,ما عاصمة اليابان؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0605,"Billehi, Famma car wala train men جربة l تونس?",tn_lat,Latin,1,transport,airport_transfer,information_or_search,تونس,aout,synthetic_template,train
+OOS0037,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0008,هل يوفر الفندق في الحمامات الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_search,information_or_search,الحمامات,ديسمبر,synthetic_template,train
+TRV0154,نحب رحلة من روما لـ الحمامات في juin.,tn_ar,Arabic,1,transport,flight_price,information_or_search,الحمامات,juin,synthetic_template,train
+TRV0082,Which documents do I need to visit Sousse?,en,Latin,1,documents,travel_documents,information_or_search,Sousse,June,synthetic_template,train
+TRV0794,نحب نكري كرهبة في تونس.,tn_ar,Arabic,1,car_rental,car_rental_search,information_or_search,تونس,juin,synthetic_template,train
+TRV0393,كم تكلفة كراء سيارة في سوسة؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,سوسة,أوت,synthetic_template,test
+TRV0545,B9addech kré karhba fi الحمامات?,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,الحمامات,decembre,synthetic_template,train
+TRV0797,What budget do I need for a trip to Djerba in January?,en,Latin,1,travel_planning,trip_budget,information_or_search,Djerba,January,synthetic_template,train
+TRV0743,كم تكلفة كراء سيارة في تونس؟,ar,Arabic,1,car_rental,car_rental_price,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0115,"Billehi, Chnowa jaw fi جربة fi decembre?",tn_lat,Latin,1,weather,weather_current,information_or_search,جربة,decembre,synthetic_template,train
+TRV0374,شنوة فما متاحف باهية في جربة؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,جربة,aout,synthetic_template,train
+TRV0548,ما الميزانية اللازمة للسفر إلى تونس في أوت؟,ar,Arabic,1,travel_planning,trip_budget,information_or_search,تونس,أوت,synthetic_template,train
+TRV0344,نحب نكري كرهبة في سوسة.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,سوسة,janvier,synthetic_template,test
+OOS0044,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0084,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0515,Chnowa jaw fi روما fi juin?,tn_lat,Latin,1,weather,weather_current,information_or_search,روما,juin,synthetic_template,validation
+TRV0462,What is the weather in Djerba right now?,en,Latin,1,weather,weather_current,information_or_search,Djerba,December,synthetic_template,validation
+TRV0619,بالله، حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,جربة,aout,synthetic_template,train
+OOS0094,فسرلي عملية التمثيل الضوئي.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0650,A3melli programme séjour 5 iyem fi اسطنبول.,tn_lat,Latin,1,travel_planning,trip_budget,information_or_search,اسطنبول,juin,synthetic_template,train
+OOS0099,كيفاش نتعلم بايثون؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0753,أبحث عن رحلة من باريس إلى سوسة في جانفي.,ar,Arabic,1,transport,flight_price,information_or_search,سوسة,جانفي,synthetic_template,train
+TRV0311,Quel temps fait-il actuellement à Hammamet ?,fr,Latin,1,weather,weather_forecast,information_or_search,Hammamet,août,synthetic_template,train
+OOS0004,عاونّي نكتب سيرة ذاتية.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0433,هل أحتاج إلى تأشيرة للسفر إلى إسطنبول؟,ar,Arabic,1,documents,travel_documents,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0412,What will the weather be like in Hammamet in December?,en,Latin,1,weather,weather_current,information_or_search,Hammamet,December,synthetic_template,train
+TRV0687,Which local dishes should I try in Rome?,en,Latin,1,food,local_food,information_or_search,Rome,March,synthetic_template,train
+TRV0755,"Billehi, B9addech billet avion l توزر?",tn_lat,Latin,1,transport,flight_price,information_or_search,توزر,decembre,synthetic_template,train
+TRV0498,ما الميزانية اللازمة للسفر إلى تونس في جانفي؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,تونس,جانفي,synthetic_template,test
+TRV0012,What is the weather in Tozeur right now?,en,Latin,1,weather,weather_current,information_or_search,Tozeur,June,synthetic_template,validation
+TRV0466,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,exchange_rate,information_or_search,Paris,juin,synthetic_template,test
+TRV0734,شنوة الأوراق اللازمة باش نسافر لـ باريس؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,باريس,janvier,synthetic_template,train
+TRV0756,Quel est le prix d’un hôtel à Djerba ?,fr,Latin,1,accommodation,hotel_amenities,information_or_search,Djerba,mars,synthetic_template,train
+OOS0029,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0589,شنوة الماكلة المحلية اللي لازم نجربها في جربة؟,tn_ar,Arabic,1,food,restaurant_search,information_or_search,جربة,decembre,synthetic_template,test
+TRV0802,Find a flight from Sousse to Rome in June.,en,Latin,1,transport,airport_transfer,information_or_search,Rome,June,synthetic_template,train
+TRV0327,Tell me about the city of Tozeur.,en,Latin,1,destination,destination_recommendation,information_or_search,Tozeur,June,synthetic_template,train
+TRV0165,Kifech el meteo taw fi سوسة?,tn_lat,Latin,1,weather,weather_current,information_or_search,سوسة,juin,synthetic_template,train
+TRV0013,كيف ستكون حالة الطقس في توزر خلال جوان؟,ar,Arabic,1,weather,weather_forecast,information_or_search,توزر,جوان,synthetic_template,validation
+TRV0415,Kifech el meteo taw fi باريس?,tn_lat,Latin,1,weather,weather_current,information_or_search,باريس,decembre,synthetic_template,train
+TRV0672,Which museums are worth visiting in Tunis?,en,Latin,1,activities,tourist_activities,information_or_search,Tunis,December,synthetic_template,validation
+TRV0104,بقداش تذكرة طيارة لـ الحمامات؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0703,كم سعر تذكرة الطائرة إلى إسطنبول؟,ar,Arabic,1,transport,flight_search,information_or_search,إسطنبول,جانفي,synthetic_template,train
+TRV0847,Plan a five-day trip to Tunis.,en,Latin,1,travel_planning,trip_budget,information_or_search,Tunis,December,synthetic_template,test
+TRV0085,Chnowa les papiers elli n7tajhom bech nsافر l اسطنبول?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0477,Tell me about the city of Rome.,en,Latin,1,destination,destination_info,information_or_search,Rome,March,synthetic_template,train
+TRV0109,بقداش أوتيل في اسطنبول؟,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,اسطنبول,mars,synthetic_template,validation
+OOS0093,كيف تعمل الشبكة العصبية؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0115,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0769,حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,exchange_rate,information_or_search,جربة,decembre,synthetic_template,train
+OOS0019,فسرلي عملية التمثيل الضوئي.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0184,نحتاج فيزا باش نمشي لـ الحمامات؟,tn_ar,Arabic,1,documents,travel_documents,information_or_search,الحمامات,mars,synthetic_template,train
+OOS0027,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+OOS0096,Comment apprendre Python ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0036,Où trouver un bon restaurant à Tozeur ?,fr,Latin,1,food,restaurant_search,information_or_search,Tozeur,juin,synthetic_template,test
+TRV0493,من فضلك، أريد استئجار سيارة في جربة.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,جربة,جوان,synthetic_template,train
+TRV0692,"Please, How much does car rental cost in Paris?",en,Latin,1,car_rental,car_rental_search,information_or_search,Paris,March,synthetic_template,train
+TRV0803,كيف أصل من مطار توزر إلى وسط المدينة؟,ar,Arabic,1,transport,flight_price,information_or_search,توزر,جانفي,synthetic_template,train
+TRV0319,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,exchange_rate,information_or_search,تونس,mars,synthetic_template,validation
+TRV0292,I want to rent a car in Rome.,en,Latin,1,car_rental,car_rental_price,information_or_search,Rome,June,synthetic_template,train
+TRV0155,Nheb vol men روما l اسطنبول fi janvier.,tn_lat,Latin,1,transport,flight_search,information_or_search,اسطنبول,janvier,synthetic_template,test
+TRV0436,"Bonjour, Quels plats locaux dois-je goûter à Paris ?",fr,Latin,1,food,restaurant_search,information_or_search,Paris,août,synthetic_template,train
+TRV0185,Chnowa les papiers elli n7tajhom bech nsافر l باريس?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,باريس,decembre,synthetic_template,train
+TRV0670,"Billehi, 9addech taux de change euro/dinar lyoum?",tn_lat,Latin,1,currency,exchange_rate,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0394,بالله، نحب نكري كرهبة في اسطنبول.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,اسطنبول,decembre,synthetic_template,validation
+TRV0348,ما الميزانية اللازمة للسفر إلى جربة في مارس؟,ar,Arabic,1,travel_planning,trip_budget,information_or_search,جربة,مارس,synthetic_template,validation
+TRV0096,"Bonjour, Organise un séjour de 5 jours à Hammamet.",fr,Latin,1,travel_planning,trip_budget,information_or_search,Hammamet,août,synthetic_template,validation
+OOS0047,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0310,El hotel fi سوسة fih Wi-Fi w ftour?,tn_lat,Latin,1,accommodation,hotel_price,information_or_search,سوسة,mars,synthetic_template,train
+TRV0217,Convert 200 euros to Tunisian dinars.,en,Latin,1,currency,currency_conversion,information_or_search,Hammamet,January,synthetic_template,train
+TRV0046,Quel budget prévoir pour un voyage à Istanbul en août ?,fr,Latin,1,travel_planning,trip_budget,information_or_search,Istanbul,août,synthetic_template,train
+TRV0193,كم تكلفة كراء سيارة في روما؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,روما,جانفي,synthetic_template,train
+TRV0512,What will the weather be like in Paris in January?,en,Latin,1,weather,weather_forecast,information_or_search,Paris,January,synthetic_template,test
+TRV0142,"Please, How much does car rental cost in Tozeur?",en,Latin,1,car_rental,car_rental_search,information_or_search,Tozeur,March,synthetic_template,train
+TRV0236,Où trouver un bon restaurant à Istanbul ?,fr,Latin,1,food,local_food,information_or_search,Istanbul,août,synthetic_template,train
+OOS0117,Help me write a resume.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0080,A3tini destination behya lel vacances fi decembre.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0408,هل يوفر الفندق في الحمامات الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_price,information_or_search,الحمامات,جانفي,synthetic_template,test
+OOS0010,Kifech tekhdem neural network?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0614,كيفاش الطقس توة في سوسة؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,سوسة,decembre,synthetic_template,train
+TRV0626,"Bonjour, Je cherche une destination pour des vacances en juin.",fr,Latin,1,destination,destination_info,information_or_search,Hammamet,juin,synthetic_template,train
+TRV0002,How much is a plane ticket to Istanbul?,en,Latin,1,transport,flight_search,information_or_search,Istanbul,August,synthetic_template,train
+TRV0514,شنوة الجو في الحمامات في janvier؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0349,اعمللي برنامج séjour خمسة أيام في روما.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,mars,synthetic_template,validation
+TRV0371,"Bonjour, Quels sont les musées intéressants à Hammamet ?",fr,Latin,1,activities,museum_attraction,information_or_search,Hammamet,janvier,synthetic_template,train
+TRV0378,من فضلك، أعطني معلومات عن مدينة إسطنبول.,ar,Arabic,1,destination,destination_recommendation,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0241,Combien coûte la location d’une voiture à Djerba ?,fr,Latin,1,car_rental,car_rental_search,information_or_search,Djerba,janvier,synthetic_template,train
+TRV0183,من فضلك، ما الوثائق اللازمة للسفر إلى توزر؟,ar,Arabic,1,documents,travel_documents,information_or_search,توزر,جانفي,synthetic_template,train
+TRV0624,شنوة فما متاحف باهية في باريس؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,باريس,juin,synthetic_template,test
+TRV0228,اقترح علي وجهة سياحية في أوت.,ar,Arabic,1,destination,destination_info,information_or_search,باريس,أوت,synthetic_template,train
+TRV0028,أعطني معلومات عن مدينة توزر.,ar,Arabic,1,destination,destination_recommendation,information_or_search,توزر,جوان,synthetic_template,test
+OOS0086,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0759,بقداش أوتيل في باريس؟,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,باريس,decembre,synthetic_template,train
+TRV0686,"Bonjour, Quels plats locaux dois-je goûter à Tozeur ?",fr,Latin,1,food,restaurant_search,information_or_search,Tozeur,janvier,synthetic_template,train
+TRV0501,Combien coûte un billet d’avion pour Sousse ?,fr,Latin,1,transport,train_bus,information_or_search,Sousse,mars,synthetic_template,train
+OOS0118,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0074,بالله، شنوة نجم نزور في تونس؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,تونس,mars,synthetic_template,train
+TRV0547,Plan a five-day trip to Djerba.,en,Latin,1,travel_planning,trip_budget,information_or_search,Djerba,December,synthetic_template,train
+OOS0105,Fasserli photosynthèse.,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0015,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0435,"Billehi, N7taj visa bech nemchi l سوسة?",tn_lat,Latin,1,documents,visa_requirements,information_or_search,سوسة,janvier,synthetic_template,train
+TRV0748,ما الميزانية اللازمة للسفر إلى تونس في جوان؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,تونس,جوان,synthetic_template,train
+TRV0691,Je veux louer une voiture à Djerba.,fr,Latin,1,car_rental,car_rental_price,information_or_search,Djerba,janvier,synthetic_template,validation
+TRV0290,Win nal9a restaurant behi fi جربة?,tn_lat,Latin,1,food,local_food,information_or_search,جربة,aout,synthetic_template,test
+TRV0335,Chnowa les papiers elli n7tajhom bech nsافر l الحمامات?,tn_lat,Latin,1,documents,travel_documents,information_or_search,الحمامات,juin,synthetic_template,train
+OOS0101,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0410,El hotel fi جربة fih Wi-Fi w ftour?,tn_lat,Latin,1,accommodation,hotel_amenities,information_or_search,جربة,janvier,synthetic_template,validation
+TRV0137,Which local dishes should I try in Paris?,en,Latin,1,food,restaurant_search,information_or_search,Paris,June,synthetic_template,train
+TRV0805,B9addech billet avion l جربة?,tn_lat,Latin,1,transport,flight_search,information_or_search,جربة,decembre,synthetic_template,train
+TRV0326,"Bonjour, Présente-moi la ville de Tunis.",fr,Latin,1,destination,destination_recommendation,information_or_search,Tunis,août,synthetic_template,train
+TRV0132,Do I need a visa to travel to Tunis?,en,Latin,1,documents,visa_requirements,information_or_search,Tunis,December,synthetic_template,train
+TRV0397,What budget do I need for a trip to Paris in January?,en,Latin,1,travel_planning,itinerary,information_or_search,Paris,January,synthetic_template,validation
+TRV0099,قداش ميزانية نحضّر للسفر لـ الحمامات في decembre؟,tn_ar,Arabic,1,travel_planning,trip_budget,information_or_search,الحمامات,decembre,synthetic_template,train
+OOS0030,Kifech tekhdem neural network?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0249,قداش ميزانية نحضّر للسفر لـ توزر في aout؟,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,توزر,aout,synthetic_template,train
+TRV0724,شنوة فما متاحف باهية في اسطنبول؟,tn_ar,Arabic,1,activities,museum_attraction,information_or_search,اسطنبول,mars,synthetic_template,train
+TRV0475,Chnowa najem nzour fi جربة?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,جربة,juin,synthetic_template,train
+TRV0386,Quels plats locaux dois-je goûter à Sousse ?,fr,Latin,1,food,local_food,information_or_search,Sousse,août,synthetic_template,test
+TRV0685,Chnowa les papiers elli n7tajhom bech nsافر l اسطنبول?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,اسطنبول,mars,synthetic_template,train
+TRV0484,شنوة الأوراق اللازمة باش نسافر لـ روما؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,روما,mars,synthetic_template,train
+TRV0218,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,exchange_rate,information_or_search,باريس,ديسمبر,synthetic_template,validation
+TRV0716,"Bonjour, Quel est le taux de change euro-dinar aujourd’hui ?",fr,Latin,1,currency,currency_conversion,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0404,بقداش تذكرة طيارة لـ الحمامات؟,tn_ar,Arabic,1,transport,train_bus,information_or_search,الحمامات,aout,synthetic_template,train
+OOS0132,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0564,شنوة الجو في اسطنبول في juin؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,اسطنبول,juin,synthetic_template,train
+TRV0483,هل أحتاج إلى تأشيرة للسفر إلى روما؟,ar,Arabic,1,documents,visa_requirements,information_or_search,روما,جانفي,synthetic_template,train
+OOS0064,كيفاش تخدم الشبكة العصبية؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0353,هل توجد حافلة أو قطار بين الحمامات وسوسة؟,ar,Arabic,1,transport,flight_search,information_or_search,سوسة,جوان,synthetic_template,train
+TRV0164,شنوة الجو في تونس في janvier؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,تونس,janvier,synthetic_template,train
+TRV0489,وين نلقى مطعم باهي في جربة؟,tn_ar,Arabic,1,food,local_food,information_or_search,جربة,mars,synthetic_template,train
+TRV0006,Quel est le prix d’un hôtel à Djerba ?,fr,Latin,1,accommodation,hotel_price,information_or_search,Djerba,juin,synthetic_template,train
+TRV0384,شنوة الأوراق اللازمة باش نسافر لـ روما؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,روما,mars,synthetic_template,train
+TRV0795,B9addech kré karhba fi الحمامات?,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0569,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,روما,mars,synthetic_template,train
+TRV0702,Find a flight from Paris to Hammamet in August.,en,Latin,1,transport,flight_search,information_or_search,Hammamet,August,synthetic_template,train
+TRV0158,كم سعر الفندق في باريس؟,ar,Arabic,1,accommodation,hotel_amenities,information_or_search,باريس,ديسمبر,synthetic_template,train
+TRV0251,Comment aller de l’aéroport de Rome au centre-ville ?,fr,Latin,1,transport,airport_transfer,information_or_search,Rome,mars,synthetic_template,validation
+TRV0742,How much does car rental cost in Tunis?,en,Latin,1,car_rental,car_rental_search,information_or_search,Tunis,August,synthetic_template,train
+OOS0003,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0448,ما الميزانية اللازمة للسفر إلى الحمامات في مارس؟,ar,Arabic,1,travel_planning,itinerary,information_or_search,الحمامات,مارس,synthetic_template,train
+TRV0209,بالله، بقداش أوتيل في الحمامات؟,tn_ar,Arabic,1,accommodation,hotel_search,information_or_search,الحمامات,mars,synthetic_template,train
+TRV0242,"Please, How much does car rental cost in Paris?",en,Latin,1,car_rental,car_rental_search,information_or_search,Paris,January,synthetic_template,train
+TRV0190,Chnowa makla mahaliya lezem نجربها fi باريس?,tn_lat,Latin,1,food,local_food,information_or_search,باريس,janvier,synthetic_template,validation
+TRV0083,ما الوثائق اللازمة للسفر إلى تونس؟,ar,Arabic,1,documents,visa_requirements,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0315,"Billehi, Kifech el meteo taw fi الحمامات?",tn_lat,Latin,1,weather,weather_current,information_or_search,الحمامات,decembre,synthetic_template,validation
+TRV0309,لوّجلي على أوتيل في توزر في janvier.,tn_ar,Arabic,1,accommodation,hotel_price,information_or_search,توزر,janvier,synthetic_template,train
+TRV0177,Tell me about the city of Paris.,en,Latin,1,destination,destination_info,information_or_search,Paris,December,synthetic_template,train
+TRV0206,Quel est le prix d’un hôtel à Tunis ?,fr,Latin,1,accommodation,hotel_search,information_or_search,Tunis,décembre,synthetic_template,train
+TRV0152,"Please, How do I get from Hammamet airport to the city center?",en,Latin,1,transport,train_bus,information_or_search,Hammamet,August,synthetic_template,validation
+OOS0081,Quelle est la capitale du Japon ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0001,Combien coûte un billet d’avion pour Rome ?,fr,Latin,1,transport,train_bus,information_or_search,Rome,décembre,synthetic_template,test
+TRV0472,What can I visit in Sousse?,en,Latin,1,activities,museum_attraction,information_or_search,Sousse,January,synthetic_template,train
+TRV0170,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,توزر,janvier,synthetic_template,train
+TRV0406,"Bonjour, Quel est le prix d’un hôtel à Djerba ?",fr,Latin,1,accommodation,hotel_search,information_or_search,Djerba,janvier,synthetic_template,validation
+TRV0470,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,سوسة,aout,synthetic_template,train
+TRV0355,Kifech nemchi men matar روما lel centre-ville?,tn_lat,Latin,1,transport,flight_price,information_or_search,روما,juin,synthetic_template,train
+TRV0821,Quels sont les musées intéressants à Paris ?,fr,Latin,1,activities,tourist_activities,information_or_search,Paris,janvier,synthetic_template,train
+TRV0145,Nheb nkari karhba fi توزر.,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,توزر,janvier,synthetic_template,validation
+TRV0785,N7taj visa bech nemchi l جربة?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,جربة,aout,synthetic_template,validation
+TRV0812,What is the weather in Hammamet right now?,en,Latin,1,weather,weather_current,information_or_search,Hammamet,March,synthetic_template,train
+TRV0317,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Rome,August,synthetic_template,train
+OOS0103,كيف تعمل الشبكة العصبية؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0056,"Bonjour, Trouve-moi un hôtel à Hammamet pour août.",fr,Latin,1,accommodation,hotel_price,information_or_search,Hammamet,août,synthetic_template,train
+TRV0808,هل يوفر الفندق في باريس الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_search,information_or_search,باريس,ديسمبر,synthetic_template,train
+TRV0342,How much does car rental cost in Djerba?,en,Latin,1,car_rental,car_rental_price,information_or_search,Djerba,August,synthetic_template,train
+TRV0680,A3tini destination behya lel vacances fi aout.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,باريس,aout,synthetic_template,train
+TRV0134,شنوة الأوراق اللازمة باش نسافر لـ روما؟,tn_ar,Arabic,1,documents,visa_requirements,information_or_search,روما,janvier,synthetic_template,validation
+TRV0143,كم تكلفة كراء سيارة في الحمامات؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,الحمامات,ديسمبر,synthetic_template,train
+TRV0770,9addech taux de change euro/dinar lyoum?,tn_lat,Latin,1,currency,currency_conversion,information_or_search,روما,aout,synthetic_template,train
+TRV0582,Do I need a visa to travel to Djerba?,en,Latin,1,documents,visa_requirements,information_or_search,Djerba,June,synthetic_template,train
+TRV0204,كيفاش نمشي من مطار توزر لوسط المدينة؟,tn_ar,Arabic,1,transport,flight_price,information_or_search,توزر,decembre,synthetic_template,train
+TRV0537,"Please, Which local dishes should I try in Paris?",en,Latin,1,food,local_food,information_or_search,Paris,August,synthetic_template,train
+OOS0147,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0612,What is the weather in Tunis right now?,en,Latin,1,weather,weather_current,information_or_search,Tunis,January,synthetic_template,train
+OOS0033,كيف تعمل الشبكة العصبية؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0171,Que peut-on visiter à Rome ?,fr,Latin,1,activities,museum_attraction,information_or_search,Rome,mars,synthetic_template,train
+TRV0525,Chnowa najem nzour fi جربة?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,جربة,decembre,synthetic_template,train
+TRV0168,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,الحمامات,أوت,synthetic_template,train
+TRV0030,A7kili 3la اسطنبول.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,اسطنبول,mars,synthetic_template,train
+OOS0050,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0034,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0592,How much does car rental cost in Djerba?,en,Latin,1,car_rental,car_rental_price,information_or_search,Djerba,March,synthetic_template,validation
+OOS0104,عاونّي نكتب سيرة ذاتية.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0793,أريد استئجار سيارة في تونس.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,تونس,جانفي,synthetic_template,train
+TRV0437,Find a good restaurant in Tunis.,en,Latin,1,food,restaurant_search,information_or_search,Tunis,August,synthetic_template,test
+OOS0069,عاونّي نكتب سيرة ذاتية.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0111,"Bonjour, Quelle météo fera-t-il à Djerba en août ?",fr,Latin,1,weather,weather_current,information_or_search,Djerba,août,synthetic_template,train
+TRV0520,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,currency_conversion,information_or_search,باريس,mars,synthetic_template,train
+TRV0782,Do I need a visa to travel to Tunis?,en,Latin,1,documents,visa_requirements,information_or_search,Tunis,January,synthetic_template,train
+TRV0240,"Billehi, Chnowa makla mahaliya lezem نجربها fi اسطنبول?",tn_lat,Latin,1,food,restaurant_search,information_or_search,اسطنبول,janvier,synthetic_template,test
+TRV0042,I want to rent a car in Hammamet.,en,Latin,1,car_rental,car_rental_search,information_or_search,Hammamet,June,synthetic_template,train
+TRV0308,كم سعر الفندق في توزر؟,ar,Arabic,1,accommodation,hotel_price,information_or_search,توزر,مارس,synthetic_template,train
+TRV0411,Quelle météo fera-t-il à Tozeur en décembre ?,fr,Latin,1,weather,weather_current,information_or_search,Tozeur,décembre,synthetic_template,train
+TRV0695,Nheb nkari karhba fi روما.,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,روما,aout,synthetic_template,train
+TRV0495,"Billehi, B9addech kré karhba fi سوسة?",tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,سوسة,aout,synthetic_template,validation
+TRV0346,"Bonjour, Organise un séjour de 5 jours à Paris.",fr,Latin,1,travel_planning,itinerary,information_or_search,Paris,janvier,synthetic_template,train
+TRV0616,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,exchange_rate,information_or_search,Djerba,décembre,synthetic_template,train
+TRV0383,من فضلك، هل أحتاج إلى تأشيرة للسفر إلى إسطنبول؟,ar,Arabic,1,documents,visa_requirements,information_or_search,إسطنبول,جانفي,synthetic_template,train
+TRV0741,"Bonjour, Combien coûte la location d’une voiture à Sousse ?",fr,Latin,1,car_rental,car_rental_search,information_or_search,Sousse,août,synthetic_template,train
+TRV0259,بالله، بقداش أوتيل في تونس؟,tn_ar,Arabic,1,accommodation,hotel_price,information_or_search,تونس,decembre,synthetic_template,train
+TRV0250,9addech budget n7adher l voyage l سوسة fi mars?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,سوسة,mars,synthetic_template,train
+OOS0127,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0485,Chnowa les papiers elli n7tajhom bech nsافر l اسطنبول?,tn_lat,Latin,1,documents,travel_documents,information_or_search,اسطنبول,janvier,synthetic_template,train
+TRV0409,الأوتيل في سوسة فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_amenities,information_or_search,سوسة,aout,synthetic_template,train
+TRV0749,اعمللي برنامج séjour خمسة أيام في روما.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,janvier,synthetic_template,train
+TRV0446,Organise un séjour de 5 jours à Djerba.,fr,Latin,1,travel_planning,itinerary,information_or_search,Djerba,décembre,synthetic_template,train
+TRV0712,"Please, What is the weather in Sousse right now?",en,Latin,1,weather,weather_forecast,information_or_search,Sousse,January,synthetic_template,train
+TRV0590,Chnowa makla mahaliya lezem نجربها fi توزر?,tn_lat,Latin,1,food,local_food,information_or_search,توزر,aout,synthetic_template,train
+TRV0608,هل يوفر الفندق في الحمامات الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_amenities,information_or_search,الحمامات,جانفي,synthetic_template,train
+TRV0468,حوّل 200 يورو إلى الدينار التونسي.,ar,Arabic,1,currency,currency_conversion,information_or_search,الحمامات,أوت,synthetic_template,train
+TRV0632,Do I need a visa to travel to Djerba?,en,Latin,1,documents,visa_requirements,information_or_search,Djerba,January,synthetic_template,train
+TRV0829,اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,جربة,janvier,synthetic_template,test
+TRV0450,9addech budget n7adher l voyage l روما fi janvier?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,روما,janvier,synthetic_template,train
+TRV0023,ما الأماكن التي يمكن زيارتها في جربة؟,ar,Arabic,1,activities,museum_attraction,information_or_search,جربة,مارس,synthetic_template,train
+TRV0771,Quels sont les musées intéressants à Djerba ?,fr,Latin,1,activities,tourist_activities,information_or_search,Djerba,juin,synthetic_template,validation
+OOS0090,Kifech net3allem Python?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0560,El hotel fi الحمامات fih Wi-Fi w ftour?,tn_lat,Latin,1,accommodation,hotel_amenities,information_or_search,الحمامات,decembre,synthetic_template,train
+OOS0087,How do I learn Python?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0167,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Djerba,January,synthetic_template,train
+TRV0314,كيفاش الطقس توة في توزر؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,توزر,aout,synthetic_template,validation
+TRV0367,What is today's euro to dinar exchange rate?,en,Latin,1,currency,exchange_rate,information_or_search,Hammamet,March,synthetic_template,test
+TRV0192,How much does car rental cost in Tozeur?,en,Latin,1,car_rental,car_rental_price,information_or_search,Tozeur,January,synthetic_template,test
+TRV0103,من فضلك، كيف أصل من مطار روما إلى وسط المدينة؟,ar,Arabic,1,transport,train_bus,information_or_search,روما,أوت,synthetic_template,train
+TRV0664,شنوة الجو في اسطنبول في janvier؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,اسطنبول,janvier,synthetic_template,validation
+TRV0345,Nheb nkari karhba fi الحمامات.,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0343,أريد استئجار سيارة في توزر.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,توزر,ديسمبر,synthetic_template,train
+OOS0089,عاونّي نكتب سيرة ذاتية.,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0432,Do I need a visa to travel to Sousse?,en,Latin,1,documents,travel_documents,information_or_search,Sousse,December,synthetic_template,train
+TRV0163,من فضلك، كيف ستكون حالة الطقس في إسطنبول خلال مارس؟,ar,Arabic,1,weather,weather_forecast,information_or_search,إسطنبول,مارس,synthetic_template,test
+TRV0009,الأوتيل في سوسة فيه واي فاي وفطور؟,tn_ar,Arabic,1,accommodation,hotel_amenities,information_or_search,سوسة,aout,synthetic_template,train
+OOS0041,Comment fonctionne un réseau neuronal ?,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0368,ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0645,B9addech kré karhba fi روما?,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,روما,decembre,synthetic_template,train
+TRV0108,أبحث عن فندق في باريس خلال ديسمبر.,ar,Arabic,1,accommodation,hotel_price,information_or_search,باريس,ديسمبر,synthetic_template,validation
+TRV0719,حوّل 200 أورو للدينار التونسي.,tn_ar,Arabic,1,currency,currency_conversion,information_or_search,تونس,mars,synthetic_template,train
+OOS0085,Chnowa 3asmet Japon?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0035,N7taj visa bech nemchi l تونس?,tn_lat,Latin,1,documents,visa_requirements,information_or_search,تونس,mars,synthetic_template,validation
+OOS0073,كيف أتعلم بايثون؟,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0603,أبحث عن رحلة من تونس إلى إسطنبول في ديسمبر.,ar,Arabic,1,transport,airport_transfer,information_or_search,إسطنبول,ديسمبر,synthetic_template,train
+OOS0092,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0387,Find a good restaurant in Djerba.,en,Latin,1,food,restaurant_search,information_or_search,Djerba,January,synthetic_template,validation
+TRV0578,اقترح علي وجهة سياحية في جوان.,ar,Arabic,1,destination,destination_recommendation,information_or_search,الحمامات,جوان,synthetic_template,train
+TRV0382,Do I need a visa to travel to Tunis?,en,Latin,1,documents,visa_requirements,information_or_search,Tunis,December,synthetic_template,train
+TRV0331,Faut-il un visa pour voyager à Djerba ?,fr,Latin,1,documents,travel_documents,information_or_search,Djerba,janvier,synthetic_template,validation
+TRV0601,Comment aller de l’aéroport de Hammamet au centre-ville ?,fr,Latin,1,transport,flight_search,information_or_search,Hammamet,juin,synthetic_template,train
+OOS0097,Explain photosynthesis.,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0144,نحب نكري كرهبة في الحمامات.,tn_ar,Arabic,1,car_rental,car_rental_price,information_or_search,الحمامات,janvier,synthetic_template,train
+TRV0487,Find a good restaurant in Rome.,en,Latin,1,food,local_food,information_or_search,Rome,August,synthetic_template,train
+TRV0191,Combien coûte la location d’une voiture à Tunis ?,fr,Latin,1,car_rental,car_rental_price,information_or_search,Tunis,janvier,synthetic_template,train
+OOS0133,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0675,Chnowa najem nzour fi جربة?,tn_lat,Latin,1,activities,tourist_activities,information_or_search,جربة,mars,synthetic_template,train
+TRV0530,A3tini destination behya lel vacances fi aout.,tn_lat,Latin,1,destination,destination_recommendation,information_or_search,توزر,aout,synthetic_template,train
+TRV0119,قداش صرف الأورو بالدينار اليوم؟,tn_ar,Arabic,1,currency,exchange_rate,information_or_search,توزر,janvier,synthetic_template,train
+TRV0033,ما الوثائق اللازمة للسفر إلى جربة؟,ar,Arabic,1,documents,visa_requirements,information_or_search,جربة,مارس,synthetic_template,train
+TRV0268,من فضلك، ما سعر صرف اليورو مقابل الدينار اليوم؟,ar,Arabic,1,currency,currency_conversion,information_or_search,سوسة,ديسمبر,synthetic_template,validation
+TRV0479,اعطيني وجهة باهية للعطلة في janvier.,tn_ar,Arabic,1,destination,destination_recommendation,information_or_search,توزر,janvier,synthetic_template,validation
+TRV0224,شنوة نجم نزور في سوسة؟,tn_ar,Arabic,1,activities,tourist_activities,information_or_search,سوسة,juin,synthetic_template,train
+TRV0265,Kifech el meteo taw fi الحمامات?,tn_lat,Latin,1,weather,weather_current,information_or_search,الحمامات,aout,synthetic_template,train
+OOS0121,Explique-moi la photosynthèse.,fr,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0792,How much does car rental cost in Istanbul?,en,Latin,1,car_rental,car_rental_search,information_or_search,Istanbul,March,synthetic_template,test
+TRV0526,Je cherche une destination pour des vacances en août.,fr,Latin,1,destination,destination_info,information_or_search,Sousse,août,synthetic_template,train
+TRV0093,أريد استئجار سيارة في باريس.,ar,Arabic,1,car_rental,car_rental_search,information_or_search,باريس,جانفي,synthetic_template,train
+TRV0276,Présente-moi la ville de Sousse.,fr,Latin,1,destination,destination_recommendation,information_or_search,Sousse,juin,synthetic_template,train
+TRV0814,كيفاش الطقس توة في سوسة؟,tn_ar,Arabic,1,weather,weather_current,information_or_search,سوسة,juin,synthetic_template,train
+TRV0761,Quelle météo fera-t-il à Paris en août ?,fr,Latin,1,weather,weather_forecast,information_or_search,Paris,août,synthetic_template,train
+OOS0134,شنوة عاصمة اليابان؟,tn_ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,validation
+TRV0565,"Billehi, Chnowa jaw fi تونس fi janvier?",tn_lat,Latin,1,weather,weather_current,information_or_search,تونس,janvier,synthetic_template,validation
+TRV0516,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,currency_conversion,information_or_search,Tozeur,juin,synthetic_template,test
+TRV0717,What is today's euro to dinar exchange rate?,en,Latin,1,currency,currency_conversion,information_or_search,Rome,June,synthetic_template,train
+TRV0351,Combien coûte un billet d’avion pour Paris ?,fr,Latin,1,transport,flight_search,information_or_search,Paris,janvier,synthetic_template,train
+TRV0213,كيف ستكون حالة الطقس في تونس خلال ديسمبر؟,ar,Arabic,1,weather,weather_current,information_or_search,تونس,ديسمبر,synthetic_template,train
+TRV0296,Organise un séjour de 5 jours à Djerba.,fr,Latin,1,travel_planning,trip_budget,information_or_search,Djerba,mars,synthetic_template,test
+TRV0816,Convertis 200 euros en dinars tunisiens.,fr,Latin,1,currency,exchange_rate,information_or_search,Tozeur,décembre,synthetic_template,train
+TRV0699,اعمللي برنامج séjour خمسة أيام في روما.,tn_ar,Arabic,1,travel_planning,itinerary,information_or_search,روما,aout,synthetic_template,train
+TRV0831,Faut-il un visa pour voyager à Tozeur ?,fr,Latin,1,documents,travel_documents,information_or_search,Tozeur,mars,synthetic_template,train
+TRV0662,"Please, What is the weather in Istanbul right now?",en,Latin,1,weather,weather_forecast,information_or_search,Istanbul,June,synthetic_template,validation
+TRV0356,"Bonjour, Est-ce que l’hôtel à Paris propose le Wi-Fi et le petit-déjeuner ?",fr,Latin,1,accommodation,hotel_price,information_or_search,Paris,août,synthetic_template,train
+TRV0445,Nheb nkari karhba fi اسطنبول.,tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,اسطنبول,decembre,synthetic_template,train
+TRV0720,7awel 200 euro l dinar tounsi.,tn_lat,Latin,1,currency,exchange_rate,information_or_search,سوسة,mars,synthetic_template,train
+TRV0216,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,currency_conversion,information_or_search,Rome,juin,synthetic_template,test
+TRV0583,هل أحتاج إلى تأشيرة للسفر إلى إسطنبول؟,ar,Arabic,1,documents,visa_requirements,information_or_search,إسطنبول,مارس,synthetic_template,train
+TRV0551,Je cherche un vol de Tozeur vers Paris en mars.,fr,Latin,1,transport,flight_price,information_or_search,Paris,mars,synthetic_template,train
+TRV0160,"Billehi, B9addech hotel fi توزر?",tn_lat,Latin,1,accommodation,hotel_amenities,information_or_search,توزر,aout,synthetic_template,train
+TRV0395,Nheb nkari karhba fi روما.,tn_lat,Latin,1,car_rental,car_rental_price,information_or_search,روما,janvier,synthetic_template,validation
+TRV0600,9addech budget n7adher l voyage l توزر fi juin?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,توزر,juin,synthetic_template,train
+OOS0005,Kifech tekhdem neural network?,tn_lat,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+OOS0123,اشرح لي عملية التمثيل الضوئي.,ar,Arabic,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,train
+TRV0038,ما الأكلات المحلية التي يجب أن أجربها في روما؟,ar,Arabic,1,food,restaurant_search,information_or_search,روما,أوت,synthetic_template,validation
+TRV0175,Chnowa najem nzour fi سوسة?,tn_lat,Latin,1,activities,museum_attraction,information_or_search,سوسة,decembre,synthetic_template,test
+OOS0002,What is the capital of Japan?,en,Latin,0,out_of_scope,general_non_travel,out_of_scope,,,synthetic_template,test
+TRV0704,فما كرهبة ولا تران من سوسة لـ تونس؟,tn_ar,Arabic,1,transport,train_bus,information_or_search,تونس,juin,synthetic_template,train
+TRV0647,What budget do I need for a trip to Hammamet in March?,en,Latin,1,travel_planning,trip_budget,information_or_search,Hammamet,March,synthetic_template,train
+TRV0850,9addech budget n7adher l voyage l روما fi janvier?,tn_lat,Latin,1,travel_planning,itinerary,information_or_search,روما,janvier,synthetic_template,train
+TRV0461,Quelle météo fera-t-il à Djerba en juin ?,fr,Latin,1,weather,weather_forecast,information_or_search,Djerba,juin,synthetic_template,train
+TRV0536,"Bonjour, Quels plats locaux dois-je goûter à Paris ?",fr,Latin,1,food,local_food,information_or_search,Paris,juin,synthetic_template,test
+TRV0658,أبحث عن فندق في تونس خلال مارس.,ar,Arabic,1,accommodation,hotel_price,information_or_search,تونس,مارس,synthetic_template,train
+TRV0791,Je veux louer une voiture à Istanbul.,fr,Latin,1,car_rental,car_rental_search,information_or_search,Istanbul,mars,synthetic_template,train
+TRV0358,هل يوفر الفندق في الحمامات الإنترنت والفطور؟,ar,Arabic,1,accommodation,hotel_amenities,information_or_search,الحمامات,ديسمبر,synthetic_template,train
+TRV0373,ما الأماكن التي يمكن زيارتها في توزر؟,ar,Arabic,1,activities,tourist_activities,information_or_search,توزر,جوان,synthetic_template,train
+TRV0593,كم تكلفة كراء سيارة في إسطنبول؟,ar,Arabic,1,car_rental,car_rental_search,information_or_search,إسطنبول,ديسمبر,synthetic_template,train
+TRV0364,شنوة الجو في توزر في aout؟,tn_ar,Arabic,1,weather,weather_forecast,information_or_search,توزر,aout,synthetic_template,test
+TRV0502,How do I get from Tozeur airport to the city center?,en,Latin,1,transport,flight_search,information_or_search,Tozeur,June,synthetic_template,train
+TRV0095,"Billehi, B9addech kré karhba fi سوسة?",tn_lat,Latin,1,car_rental,car_rental_search,information_or_search,سوسة,aout,synthetic_template,train
+TRV0271,Que peut-on visiter à Djerba ?,fr,Latin,1,activities,tourist_activities,information_or_search,Djerba,juin,synthetic_template,train
+TRV0451,Comment aller de l’aéroport de Tozeur au centre-ville ?,fr,Latin,1,transport,flight_price,information_or_search,Tozeur,décembre,synthetic_template,validation
+TRV0715,Chnowa jaw fi الحمامات fi aout?,tn_lat,Latin,1,weather,weather_current,information_or_search,الحمامات,aout,synthetic_template,train
+TRV0266,Quel est le taux de change euro-dinar aujourd’hui ?,fr,Latin,1,currency,currency_conversion,information_or_search,Hammamet,juin,synthetic_template,train
+TRV0303,كم سعر تذكرة الطائرة إلى سوسة؟,ar,Arabic,1,transport,flight_price,information_or_search,سوسة,مارس,synthetic_template,test
+TRV0182,Do I need a visa to travel to Hammamet?,en,Latin,1,documents,travel_documents,information_or_search,Hammamet,January,synthetic_template,train

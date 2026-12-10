@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Entraîner (train_all)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/train_all.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Benchmark", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/evaluation/benchmark.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Interface Streamlit", "type": "debugpy", "request": "launch", "module": "streamlit", "args": ["run", "app/streamlit_app.py"], "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "XLM-R : catégorie", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/train_xlmr.py", "args": ["--task", "category"], "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+  ]
+}

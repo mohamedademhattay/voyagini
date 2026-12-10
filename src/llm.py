@@ -1,0 +1,145 @@
+"""Client LLM minimal (IA générative), sans dépendance supplémentaire (urllib).
+
+Fournisseurs pris en charge :
+- API « compatibles OpenAI » : Groq (gratuit), Google Gemini, OpenAI, Ollama (local, gratuit)
+- API Anthropic (Claude)
+
+Configuration : fichier .env à la racine du projet (voir .env.example) ou barre latérale de l'app.
+    LLM_PROVIDER=groq
+    GROQ_API_KEY=gsk_...
+    LLM_MODEL=...      (optionnel ; sinon choisir dans la liste de la barre latérale)
+"""
+import json
+import os
+import urllib.error
+import urllib.request
+
+from .config import ROOT, USER_AGENT
+
+PRESETS = {
+    "groq": {"label": "Groq (gratuit, rapide)", "kind": "openai", "base_url": "https://api.groq.com/openai/v1",
+             "model": "openai/gpt-oss-120b", "key_env": "GROQ_API_KEY"},
+    "gemini": {"label": "Google Gemini", "kind": "openai",
+               "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+               "model": "gemini-flash-latest", "key_env": "GEMINI_API_KEY"},
+    "openai": {"label": "OpenAI", "kind": "openai", "base_url": "https://api.openai.com/v1",
+               "model": "gpt-4o-mini", "key_env": "OPENAI_API_KEY"},
+    "anthropic": {"label": "Anthropic Claude", "kind": "anthropic", "base_url": "https://api.anthropic.com/v1",
+                  "model": "claude-haiku-5-5", "key_env": "ANTHROPIC_API_KEY"},
+    "ollama": {"label": "Ollama (local, gratuit)", "kind": "openai", "base_url": "http://localhost:11434/v1",
+               "model": "llama3.2", "key_env": None},
+    "none": {"label": "Aucun (mode hors-ligne)", "kind": None, "base_url": None, "model": None, "key_env": None},
+}
+
+
+# Modèles listés par /models qui ne sont pas des modèles de chat (audio, modération, embeddings…)
+NOT_CHAT = ("whisper", "tts", "guard", "embed", "playai", "orpheus", "moderation", "transcribe",
+            "dall-e", "image", "audio", "realtime", "aqa", "imagen", "veo")
+
+
+class LLMError(Exception):
+    pass
+
+
+def load_env(path=ROOT / ".env"):
+    """Charge un fichier .env simple (CLE=valeur) sans écraser les variables déjà définies."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            v = v.split(" #", 1)[0].split("\t#", 1)[0]  # commentaire en fin de ligne : "CLE=valeur   # note"
+            v = v.strip().strip('"').strip("'")
+            if v:  # une ligne "CLE=" vide ne doit pas définir une clé vide
+                os.environ.setdefault(k.strip(), v)
+
+
+def default_provider():
+    """LLM_PROVIDER si défini, sinon le premier fournisseur dont la clé est présente, sinon 'none'."""
+    p = os.environ.get("LLM_PROVIDER", "").strip().lower()
+    if p in PRESETS:
+        return p
+    for name, cfg in PRESETS.items():
+        if cfg["key_env"] and os.environ.get(cfg["key_env"]):
+            return name
+    return "none"
+
+
+class LLMClient:
+    def __init__(self, provider="none", model=None, api_key=None, base_url=None, timeout=60):
+        cfg = PRESETS[provider]
+        self.provider, self.kind = provider, cfg["kind"]
+        self.model = model or os.environ.get("LLM_MODEL") or cfg["model"]
+        self.base_url = (base_url or cfg["base_url"] or "").rstrip("/")
+        self.api_key = api_key or (os.environ.get(cfg["key_env"]) if cfg["key_env"] else None)
+        self.timeout = timeout
+
+    @property
+    def is_configured(self):
+        if self.kind is None:
+            return False
+        return self.provider == "ollama" or bool(self.api_key)
+
+    @property
+    def label(self):
+        return f"{PRESETS[self.provider]['label']} · {self.model}" if self.kind else "hors-ligne"
+
+    def _auth_headers(self):
+        if self.kind == "anthropic":
+            return {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"}
+        return {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+
+    def list_models(self):
+        """Modèles de chat disponibles pour cette clé (GET /models), triés. Lève LLMError en cas d'échec.
+
+        Les fournisseurs retirent régulièrement des modèles : demander la liste à l'API évite
+        l'erreur HTTP 404 « model_not_found » d'un nom de modèle écrit en dur et devenu obsolète.
+        """
+        if not self.is_configured:
+            raise LLMError("Aucun LLM configuré.")
+        data = self._post(f"{self.base_url}/models", None, self._auth_headers())
+        ids = [m.get("id", "") for m in data.get("data", []) if isinstance(m, dict)]
+        ids = [i.removeprefix("models/") for i in ids if i and not any(w in i.lower() for w in NOT_CHAT)]
+        return sorted(set(ids))
+
+    def _post(self, url, payload, headers):
+        """POST si payload est fourni, GET sinon."""
+        # User-Agent explicite, sinon Cloudflare (devant Groq) bloque : voir config.USER_AGENT.
+        body = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(url, data=body, method="POST" if body else "GET",
+                                     headers={"Content-Type": "application/json", "User-Agent": USER_AGENT,
+                                              **headers})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 (URL de config)
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 404 and "model" in detail:
+                detail += " → choisissez un modèle disponible dans la liste de la barre latérale."
+            raise LLMError(f"HTTP {e.code} : {detail}") from e
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise LLMError(f"Connexion impossible à {self.base_url} : {e}") from e
+
+    def chat(self, messages, temperature=0.4, max_tokens=700):
+        """messages = [{"role": "system"|"user"|"assistant", "content": str}, ...] -> texte généré."""
+        if not self.is_configured:
+            raise LLMError("Aucun LLM configuré.")
+        if self.kind == "anthropic":
+            system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+            msgs = [m for m in messages if m["role"] != "system"]
+            data = self._post(f"{self.base_url}/messages",
+                              {"model": self.model, "system": system, "messages": msgs,
+                               "max_tokens": max_tokens, "temperature": temperature},
+                              self._auth_headers())
+            try:
+                return "".join(b.get("text", "") for b in data["content"]).strip()
+            except (KeyError, TypeError) as e:
+                raise LLMError(f"Réponse inattendue : {str(data)[:300]}") from e
+        data = self._post(f"{self.base_url}/chat/completions",
+                          {"model": self.model, "messages": messages, "temperature": temperature,
+                           "max_tokens": max_tokens}, self._auth_headers())
+        try:
+            return data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, TypeError, AttributeError) as e:
+            raise LLMError(f"Réponse inattendue : {str(data)[:300]}") from e

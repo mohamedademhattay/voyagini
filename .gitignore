@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.trained_windows
+data/feedback/
+# Modèles XLM-RoBERTa (1,1 Go chacun, trop gros pour GitHub ; recréés par scripts/train_xlmr.py)
+models/*/xlmr/
+# Secrets Streamlit (la clé se met dans l'interface Streamlit Cloud, jamais dans le dépôt)
+.streamlit/secrets.toml

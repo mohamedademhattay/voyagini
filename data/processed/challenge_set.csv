@@ -1,0 +1,95 @@
+query,language,is_travel,category,subcategory,locations,dates,source_type,entities,split,query_id
+Y a-t-il un vol direct entre Tunis et Lisbonne la semaine prochaine ?,fr,1,transport,flight_search,Tunis|Lisbonne,la semaine prochaine,challenge_manual,"[{""text"": ""Tunis"", ""label"": ""LOC"", ""start"": 29, ""end"": 34}, {""text"": ""Lisbonne"", ""label"": ""LOC"", ""start"": 38, ""end"": 46}, {""text"": ""la semaine prochaine"", ""label"": ""DATE"", ""start"": 47, ""end"": 67}]",challenge,CHL000
+C'est combien un aller-retour Paris Monastir en juillet ?,fr,1,transport,flight_price,Paris|Monastir,juillet,challenge_manual,"[{""text"": ""Paris"", ""label"": ""LOC"", ""start"": 30, ""end"": 35}, {""text"": ""Monastir"", ""label"": ""LOC"", ""start"": 36, ""end"": 44}, {""text"": ""juillet"", ""label"": ""DATE"", ""start"": 48, ""end"": 55}]",challenge,CHL001
+Je dois réserver une chambre pour deux nuits à Tabarka.,fr,1,accommodation,hotel_search,Tabarka,deux nuits,challenge_manual,"[{""text"": ""deux nuits"", ""label"": ""DATE"", ""start"": 34, ""end"": 44}, {""text"": ""Tabarka"", ""label"": ""LOC"", ""start"": 47, ""end"": 54}]",challenge,CHL002
+L'hôtel à Sousse a-t-il une piscine ?,fr,1,accommodation,hotel_amenities,Sousse,,challenge_manual,"[{""text"": ""Sousse"", ""label"": ""LOC"", ""start"": 10, ""end"": 16}]",challenge,CHL003
+Il va pleuvoir à Bizerte demain ?,fr,1,weather,weather_forecast,Bizerte,demain,challenge_manual,"[{""text"": ""Bizerte"", ""label"": ""LOC"", ""start"": 17, ""end"": 24}, {""text"": ""demain"", ""label"": ""DATE"", ""start"": 25, ""end"": 31}]",challenge,CHL004
+Combien de dinars pour 50 dollars ?,fr,1,currency,currency_conversion,,,challenge_manual,[],challenge,CHL005
+Qu'est-ce qu'on peut faire le soir à Hammamet ?,fr,1,activities,tourist_activities,Hammamet,,challenge_manual,"[{""text"": ""Hammamet"", ""label"": ""LOC"", ""start"": 37, ""end"": 45}]",challenge,CHL006
+Tu me conseilles quelle ville pour des vacances au soleil en avril ?,fr,1,destination,destination_recommendation,,avril,challenge_manual,"[{""text"": ""avril"", ""label"": ""DATE"", ""start"": 61, ""end"": 66}]",challenge,CHL007
+Mon passeport est-il suffisant pour voyager en Turquie ?,fr,1,documents,travel_documents,Turquie,,challenge_manual,"[{""text"": ""Turquie"", ""label"": ""LOC"", ""start"": 47, ""end"": 54}]",challenge,CHL008
+"Un bon couscous au poisson à Kélibia, tu connais ?",fr,1,food,restaurant_search,Kélibia,,challenge_manual,"[{""text"": ""Kélibia"", ""label"": ""LOC"", ""start"": 29, ""end"": 36}]",challenge,CHL009
+Je cherche une agence pour louer une voiture à l'aéroport de Monastir.,fr,1,car_rental,car_rental_search,Monastir,,challenge_manual,"[{""text"": ""Monastir"", ""label"": ""LOC"", ""start"": 61, ""end"": 69}]",challenge,CHL010
+Prépare-moi un programme de trois jours à Kairouan.,fr,1,travel_planning,itinerary,Kairouan,trois jours,challenge_manual,"[{""text"": ""trois jours"", ""label"": ""DATE"", ""start"": 28, ""end"": 39}, {""text"": ""Kairouan"", ""label"": ""LOC"", ""start"": 42, ""end"": 50}]",challenge,CHL011
+Je veux aller à Djerba en décembre.,fr,1,,,Djerba,décembre,challenge_manual,"[{""text"": ""Djerba"", ""label"": ""LOC"", ""start"": 16, ""end"": 22}, {""text"": ""décembre"", ""label"": ""DATE"", ""start"": 26, ""end"": 34}]",challenge,CHL012
+Quelle est la recette du couscous ?,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL013
+Qui a gagné le match hier soir ?,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL014
+Corrige les fautes de ma lettre de motivation.,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL015
+Comment calculer une dérivée ?,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL016
+Donne-moi une blague.,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL017
+Quel est le meilleur téléphone cette année ?,fr,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL018
+Any cheap flights from London to Tunis in May?,en,1,transport,flight_price,London|Tunis,May,challenge_manual,"[{""text"": ""London"", ""label"": ""LOC"", ""start"": 23, ""end"": 29}, {""text"": ""Tunis"", ""label"": ""LOC"", ""start"": 33, ""end"": 38}, {""text"": ""May"", ""label"": ""DATE"", ""start"": 42, ""end"": 45}]",challenge,CHL019
+Is there a shuttle from Enfidha airport to Sousse?,en,1,transport,airport_transfer,Enfidha|Sousse,,challenge_manual,"[{""text"": ""Enfidha"", ""label"": ""LOC"", ""start"": 24, ""end"": 31}, {""text"": ""Sousse"", ""label"": ""LOC"", ""start"": 43, ""end"": 49}]",challenge,CHL020
+Book me a room in Tozeur for the weekend.,en,1,accommodation,hotel_search,Tozeur,the weekend,challenge_manual,"[{""text"": ""Tozeur"", ""label"": ""LOC"", ""start"": 18, ""end"": 24}, {""text"": ""the weekend"", ""label"": ""DATE"", ""start"": 29, ""end"": 40}]",challenge,CHL021
+Does your hotel in Djerba have a pool and free parking?,en,1,accommodation,hotel_amenities,Djerba,,challenge_manual,"[{""text"": ""Djerba"", ""label"": ""LOC"", ""start"": 19, ""end"": 25}]",challenge,CHL022
+How hot is it in Tozeur in July?,en,1,weather,weather_forecast,Tozeur,July,challenge_manual,"[{""text"": ""Tozeur"", ""label"": ""LOC"", ""start"": 17, ""end"": 23}, {""text"": ""July"", ""label"": ""DATE"", ""start"": 27, ""end"": 31}]",challenge,CHL023
+How many dinars will I get for 100 pounds?,en,1,currency,currency_conversion,,,challenge_manual,[],challenge,CHL024
+What are fun things to do in Sidi Bou Said?,en,1,activities,tourist_activities,Sidi Bou Said,,challenge_manual,"[{""text"": ""Sidi Bou Said"", ""label"": ""LOC"", ""start"": 29, ""end"": 42}]",challenge,CHL025
+Where should I go for a beach holiday this summer?,en,1,destination,destination_recommendation,,this summer,challenge_manual,"[{""text"": ""this summer"", ""label"": ""DATE"", ""start"": 38, ""end"": 49}]",challenge,CHL026
+Do Tunisians need a visa for Canada?,en,1,documents,visa_requirements,Canada,,challenge_manual,"[{""text"": ""Canada"", ""label"": ""LOC"", ""start"": 29, ""end"": 35}]",challenge,CHL027
+What traditional food should I eat in Sfax?,en,1,food,local_food,Sfax,,challenge_manual,"[{""text"": ""Sfax"", ""label"": ""LOC"", ""start"": 38, ""end"": 42}]",challenge,CHL028
+How much to rent an SUV in Monastir for a week?,en,1,car_rental,car_rental_price,Monastir,a week,challenge_manual,"[{""text"": ""Monastir"", ""label"": ""LOC"", ""start"": 27, ""end"": 35}, {""text"": ""a week"", ""label"": ""DATE"", ""start"": 40, ""end"": 46}]",challenge,CHL029
+Help me plan a 4-day trip around Douz and Tozeur.,en,1,travel_planning,itinerary,Douz|Tozeur,4-day,challenge_manual,"[{""text"": ""4-day"", ""label"": ""DATE"", ""start"": 15, ""end"": 20}, {""text"": ""Douz"", ""label"": ""LOC"", ""start"": 33, ""end"": 37}, {""text"": ""Tozeur"", ""label"": ""LOC"", ""start"": 42, ""end"": 48}]",challenge,CHL030
+Find me a hotel in Paris next week.,en,1,,,Paris,next week,challenge_manual,"[{""text"": ""Paris"", ""label"": ""LOC"", ""start"": 19, ""end"": 24}, {""text"": ""next week"", ""label"": ""DATE"", ""start"": 25, ""end"": 34}]",challenge,CHL031
+Write a poem about the sea.,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL032
+What is the square root of 144?,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL033
+Fix this Python error for me.,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL034
+Who is the president of France?,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL035
+Recommend a good laptop for programming.,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL036
+How do I bake chocolate cookies?,en,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL037
+أريد حجز تذكرة طيران من تونس إلى الدار البيضاء يوم 15 مارس.,ar,1,transport,flight_search,تونس|الدار البيضاء,15 مارس,challenge_manual,"[{""text"": ""تونس"", ""label"": ""LOC"", ""start"": 24, ""end"": 28}, {""text"": ""الدار البيضاء"", ""label"": ""LOC"", ""start"": 33, ""end"": 46}, {""text"": ""15 مارس"", ""label"": ""DATE"", ""start"": 51, ""end"": 58}]",challenge,CHL038
+كم ثمن القطار من تونس إلى سوسة؟,ar,1,transport,train_bus,تونس|سوسة,,challenge_manual,"[{""text"": ""تونس"", ""label"": ""LOC"", ""start"": 17, ""end"": 21}, {""text"": ""سوسة"", ""label"": ""LOC"", ""start"": 26, ""end"": 30}]",challenge,CHL039
+هل يوجد مسبح في فندق المنستير؟,ar,1,accommodation,hotel_amenities,المنستير,,challenge_manual,"[{""text"": ""المنستير"", ""label"": ""LOC"", ""start"": 21, ""end"": 29}]",challenge,CHL040
+كم تكلفة الليلة في فندق بالحمامات؟,ar,1,accommodation,hotel_price,الحمامات,,challenge_manual,"[{""text"": ""الحمامات"", ""label"": ""LOC"", ""start"": 25, ""end"": 33}]",challenge,CHL041
+هل ستمطر في بنزرت غدا؟,ar,1,weather,weather_forecast,بنزرت,غدا,challenge_manual,"[{""text"": ""بنزرت"", ""label"": ""LOC"", ""start"": 12, ""end"": 17}, {""text"": ""غدا"", ""label"": ""DATE"", ""start"": 18, ""end"": 21}]",challenge,CHL042
+ما سعر الدولار مقابل الدينار التونسي اليوم؟,ar,1,currency,exchange_rate,,,challenge_manual,[],challenge,CHL043
+ما هي أفضل الأنشطة في طبرقة؟,ar,1,activities,tourist_activities,طبرقة,,challenge_manual,"[{""text"": ""طبرقة"", ""label"": ""LOC"", ""start"": 22, ""end"": 27}]",challenge,CHL044
+أين أقضي عطلة الربيع مع العائلة؟,ar,1,destination,destination_recommendation,,الربيع,challenge_manual,"[{""text"": ""الربيع"", ""label"": ""DATE"", ""start"": 14, ""end"": 20}]",challenge,CHL045
+ما هي شروط الحصول على تأشيرة شنغن؟,ar,1,documents,visa_requirements,,,challenge_manual,[],challenge,CHL046
+ما هي الأطباق التقليدية في صفاقس؟,ar,1,food,local_food,صفاقس,,challenge_manual,"[{""text"": ""صفاقس"", ""label"": ""LOC"", ""start"": 27, ""end"": 32}]",challenge,CHL047
+أبحث عن سيارة للإيجار في جربة لمدة أسبوع.,ar,1,car_rental,car_rental_search,جربة,أسبوع,challenge_manual,"[{""text"": ""جربة"", ""label"": ""LOC"", ""start"": 25, ""end"": 29}, {""text"": ""أسبوع"", ""label"": ""DATE"", ""start"": 35, ""end"": 40}]",challenge,CHL048
+كم أحتاج من المال لرحلة إلى مراكش؟,ar,1,travel_planning,trip_budget,مراكش,,challenge_manual,"[{""text"": ""مراكش"", ""label"": ""LOC"", ""start"": 28, ""end"": 33}]",challenge,CHL049
+ما هي فوائد الرياضة؟,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL050
+اكتب لي رسالة إلى مديري.,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL051
+من هو مؤلف رواية البؤساء؟,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL052
+كيف أحل معادلة من الدرجة الثانية؟,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL053
+ما هي أعراض الزكام؟,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL054
+ما هو أفضل هاتف ذكي؟,ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL055
+فما طيارة من تونس لباريس نهار السبت؟,tn_ar,1,transport,flight_search,تونس|باريس,نهار السبت,challenge_manual,"[{""text"": ""تونس"", ""label"": ""LOC"", ""start"": 13, ""end"": 17}, {""text"": ""باريس"", ""label"": ""LOC"", ""start"": 19, ""end"": 24}, {""text"": ""نهار السبت"", ""label"": ""DATE"", ""start"": 25, ""end"": 35}]",challenge,CHL056
+قداش تكلف التران من تونس لسوسة؟,tn_ar,1,transport,train_bus,تونس|سوسة,,challenge_manual,"[{""text"": ""تونس"", ""label"": ""LOC"", ""start"": 20, ""end"": 24}, {""text"": ""سوسة"", ""label"": ""LOC"", ""start"": 26, ""end"": 30}]",challenge,CHL057
+نلوج على أوتيل رخيص في المنستير الجمعة الجاية.,tn_ar,1,accommodation,hotel_search,المنستير,الجمعة الجاية,challenge_manual,"[{""text"": ""المنستير"", ""label"": ""LOC"", ""start"": 23, ""end"": 31}, {""text"": ""الجمعة الجاية"", ""label"": ""DATE"", ""start"": 32, ""end"": 45}]",challenge,CHL058
+الأوتيل اللي في الحمامات فيه بيسين؟,tn_ar,1,accommodation,hotel_amenities,الحمامات,,challenge_manual,"[{""text"": ""الحمامات"", ""label"": ""LOC"", ""start"": 16, ""end"": 24}]",challenge,CHL059
+باش تصب المطر غدوة في بنزرت؟,tn_ar,1,weather,weather_forecast,بنزرت,غدوة,challenge_manual,"[{""text"": ""غدوة"", ""label"": ""DATE"", ""start"": 14, ""end"": 18}, {""text"": ""بنزرت"", ""label"": ""LOC"", ""start"": 22, ""end"": 27}]",challenge,CHL060
+قداش يسوى الدولار بالدينار؟,tn_ar,1,currency,exchange_rate,,,challenge_manual,[],challenge,CHL061
+وين نخرج نتفسح في الليل في سوسة؟,tn_ar,1,activities,tourist_activities,سوسة,,challenge_manual,"[{""text"": ""سوسة"", ""label"": ""LOC"", ""start"": 27, ""end"": 31}]",challenge,CHL062
+شنية أحسن بلاصة نعدي فيها الصيف؟,tn_ar,1,destination,destination_recommendation,,الصيف,challenge_manual,"[{""text"": ""الصيف"", ""label"": ""DATE"", ""start"": 26, ""end"": 31}]",challenge,CHL063
+لازمني فيزا باش نمشي لفرنسا؟,tn_ar,1,documents,visa_requirements,فرنسا,,challenge_manual,"[{""text"": ""فرنسا"", ""label"": ""LOC"", ""start"": 22, ""end"": 27}]",challenge,CHL064
+وين ناكل كسكسي بالحوت باهي في المهدية؟,tn_ar,1,food,restaurant_search,المهدية,,challenge_manual,"[{""text"": ""المهدية"", ""label"": ""LOC"", ""start"": 30, ""end"": 37}]",challenge,CHL065
+نحب نكري كرهبة في مطار قرطاج.,tn_ar,1,car_rental,car_rental_search,قرطاج,,challenge_manual,"[{""text"": ""قرطاج"", ""label"": ""LOC"", ""start"": 23, ""end"": 28}]",challenge,CHL066
+قداش يلزمني فلوس لسفرة لإسطنبول؟,tn_ar,1,travel_planning,trip_budget,إسطنبول,,challenge_manual,"[{""text"": ""إسطنبول"", ""label"": ""LOC"", ""start"": 24, ""end"": 31}]",challenge,CHL067
+نحب نمشي لجربة في ديسمبر.,tn_ar,1,,,جربة,ديسمبر,challenge_manual,"[{""text"": ""جربة"", ""label"": ""LOC"", ""start"": 10, ""end"": 14}, {""text"": ""ديسمبر"", ""label"": ""DATE"", ""start"": 18, ""end"": 24}]",challenge,CHL068
+شنوة أحسن تيليفون نشريه؟,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL069
+عاوني نكتب إيمايل للمدير.,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL070
+شكون ربح الماتش البارح؟,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL071
+كيفاش نطيب الكسكسي؟,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL072
+فسرلي الذكاء الاصطناعي.,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL073
+قداش عمر الأرض؟,tn_ar,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL074
+Famma vol men Tunis l Paris nhar sebt?,tn_lat,1,transport,flight_search,Tunis|Paris,nhar sebt,challenge_manual,"[{""text"": ""Tunis"", ""label"": ""LOC"", ""start"": 14, ""end"": 19}, {""text"": ""Paris"", ""label"": ""LOC"", ""start"": 22, ""end"": 27}, {""text"": ""nhar sebt"", ""label"": ""DATE"", ""start"": 28, ""end"": 37}]",challenge,CHL075
+B9adech el train men Tunis l Sousse?,tn_lat,1,transport,train_bus,Tunis|Sousse,,challenge_manual,"[{""text"": ""Tunis"", ""label"": ""LOC"", ""start"": 21, ""end"": 26}, {""text"": ""Sousse"", ""label"": ""LOC"", ""start"": 29, ""end"": 35}]",challenge,CHL076
+Lawajli 3la hotel rkhis fi Monastir el weekend hedha.,tn_lat,1,accommodation,hotel_search,Monastir,el weekend hedha,challenge_manual,"[{""text"": ""Monastir"", ""label"": ""LOC"", ""start"": 27, ""end"": 35}, {""text"": ""el weekend hedha"", ""label"": ""DATE"", ""start"": 36, ""end"": 52}]",challenge,CHL077
+El hotel fi Hammamet fih piscine?,tn_lat,1,accommodation,hotel_amenities,Hammamet,,challenge_manual,"[{""text"": ""Hammamet"", ""label"": ""LOC"", ""start"": 12, ""end"": 20}]",challenge,CHL078
+Bech tsob ghodwa fi Bizerte?,tn_lat,1,weather,weather_forecast,Bizerte,ghodwa,challenge_manual,"[{""text"": ""ghodwa"", ""label"": ""DATE"", ""start"": 10, ""end"": 16}, {""text"": ""Bizerte"", ""label"": ""LOC"", ""start"": 20, ""end"": 27}]",challenge,CHL079
+9adech yeswa el dollar bel dinar?,tn_lat,1,currency,exchange_rate,,,challenge_manual,[],challenge,CHL080
+Chnowa najem na3mel fi Tabarka?,tn_lat,1,activities,tourist_activities,Tabarka,,challenge_manual,"[{""text"": ""Tabarka"", ""label"": ""LOC"", ""start"": 23, ""end"": 30}]",challenge,CHL081
+Win nemchi fi sif m3a l3ayla?,tn_lat,1,destination,destination_recommendation,,sif,challenge_manual,"[{""text"": ""sif"", ""label"": ""DATE"", ""start"": 14, ""end"": 17}]",challenge,CHL082
+Lezmni visa bech nemchi l Italie?,tn_lat,1,documents,visa_requirements,Italie,,challenge_manual,"[{""text"": ""Italie"", ""label"": ""LOC"", ""start"": 26, ""end"": 32}]",challenge,CHL083
+Win nlawej 3la restaurant hout behi fi Mahdia?,tn_lat,1,food,restaurant_search,Mahdia,,challenge_manual,"[{""text"": ""Mahdia"", ""label"": ""LOC"", ""start"": 39, ""end"": 45}]",challenge,CHL084
+B9adech tekri karhba fi Djerba jem3a?,tn_lat,1,car_rental,car_rental_price,Djerba,jem3a,challenge_manual,"[{""text"": ""Djerba"", ""label"": ""LOC"", ""start"": 24, ""end"": 30}, {""text"": ""jem3a"", ""label"": ""DATE"", ""start"": 31, ""end"": 36}]",challenge,CHL085
+A3melli programme 3 iyem fi Kairouan.,tn_lat,1,travel_planning,itinerary,Kairouan,3 iyem,challenge_manual,"[{""text"": ""3 iyem"", ""label"": ""DATE"", ""start"": 18, ""end"": 24}, {""text"": ""Kairouan"", ""label"": ""LOC"", ""start"": 28, ""end"": 36}]",challenge,CHL086
+Nheb nemchi l Djerba fi décembre.,tn_lat,1,,,Djerba,décembre,challenge_manual,"[{""text"": ""Djerba"", ""label"": ""LOC"", ""start"": 14, ""end"": 20}, {""text"": ""décembre"", ""label"": ""DATE"", ""start"": 24, ""end"": 32}]",challenge,CHL087
+Chkoun reb7 el match lbare7?,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL088
+Kifech netayeb couscous?,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL089
+3aweni nekteb email lel modir.,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL090
+Chnowa a7sen telephone?,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL091
+Fasserli el intelligence artificielle.,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL092
+9addech 3omr el ardh?,tn_lat,0,out_of_scope,general_non_travel,,,challenge_manual,[],challenge,CHL093

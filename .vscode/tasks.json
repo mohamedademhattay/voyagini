@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Installer (venv + dépendances)",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt",
+      "windows": { "command": "py -3 -m venv .venv; .venv\\Scripts\\python -m pip install --upgrade pip; .venv\\Scripts\\python -m pip install -r requirements.txt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Entraîner et évaluer (train_all)",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/train_all.py",
+      "windows": { "command": ".venv\\Scripts\\python scripts/train_all.py" },
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Benchmark",
+      "type": "shell",
+      "command": ".venv/bin/python evaluation/benchmark.py",
+      "windows": { "command": ".venv\\Scripts\\python evaluation/benchmark.py" },
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Tests (pytest)",
+      "type": "shell",
+      "command": ".venv/bin/python -m pytest -q tests",
+      "windows": { "command": ".venv\\Scripts\\python -m pytest -q tests" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Lancer l'interface Streamlit",
+      "type": "shell",
+      "command": ".venv/bin/python -m streamlit run app/streamlit_app.py",
+      "windows": { "command": ".venv\\Scripts\\python -m streamlit run app/streamlit_app.py" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Optionnel : installer torch/transformers (XLM-R)",
+      "type": "shell",
+      "command": ".venv/bin/python -m pip install -r requirements-dl.txt",
+      "windows": { "command": ".venv\\Scripts\\python -m pip install -r requirements-dl.txt" },
+      "problemMatcher": []
+    }
+  ]
+}

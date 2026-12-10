@@ -1,0 +1,46 @@
+{
+  "model": "xlm-roberta-base",
+  "task": "language",
+  "train_time_s": 39.9,
+  "history": [
+    {
+      "epoch": 1,
+      "val_accuracy": 0.7421875
+    },
+    {
+      "epoch": 2,
+      "val_accuracy": 0.9921875
+    },
+    {
+      "epoch": 3,
+      "val_accuracy": 0.984375
+    },
+    {
+      "epoch": 4,
+      "val_accuracy": 0.9921875
+    }
+  ],
+  "validation": {
+    "n": 128,
+    "accuracy": 0.9922,
+    "precision_macro": 0.9923,
+    "recall_macro": 0.9905,
+    "f1_macro": 0.9912
+  },
+  "test": {
+    "n": 153,
+    "accuracy": 0.9608,
+    "precision_macro": 0.9649,
+    "recall_macro": 0.964,
+    "f1_macro": 0.9641
+  },
+  "challenge": {
+    "n": 94,
+    "accuracy": 0.9574,
+    "precision_macro": 0.9652,
+    "recall_macro": 0.9556,
+    "f1_macro": 0.956
+  },
+  "model_size_mb": 1081.8,
+  "latency_ms_per_query": 25.26
+}

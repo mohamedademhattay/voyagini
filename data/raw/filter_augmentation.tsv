@@ -1,0 +1,146 @@
+query	language	is_travel
+Comment préparer une salade méchouia ?	fr	0
+Quel est le taux d'intérêt pour un crédit immobilier ?	fr	0
+Je veux acheter une voiture d'occasion, laquelle choisir ?	fr	0
+Comment réparer mon ordinateur qui chauffe ?	fr	0
+Qui est le meilleur buteur de la Ligue des champions ?	fr	0
+Aide-moi à réviser pour mon examen de physique.	fr	0
+Traduis cette phrase en anglais : bonjour tout le monde.	fr	0
+Quels sont les symptômes de la grippe ?	fr	0
+Comment perdre du poids rapidement ?	fr	0
+Écris un poème sur l'amour.	fr	0
+Quelle heure est-il à New York ?	fr	0
+Combien coûte un iPhone neuf ?	fr	0
+Comment créer un site web en HTML ?	fr	0
+Recommande-moi une série à regarder ce soir.	fr	0
+Comment ouvrir un compte bancaire ?	fr	0
+Explique-moi la Révolution française.	fr	0
+Quel est le résultat du match Espérance Club africain ?	fr	0
+Comment apprendre à jouer de la guitare ?	fr	0
+Donne-moi un exercice de mathématiques sur les fractions.	fr	0
+Comment soigner un mal de dents ?	fr	0
+Quel est le prix du gramme d'or aujourd'hui ?	fr	0
+Résume le livre Le Petit Prince.	fr	0
+Comment écrire une lettre de démission ?	fr	0
+Merci beaucoup, au revoir.	fr	0
+Raconte-moi une histoire drôle.	fr	0
+Comment installer Python sur Windows ?	fr	0
+Comment faire pousser des tomates sur un balcon ?	fr	0
+Quelle est la capitale de l'Australie ?	fr	0
+How do I fix a flat bicycle tire?	en	0
+What is the interest rate on a savings account?	en	0
+Should I buy a new car or a used one?	en	0
+Help me write a cover letter for a job.	en	0
+What are the side effects of ibuprofen?	en	0
+How can I improve my sleep?	en	0
+Write a short story about a dragon.	en	0
+How do I learn machine learning?	en	0
+What is the difference between RAM and ROM?	en	0
+Recommend a good book about history.	en	0
+How do I calculate the area of a circle?	en	0
+What time is the football match tonight?	en	0
+Explain how a car engine works.	en	0
+How do I open a bank account online?	en	0
+Tell me a fun fact about space.	en	0
+Thanks, that's all for today.	en	0
+How do I change my phone wallpaper?	en	0
+What is photosynthesis in simple words?	en	0
+How to write a SQL query with a join?	en	0
+What are good exercises for back pain?	en	0
+Who painted the Mona Lisa?	en	0
+How do I make my own website?	en	0
+What is the price of Bitcoin today?	en	0
+Give me ideas for a birthday party at home.	en	0
+How do I study for a math exam?	en	0
+What is the population of Japan?	en	0
+كيف أصلح حاسوبي البطيء؟	ar	0
+ما هي نسبة الفائدة على القروض البنكية؟	ar	0
+أريد شراء سيارة مستعملة، ماذا تنصحني؟	ar	0
+ما هي أعراض مرض السكري؟	ar	0
+كيف أحسن نومي؟	ar	0
+اكتب لي قصيدة عن الأم.	ar	0
+كيف أتعلم البرمجة بلغة بايثون؟	ar	0
+ما الفرق بين الذاكرة العشوائية والقرص الصلب؟	ar	0
+انصحني بكتاب في التاريخ.	ar	0
+كيف أحسب مساحة الدائرة؟	ar	0
+متى تبدأ مباراة الترجي اليوم؟	ar	0
+كيف أطبخ الأرز بطريقة صحيحة؟	ar	0
+اشرح لي كيف يعمل محرك السيارة.	ar	0
+كيف أفتح حسابا بنكيا؟	ar	0
+أخبرني بمعلومة عن الفضاء.	ar	0
+شكرا جزيلا، إلى اللقاء.	ar	0
+كيف أغير كلمة سر البريد الإلكتروني؟	ar	0
+ما هي عاصمة كندا؟	ar	0
+كيف أكتب طلب عمل؟	ar	0
+ما هي التمارين المفيدة لآلام الظهر؟	ar	0
+من رسم لوحة الموناليزا؟	ar	0
+ما سعر الذهب اليوم؟	ar	0
+أعطني أفكارا لعيد ميلاد في المنزل.	ar	0
+كيف أراجع لامتحان الرياضيات؟	ar	0
+ما هو عدد سكان مصر؟	ar	0
+لخص لي قصة الأمير الصغير.	ar	0
+الكمبيوتر متاعي ثقيل، شنوة نعمل؟	tn_ar	0
+قداش الفايدة متاع الكريدي في البنكة؟	tn_ar	0
+نحب نشري كرهبة مستعملة، شنوة تنصحني؟	tn_ar	0
+عاوني نكتب سيفي.	tn_ar	0
+شنية أعراض السكر؟	tn_ar	0
+ما نجمش نرقد في الليل، شنوة نعمل؟	tn_ar	0
+اكتبلي شعر على الأم.	tn_ar	0
+كيفاش نتعلم البرمجة؟	tn_ar	0
+وقتاش الماتش متاع الترجي اليوم؟	tn_ar	0
+كيفاش نحل كونت في البنكة؟	tn_ar	0
+قللي حاجة مزيانة على الفضاء.	tn_ar	0
+يعيشك، بسلامة.	tn_ar	0
+كيفاش نبدل الموديباس متاع الفيسبوك؟	tn_ar	0
+قداش سوم الذهب اليوم؟	tn_ar	0
+عطيني أفكار لعيد ميلاد في الدار.	tn_ar	0
+كيفاش نراجع للباك؟	tn_ar	0
+ظهري يوجع فيا، شنوة التمارين الباهية؟	tn_ar	0
+شكون رسم الموناليزا؟	tn_ar	0
+نحب نقص من الميزان، كيفاش؟	tn_ar	0
+شنوة الفرق بين الرام والديسك؟	tn_ar	0
+احكيلي حكاية تضحك.	tn_ar	0
+El pc mte3i t9il, chnowa na3mel?	tn_lat	0
+9addech el fayda mta3 el credit fel banka?	tn_lat	0
+Nheb nechri karhba occasion, chnowa tansa7ni?	tn_lat	0
+3aweni nekteb CV.	tn_lat	0
+Chnia a3radh el sokkor?	tn_lat	0
+Ma najjamch nor9od fel lil, chnowa na3mel?	tn_lat	0
+Ekteblii chi3r 3al omm.	tn_lat	0
+Kifech net3allem el programmation?	tn_lat	0
+Wa9tech el match mta3 el Taraji lyoum?	tn_lat	0
+Kifech n7el compte fel banka?	tn_lat	0
+9olli 7aja behya 3al espace.	tn_lat	0
+Ya3tik essa7a, bslema.	tn_lat	0
+Kifech nbadel el mot de passe mta3 facebook?	tn_lat	0
+9addech soum el dheb lyoum?	tn_lat	0
+A3tini des idées l 3id miled fel dar.	tn_lat	0
+Kifech nrajja3 lel bac?	tn_lat	0
+Dhahri youja3 fiya, chnowa el exercices el behin?	tn_lat	0
+Chkoun rsem el Joconde?	tn_lat	0
+Nheb n9ass mel mizen, kifech?	tn_lat	0
+Chnowa el far9 bin el RAM wel disque?	tn_lat	0
+A7kili 7kaya tadh7ek.	tn_lat	0
+nheb nemchi l hotel fi hammamet nhar 12 juillet	tn_lat	1
+nlawej 3la hotel rkhis f sousse	tn_lat	1
+famma vol l paris ghodwa?	tn_lat	1
+bech nemchi l djerba m3a sghari, win nos9on?	tn_lat	1
+el jaw kifech fi monastir l weekend?	tn_lat	1
+nheb nkri karhba f nabeul 3 iyem	tn_lat	1
+9adech el euro taw bel dinar	tn_lat	1
+chnowa najem nzour f tozeur?	tn_lat	1
+lezemni visa l france?	tn_lat	1
+a3tini resto behi f sfax	tn_lat	1
+je veux un hotel pas cher a sousse	fr	1
+cherche hotel hammamet 3 nuits aout	fr	1
+billet avion tunis paris pas cher	fr	1
+il fait beau a djerba cette semaine ?	fr	1
+location voiture monastir aeroport	fr	1
+cheap hotel in sousse for 2 nights	en	1
+flight tunis to rome tomorrow	en	1
+weather djerba this weekend	en	1
+نحب أوتيل في الحمامات نهار 12 جويلية	tn_ar	1
+فما طيارة لباريس غدوة؟	tn_ar	1
+نلوج على أوتيل رخيص في سوسة	tn_ar	1
+أريد فندقا رخيصا في سوسة لليلتين	ar	1
+تذكرة طيران من تونس إلى روما غدا	ar	1

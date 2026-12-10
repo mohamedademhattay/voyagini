@@ -1,0 +1,70 @@
+{
+  "model": "xlm-roberta-base",
+  "task": "category",
+  "train_time_s": 62.9,
+  "history": [
+    {
+      "epoch": 1,
+      "val_accuracy": 0.5161290322580645
+    },
+    {
+      "epoch": 2,
+      "val_accuracy": 0.8548387096774194
+    },
+    {
+      "epoch": 3,
+      "val_accuracy": 0.8951612903225806
+    },
+    {
+      "epoch": 4,
+      "val_accuracy": 0.9596774193548387
+    },
+    {
+      "epoch": 5,
+      "val_accuracy": 0.9919354838709677
+    },
+    {
+      "epoch": 6,
+      "val_accuracy": 1.0
+    },
+    {
+      "epoch": 7,
+      "val_accuracy": 1.0
+    },
+    {
+      "epoch": 8,
+      "val_accuracy": 1.0
+    },
+    {
+      "epoch": 9,
+      "val_accuracy": 1.0
+    },
+    {
+      "epoch": 10,
+      "val_accuracy": 1.0
+    }
+  ],
+  "validation": {
+    "n": 124,
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0
+  },
+  "test": {
+    "n": 138,
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0
+  },
+  "challenge": {
+    "n": 60,
+    "accuracy": 0.9,
+    "precision_macro": 0.9057,
+    "recall_macro": 0.88,
+    "f1_macro": 0.8755
+  },
+  "model_size_mb": 1081.8,
+  "latency_ms_per_query": 9.79
+}

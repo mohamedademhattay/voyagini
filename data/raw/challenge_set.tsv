@@ -1,0 +1,95 @@
+query	language	is_travel	category	subcategory	locations	dates
+Y a-t-il un vol direct entre Tunis et Lisbonne la semaine prochaine ?	fr	1	transport	flight_search	Tunis|Lisbonne	la semaine prochaine
+C'est combien un aller-retour Paris Monastir en juillet ?	fr	1	transport	flight_price	Paris|Monastir	juillet
+Je dois réserver une chambre pour deux nuits à Tabarka.	fr	1	accommodation	hotel_search	Tabarka	deux nuits
+L'hôtel à Sousse a-t-il une piscine ?	fr	1	accommodation	hotel_amenities	Sousse
+Il va pleuvoir à Bizerte demain ?	fr	1	weather	weather_forecast	Bizerte	demain
+Combien de dinars pour 50 dollars ?	fr	1	currency	currency_conversion
+Qu'est-ce qu'on peut faire le soir à Hammamet ?	fr	1	activities	tourist_activities	Hammamet
+Tu me conseilles quelle ville pour des vacances au soleil en avril ?	fr	1	destination	destination_recommendation		avril
+Mon passeport est-il suffisant pour voyager en Turquie ?	fr	1	documents	travel_documents	Turquie
+Un bon couscous au poisson à Kélibia, tu connais ?	fr	1	food	restaurant_search	Kélibia
+Je cherche une agence pour louer une voiture à l'aéroport de Monastir.	fr	1	car_rental	car_rental_search	Monastir
+Prépare-moi un programme de trois jours à Kairouan.	fr	1	travel_planning	itinerary	Kairouan	trois jours
+Je veux aller à Djerba en décembre.	fr	1			Djerba	décembre
+Quelle est la recette du couscous ?	fr	0	out_of_scope	general_non_travel
+Qui a gagné le match hier soir ?	fr	0	out_of_scope	general_non_travel
+Corrige les fautes de ma lettre de motivation.	fr	0	out_of_scope	general_non_travel
+Comment calculer une dérivée ?	fr	0	out_of_scope	general_non_travel
+Donne-moi une blague.	fr	0	out_of_scope	general_non_travel
+Quel est le meilleur téléphone cette année ?	fr	0	out_of_scope	general_non_travel
+Any cheap flights from London to Tunis in May?	en	1	transport	flight_price	London|Tunis	May
+Is there a shuttle from Enfidha airport to Sousse?	en	1	transport	airport_transfer	Enfidha|Sousse
+Book me a room in Tozeur for the weekend.	en	1	accommodation	hotel_search	Tozeur	the weekend
+Does your hotel in Djerba have a pool and free parking?	en	1	accommodation	hotel_amenities	Djerba
+How hot is it in Tozeur in July?	en	1	weather	weather_forecast	Tozeur	July
+How many dinars will I get for 100 pounds?	en	1	currency	currency_conversion
+What are fun things to do in Sidi Bou Said?	en	1	activities	tourist_activities	Sidi Bou Said
+Where should I go for a beach holiday this summer?	en	1	destination	destination_recommendation		this summer
+Do Tunisians need a visa for Canada?	en	1	documents	visa_requirements	Canada
+What traditional food should I eat in Sfax?	en	1	food	local_food	Sfax
+How much to rent an SUV in Monastir for a week?	en	1	car_rental	car_rental_price	Monastir	a week
+Help me plan a 4-day trip around Douz and Tozeur.	en	1	travel_planning	itinerary	Douz|Tozeur	4-day
+Find me a hotel in Paris next week.	en	1			Paris	next week
+Write a poem about the sea.	en	0	out_of_scope	general_non_travel
+What is the square root of 144?	en	0	out_of_scope	general_non_travel
+Fix this Python error for me.	en	0	out_of_scope	general_non_travel
+Who is the president of France?	en	0	out_of_scope	general_non_travel
+Recommend a good laptop for programming.	en	0	out_of_scope	general_non_travel
+How do I bake chocolate cookies?	en	0	out_of_scope	general_non_travel
+أريد حجز تذكرة طيران من تونس إلى الدار البيضاء يوم 15 مارس.	ar	1	transport	flight_search	تونس|الدار البيضاء	15 مارس
+كم ثمن القطار من تونس إلى سوسة؟	ar	1	transport	train_bus	تونس|سوسة
+هل يوجد مسبح في فندق المنستير؟	ar	1	accommodation	hotel_amenities	المنستير
+كم تكلفة الليلة في فندق بالحمامات؟	ar	1	accommodation	hotel_price	الحمامات
+هل ستمطر في بنزرت غدا؟	ar	1	weather	weather_forecast	بنزرت	غدا
+ما سعر الدولار مقابل الدينار التونسي اليوم؟	ar	1	currency	exchange_rate
+ما هي أفضل الأنشطة في طبرقة؟	ar	1	activities	tourist_activities	طبرقة
+أين أقضي عطلة الربيع مع العائلة؟	ar	1	destination	destination_recommendation		الربيع
+ما هي شروط الحصول على تأشيرة شنغن؟	ar	1	documents	visa_requirements
+ما هي الأطباق التقليدية في صفاقس؟	ar	1	food	local_food	صفاقس
+أبحث عن سيارة للإيجار في جربة لمدة أسبوع.	ar	1	car_rental	car_rental_search	جربة	أسبوع
+كم أحتاج من المال لرحلة إلى مراكش؟	ar	1	travel_planning	trip_budget	مراكش
+ما هي فوائد الرياضة؟	ar	0	out_of_scope	general_non_travel
+اكتب لي رسالة إلى مديري.	ar	0	out_of_scope	general_non_travel
+من هو مؤلف رواية البؤساء؟	ar	0	out_of_scope	general_non_travel
+كيف أحل معادلة من الدرجة الثانية؟	ar	0	out_of_scope	general_non_travel
+ما هي أعراض الزكام؟	ar	0	out_of_scope	general_non_travel
+ما هو أفضل هاتف ذكي؟	ar	0	out_of_scope	general_non_travel
+فما طيارة من تونس لباريس نهار السبت؟	tn_ar	1	transport	flight_search	تونس|باريس	نهار السبت
+قداش تكلف التران من تونس لسوسة؟	tn_ar	1	transport	train_bus	تونس|سوسة
+نلوج على أوتيل رخيص في المنستير الجمعة الجاية.	tn_ar	1	accommodation	hotel_search	المنستير	الجمعة الجاية
+الأوتيل اللي في الحمامات فيه بيسين؟	tn_ar	1	accommodation	hotel_amenities	الحمامات
+باش تصب المطر غدوة في بنزرت؟	tn_ar	1	weather	weather_forecast	بنزرت	غدوة
+قداش يسوى الدولار بالدينار؟	tn_ar	1	currency	exchange_rate
+وين نخرج نتفسح في الليل في سوسة؟	tn_ar	1	activities	tourist_activities	سوسة
+شنية أحسن بلاصة نعدي فيها الصيف؟	tn_ar	1	destination	destination_recommendation		الصيف
+لازمني فيزا باش نمشي لفرنسا؟	tn_ar	1	documents	visa_requirements	فرنسا
+وين ناكل كسكسي بالحوت باهي في المهدية؟	tn_ar	1	food	restaurant_search	المهدية
+نحب نكري كرهبة في مطار قرطاج.	tn_ar	1	car_rental	car_rental_search	قرطاج
+قداش يلزمني فلوس لسفرة لإسطنبول؟	tn_ar	1	travel_planning	trip_budget	إسطنبول
+نحب نمشي لجربة في ديسمبر.	tn_ar	1			جربة	ديسمبر
+شنوة أحسن تيليفون نشريه؟	tn_ar	0	out_of_scope	general_non_travel
+عاوني نكتب إيمايل للمدير.	tn_ar	0	out_of_scope	general_non_travel
+شكون ربح الماتش البارح؟	tn_ar	0	out_of_scope	general_non_travel
+كيفاش نطيب الكسكسي؟	tn_ar	0	out_of_scope	general_non_travel
+فسرلي الذكاء الاصطناعي.	tn_ar	0	out_of_scope	general_non_travel
+قداش عمر الأرض؟	tn_ar	0	out_of_scope	general_non_travel
+Famma vol men Tunis l Paris nhar sebt?	tn_lat	1	transport	flight_search	Tunis|Paris	nhar sebt
+B9adech el train men Tunis l Sousse?	tn_lat	1	transport	train_bus	Tunis|Sousse
+Lawajli 3la hotel rkhis fi Monastir el weekend hedha.	tn_lat	1	accommodation	hotel_search	Monastir	el weekend hedha
+El hotel fi Hammamet fih piscine?	tn_lat	1	accommodation	hotel_amenities	Hammamet
+Bech tsob ghodwa fi Bizerte?	tn_lat	1	weather	weather_forecast	Bizerte	ghodwa
+9adech yeswa el dollar bel dinar?	tn_lat	1	currency	exchange_rate
+Chnowa najem na3mel fi Tabarka?	tn_lat	1	activities	tourist_activities	Tabarka
+Win nemchi fi sif m3a l3ayla?	tn_lat	1	destination	destination_recommendation		sif
+Lezmni visa bech nemchi l Italie?	tn_lat	1	documents	visa_requirements	Italie
+Win nlawej 3la restaurant hout behi fi Mahdia?	tn_lat	1	food	restaurant_search	Mahdia
+B9adech tekri karhba fi Djerba jem3a?	tn_lat	1	car_rental	car_rental_price	Djerba	jem3a
+A3melli programme 3 iyem fi Kairouan.	tn_lat	1	travel_planning	itinerary	Kairouan	3 iyem
+Nheb nemchi l Djerba fi décembre.	tn_lat	1			Djerba	décembre
+Chkoun reb7 el match lbare7?	tn_lat	0	out_of_scope	general_non_travel
+Kifech netayeb couscous?	tn_lat	0	out_of_scope	general_non_travel
+3aweni nekteb email lel modir.	tn_lat	0	out_of_scope	general_non_travel
+Chnowa a7sen telephone?	tn_lat	0	out_of_scope	general_non_travel
+Fasserli el intelligence artificielle.	tn_lat	0	out_of_scope	general_non_travel
+9addech 3omr el ardh?	tn_lat	0	out_of_scope	general_non_travel

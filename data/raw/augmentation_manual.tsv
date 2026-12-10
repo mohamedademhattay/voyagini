@@ -1,0 +1,156 @@
+query	language	is_travel	category	subcategory	locations	dates
+Je voudrais réserver un vol Tunis Marseille pour le 12 juillet.	fr	1	transport	flight_search	Tunis|Marseille	12 juillet
+Le billet pour Madrid coûte combien en ce moment ?	fr	1	transport	flight_price	Madrid
+Quels horaires pour le louage entre Sousse et Sfax ?	fr	1	transport	train_bus	Sousse|Sfax
+Un taxi de l'aéroport de Djerba jusqu'à l'hôtel, c'est possible ?	fr	1	transport	airport_transfer	Djerba
+I need a one-way flight to Rome next month.	en	1	transport	flight_search	Rome	next month
+What's the cheapest ticket from Tunis to Istanbul?	en	1	transport	flight_price	Tunis|Istanbul
+Which train goes from Tunis to Nabeul?	en	1	transport	train_bus	Tunis|Nabeul
+How can I get from Monastir airport to my hotel?	en	1	transport	airport_transfer	Monastir
+أريد رحلة طيران من صفاقس إلى باريس الأسبوع القادم.	ar	1	transport	flight_search	صفاقس|باريس	الأسبوع القادم
+ما ثمن تذكرة الطائرة من تونس إلى مدريد؟	ar	1	transport	flight_price	تونس|مدريد
+هل هناك لواج من سوسة إلى القيروان؟	ar	1	transport	train_bus	سوسة|القيروان
+كيف أذهب من مطار المنستير إلى الفندق؟	ar	1	transport	airport_transfer	المنستير
+نحب نحجز طيارة لمرسيليا في جويلية.	tn_ar	1	transport	flight_search	مرسيليا	جويلية
+بقداش البيليه لمدريد؟	tn_ar	1	transport	flight_price	مدريد
+فما لواج من صفاقس لتونس؟	tn_ar	1	transport	train_bus	صفاقس|تونس
+كيفاش نوصل من المطار لوسط بنزرت؟	tn_ar	1	transport	airport_transfer	بنزرت
+Nheb nreservi vol men Tunis l Marseille fi juillet.	tn_lat	1	transport	flight_search	Tunis|Marseille	juillet
+B9adech el billet l Madrid?	tn_lat	1	transport	flight_price	Madrid
+Famma louage men Sousse l Sfax?	tn_lat	1	transport	train_bus	Sousse|Sfax
+Kifech nousel men el matar l Monastir el centre?	tn_lat	1	transport	airport_transfer	Monastir
+Il me faut un hôtel pas cher à Monastir pour ce week-end.	fr	1	accommodation	hotel_search	Monastir	ce week-end
+Une nuit à l'hôtel à Sfax, ça revient à combien ?	fr	1	accommodation	hotel_price	Sfax
+Est-ce que l'hôtel à Nabeul accepte les animaux ?	fr	1	accommodation	hotel_amenities	Nabeul
+Looking for a cheap guesthouse in Kairouan next weekend.	en	1	accommodation	hotel_search	Kairouan	next weekend
+How much is a night at a hotel in Mahdia?	en	1	accommodation	hotel_price	Mahdia
+Does the hotel in Bizerte have parking?	en	1	accommodation	hotel_amenities	Bizerte
+أريد فندقا قريبا من البحر في المهدية.	ar	1	accommodation	hotel_search	المهدية
+كم ثمن غرفة لشخصين في فندق بسوسة؟	ar	1	accommodation	hotel_price	سوسة
+هل الفندق في نابل فيه موقف سيارات؟	ar	1	accommodation	hotel_amenities	نابل
+نلوج على أوتيل قريب للبحر في المنستير.	tn_ar	1	accommodation	hotel_search	المنستير
+بقداش الليلة في أوتيل في صفاقس؟	tn_ar	1	accommodation	hotel_price	صفاقس
+الأوتيل في بنزرت فيه بلاصة للكرهبة؟	tn_ar	1	accommodation	hotel_amenities	بنزرت
+Nlawej 3la hotel rkhis fi Sousse fi juillet.	tn_lat	1	accommodation	hotel_search	Sousse	juillet
+B9adech el lila fi hotel fi Djerba?	tn_lat	1	accommodation	hotel_price	Djerba
+Fama wifi fil hotel mta3 Tozeur?	tn_lat	1	accommodation	hotel_amenities	Tozeur
+Est-ce qu'il fera chaud à Tozeur en juillet ?	fr	1	weather	weather_forecast	Tozeur	juillet
+Il fait combien de degrés à Tunis en ce moment ?	fr	1	weather	weather_current	Tunis
+Will it rain in Paris tomorrow?	en	1	weather	weather_forecast	Paris	tomorrow
+What's the temperature in Sfax right now?	en	1	weather	weather_current	Sfax
+هل سيكون الطقس حارا في توزر في الصيف؟	ar	1	weather	weather_forecast	توزر	الصيف
+كم درجة الحرارة الآن في صفاقس؟	ar	1	weather	weather_current	صفاقس
+الطقس باش يكون سخون في جربة الجمعة الجاية؟	tn_ar	1	weather	weather_forecast	جربة	الجمعة الجاية
+قداش السخانة توة في تونس؟	tn_ar	1	weather	weather_current	تونس
+Bech ykoun skhoun fi Tozeur fi juillet?	tn_lat	1	weather	weather_forecast	Tozeur	juillet
+Kifech el jaw taw fi Sfax?	tn_lat	1	weather	weather_current	Sfax
+Combien font 300 dinars en euros ?	fr	1	currency	currency_conversion
+Le dollar est à combien face au dinar ?	fr	1	currency	exchange_rate
+How much is 50 euros in Tunisian dinars?	en	1	currency	currency_conversion
+What's the dollar to dinar rate?	en	1	currency	exchange_rate
+كم يساوي 100 دولار بالدينار التونسي؟	ar	1	currency	currency_conversion
+ما سعر صرف الدولار اليوم؟	ar	1	currency	exchange_rate
+قداش يجيو 100 أورو بالدينار؟	tn_ar	1	currency	currency_conversion
+الأورو بقداش اليوم؟	tn_ar	1	currency	exchange_rate
+9adech yjiw 100 euro bel dinar?	tn_lat	1	currency	currency_conversion
+El euro b9adech lyoum?	tn_lat	1	currency	exchange_rate
+Quelles activités faire en famille à Djerba ?	fr	1	activities	tourist_activities	Djerba
+Quels sites historiques voir à Carthage ?	fr	1	activities	museum_attraction	Carthage
+What activities can kids do in Hammamet?	en	1	activities	tourist_activities	Hammamet
+Are there any historical sites to see in Kairouan?	en	1	activities	museum_attraction	Kairouan
+ما الأنشطة المناسبة للعائلة في الحمامات؟	ar	1	activities	tourist_activities	الحمامات
+هل توجد مواقع أثرية في قرطاج؟	ar	1	activities	museum_attraction	قرطاج
+شنوة نجم نعمل مع الصغار في جربة؟	tn_ar	1	activities	tourist_activities	جربة
+فما آثار باهية نزورها في القيروان؟	tn_ar	1	activities	museum_attraction	القيروان
+Chnowa najem na3mel m3a sghar fi Djerba?	tn_lat	1	activities	tourist_activities	Djerba
+Famma athar behin fi Carthage?	tn_lat	1	activities	museum_attraction	Carthage
+Quelle destination me conseilles-tu pour une lune de miel en mai ?	fr	1	destination	destination_recommendation		mai
+Parle-moi un peu de Kairouan.	fr	1	destination	destination_info	Kairouan
+Where should I travel in October for good weather?	en	1	destination	destination_recommendation		October
+What is Sfax famous for?	en	1	destination	destination_info	Sfax
+أين أسافر في شهر ماي؟	ar	1	destination	destination_recommendation		ماي
+حدثني عن مدينة القيروان.	ar	1	destination	destination_info	القيروان
+وين تنصحني نمشي في جويلية؟	tn_ar	1	destination	destination_recommendation		جويلية
+شنوة فما في المنستير؟	tn_ar	1	destination	destination_info	المنستير
+Win tansa7ni nemchi fi juillet?	tn_lat	1	destination	destination_recommendation		juillet
+A7kili 3la Kairouan.	tn_lat	1	destination	destination_info	Kairouan
+Ai-je besoin d'un visa pour aller en Italie ?	fr	1	documents	visa_requirements	Italie
+Quels papiers prendre pour voyager avec un enfant en France ?	fr	1	documents	travel_documents	France
+Do I need a visa for Turkey?	en	1	documents	visa_requirements	Turkey
+What documents should I carry for a trip to Spain?	en	1	documents	travel_documents	Spain
+هل يحتاج التونسي إلى تأشيرة لدخول تركيا؟	ar	1	documents	visa_requirements	تركيا
+ما هي الوثائق المطلوبة للسفر إلى فرنسا؟	ar	1	documents	travel_documents	فرنسا
+يلزمني فيزا لتركيا؟	tn_ar	1	documents	visa_requirements	تركيا
+شنية الكواغط اللي لازمني باش نسافر لإيطاليا؟	tn_ar	1	documents	travel_documents	إيطاليا
+Lazemni visa l Turkia?	tn_lat	1	documents	visa_requirements	Turkia
+Chnia el kwaghet elli lezmin bech nsafer l Italie?	tn_lat	1	documents	travel_documents	Italie
+Tu connais un resto de fruits de mer à Mahdia ?	fr	1	food	restaurant_search	Mahdia
+Quelle spécialité goûter à Sfax ?	fr	1	food	local_food	Sfax
+Recommend a seafood restaurant in Bizerte.	en	1	food	restaurant_search	Bizerte
+What is the typical dish of Djerba?	en	1	food	local_food	Djerba
+أبحث عن مطعم سمك في بنزرت.	ar	1	food	restaurant_search	بنزرت
+ما هي الأكلة المشهورة في جربة؟	ar	1	food	local_food	جربة
+وين نلقى ريستو حوت في المهدية؟	tn_ar	1	food	restaurant_search	المهدية
+شنوة الماكلة المشهورة في صفاقس؟	tn_ar	1	food	local_food	صفاقس
+Win nal9a resto hout fi Bizerte?	tn_lat	1	food	restaurant_search	Bizerte
+Chnowa el makla el machhoura fi Sfax?	tn_lat	1	food	local_food	Sfax
+Je cherche une voiture de location à Monastir pour une semaine.	fr	1	car_rental	car_rental_search	Monastir	une semaine
+Quel est le tarif journalier d'une voiture à Nabeul ?	fr	1	car_rental	car_rental_price	Nabeul
+I'd like to hire a car at Djerba airport.	en	1	car_rental	car_rental_search	Djerba
+What's the daily price to rent a car in Sousse?	en	1	car_rental	car_rental_price	Sousse
+أريد كراء سيارة في المنستير لمدة ثلاثة أيام.	ar	1	car_rental	car_rental_search	المنستير	ثلاثة أيام
+كم سعر كراء سيارة لليوم الواحد في نابل؟	ar	1	car_rental	car_rental_price	نابل
+نلوج على كرهبة كراء في صفاقس.	tn_ar	1	car_rental	car_rental_search	صفاقس
+الكرهبة بقداش النهار في سوسة؟	tn_ar	1	car_rental	car_rental_price	سوسة
+Nlawej 3la karhba kra fi Sfax.	tn_lat	1	car_rental	car_rental_search	Sfax
+El karhba b9adech nhar fi Sousse?	tn_lat	1	car_rental	car_rental_price	Sousse
+Aide-moi à organiser une semaine en Tunisie.	fr	1	travel_planning	itinerary	Tunisie	une semaine
+Combien prévoir pour quatre jours à Paris ?	fr	1	travel_planning	trip_budget	Paris	quatre jours
+Build me a 3-day itinerary in Istanbul.	en	1	travel_planning	itinerary	Istanbul	3-day
+How much money do I need for a week in Rome?	en	1	travel_planning	trip_budget	Rome	a week
+نظم لي برنامج أسبوع في تونس.	ar	1	travel_planning	itinerary	تونس	أسبوع
+ما الميزانية المطلوبة لمدة أسبوع في إسطنبول؟	ar	1	travel_planning	trip_budget	إسطنبول	أسبوع
+اعمللي برنامج جمعة في تونس.	tn_ar	1	travel_planning	itinerary	تونس	جمعة
+قداش نحتاج فلوس باش نعدي جمعة في روما؟	tn_ar	1	travel_planning	trip_budget	روما	جمعة
+A3melli programme jem3a fi Tounes.	tn_lat	1	travel_planning	itinerary	Tounes	jem3a
+9adech n7taj flous bech n3adi jem3a fi Roma?	tn_lat	1	travel_planning	trip_budget	Roma	jem3a
+Résume-moi ce livre.	fr	0	out_of_scope	general_non_travel
+Comment faire une pizza maison ?	fr	0	out_of_scope	general_non_travel
+Quel est le score du match ?	fr	0	out_of_scope	general_non_travel
+Explique la théorie de la relativité.	fr	0	out_of_scope	general_non_travel
+Écris un mail à mon professeur.	fr	0	out_of_scope	general_non_travel
+Comment installer Windows ?	fr	0	out_of_scope	general_non_travel
+Combien d'habitants en Chine ?	fr	0	out_of_scope	general_non_travel
+Donne-moi des idées de cadeau d'anniversaire.	fr	0	out_of_scope	general_non_travel
+Summarize this article for me.	en	0	out_of_scope	general_non_travel
+How do I make pancakes?	en	0	out_of_scope	general_non_travel
+Explain quantum computing.	en	0	out_of_scope	general_non_travel
+Write an essay about climate change.	en	0	out_of_scope	general_non_travel
+What is 15% of 200?	en	0	out_of_scope	general_non_travel
+Who wrote Hamlet?	en	0	out_of_scope	general_non_travel
+How do I reset my password?	en	0	out_of_scope	general_non_travel
+Give me a workout plan.	en	0	out_of_scope	general_non_travel
+لخص لي هذا المقال.	ar	0	out_of_scope	general_non_travel
+كيف أطبخ المعكرونة؟	ar	0	out_of_scope	general_non_travel
+اشرح لي نظرية النسبية.	ar	0	out_of_scope	general_non_travel
+اكتب لي قصة قصيرة.	ar	0	out_of_scope	general_non_travel
+ما هو عدد سكان الصين؟	ar	0	out_of_scope	general_non_travel
+كيف أثبت برنامج وندوز؟	ar	0	out_of_scope	general_non_travel
+من اخترع الهاتف؟	ar	0	out_of_scope	general_non_travel
+أعطني نصائح للدراسة.	ar	0	out_of_scope	general_non_travel
+لخصلي المقال هذا.	tn_ar	0	out_of_scope	general_non_travel
+كيفاش نعمل بيتزا في الدار؟	tn_ar	0	out_of_scope	general_non_travel
+شكون اخترع التيليفون؟	tn_ar	0	out_of_scope	general_non_travel
+اكتبلي حكاية صغيرة.	tn_ar	0	out_of_scope	general_non_travel
+كيفاش نبدل كلمة السر متاعي؟	tn_ar	0	out_of_scope	general_non_travel
+عطيني نصايح باش نقرا.	tn_ar	0	out_of_scope	general_non_travel
+قداش من واحد ساكن في الصين؟	tn_ar	0	out_of_scope	general_non_travel
+فسرلي النسبية.	tn_ar	0	out_of_scope	general_non_travel
+Lakhasli el article hedha.	tn_lat	0	out_of_scope	general_non_travel
+Kifech na3mel pizza fi dar?	tn_lat	0	out_of_scope	general_non_travel
+Chkoun ekhtara3 telephone?	tn_lat	0	out_of_scope	general_non_travel
+Ekteblii 7kaya sghira.	tn_lat	0	out_of_scope	general_non_travel
+Kifech nbadel mot de passe mte3i?	tn_lat	0	out_of_scope	general_non_travel
+A3tini nasa2e7 bech na9ra.	tn_lat	0	out_of_scope	general_non_travel
+9addech men wa7ed sekin fi Chine?	tn_lat	0	out_of_scope	general_non_travel
+Fasserli relativité.	tn_lat	0	out_of_scope	general_non_travel

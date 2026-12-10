@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#0B6FA4"            # bleu Méditerranée
+backgroundColor = "#FBF8F3"         # sable clair
+secondaryBackgroundColor = "#F2EADD" # sable
+textColor = "#1E293B"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"     # cache le bouton « Deploy » (inutile en local)

@@ -1,0 +1,31 @@
+query	language	type
+Je cherche un hôtel pas cher à Hammamet pour le week-end.	fr	voyage
+Quel temps fera-t-il à Tozeur demain ?	fr	voyage
+Combien coûte un billet d'avion Tunis-Paris en mars ?	fr	voyage
+Convertis 250 euros en dinars.	fr	voyage
+Que visiter à Kairouan en une journée ?	fr	voyage
+Je veux louer une voiture à Monastir du 3 au 10 août.	fr	voyage
+Ai-je besoin d'un visa pour aller en Turquie ?	fr	voyage
+Find me a 5-star hotel in Sousse next week.	en	voyage
+What's the weather like in Djerba right now?	en	voyage
+How much is 100 dollars in Tunisian dinars?	en	voyage
+What are the best beaches in Tunisia?	en	voyage
+I need a taxi from Enfidha airport to Hammamet.	en	voyage
+Plan a 5-day trip in the south of Tunisia.	en	voyage
+أبحث عن فندق في سوسة في شهر جويلية.	ar	voyage
+ما حالة الطقس في بنزرت اليوم؟	ar	voyage
+كم سعر تذكرة الطيران من تونس إلى إسطنبول؟	ar	voyage
+ما هي أجمل الأماكن لزيارتها في توزر؟	ar	voyage
+أريد كراء سيارة في جربة لمدة أسبوع.	ar	voyage
+نحب نوتيل في الحمامات الويكاند الجاي.	tn_ar	voyage
+قداش الأورو اليوم بالدينار؟	tn_ar	voyage
+شنوا نعمل في جربة في الصيف؟	tn_ar	voyage
+Nheb nemchi l Tabarka fi août.	tn_lat	voyage
+Kifech el meteo fi Sousse ghodwa?	tn_lat	voyage
+Famma hotel behi w rkhis fi Nabeul?	tn_lat	voyage
+9adech el billet mel Tunis l Paris?	tn_lat	voyage
+Explique-moi la photosynthèse.	fr	hors voyage
+Write me a poem about love.	en	hors voyage
+شنوة أحسن تليفون توا؟	tn_ar	hors voyage
+Je veux partir.	fr	ambiguë
+C'est combien ?	fr	ambiguë

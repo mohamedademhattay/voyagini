@@ -1,0 +1,178 @@
+{
+  "raw_audit": {
+    "n_rows": 1000,
+    "n_unique_queries": 632,
+    "n_exact_duplicate_rows": 368,
+    "missing_values": {
+      "query_id": 0,
+      "query": 0,
+      "language": 0,
+      "script": 0,
+      "is_travel": 0,
+      "category": 0,
+      "subcategory": 0,
+      "intent": 0,
+      "locations": 150,
+      "dates": 150,
+      "source_type": 0,
+      "split": 0
+    },
+    "missing_explained": "locations/dates vides = les 150 requêtes hors voyage (normal)",
+    "texts_in_several_splits": 91,
+    "rows_affected_by_cross_split_leak": 340,
+    "texts_with_conflicting_subcategory": 99,
+    "texts_with_conflicting_category": 0,
+    "texts_with_conflicting_language": 0,
+    "weak_location_found_in_text_pct": 84.6,
+    "weak_date_found_in_text_pct": 21.2,
+    "distribution_language": {
+      "tn_ar": 200,
+      "tn_lat": 200,
+      "en": 200,
+      "fr": 200,
+      "ar": 200
+    },
+    "distribution_is_travel": {
+      "1": 850,
+      "0": 150
+    },
+    "distribution_category": {
+      "out_of_scope": 150,
+      "destination": 85,
+      "accommodation": 85,
+      "documents": 85,
+      "travel_planning": 85,
+      "currency": 85,
+      "activities": 85,
+      "transport": 85,
+      "weather": 85,
+      "car_rental": 85,
+      "food": 85
+    },
+    "distribution_subcategory": {
+      "general_non_travel": 150,
+      "currency_conversion": 55,
+      "weather_current": 51,
+      "local_food": 51,
+      "car_rental_search": 46,
+      "destination_info": 46,
+      "travel_documents": 45,
+      "museum_attraction": 45,
+      "itinerary": 43,
+      "trip_budget": 42,
+      "visa_requirements": 40,
+      "tourist_activities": 40,
+      "destination_recommendation": 39,
+      "car_rental_price": 39,
+      "weather_forecast": 34,
+      "restaurant_search": 34,
+      "hotel_price": 31,
+      "hotel_search": 30,
+      "exchange_rate": 30,
+      "flight_price": 25,
+      "flight_search": 25,
+      "hotel_amenities": 24,
+      "train_bus": 19,
+      "airport_transfer": 16
+    },
+    "distribution_split": {
+      "train": 700,
+      "validation": 155,
+      "test": 145
+    }
+  },
+  "cleaning": {
+    "subcategory_relabel_changed_rows": 351,
+    "rows_after_exact_dedup": 632,
+    "rows_removed_as_exact_duplicates": 368,
+    "rows_moved_to_other_split": 97
+  },
+  "weak_annotation_check": {
+    "rows": 608,
+    "weak_loc_present_in_text": 566,
+    "weak_loc_recovered": 566,
+    "weak_loc_absent_from_text": 42,
+    "weak_date_present_in_text": 147,
+    "weak_date_recovered": 147,
+    "weak_date_absent_from_text": 461,
+    "rows_with_2plus_locations": 39,
+    "rows_with_date_entity": 175
+  },
+  "augmentation": {
+    "manual_rows": 155,
+    "translit_rows": 66,
+    "dropped_for_leakage_or_duplicate": 0,
+    "gold_surfaces_not_found": []
+  },
+  "leakage_check": {
+    "train∩validation": 0,
+    "train∩test": 0,
+    "validation∩test": 0
+  },
+  "template_overlap_test_in_train_pct": 77.1,
+  "final_distribution": {
+    "split": {
+      "train": 572,
+      "test": 153,
+      "validation": 128
+    },
+    "split_x_is_travel": {
+      "test|0": 15,
+      "test|1": 138,
+      "train|0": 45,
+      "train|1": 527,
+      "validation|0": 4,
+      "validation|1": 124
+    },
+    "source_type": {
+      "synthetic_template": 632,
+      "augmented_manual": 155,
+      "augmented_translit": 66
+    },
+    "category_train": {
+      "transport": 73,
+      "weather": 66,
+      "travel_planning": 60,
+      "accommodation": 59,
+      "activities": 57,
+      "documents": 56,
+      "car_rental": 53,
+      "food": 47,
+      "out_of_scope": 45,
+      "destination": 44,
+      "currency": 12
+    },
+    "subcategory_all": {
+      "general_non_travel": 64,
+      "weather_forecast": 55,
+      "trip_budget": 48,
+      "car_rental_price": 44,
+      "local_food": 44,
+      "weather_current": 43,
+      "museum_attraction": 43,
+      "visa_requirements": 39,
+      "tourist_activities": 38,
+      "car_rental_search": 38,
+      "hotel_amenities": 37,
+      "destination_info": 36,
+      "itinerary": 36,
+      "travel_documents": 33,
+      "restaurant_search": 33,
+      "hotel_search": 30,
+      "train_bus": 29,
+      "destination_recommendation": 29,
+      "airport_transfer": 28,
+      "hotel_price": 27,
+      "flight_price": 26,
+      "flight_search": 25,
+      "currency_conversion": 15,
+      "exchange_rate": 13
+    }
+  },
+  "challenge": {
+    "rows": 94,
+    "travel": 64,
+    "with_category_label": 90,
+    "gold_surfaces_not_found": []
+  }
+}

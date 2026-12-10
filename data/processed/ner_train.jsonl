@@ -1,0 +1,527 @@
+{"text": "Do I need a visa to travel to Hammamet?", "entities": [[30, 38, "LOC"]]}
+{"text": "شنوة الأوراق اللازمة باش نسافر لـ الحمامات؟", "entities": [[34, 42, "LOC"]]}
+{"text": "Faut-il un visa pour voyager à Tozeur ?", "entities": [[31, 37, "LOC"]]}
+{"text": "Famma car wala train men روما l جربة?", "entities": [[25, 29, "LOC"], [32, 36, "LOC"]]}
+{"text": "ما حالة الطقس الآن في سوسة؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Quel temps fait-il actuellement à Rome ?", "entities": [[34, 38, "LOC"]]}
+{"text": "ما حالة الطقس الآن في روما؟", "entities": [[22, 26, "LOC"]]}
+{"text": "A3tini destination behya lel vacances fi aout.", "entities": [[41, 45, "DATE"]]}
+{"text": "اعمللي برنامج séjour خمسة أيام في اسطنبول.", "entities": [[21, 30, "DATE"], [34, 41, "LOC"]]}
+{"text": "بقداش كراء كرهبة في باريس؟", "entities": [[20, 25, "LOC"]]}
+{"text": "Please, How much is a plane ticket to Tunis?", "entities": [[38, 43, "LOC"]]}
+{"text": "B9addech kré karhba fi الحمامات?", "entities": [[23, 31, "LOC"]]}
+{"text": "Lawwejli 3la hotel fi اسطنبول fi janvier.", "entities": [[22, 29, "LOC"], [33, 40, "DATE"]]}
+{"text": "Which museums are worth visiting in Hammamet?", "entities": [[36, 44, "LOC"]]}
+{"text": "Win nal9a restaurant behi fi الحمامات?", "entities": [[29, 37, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi روما?", "entities": [[38, 42, "LOC"]]}
+{"text": "شنوة فما متاحف باهية في الحمامات؟", "entities": [[24, 32, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi توزر?", "entities": [[38, 42, "LOC"]]}
+{"text": "من فضلك، أين أجد مطعما جيدا في تونس؟", "entities": [[31, 35, "LOC"]]}
+{"text": "Est-ce que l’hôtel à Istanbul propose le Wi-Fi et le petit-déjeuner ?", "entities": [[21, 29, "LOC"]]}
+{"text": "أبحث عن رحلة من باريس إلى توزر في مارس.", "entities": [[16, 21, "LOC"], [26, 30, "LOC"], [34, 38, "DATE"]]}
+{"text": "Bonjour, Que peut-on visiter à Rome ?", "entities": [[31, 35, "LOC"]]}
+{"text": "نحب نكري كرهبة في الحمامات.", "entities": [[18, 26, "LOC"]]}
+{"text": "وين نلقى مطعم باهي في اسطنبول؟", "entities": [[22, 29, "LOC"]]}
+{"text": "بقداش أوتيل في تونس؟", "entities": [[15, 19, "LOC"]]}
+{"text": "Quels documents faut-il pour aller à Tunis ?", "entities": [[37, 42, "LOC"]]}
+{"text": "ما الأكلات المحلية التي يجب أن أجربها في جربة؟", "entities": [[41, 45, "LOC"]]}
+{"text": "Quels documents faut-il pour aller à Istanbul ?", "entities": [[37, 45, "LOC"]]}
+{"text": "Lawwejli 3la hotel fi اسطنبول fi decembre.", "entities": [[22, 29, "LOC"], [33, 41, "DATE"]]}
+{"text": "شنوة الماكلة المحلية اللي لازم نجربها في اسطنبول؟", "entities": [[41, 48, "LOC"]]}
+{"text": "اقترح علي وجهة سياحية في جانفي.", "entities": [[25, 30, "DATE"]]}
+{"text": "بقداش تذكرة طيارة لـ سوسة؟", "entities": [[21, 25, "LOC"]]}
+{"text": "الأوتيل في توزر فيه واي فاي وفطور؟", "entities": [[11, 15, "LOC"]]}
+{"text": "ما الميزانية اللازمة للسفر إلى روما في ديسمبر؟", "entities": [[31, 35, "LOC"], [39, 45, "DATE"]]}
+{"text": "من فضلك، ما الميزانية اللازمة للسفر إلى سوسة في مارس؟", "entities": [[40, 44, "LOC"], [48, 52, "DATE"]]}
+{"text": "Chnowa fama musees behin fi اسطنبول?", "entities": [[28, 35, "LOC"]]}
+{"text": "نحتاج فيزا باش نمشي لـ جربة؟", "entities": [[23, 27, "LOC"]]}
+{"text": "Comment aller de l’aéroport de Sousse au centre-ville ?", "entities": [[31, 37, "LOC"]]}
+{"text": "أبحث عن فندق في جربة خلال أوت.", "entities": [[16, 20, "LOC"], [26, 29, "DATE"]]}
+{"text": "Billehi, B9addech hotel fi توزر?", "entities": [[27, 31, "LOC"]]}
+{"text": "Quels documents faut-il pour aller à Tozeur ?", "entities": [[37, 43, "LOC"]]}
+{"text": "What will the weather be like in Istanbul in March?", "entities": [[33, 41, "LOC"], [45, 50, "DATE"]]}
+{"text": "Suggest a holiday destination for January.", "entities": [[34, 41, "DATE"]]}
+{"text": "ما المتاحف التي تنصحني بزيارتها في تونس؟", "entities": [[35, 39, "LOC"]]}
+{"text": "Quels documents faut-il pour aller à Rome ?", "entities": [[37, 41, "LOC"]]}
+{"text": "Combien coûte la location d’une voiture à Djerba ?", "entities": [[42, 48, "LOC"]]}
+{"text": "بالله، اعطيني وجهة باهية للعطلة في juin.", "entities": [[35, 39, "DATE"]]}
+{"text": "A3melli programme séjour 5 iyem fi الحمامات.", "entities": [[25, 31, "DATE"], [35, 43, "LOC"]]}
+{"text": "بالله، نحب نكري كرهبة في روما.", "entities": [[25, 29, "LOC"]]}
+{"text": "من فضلك، ما حالة الطقس الآن في توزر؟", "entities": [[31, 35, "LOC"]]}
+{"text": "وين نلقى مطعم باهي في جربة؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Is there a bus or train from Rome to Tozeur?", "entities": [[29, 33, "LOC"], [37, 43, "LOC"]]}
+{"text": "اعمللي برنامج séjour خمسة أيام في سوسة.", "entities": [[21, 30, "DATE"], [34, 38, "LOC"]]}
+{"text": "بالله، نحب نكري كرهبة في توزر.", "entities": [[25, 29, "LOC"]]}
+{"text": "Bonjour, Quels sont les musées intéressants à Rome ?", "entities": [[46, 50, "LOC"]]}
+{"text": "Est-ce que l’hôtel à Hammamet propose le Wi-Fi et le petit-déjeuner ?", "entities": [[21, 29, "LOC"]]}
+{"text": "Chnowa fama musees behin fi باريس?", "entities": [[28, 33, "LOC"]]}
+{"text": "من فضلك، ما الأكلات المحلية التي يجب أن أجربها في توزر؟", "entities": [[50, 54, "LOC"]]}
+{"text": "كيف ستكون حالة الطقس في إسطنبول خلال ديسمبر؟", "entities": [[24, 31, "LOC"], [37, 43, "DATE"]]}
+{"text": "What budget do I need for a trip to Paris in December?", "entities": [[36, 41, "LOC"], [45, 53, "DATE"]]}
+{"text": "احكيلي على توزر.", "entities": [[11, 15, "LOC"]]}
+{"text": "كيفاش الطقس توة في الحمامات؟", "entities": [[19, 27, "LOC"]]}
+{"text": "Chnowa jaw fi توزر fi janvier?", "entities": [[14, 18, "LOC"], [22, 29, "DATE"]]}
+{"text": "How much is a plane ticket to Sousse?", "entities": [[30, 36, "LOC"]]}
+{"text": "Please, Which local dishes should I try in Djerba?", "entities": [[43, 49, "LOC"]]}
+{"text": "Quel budget prévoir pour un voyage à Tunis en décembre ?", "entities": [[37, 42, "LOC"], [46, 54, "DATE"]]}
+{"text": "Does the hotel in Tozeur offer Wi-Fi and breakfast?", "entities": [[18, 24, "LOC"]]}
+{"text": "Tell me about the city of Tunis.", "entities": [[26, 31, "LOC"]]}
+{"text": "What can I visit in Istanbul?", "entities": [[20, 28, "LOC"]]}
+{"text": "أعطني معلومات عن مدينة إسطنبول.", "entities": [[23, 30, "LOC"]]}
+{"text": "شنوة الماكلة المحلية اللي لازم نجربها في باريس؟", "entities": [[41, 46, "LOC"]]}
+{"text": "Organise un séjour de 5 jours à Tozeur.", "entities": [[22, 29, "DATE"], [32, 38, "LOC"]]}
+{"text": "Do I need a visa to travel to Tozeur?", "entities": [[30, 36, "LOC"]]}
+{"text": "نحب نكري كرهبة في جربة.", "entities": [[18, 22, "LOC"]]}
+{"text": "ما حالة الطقس الآن في باريس؟", "entities": [[22, 27, "LOC"]]}
+{"text": "Which museums are worth visiting in Tozeur?", "entities": [[36, 42, "LOC"]]}
+{"text": "Billehi, 9addech budget n7adher l voyage l باريس fi decembre?", "entities": [[43, 48, "LOC"], [52, 60, "DATE"]]}
+{"text": "Which museums are worth visiting in Djerba?", "entities": [[36, 42, "LOC"]]}
+{"text": "Bonjour, Organise un séjour de 5 jours à Paris.", "entities": [[31, 38, "DATE"], [41, 46, "LOC"]]}
+{"text": "Quel budget prévoir pour un voyage à Sousse en mars ?", "entities": [[37, 43, "LOC"], [47, 51, "DATE"]]}
+{"text": "Billehi, Kifech nemchi men matar اسطنبول lel centre-ville?", "entities": [[33, 40, "LOC"]]}
+{"text": "El hotel fi روما fih Wi-Fi w ftour?", "entities": [[12, 16, "LOC"]]}
+{"text": "9addech taux de change euro/dinar lyoum?", "entities": []}
+{"text": "Which museums are worth visiting in Paris?", "entities": [[36, 41, "LOC"]]}
+{"text": "هل أحتاج إلى تأشيرة للسفر إلى الحمامات؟", "entities": [[30, 38, "LOC"]]}
+{"text": "What can I visit in Tunis?", "entities": [[20, 25, "LOC"]]}
+{"text": "اقترح علي وجهة سياحية في جوان.", "entities": [[25, 29, "DATE"]]}
+{"text": "اقترح علي وجهة سياحية في أوت.", "entities": [[25, 28, "DATE"]]}
+{"text": "Which documents do I need to visit Tozeur?", "entities": [[35, 41, "LOC"]]}
+{"text": "من فضلك، أين أجد مطعما جيدا في روما؟", "entities": [[31, 35, "LOC"]]}
+{"text": "What will the weather be like in Rome in August?", "entities": [[33, 37, "LOC"], [41, 47, "DATE"]]}
+{"text": "من فضلك، ما الأماكن التي يمكن زيارتها في سوسة؟", "entities": [[41, 45, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi تونس?", "entities": [[38, 42, "LOC"]]}
+{"text": "كيفاش الطقس توة في سوسة؟", "entities": [[19, 23, "LOC"]]}
+{"text": "كيف ستكون حالة الطقس في الحمامات خلال أوت؟", "entities": [[24, 32, "LOC"], [38, 41, "DATE"]]}
+{"text": "What will the weather be like in Paris in August?", "entities": [[33, 38, "LOC"], [42, 48, "DATE"]]}
+{"text": "ما الأكلات المحلية التي يجب أن أجربها في الحمامات؟", "entities": [[41, 49, "LOC"]]}
+{"text": "Quelle météo fera-t-il à Rome en août ?", "entities": [[25, 29, "LOC"], [33, 37, "DATE"]]}
+{"text": "Quels sont les musées intéressants à Hammamet ?", "entities": [[37, 45, "LOC"]]}
+{"text": "Kifech el meteo taw fi جربة?", "entities": [[23, 27, "LOC"]]}
+{"text": "وين نلقى مطعم باهي في توزر؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Présente-moi la ville de Sousse.", "entities": [[25, 31, "LOC"]]}
+{"text": "بالله، نحتاج فيزا باش نمشي لـ باريس؟", "entities": [[30, 35, "LOC"]]}
+{"text": "نحب نكري كرهبة في توزر.", "entities": [[18, 22, "LOC"]]}
+{"text": "Please, Find me a hotel in Sousse for January.", "entities": [[27, 33, "LOC"], [38, 45, "DATE"]]}
+{"text": "Combien coûte un billet d’avion pour Tunis ?", "entities": [[37, 42, "LOC"]]}
+{"text": "بالله، الأوتيل في توزر فيه واي فاي وفطور؟", "entities": [[18, 22, "LOC"]]}
+{"text": "ما الميزانية اللازمة للسفر إلى الحمامات في مارس؟", "entities": [[31, 39, "LOC"], [43, 47, "DATE"]]}
+{"text": "بالله، الأوتيل في روما فيه واي فاي وفطور؟", "entities": [[18, 22, "LOC"]]}
+{"text": "كم تكلفة كراء سيارة في توزر؟", "entities": [[23, 27, "LOC"]]}
+{"text": "B9addech kré karhba fi باريس?", "entities": [[23, 28, "LOC"]]}
+{"text": "A3melli programme séjour 5 iyem fi باريس.", "entities": [[25, 31, "DATE"], [35, 40, "LOC"]]}
+{"text": "ما الأكلات المحلية التي يجب أن أجربها في إسطنبول؟", "entities": [[41, 48, "LOC"]]}
+{"text": "B9addech kré karhba fi اسطنبول?", "entities": [[23, 30, "LOC"]]}
+{"text": "What will the weather be like in Paris in March?", "entities": [[33, 38, "LOC"], [42, 47, "DATE"]]}
+{"text": "What is the price of a hotel in Rome?", "entities": [[32, 36, "LOC"]]}
+{"text": "Please, Find a flight from Tunis to Hammamet in March.", "entities": [[27, 32, "LOC"], [36, 44, "LOC"], [48, 53, "DATE"]]}
+{"text": "Tell me about the city of Paris.", "entities": [[26, 31, "LOC"]]}
+{"text": "بالله، كيفاش الطقس توة في باريس؟", "entities": [[26, 31, "LOC"]]}
+{"text": "شنوة نجم نزور في باريس؟", "entities": [[17, 22, "LOC"]]}
+{"text": "How do I get from Paris airport to the city center?", "entities": [[18, 23, "LOC"]]}
+{"text": "قداش ميزانية نحضّر للسفر لـ جربة في aout؟", "entities": [[28, 32, "LOC"], [36, 40, "DATE"]]}
+{"text": "Please, What is the price of a hotel in Rome?", "entities": [[40, 44, "LOC"]]}
+{"text": "Suggest a holiday destination for March.", "entities": [[34, 39, "DATE"]]}
+{"text": "Please, Which documents do I need to visit Tozeur?", "entities": [[43, 49, "LOC"]]}
+{"text": "نحتاج فيزا باش نمشي لـ الحمامات؟", "entities": [[23, 31, "LOC"]]}
+{"text": "Combien coûte la location d’une voiture à Istanbul ?", "entities": [[42, 50, "LOC"]]}
+{"text": "Bonjour, Faut-il un visa pour voyager à Paris ?", "entities": [[40, 45, "LOC"]]}
+{"text": "Quel est le prix d’un hôtel à Tunis ?", "entities": [[30, 35, "LOC"]]}
+{"text": "Plan a five-day trip to Sousse.", "entities": [[7, 15, "DATE"], [24, 30, "LOC"]]}
+{"text": "Is there a bus or train from Istanbul to Rome?", "entities": [[29, 37, "LOC"], [41, 45, "LOC"]]}
+{"text": "Quelle météo fera-t-il à Tunis en janvier ?", "entities": [[25, 30, "LOC"], [34, 41, "DATE"]]}
+{"text": "هل توجد حافلة أو قطار بين تونس وجربة؟", "entities": [[26, 30, "LOC"], [32, 36, "LOC"]]}
+{"text": "من فضلك، خطط لي رحلة لمدة خمسة أيام إلى إسطنبول.", "entities": [[26, 35, "DATE"], [40, 47, "LOC"]]}
+{"text": "شنوة فما متاحف باهية في روما؟", "entities": [[24, 28, "LOC"]]}
+{"text": "ما الأكلات المحلية التي يجب أن أجربها في سوسة؟", "entities": [[41, 45, "LOC"]]}
+{"text": "ما الميزانية اللازمة للسفر إلى باريس في جانفي؟", "entities": [[31, 36, "LOC"], [40, 45, "DATE"]]}
+{"text": "أبحث عن فندق في الحمامات خلال جوان.", "entities": [[16, 24, "LOC"], [30, 34, "DATE"]]}
+{"text": "نحب رحلة من روما لـ اسطنبول في decembre.", "entities": [[12, 16, "LOC"], [20, 27, "LOC"], [31, 39, "DATE"]]}
+{"text": "بالله، كيفاش الطقس توة في الحمامات؟", "entities": [[26, 34, "LOC"]]}
+{"text": "Billehi, 9addech taux de change euro/dinar lyoum?", "entities": []}
+{"text": "Présente-moi la ville de Hammamet.", "entities": [[25, 33, "LOC"]]}
+{"text": "هل أحتاج إلى تأشيرة للسفر إلى توزر؟", "entities": [[30, 34, "LOC"]]}
+{"text": "Please, Find a good restaurant in Tozeur.", "entities": [[34, 40, "LOC"]]}
+{"text": "Please, Find a good restaurant in Paris.", "entities": [[34, 39, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l الحمامات fi juin?", "entities": [[34, 42, "LOC"], [46, 50, "DATE"]]}
+{"text": "أين أجد مطعما جيدا في سوسة؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Chnowa najem nzour fi توزر?", "entities": [[22, 26, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l باريس?", "entities": [[46, 51, "LOC"]]}
+{"text": "Do I need a visa to travel to Rome?", "entities": [[30, 34, "LOC"]]}
+{"text": "لوّجلي على أوتيل في تونس في janvier.", "entities": [[20, 24, "LOC"], [28, 35, "DATE"]]}
+{"text": "Tell me about the city of Djerba.", "entities": [[26, 32, "LOC"]]}
+{"text": "What will the weather be like in Hammamet in March?", "entities": [[33, 41, "LOC"], [45, 50, "DATE"]]}
+{"text": "كيفاش الطقس توة في روما؟", "entities": [[19, 23, "LOC"]]}
+{"text": "Find me a hotel in Hammamet for January.", "entities": [[19, 27, "LOC"], [32, 39, "DATE"]]}
+{"text": "Plan a five-day trip to Rome.", "entities": [[7, 15, "DATE"], [24, 28, "LOC"]]}
+{"text": "Organise un séjour de 5 jours à Paris.", "entities": [[22, 29, "DATE"], [32, 37, "LOC"]]}
+{"text": "Kifech el meteo taw fi سوسة?", "entities": [[23, 27, "LOC"]]}
+{"text": "Please, Does the hotel in Tozeur offer Wi-Fi and breakfast?", "entities": [[26, 32, "LOC"]]}
+{"text": "اعطيني وجهة باهية للعطلة في mars.", "entities": [[28, 32, "DATE"]]}
+{"text": "من فضلك، اقترح علي وجهة سياحية في جانفي.", "entities": [[34, 39, "DATE"]]}
+{"text": "شنوة نجم نزور في جربة؟", "entities": [[17, 21, "LOC"]]}
+{"text": "Which local dishes should I try in Djerba?", "entities": [[35, 41, "LOC"]]}
+{"text": "Do I need a visa to travel to Paris?", "entities": [[30, 35, "LOC"]]}
+{"text": "Quel est le prix d’un hôtel à Rome ?", "entities": [[30, 34, "LOC"]]}
+{"text": "اقترح علي وجهة سياحية في ديسمبر.", "entities": [[25, 31, "DATE"]]}
+{"text": "Kifech el meteo taw fi توزر?", "entities": [[23, 27, "LOC"]]}
+{"text": "من فضلك، ما المتاحف التي تنصحني بزيارتها في روما؟", "entities": [[44, 48, "LOC"]]}
+{"text": "N7taj visa bech nemchi l باريس?", "entities": [[25, 30, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l الحمامات?", "entities": [[46, 54, "LOC"]]}
+{"text": "Please, Find me a hotel in Rome for December.", "entities": [[27, 31, "LOC"], [36, 44, "DATE"]]}
+{"text": "أبحث عن فندق في جربة خلال جانفي.", "entities": [[16, 20, "LOC"], [26, 31, "DATE"]]}
+{"text": "Kifech nemchi men matar باريس lel centre-ville?", "entities": [[24, 29, "LOC"]]}
+{"text": "Faut-il un visa pour voyager à Sousse ?", "entities": [[31, 37, "LOC"]]}
+{"text": "Combien coûte la location d’une voiture à Rome ?", "entities": [[42, 46, "LOC"]]}
+{"text": "ما الوثائق اللازمة للسفر إلى إسطنبول؟", "entities": [[29, 36, "LOC"]]}
+{"text": "Que peut-on visiter à Djerba ?", "entities": [[22, 28, "LOC"]]}
+{"text": "أعطني معلومات عن مدينة الحمامات.", "entities": [[23, 31, "LOC"]]}
+{"text": "أين أجد مطعما جيدا في روما؟", "entities": [[22, 26, "LOC"]]}
+{"text": "كيف ستكون حالة الطقس في تونس خلال ديسمبر؟", "entities": [[24, 28, "LOC"], [34, 40, "DATE"]]}
+{"text": "Famma car wala train men سوسة l الحمامات?", "entities": [[25, 29, "LOC"], [32, 40, "LOC"]]}
+{"text": "Chnowa jaw fi اسطنبول fi aout?", "entities": [[14, 21, "LOC"], [25, 29, "DATE"]]}
+{"text": "Chnowa jaw fi روما fi aout?", "entities": [[14, 18, "LOC"], [22, 26, "DATE"]]}
+{"text": "ما الميزانية اللازمة للسفر إلى روما في جوان؟", "entities": [[31, 35, "LOC"], [39, 43, "DATE"]]}
+{"text": "Organise un séjour de 5 jours à Istanbul.", "entities": [[22, 29, "DATE"], [32, 40, "LOC"]]}
+{"text": "Chnowa jaw fi توزر fi juin?", "entities": [[14, 18, "LOC"], [22, 26, "DATE"]]}
+{"text": "9addech budget n7adher l voyage l توزر fi aout?", "entities": [[34, 38, "LOC"], [42, 46, "DATE"]]}
+{"text": "Quels plats locaux dois-je goûter à Rome ?", "entities": [[36, 40, "LOC"]]}
+{"text": "Please, What budget do I need for a trip to Tunis in March?", "entities": [[44, 49, "LOC"], [53, 58, "DATE"]]}
+{"text": "9addech budget n7adher l voyage l سوسة fi aout?", "entities": [[34, 38, "LOC"], [42, 46, "DATE"]]}
+{"text": "أين أجد مطعما جيدا في تونس؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Find me a hotel in Djerba for December.", "entities": [[19, 25, "LOC"], [30, 38, "DATE"]]}
+{"text": "كم سعر الفندق في باريس؟", "entities": [[17, 22, "LOC"]]}
+{"text": "Bonjour, Quels documents faut-il pour aller à Sousse ?", "entities": [[46, 52, "LOC"]]}
+{"text": "Combien coûte la location d’une voiture à Tozeur ?", "entities": [[42, 48, "LOC"]]}
+{"text": "Chnowa najem nzour fi اسطنبول?", "entities": [[22, 29, "LOC"]]}
+{"text": "Famma car wala train men روما l سوسة?", "entities": [[25, 29, "LOC"], [32, 36, "LOC"]]}
+{"text": "Bonjour, Combien coûte la location d’une voiture à Istanbul ?", "entities": [[51, 59, "LOC"]]}
+{"text": "ما المتاحف التي تنصحني بزيارتها في سوسة؟", "entities": [[35, 39, "LOC"]]}
+{"text": "بالله، بقداش أوتيل في باريس؟", "entities": [[22, 27, "LOC"]]}
+{"text": "بالله، اعطيني وجهة باهية للعطلة في mars.", "entities": [[35, 39, "DATE"]]}
+{"text": "شنوة الجو في الحمامات في aout؟", "entities": [[13, 21, "LOC"], [25, 29, "DATE"]]}
+{"text": "Bonjour, Comment aller de l’aéroport de Istanbul au centre-ville ?", "entities": [[40, 48, "LOC"]]}
+{"text": "أين أجد مطعما جيدا في إسطنبول؟", "entities": [[22, 29, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l اسطنبول?", "entities": [[46, 53, "LOC"]]}
+{"text": "N7taj visa bech nemchi l اسطنبول?", "entities": [[25, 32, "LOC"]]}
+{"text": "Je veux louer une voiture à Sousse.", "entities": [[28, 34, "LOC"]]}
+{"text": "بالله، شنوة فما متاحف باهية في اسطنبول؟", "entities": [[31, 38, "LOC"]]}
+{"text": "ما حالة الطقس الآن في إسطنبول؟", "entities": [[22, 29, "LOC"]]}
+{"text": "ما المتاحف التي تنصحني بزيارتها في إسطنبول؟", "entities": [[35, 42, "LOC"]]}
+{"text": "شنوة فما متاحف باهية في اسطنبول؟", "entities": [[24, 31, "LOC"]]}
+{"text": "قداش ميزانية نحضّر للسفر لـ سوسة في mars؟", "entities": [[28, 32, "LOC"], [36, 40, "DATE"]]}
+{"text": "كيف ستكون حالة الطقس في روما خلال مارس؟", "entities": [[24, 28, "LOC"], [34, 38, "DATE"]]}
+{"text": "Quel budget prévoir pour un voyage à Rome en décembre ?", "entities": [[37, 41, "LOC"], [45, 53, "DATE"]]}
+{"text": "Trouve-moi un hôtel à Tunis pour décembre.", "entities": [[22, 27, "LOC"], [33, 41, "DATE"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l تونس?", "entities": [[46, 50, "LOC"]]}
+{"text": "Find a flight from Tozeur to Rome in December.", "entities": [[19, 25, "LOC"], [29, 33, "LOC"], [37, 45, "DATE"]]}
+{"text": "أين أجد مطعما جيدا في جربة؟", "entities": [[22, 26, "LOC"]]}
+{"text": "Famma car wala train men سوسة l جربة?", "entities": [[25, 29, "LOC"], [32, 36, "LOC"]]}
+{"text": "Which local dishes should I try in Tunis?", "entities": [[35, 40, "LOC"]]}
+{"text": "Quels documents faut-il pour aller à Hammamet ?", "entities": [[37, 45, "LOC"]]}
+{"text": "Faut-il un visa pour voyager à Hammamet ?", "entities": [[31, 39, "LOC"]]}
+{"text": "Je cherche un vol de Sousse vers Istanbul en décembre.", "entities": [[21, 27, "LOC"], [33, 41, "LOC"], [45, 53, "DATE"]]}
+{"text": "Billehi, Chnowa najem nzour fi روما?", "entities": [[31, 35, "LOC"]]}
+{"text": "A7kili 3la تونس.", "entities": [[11, 15, "LOC"]]}
+{"text": "Bonjour, Je cherche un vol de Sousse vers Tozeur en mars.", "entities": [[30, 36, "LOC"], [42, 48, "LOC"], [52, 56, "DATE"]]}
+{"text": "Plan a five-day trip to Paris.", "entities": [[7, 15, "DATE"], [24, 29, "LOC"]]}
+{"text": "شنوة نجم نزور في سوسة؟", "entities": [[17, 21, "LOC"]]}
+{"text": "Que peut-on visiter à Istanbul ?", "entities": [[22, 30, "LOC"]]}
+{"text": "من فضلك، ما المتاحف التي تنصحني بزيارتها في سوسة؟", "entities": [[44, 48, "LOC"]]}
+{"text": "Please, What budget do I need for a trip to Djerba in January?", "entities": [[44, 50, "LOC"], [54, 61, "DATE"]]}
+{"text": "بقداش كراء كرهبة في روما؟", "entities": [[20, 24, "LOC"]]}
+{"text": "كيفاش الطقس توة في جربة؟", "entities": [[19, 23, "LOC"]]}
+{"text": "بالله، وين نلقى مطعم باهي في سوسة؟", "entities": [[29, 33, "LOC"]]}
+{"text": "Que peut-on visiter à Rome ?", "entities": [[22, 26, "LOC"]]}
+{"text": "ما الوثائق اللازمة للسفر إلى تونس؟", "entities": [[29, 33, "LOC"]]}
+{"text": "A7kili 3la الحمامات.", "entities": [[11, 19, "LOC"]]}
+{"text": "شنوة الماكلة المحلية اللي لازم نجربها في روما؟", "entities": [[41, 45, "LOC"]]}
+{"text": "هل أحتاج إلى تأشيرة للسفر إلى جربة؟", "entities": [[30, 34, "LOC"]]}
+{"text": "فما كرهبة ولا تران من روما لـ تونس؟", "entities": [[22, 26, "LOC"], [30, 34, "LOC"]]}
+{"text": "Which documents do I need to visit Paris?", "entities": [[35, 40, "LOC"]]}
+{"text": "How much does car rental cost in Sousse?", "entities": [[33, 39, "LOC"]]}
+{"text": "بالله، اعمللي برنامج séjour خمسة أيام في جربة.", "entities": [[28, 37, "DATE"], [41, 45, "LOC"]]}
+{"text": "ما المتاحف التي تنصحني بزيارتها في روما؟", "entities": [[35, 39, "LOC"]]}
+{"text": "Find a good restaurant in Tozeur.", "entities": [[26, 32, "LOC"]]}
+{"text": "Nheb nkari karhba fi سوسة.", "entities": [[21, 25, "LOC"]]}
+{"text": "Quelle météo fera-t-il à Rome en décembre ?", "entities": [[25, 29, "LOC"], [33, 41, "DATE"]]}
+{"text": "Find a good restaurant in Sousse.", "entities": [[26, 32, "LOC"]]}
+{"text": "Find a flight from Hammamet to Tozeur in August.", "entities": [[19, 27, "LOC"], [31, 37, "LOC"], [41, 47, "DATE"]]}
+{"text": "B9addech billet avion l توزر?", "entities": [[24, 28, "LOC"]]}
+{"text": "أعطني معلومات عن مدينة سوسة.", "entities": [[23, 27, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l سوسة fi decembre?", "entities": [[34, 38, "LOC"], [42, 50, "DATE"]]}
+{"text": "شنوة نجم نزور في تونس؟", "entities": [[17, 21, "LOC"]]}
+{"text": "Est-ce que l’hôtel à Sousse propose le Wi-Fi et le petit-déjeuner ?", "entities": [[21, 27, "LOC"]]}
+{"text": "Chnowa najem nzour fi روما?", "entities": [[22, 26, "LOC"]]}
+{"text": "Please, Find a flight from Rome to Djerba in January.", "entities": [[27, 31, "LOC"], [35, 41, "LOC"], [45, 52, "DATE"]]}
+{"text": "Je cherche une destination pour des vacances en décembre.", "entities": [[48, 56, "DATE"]]}
+{"text": "أريد استئجار سيارة في سوسة.", "entities": [[22, 26, "LOC"]]}
+{"text": "Chnowa fama musees behin fi تونس?", "entities": [[28, 32, "LOC"]]}
+{"text": "Je veux louer une voiture à Tunis.", "entities": [[28, 33, "LOC"]]}
+{"text": "A7kili 3la باريس.", "entities": [[11, 16, "LOC"]]}
+{"text": "Billehi, Famma car wala train men جربة l تونس?", "entities": [[34, 38, "LOC"], [41, 45, "LOC"]]}
+{"text": "نحب رحلة من روما لـ الحمامات في juin.", "entities": [[12, 16, "LOC"], [20, 28, "LOC"], [32, 36, "DATE"]]}
+{"text": "Which documents do I need to visit Sousse?", "entities": [[35, 41, "LOC"]]}
+{"text": "نحب نكري كرهبة في تونس.", "entities": [[18, 22, "LOC"]]}
+{"text": "What budget do I need for a trip to Djerba in January?", "entities": [[36, 42, "LOC"], [46, 53, "DATE"]]}
+{"text": "كم تكلفة كراء سيارة في تونس؟", "entities": [[23, 27, "LOC"]]}
+{"text": "Billehi, Chnowa jaw fi جربة fi decembre?", "entities": [[23, 27, "LOC"], [31, 39, "DATE"]]}
+{"text": "شنوة فما متاحف باهية في جربة؟", "entities": [[24, 28, "LOC"]]}
+{"text": "ما الميزانية اللازمة للسفر إلى تونس في أوت؟", "entities": [[31, 35, "LOC"], [39, 42, "DATE"]]}
+{"text": "A3melli programme séjour 5 iyem fi اسطنبول.", "entities": [[25, 31, "DATE"], [35, 42, "LOC"]]}
+{"text": "أبحث عن رحلة من باريس إلى سوسة في جانفي.", "entities": [[16, 21, "LOC"], [26, 30, "LOC"], [34, 39, "DATE"]]}
+{"text": "Quel temps fait-il actuellement à Hammamet ?", "entities": [[34, 42, "LOC"]]}
+{"text": "هل أحتاج إلى تأشيرة للسفر إلى إسطنبول؟", "entities": [[30, 37, "LOC"]]}
+{"text": "What will the weather be like in Hammamet in December?", "entities": [[33, 41, "LOC"], [45, 53, "DATE"]]}
+{"text": "Which local dishes should I try in Rome?", "entities": [[35, 39, "LOC"]]}
+{"text": "Billehi, B9addech billet avion l توزر?", "entities": [[33, 37, "LOC"]]}
+{"text": "شنوة الأوراق اللازمة باش نسافر لـ باريس؟", "entities": [[34, 39, "LOC"]]}
+{"text": "Find a flight from Sousse to Rome in June.", "entities": [[19, 25, "LOC"], [29, 33, "LOC"], [37, 41, "DATE"]]}
+{"text": "Tell me about the city of Tozeur.", "entities": [[26, 32, "LOC"]]}
+{"text": "Kifech el meteo taw fi باريس?", "entities": [[23, 28, "LOC"]]}
+{"text": "كيف أصل من مطار توزر إلى وسط المدينة؟", "entities": [[16, 20, "LOC"]]}
+{"text": "I want to rent a car in Rome.", "entities": [[24, 28, "LOC"]]}
+{"text": "El hotel fi سوسة fih Wi-Fi w ftour?", "entities": [[12, 16, "LOC"]]}
+{"text": "Quel budget prévoir pour un voyage à Istanbul en août ?", "entities": [[37, 45, "LOC"], [49, 53, "DATE"]]}
+{"text": "كم تكلفة كراء سيارة في روما؟", "entities": [[23, 27, "LOC"]]}
+{"text": "A3tini destination behya lel vacances fi decembre.", "entities": [[41, 49, "DATE"]]}
+{"text": "Bonjour, Je cherche une destination pour des vacances en juin.", "entities": [[57, 61, "DATE"]]}
+{"text": "How much is a plane ticket to Istanbul?", "entities": [[30, 38, "LOC"]]}
+{"text": "شنوة الجو في الحمامات في janvier؟", "entities": [[13, 21, "LOC"], [25, 32, "DATE"]]}
+{"text": "Bonjour, Quels sont les musées intéressants à Hammamet ?", "entities": [[46, 54, "LOC"]]}
+{"text": "من فضلك، أعطني معلومات عن مدينة إسطنبول.", "entities": [[32, 39, "LOC"]]}
+{"text": "بقداش أوتيل في باريس؟", "entities": [[15, 20, "LOC"]]}
+{"text": "Combien coûte un billet d’avion pour Sousse ?", "entities": [[37, 43, "LOC"]]}
+{"text": "بالله، شنوة نجم نزور في تونس؟", "entities": [[24, 28, "LOC"]]}
+{"text": "Plan a five-day trip to Djerba.", "entities": [[7, 15, "DATE"], [24, 30, "LOC"]]}
+{"text": "Billehi, N7taj visa bech nemchi l سوسة?", "entities": [[34, 38, "LOC"]]}
+{"text": "B9addech billet avion l جربة?", "entities": [[24, 28, "LOC"]]}
+{"text": "Bonjour, Présente-moi la ville de Tunis.", "entities": [[34, 39, "LOC"]]}
+{"text": "Do I need a visa to travel to Tunis?", "entities": [[30, 35, "LOC"]]}
+{"text": "قداش ميزانية نحضّر للسفر لـ الحمامات في decembre؟", "entities": [[28, 36, "LOC"], [40, 48, "DATE"]]}
+{"text": "Chnowa najem nzour fi جربة?", "entities": [[22, 26, "LOC"]]}
+{"text": "شنوة الجو في اسطنبول في juin؟", "entities": [[13, 20, "LOC"], [24, 28, "DATE"]]}
+{"text": "هل توجد حافلة أو قطار بين الحمامات وسوسة؟", "entities": [[26, 34, "LOC"], [36, 40, "LOC"]]}
+{"text": "شنوة الجو في تونس في janvier؟", "entities": [[13, 17, "LOC"], [21, 28, "DATE"]]}
+{"text": "Find a flight from Paris to Hammamet in August.", "entities": [[19, 24, "LOC"], [28, 36, "LOC"], [40, 46, "DATE"]]}
+{"text": "How much does car rental cost in Tunis?", "entities": [[33, 38, "LOC"]]}
+{"text": "بالله، بقداش أوتيل في الحمامات؟", "entities": [[22, 30, "LOC"]]}
+{"text": "لوّجلي على أوتيل في توزر في janvier.", "entities": [[20, 24, "LOC"], [28, 35, "DATE"]]}
+{"text": "What is the weather in Hammamet right now?", "entities": [[23, 31, "LOC"]]}
+{"text": "Bonjour, Trouve-moi un hôtel à Hammamet pour août.", "entities": [[31, 39, "LOC"], [45, 49, "DATE"]]}
+{"text": "هل يوفر الفندق في باريس الإنترنت والفطور؟", "entities": [[18, 23, "LOC"]]}
+{"text": "كم تكلفة كراء سيارة في الحمامات؟", "entities": [[23, 31, "LOC"]]}
+{"text": "كيفاش نمشي من مطار توزر لوسط المدينة؟", "entities": [[19, 23, "LOC"]]}
+{"text": "What is the weather in Tunis right now?", "entities": [[23, 28, "LOC"]]}
+{"text": "A7kili 3la اسطنبول.", "entities": [[11, 18, "LOC"]]}
+{"text": "أريد استئجار سيارة في تونس.", "entities": [[22, 26, "LOC"]]}
+{"text": "Bonjour, Quelle météo fera-t-il à Djerba en août ?", "entities": [[34, 40, "LOC"], [44, 48, "DATE"]]}
+{"text": "I want to rent a car in Hammamet.", "entities": [[24, 32, "LOC"]]}
+{"text": "كم سعر الفندق في توزر؟", "entities": [[17, 21, "LOC"]]}
+{"text": "Quelle météo fera-t-il à Tozeur en décembre ?", "entities": [[25, 31, "LOC"], [35, 43, "DATE"]]}
+{"text": "من فضلك، هل أحتاج إلى تأشيرة للسفر إلى إسطنبول؟", "entities": [[39, 46, "LOC"]]}
+{"text": "بالله، بقداش أوتيل في تونس؟", "entities": [[22, 26, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l سوسة fi mars?", "entities": [[34, 38, "LOC"], [42, 46, "DATE"]]}
+{"text": "Please, What is the weather in Sousse right now?", "entities": [[31, 37, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l روما fi janvier?", "entities": [[34, 38, "LOC"], [42, 49, "DATE"]]}
+{"text": "ما الأماكن التي يمكن زيارتها في جربة؟", "entities": [[32, 36, "LOC"]]}
+{"text": "El hotel fi الحمامات fih Wi-Fi w ftour?", "entities": [[12, 20, "LOC"]]}
+{"text": "Nheb nkari karhba fi الحمامات.", "entities": [[21, 29, "LOC"]]}
+{"text": "Do I need a visa to travel to Sousse?", "entities": [[30, 36, "LOC"]]}
+{"text": "B9addech kré karhba fi روما?", "entities": [[23, 27, "LOC"]]}
+{"text": "أبحث عن رحلة من تونس إلى إسطنبول في ديسمبر.", "entities": [[16, 20, "LOC"], [25, 32, "LOC"], [36, 42, "DATE"]]}
+{"text": "Find a good restaurant in Rome.", "entities": [[26, 30, "LOC"]]}
+{"text": "Combien coûte la location d’une voiture à Tunis ?", "entities": [[42, 47, "LOC"]]}
+{"text": "أريد استئجار سيارة في باريس.", "entities": [[22, 27, "LOC"]]}
+{"text": "Combien coûte un billet d’avion pour Paris ?", "entities": [[37, 42, "LOC"]]}
+{"text": "Nheb nkari karhba fi اسطنبول.", "entities": [[21, 28, "LOC"]]}
+{"text": "Je cherche un vol de Tozeur vers Paris en mars.", "entities": [[21, 27, "LOC"], [33, 38, "LOC"], [42, 46, "DATE"]]}
+{"text": "فما كرهبة ولا تران من سوسة لـ تونس؟", "entities": [[22, 26, "LOC"], [30, 34, "LOC"]]}
+{"text": "What budget do I need for a trip to Hammamet in March?", "entities": [[36, 44, "LOC"], [48, 53, "DATE"]]}
+{"text": "Quelle météo fera-t-il à Djerba en juin ?", "entities": [[25, 31, "LOC"], [35, 39, "DATE"]]}
+{"text": "أبحث عن فندق في تونس خلال مارس.", "entities": [[16, 20, "LOC"], [26, 30, "DATE"]]}
+{"text": "Je veux louer une voiture à Istanbul.", "entities": [[28, 36, "LOC"]]}
+{"text": "كم تكلفة كراء سيارة في إسطنبول؟", "entities": [[23, 30, "LOC"]]}
+{"text": "How do I get from Tozeur airport to the city center?", "entities": [[18, 24, "LOC"]]}
+{"text": "Chnowa jaw fi الحمامات fi aout?", "entities": [[14, 22, "LOC"], [26, 30, "DATE"]]}
+{"text": "Je voudrais réserver un vol Tunis Marseille pour le 12 juillet.", "entities": [[28, 33, "LOC"], [34, 43, "LOC"], [52, 62, "DATE"]]}
+{"text": "Le billet pour Madrid coûte combien en ce moment ?", "entities": [[15, 21, "LOC"]]}
+{"text": "Quels horaires pour le louage entre Sousse et Sfax ?", "entities": [[36, 42, "LOC"], [46, 50, "LOC"]]}
+{"text": "Un taxi de l'aéroport de Djerba jusqu'à l'hôtel, c'est possible ?", "entities": [[25, 31, "LOC"]]}
+{"text": "I need a one-way flight to Rome next month.", "entities": [[27, 31, "LOC"], [32, 42, "DATE"]]}
+{"text": "What's the cheapest ticket from Tunis to Istanbul?", "entities": [[32, 37, "LOC"], [41, 49, "LOC"]]}
+{"text": "Which train goes from Tunis to Nabeul?", "entities": [[22, 27, "LOC"], [31, 37, "LOC"]]}
+{"text": "How can I get from Monastir airport to my hotel?", "entities": [[19, 27, "LOC"]]}
+{"text": "أريد رحلة طيران من صفاقس إلى باريس الأسبوع القادم.", "entities": [[19, 24, "LOC"], [29, 34, "LOC"], [35, 49, "DATE"]]}
+{"text": "ما ثمن تذكرة الطائرة من تونس إلى مدريد؟", "entities": [[24, 28, "LOC"], [33, 38, "LOC"]]}
+{"text": "هل هناك لواج من سوسة إلى القيروان؟", "entities": [[16, 20, "LOC"], [25, 33, "LOC"]]}
+{"text": "كيف أذهب من مطار المنستير إلى الفندق؟", "entities": [[17, 25, "LOC"]]}
+{"text": "نحب نحجز طيارة لمرسيليا في جويلية.", "entities": [[16, 23, "LOC"], [27, 33, "DATE"]]}
+{"text": "بقداش البيليه لمدريد؟", "entities": [[15, 20, "LOC"]]}
+{"text": "فما لواج من صفاقس لتونس؟", "entities": [[12, 17, "LOC"], [19, 23, "LOC"]]}
+{"text": "كيفاش نوصل من المطار لوسط بنزرت؟", "entities": [[26, 31, "LOC"]]}
+{"text": "Nheb nreservi vol men Tunis l Marseille fi juillet.", "entities": [[22, 27, "LOC"], [30, 39, "LOC"], [43, 50, "DATE"]]}
+{"text": "B9adech el billet l Madrid?", "entities": [[20, 26, "LOC"]]}
+{"text": "Famma louage men Sousse l Sfax?", "entities": [[17, 23, "LOC"], [26, 30, "LOC"]]}
+{"text": "Kifech nousel men el matar l Monastir el centre?", "entities": [[29, 37, "LOC"]]}
+{"text": "Il me faut un hôtel pas cher à Monastir pour ce week-end.", "entities": [[31, 39, "LOC"], [45, 56, "DATE"]]}
+{"text": "Une nuit à l'hôtel à Sfax, ça revient à combien ?", "entities": [[21, 25, "LOC"]]}
+{"text": "Est-ce que l'hôtel à Nabeul accepte les animaux ?", "entities": [[21, 27, "LOC"]]}
+{"text": "Looking for a cheap guesthouse in Kairouan next weekend.", "entities": [[34, 42, "LOC"], [43, 55, "DATE"]]}
+{"text": "How much is a night at a hotel in Mahdia?", "entities": [[34, 40, "LOC"]]}
+{"text": "Does the hotel in Bizerte have parking?", "entities": [[18, 25, "LOC"]]}
+{"text": "أريد فندقا قريبا من البحر في المهدية.", "entities": [[29, 36, "LOC"]]}
+{"text": "كم ثمن غرفة لشخصين في فندق بسوسة؟", "entities": [[28, 32, "LOC"]]}
+{"text": "هل الفندق في نابل فيه موقف سيارات؟", "entities": [[13, 17, "LOC"]]}
+{"text": "نلوج على أوتيل قريب للبحر في المنستير.", "entities": [[29, 37, "LOC"]]}
+{"text": "بقداش الليلة في أوتيل في صفاقس؟", "entities": [[25, 30, "LOC"]]}
+{"text": "الأوتيل في بنزرت فيه بلاصة للكرهبة؟", "entities": [[11, 16, "LOC"]]}
+{"text": "Nlawej 3la hotel rkhis fi Sousse fi juillet.", "entities": [[26, 32, "LOC"], [36, 43, "DATE"]]}
+{"text": "B9adech el lila fi hotel fi Djerba?", "entities": [[28, 34, "LOC"]]}
+{"text": "Fama wifi fil hotel mta3 Tozeur?", "entities": [[25, 31, "LOC"]]}
+{"text": "Est-ce qu'il fera chaud à Tozeur en juillet ?", "entities": [[26, 32, "LOC"], [36, 43, "DATE"]]}
+{"text": "Il fait combien de degrés à Tunis en ce moment ?", "entities": [[28, 33, "LOC"]]}
+{"text": "Will it rain in Paris tomorrow?", "entities": [[16, 21, "LOC"], [22, 30, "DATE"]]}
+{"text": "What's the temperature in Sfax right now?", "entities": [[26, 30, "LOC"]]}
+{"text": "هل سيكون الطقس حارا في توزر في الصيف؟", "entities": [[23, 27, "LOC"], [31, 36, "DATE"]]}
+{"text": "كم درجة الحرارة الآن في صفاقس؟", "entities": [[24, 29, "LOC"]]}
+{"text": "الطقس باش يكون سخون في جربة الجمعة الجاية؟", "entities": [[23, 27, "LOC"], [28, 41, "DATE"]]}
+{"text": "قداش السخانة توة في تونس؟", "entities": [[20, 24, "LOC"]]}
+{"text": "Bech ykoun skhoun fi Tozeur fi juillet?", "entities": [[21, 27, "LOC"], [31, 38, "DATE"]]}
+{"text": "Kifech el jaw taw fi Sfax?", "entities": [[21, 25, "LOC"]]}
+{"text": "Combien font 300 dinars en euros ?", "entities": []}
+{"text": "Le dollar est à combien face au dinar ?", "entities": []}
+{"text": "How much is 50 euros in Tunisian dinars?", "entities": []}
+{"text": "What's the dollar to dinar rate?", "entities": []}
+{"text": "كم يساوي 100 دولار بالدينار التونسي؟", "entities": []}
+{"text": "ما سعر صرف الدولار اليوم؟", "entities": []}
+{"text": "قداش يجيو 100 أورو بالدينار؟", "entities": []}
+{"text": "الأورو بقداش اليوم؟", "entities": []}
+{"text": "9adech yjiw 100 euro bel dinar?", "entities": []}
+{"text": "El euro b9adech lyoum?", "entities": []}
+{"text": "Quelles activités faire en famille à Djerba ?", "entities": [[37, 43, "LOC"]]}
+{"text": "Quels sites historiques voir à Carthage ?", "entities": [[31, 39, "LOC"]]}
+{"text": "What activities can kids do in Hammamet?", "entities": [[31, 39, "LOC"]]}
+{"text": "Are there any historical sites to see in Kairouan?", "entities": [[41, 49, "LOC"]]}
+{"text": "ما الأنشطة المناسبة للعائلة في الحمامات؟", "entities": [[31, 39, "LOC"]]}
+{"text": "هل توجد مواقع أثرية في قرطاج؟", "entities": [[23, 28, "LOC"]]}
+{"text": "شنوة نجم نعمل مع الصغار في جربة؟", "entities": [[27, 31, "LOC"]]}
+{"text": "فما آثار باهية نزورها في القيروان؟", "entities": [[25, 33, "LOC"]]}
+{"text": "Chnowa najem na3mel m3a sghar fi Djerba?", "entities": [[33, 39, "LOC"]]}
+{"text": "Famma athar behin fi Carthage?", "entities": [[21, 29, "LOC"]]}
+{"text": "Quelle destination me conseilles-tu pour une lune de miel en mai ?", "entities": [[61, 64, "DATE"]]}
+{"text": "Parle-moi un peu de Kairouan.", "entities": [[20, 28, "LOC"]]}
+{"text": "Where should I travel in October for good weather?", "entities": [[25, 32, "DATE"]]}
+{"text": "What is Sfax famous for?", "entities": [[8, 12, "LOC"]]}
+{"text": "أين أسافر في شهر ماي؟", "entities": [[17, 20, "DATE"]]}
+{"text": "حدثني عن مدينة القيروان.", "entities": [[15, 23, "LOC"]]}
+{"text": "وين تنصحني نمشي في جويلية؟", "entities": [[19, 25, "DATE"]]}
+{"text": "شنوة فما في المنستير؟", "entities": [[12, 20, "LOC"]]}
+{"text": "Win tansa7ni nemchi fi juillet?", "entities": [[23, 30, "DATE"]]}
+{"text": "A7kili 3la Kairouan.", "entities": [[11, 19, "LOC"]]}
+{"text": "Ai-je besoin d'un visa pour aller en Italie ?", "entities": [[37, 43, "LOC"]]}
+{"text": "Quels papiers prendre pour voyager avec un enfant en France ?", "entities": [[53, 59, "LOC"]]}
+{"text": "Do I need a visa for Turkey?", "entities": [[21, 27, "LOC"]]}
+{"text": "What documents should I carry for a trip to Spain?", "entities": [[44, 49, "LOC"]]}
+{"text": "هل يحتاج التونسي إلى تأشيرة لدخول تركيا؟", "entities": [[34, 39, "LOC"]]}
+{"text": "ما هي الوثائق المطلوبة للسفر إلى فرنسا؟", "entities": [[33, 38, "LOC"]]}
+{"text": "يلزمني فيزا لتركيا؟", "entities": [[13, 18, "LOC"]]}
+{"text": "شنية الكواغط اللي لازمني باش نسافر لإيطاليا؟", "entities": [[36, 43, "LOC"]]}
+{"text": "Lazemni visa l Turkia?", "entities": [[15, 21, "LOC"]]}
+{"text": "Chnia el kwaghet elli lezmin bech nsafer l Italie?", "entities": [[43, 49, "LOC"]]}
+{"text": "Tu connais un resto de fruits de mer à Mahdia ?", "entities": [[39, 45, "LOC"]]}
+{"text": "Quelle spécialité goûter à Sfax ?", "entities": [[27, 31, "LOC"]]}
+{"text": "Recommend a seafood restaurant in Bizerte.", "entities": [[34, 41, "LOC"]]}
+{"text": "What is the typical dish of Djerba?", "entities": [[28, 34, "LOC"]]}
+{"text": "أبحث عن مطعم سمك في بنزرت.", "entities": [[20, 25, "LOC"]]}
+{"text": "ما هي الأكلة المشهورة في جربة؟", "entities": [[25, 29, "LOC"]]}
+{"text": "وين نلقى ريستو حوت في المهدية؟", "entities": [[22, 29, "LOC"]]}
+{"text": "شنوة الماكلة المشهورة في صفاقس؟", "entities": [[25, 30, "LOC"]]}
+{"text": "Win nal9a resto hout fi Bizerte?", "entities": [[24, 31, "LOC"]]}
+{"text": "Chnowa el makla el machhoura fi Sfax?", "entities": [[32, 36, "LOC"]]}
+{"text": "Je cherche une voiture de location à Monastir pour une semaine.", "entities": [[37, 45, "LOC"], [51, 62, "DATE"]]}
+{"text": "Quel est le tarif journalier d'une voiture à Nabeul ?", "entities": [[45, 51, "LOC"]]}
+{"text": "I'd like to hire a car at Djerba airport.", "entities": [[26, 32, "LOC"]]}
+{"text": "What's the daily price to rent a car in Sousse?", "entities": [[40, 46, "LOC"]]}
+{"text": "أريد كراء سيارة في المنستير لمدة ثلاثة أيام.", "entities": [[19, 27, "LOC"], [33, 43, "DATE"]]}
+{"text": "كم سعر كراء سيارة لليوم الواحد في نابل؟", "entities": [[34, 38, "LOC"]]}
+{"text": "نلوج على كرهبة كراء في صفاقس.", "entities": [[23, 28, "LOC"]]}
+{"text": "الكرهبة بقداش النهار في سوسة؟", "entities": [[24, 28, "LOC"]]}
+{"text": "Nlawej 3la karhba kra fi Sfax.", "entities": [[25, 29, "LOC"]]}
+{"text": "El karhba b9adech nhar fi Sousse?", "entities": [[26, 32, "LOC"]]}
+{"text": "Aide-moi à organiser une semaine en Tunisie.", "entities": [[21, 32, "DATE"], [36, 43, "LOC"]]}
+{"text": "Combien prévoir pour quatre jours à Paris ?", "entities": [[21, 33, "DATE"], [36, 41, "LOC"]]}
+{"text": "Build me a 3-day itinerary in Istanbul.", "entities": [[11, 16, "DATE"], [30, 38, "LOC"]]}
+{"text": "How much money do I need for a week in Rome?", "entities": [[29, 35, "DATE"], [39, 43, "LOC"]]}
+{"text": "نظم لي برنامج أسبوع في تونس.", "entities": [[14, 19, "DATE"], [23, 27, "LOC"]]}
+{"text": "ما الميزانية المطلوبة لمدة أسبوع في إسطنبول؟", "entities": [[27, 32, "DATE"], [36, 43, "LOC"]]}
+{"text": "اعمللي برنامج جمعة في تونس.", "entities": [[14, 18, "DATE"], [22, 26, "LOC"]]}
+{"text": "قداش نحتاج فلوس باش نعدي جمعة في روما؟", "entities": [[25, 29, "DATE"], [33, 37, "LOC"]]}
+{"text": "A3melli programme jem3a fi Tounes.", "entities": [[18, 23, "DATE"], [27, 33, "LOC"]]}
+{"text": "9adech n7taj flous bech n3adi jem3a fi Roma?", "entities": [[30, 35, "DATE"], [39, 43, "LOC"]]}
+{"text": "Famma car wala train men Roma l Djerba?", "entities": [[25, 29, "LOC"], [32, 38, "LOC"]]}
+{"text": "B9addech kré karhba fi Hammamet?", "entities": [[23, 31, "LOC"]]}
+{"text": "Lawwejli 3la hotel fi Istanbul fi janvier.", "entities": [[22, 30, "LOC"], [34, 41, "DATE"]]}
+{"text": "Win nal9a restaurant behi fi Hammamet?", "entities": [[29, 37, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi Roma?", "entities": [[38, 42, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi Tozeur?", "entities": [[38, 44, "LOC"]]}
+{"text": "Lawwejli 3la hotel fi Istanbul fi decembre.", "entities": [[22, 30, "LOC"], [34, 42, "DATE"]]}
+{"text": "Chnowa fama musees behin fi Istanbul?", "entities": [[28, 36, "LOC"]]}
+{"text": "Billehi, B9addech hotel fi Tozeur?", "entities": [[27, 33, "LOC"]]}
+{"text": "A3melli programme séjour 5 iyem fi Hammamet.", "entities": [[25, 31, "DATE"], [35, 43, "LOC"]]}
+{"text": "Chnowa fama musees behin fi Paris?", "entities": [[28, 33, "LOC"]]}
+{"text": "Chnowa jaw fi Tozeur fi janvier?", "entities": [[14, 20, "LOC"], [24, 31, "DATE"]]}
+{"text": "Billehi, 9addech budget n7adher l voyage l Paris fi decembre?", "entities": [[43, 48, "LOC"], [52, 60, "DATE"]]}
+{"text": "Billehi, Kifech nemchi men matar Istanbul lel centre-ville?", "entities": [[33, 41, "LOC"]]}
+{"text": "El hotel fi Roma fih Wi-Fi w ftour?", "entities": [[12, 16, "LOC"]]}
+{"text": "Chnowa makla mahaliya lezem نجربها fi Tunis?", "entities": [[38, 43, "LOC"]]}
+{"text": "Kifech el meteo taw fi Djerba?", "entities": [[23, 29, "LOC"]]}
+{"text": "B9addech kré karhba fi Paris?", "entities": [[23, 28, "LOC"]]}
+{"text": "A3melli programme séjour 5 iyem fi Paris.", "entities": [[25, 31, "DATE"], [35, 40, "LOC"]]}
+{"text": "B9addech kré karhba fi Istanbul?", "entities": [[23, 31, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l Hammamet fi juin?", "entities": [[34, 42, "LOC"], [46, 50, "DATE"]]}
+{"text": "Chnowa najem nzour fi Tozeur?", "entities": [[22, 28, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l Paris?", "entities": [[46, 51, "LOC"]]}
+{"text": "Kifech el meteo taw fi Sousse?", "entities": [[23, 29, "LOC"]]}
+{"text": "Kifech el meteo taw fi Tozeur?", "entities": [[23, 29, "LOC"]]}
+{"text": "N7taj visa bech nemchi l Paris?", "entities": [[25, 30, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l Hammamet?", "entities": [[46, 54, "LOC"]]}
+{"text": "Kifech nemchi men matar Paris lel centre-ville?", "entities": [[24, 29, "LOC"]]}
+{"text": "Famma car wala train men Sousse l Hammamet?", "entities": [[25, 31, "LOC"], [34, 42, "LOC"]]}
+{"text": "Chnowa jaw fi Istanbul fi aout?", "entities": [[14, 22, "LOC"], [26, 30, "DATE"]]}
+{"text": "Chnowa jaw fi Roma fi aout?", "entities": [[14, 18, "LOC"], [22, 26, "DATE"]]}
+{"text": "Chnowa jaw fi Tozeur fi juin?", "entities": [[14, 20, "LOC"], [24, 28, "DATE"]]}
+{"text": "9addech budget n7adher l voyage l Tozeur fi aout?", "entities": [[34, 40, "LOC"], [44, 48, "DATE"]]}
+{"text": "9addech budget n7adher l voyage l Sousse fi aout?", "entities": [[34, 40, "LOC"], [44, 48, "DATE"]]}
+{"text": "Chnowa najem nzour fi Istanbul?", "entities": [[22, 30, "LOC"]]}
+{"text": "Famma car wala train men Roma l Sousse?", "entities": [[25, 29, "LOC"], [32, 38, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l Istanbul?", "entities": [[46, 54, "LOC"]]}
+{"text": "N7taj visa bech nemchi l Istanbul?", "entities": [[25, 33, "LOC"]]}
+{"text": "Chnowa les papiers elli n7tajhom bech nsافر l Tunis?", "entities": [[46, 51, "LOC"]]}
+{"text": "Famma car wala train men Sousse l Djerba?", "entities": [[25, 31, "LOC"], [34, 40, "LOC"]]}
+{"text": "Billehi, Chnowa najem nzour fi Roma?", "entities": [[31, 35, "LOC"]]}
+{"text": "A7kili 3la Tunis.", "entities": [[11, 16, "LOC"]]}
+{"text": "A7kili 3la Hammamet.", "entities": [[11, 19, "LOC"]]}
+{"text": "Nheb nkari karhba fi Sousse.", "entities": [[21, 27, "LOC"]]}
+{"text": "B9addech billet avion l Tozeur?", "entities": [[24, 30, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l Sousse fi decembre?", "entities": [[34, 40, "LOC"], [44, 52, "DATE"]]}
+{"text": "Chnowa najem nzour fi Roma?", "entities": [[22, 26, "LOC"]]}
+{"text": "Chnowa fama musees behin fi Tunis?", "entities": [[28, 33, "LOC"]]}
+{"text": "A7kili 3la Paris.", "entities": [[11, 16, "LOC"]]}
+{"text": "Billehi, Famma car wala train men Djerba l Tunis?", "entities": [[34, 40, "LOC"], [43, 48, "LOC"]]}
+{"text": "Billehi, Chnowa jaw fi Djerba fi decembre?", "entities": [[23, 29, "LOC"], [33, 41, "DATE"]]}
+{"text": "A3melli programme séjour 5 iyem fi Istanbul.", "entities": [[25, 31, "DATE"], [35, 43, "LOC"]]}
+{"text": "Billehi, B9addech billet avion l Tozeur?", "entities": [[33, 39, "LOC"]]}
+{"text": "Kifech el meteo taw fi Paris?", "entities": [[23, 28, "LOC"]]}
+{"text": "El hotel fi Sousse fih Wi-Fi w ftour?", "entities": [[12, 18, "LOC"]]}
+{"text": "Billehi, N7taj visa bech nemchi l Sousse?", "entities": [[34, 40, "LOC"]]}
+{"text": "B9addech billet avion l Djerba?", "entities": [[24, 30, "LOC"]]}
+{"text": "Chnowa najem nzour fi Djerba?", "entities": [[22, 28, "LOC"]]}
+{"text": "A7kili 3la Istanbul.", "entities": [[11, 19, "LOC"]]}
+{"text": "9addech budget n7adher l voyage l Sousse fi mars?", "entities": [[34, 40, "LOC"], [44, 48, "DATE"]]}
+{"text": "9addech budget n7adher l voyage l Roma fi janvier?", "entities": [[34, 38, "LOC"], [42, 49, "DATE"]]}
+{"text": "El hotel fi Hammamet fih Wi-Fi w ftour?", "entities": [[12, 20, "LOC"]]}
+{"text": "Nheb nkari karhba fi Hammamet.", "entities": [[21, 29, "LOC"]]}
+{"text": "B9addech kré karhba fi Roma?", "entities": [[23, 27, "LOC"]]}
+{"text": "Nheb nkari karhba fi Istanbul.", "entities": [[21, 29, "LOC"]]}
+{"text": "Chnowa jaw fi Hammamet fi aout?", "entities": [[14, 22, "LOC"], [26, 30, "DATE"]]}
