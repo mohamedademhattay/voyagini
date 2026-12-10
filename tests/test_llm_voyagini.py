@@ -188,3 +188,29 @@ def test_conversation_memory_ignored_for_currency(monkeypatch, pipe):
     history = [{"role": "user", "content": "Kifech el meteo taw fi Sousse?"}, {"role": "assistant", "content": "…"}]
     r = Voyagini(pipe).respond("Convertis 100 euros en dinars tunisiens.", history)
     assert r["analysis"]["context_entities"] == [] and "Sousse" not in r["text"]
+
+
+def test_backup_llm_used_when_primary_fails(server, pipe):
+    """Groq + Gemini : si le principal échoue (ici une adresse injoignable), le secours répond."""
+    from src.responder import Voyagini
+    primary = LLMClient("gemini", api_key="k", base_url="http://127.0.0.1:9/v1", timeout=2)
+    backup = LLMClient("groq", api_key="k", base_url=server)
+    r = Voyagini(pipe, primary, fallbacks=[backup]).respond("Find me a hotel in Paris next week.")
+    assert r["mode"].endswith("(secours)") and "Groq" in r["mode"]
+    assert r["text"].startswith("Réponse simulée") and "Gemini" in r["error"]
+
+
+def test_model_for_each_provider(monkeypatch):
+    """Chaque fournisseur garde son modèle : GEMINI_MODEL / GROQ_MODEL, LLM_MODEL seulement pour LLM_PROVIDER."""
+    from src.llm import PRESETS, backup_providers, model_for
+    for k in ("GROQ_MODEL", "GEMINI_MODEL", "LLM_MODEL", "LLM_PROVIDER", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_MODEL", "gemini-x")
+    monkeypatch.setenv("GROQ_API_KEY", "k1")
+    monkeypatch.setenv("GEMINI_API_KEY", "k2")
+    assert model_for("gemini") == "gemini-x"
+    assert model_for("groq") == PRESETS["groq"]["model"]          # LLM_MODEL ne s'applique pas à Groq
+    monkeypatch.setenv("GROQ_MODEL", "groq-y")
+    assert model_for("groq") == "groq-y"
+    assert backup_providers("gemini") == ["groq"] and backup_providers("groq") == ["gemini"]

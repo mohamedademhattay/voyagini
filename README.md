@@ -83,7 +83,7 @@ agent_voyage/
 ├── scripts/      train_all.py, train_xlmr.py, train_fasttext_lang.py, train_spacy_ner.py
 ├── notebooks/    exploration.ipynb
 ├── reports/      results.json, data_report.json, benchmark_table.{csv,md}, figures/*.png
-└── tests/        46 tests (pytest), aucun appel à Internet
+└── tests/        48 tests (pytest), aucun appel à Internet
 ```
 
 ---
@@ -216,6 +216,7 @@ Pour chaque message envoyé avec **✨ Voyagini répond** :
    - *historique* : les 6 derniers échanges, pour comprendre « et demain ? ».
    - **mémoire de conversation** (aussi sans LLM) : si une demande de voyage ne cite aucun lieu (« Et un hôtel là-bas ? »), Voyagini reprend le dernier lieu cité dans les messages précédents ; la météo, les hôtels et la réponse utilisent ce lieu (`complete_from_history` dans `src/responder.py`). Exception : le change de devises, qui ne dépend pas d'une ville.
 4. **Réponse** du LLM affichée dans le chat.
+5. **Secours automatique** : si plusieurs clés sont configurées (ex. Groq **et** Gemini), `LLM_PROVIDER` choisit le principal et les autres prennent le relais en cas d'échec (quota, surcharge HTTP 503, coupure réseau). La réponse affiche alors « (secours) ». Chaque fournisseur garde son modèle (`GROQ_MODEL`, `GEMINI_MODEL`). Si tous échouent : réponse prédéfinie.
 
 **Requête hors voyage** (verdict du filtre) : Voyagini répond par un refus poli prédéfini, dans la langue de l'utilisateur, **sans appeler le LLM** (cahier des charges : « si la requête est hors voyage : réponse générique »). Le LLM ne peut donc pas répondre à une question hors sujet, et aucun appel d'API n'est consommé.
 
@@ -357,7 +358,7 @@ Le challenge a donc légèrement servi au développement. Il faudrait un second 
 11. **Données temps réel sans clé**, vérifiées en réel : météo Open-Meteo, change ExchangeRate-API (accès libre), 896 hôtels OpenStreetMap.
 12. Interface en **6 onglets** : chat, carte des hôtels, destinations, outils, modèles, **évaluation humaine (30 requêtes, note 1–5)**.
 13. Interface vérifiée dans un navigateur.
-14. **46 tests pytest au vert** (aucun n'appelle Internet).
+14. **48 tests pytest au vert** (aucun n'appelle Internet).
 
 ### 🟡 Partiellement terminé
 - **Évaluation humaine** : l'outil est prêt (onglet 📝 Évaluation) ; les 30 notes restent à donner, idéalement par plusieurs personnes.

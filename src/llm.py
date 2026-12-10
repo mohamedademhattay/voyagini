@@ -21,7 +21,7 @@ PRESETS = {
              "model": "openai/gpt-oss-120b", "key_env": "GROQ_API_KEY"},
     "gemini": {"label": "Google Gemini", "kind": "openai",
                "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-               "model": "gemini-flash-latest", "key_env": "GEMINI_API_KEY"},
+               "model": "gemini-3.5-flash-lite", "key_env": "GEMINI_API_KEY"},
     "openai": {"label": "OpenAI", "kind": "openai", "base_url": "https://api.openai.com/v1",
                "model": "gpt-4o-mini", "key_env": "OPENAI_API_KEY"},
     "anthropic": {"label": "Anthropic Claude", "kind": "anthropic", "base_url": "https://api.anthropic.com/v1",
@@ -55,6 +55,26 @@ def load_env(path=ROOT / ".env"):
                 os.environ.setdefault(k.strip(), v)
 
 
+def model_for(provider):
+    """Modèle préféré d'un fournisseur : <FOURNISSEUR>_MODEL (ex. GEMINI_MODEL), sinon LLM_MODEL
+    s'il vise ce fournisseur (LLM_PROVIDER absent ou égal), sinon le modèle par défaut du preset.
+    Permet de configurer Groq ET Gemini en même temps, chacun avec son modèle."""
+    specific = os.environ.get(f"{provider.upper()}_MODEL")
+    if specific:
+        return specific
+    chosen = os.environ.get("LLM_PROVIDER", "").strip().lower()
+    if os.environ.get("LLM_MODEL") and chosen in ("", provider):
+        return os.environ["LLM_MODEL"]
+    return PRESETS[provider]["model"]
+
+
+def backup_providers(primary):
+    """Autres fournisseurs dont la clé est présente : utilisés en secours si le principal échoue
+    (quota atteint, modèle surchargé HTTP 503, coupure réseau…)."""
+    return [name for name, cfg in PRESETS.items()
+            if name != primary and cfg["key_env"] and os.environ.get(cfg["key_env"])]
+
+
 def default_provider():
     """LLM_PROVIDER si défini, sinon le premier fournisseur dont la clé est présente, sinon 'none'."""
     p = os.environ.get("LLM_PROVIDER", "").strip().lower()
@@ -70,7 +90,7 @@ class LLMClient:
     def __init__(self, provider="none", model=None, api_key=None, base_url=None, timeout=60):
         cfg = PRESETS[provider]
         self.provider, self.kind = provider, cfg["kind"]
-        self.model = model or os.environ.get("LLM_MODEL") or cfg["model"]
+        self.model = model or (model_for(provider) if cfg["kind"] else None)
         self.base_url = (base_url or cfg["base_url"] or "").rstrip("/")
         self.api_key = api_key or (os.environ.get(cfg["key_env"]) if cfg["key_env"] else None)
         self.timeout = timeout

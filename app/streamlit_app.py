@@ -27,7 +27,7 @@ from src import hotels as H
 from src.destinations import CITY_COORDS, DESTINATIONS, city_from_text
 from src.integrations.currency import ExchangeRateConnector
 from src.integrations.weather import OpenWeatherMapConnector
-from src.llm import PRESETS, LLMClient, LLMError, default_provider, load_env
+from src.llm import PRESETS, LLMClient, LLMError, backup_providers, default_provider, load_env, model_for
 from src.pipeline import TravelAgentPipeline
 from src.responder import Voyagini
 
@@ -254,7 +254,7 @@ with st.sidebar.expander("🤖 IA générative", expanded=True):
             api_key = st.text_input(f"Clé API ({cfg['key_env']})", type="password",
                                     help="Gardée seulement pour cette session. Ou mettez-la dans le fichier .env")
         available, models_error = available_models(provider, api_key or None)
-        preferred = os.environ.get("LLM_MODEL") or cfg["model"]
+        preferred = model_for(provider)
         if available:
             model = st.selectbox("Modèle", available,
                                  index=available.index(preferred) if preferred in available else 0,
@@ -263,8 +263,15 @@ with st.sidebar.expander("🤖 IA générative", expanded=True):
             model = st.text_input("Modèle", value=preferred)
             if models_error:
                 st.caption(f"⚠️ Liste des modèles indisponible : {models_error[:120]}")
+    backups = backup_providers(provider) if provider != "none" else []
+    use_backup = bool(backups) and st.toggle(
+        "🔁 Secours automatique", value=True,
+        help="Si le fournisseur principal échoue (quota, surcharge 503…), Voyagini essaie : "
+             + ", ".join(PRESETS[b]["label"] for b in backups))
 llm = LLMClient(provider, model=model or None, api_key=api_key or None)
-st.sidebar.caption("État IA : " + ("✅ " + llm.label if llm.is_configured else "⚪ hors-ligne (réponses prédéfinies)"))
+fallbacks = [LLMClient(b) for b in backups] if use_backup else []
+st.sidebar.caption("État IA : " + ("✅ " + llm.label if llm.is_configured else "⚪ hors-ligne (réponses prédéfinies)")
+                   + "".join(f" · 🔁 secours : {f.label}" for f in fallbacks))
 with st.sidebar.expander("🧠 Modèles NLP"):
     clf_choice = st.radio("Classificateur", ["mlp", "logreg"],
                           format_func=lambda x: "MLP from scratch (NumPy)" if x == "mlp" else "LogReg hiérarchique")
@@ -277,7 +284,7 @@ except FileNotFoundError:
     st.error("Modèles introuvables. Lancez d'abord :  python scripts/train_all.py")
     st.stop()
 hotels_df, hotels_date = load_hotels()
-bot = Voyagini(pipe, llm, hotels=hotels_df)
+bot = Voyagini(pipe, llm, hotels=hotels_df, fallbacks=fallbacks)
 messages = st.session_state.setdefault("messages", [])
 
 st.sidebar.divider()

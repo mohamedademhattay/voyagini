@@ -98,10 +98,12 @@ def format_live_data(category, result):
 
 
 class Voyagini:
-    def __init__(self, pipeline, llm=None, max_history_turns=6, hotels=None):
+    def __init__(self, pipeline, llm=None, max_history_turns=6, hotels=None, fallbacks=()):
         self.pipeline = pipeline
         self.hotels = hotels  # DataFrame OpenStreetMap (src/hotels.py) ou None
         self.llm = llm or LLMClient("none")
+        # LLM de secours (ex. Groq si Gemini est surchargé), essayés dans l'ordre si le principal échoue
+        self.fallbacks = [f for f in fallbacks if f.is_configured]
         self.max_history_turns = max_history_turns
 
     # ------------------------------------------------------------ données réelles (module 5)
@@ -218,13 +220,20 @@ class Voyagini:
             out["text"] = self.offline_answer(analysis, live)
             out["mode"] = "filtre : hors voyage"
         elif self.llm.is_configured:
-            try:
-                out["text"] = self.llm.chat(self.build_messages(text, analysis, live, list(history)))
-                out["mode"] = self.llm.label
-            except LLMError as e:
-                out["error"] = str(e)
+            messages = self.build_messages(text, analysis, live, list(history))
+            errors = []
+            for i, client in enumerate([self.llm] + self.fallbacks):
+                try:
+                    out["text"] = client.chat(messages)
+                    out["mode"] = client.label if i == 0 else f"{client.label} (secours)"
+                    break
+                except LLMError as e:
+                    errors.append(f"{client.label} : {e}")
+            else:  # tous les LLM ont échoué -> réponse prédéfinie
                 out["text"] = self.offline_answer(analysis, live)
                 out["mode"] = "hors-ligne (erreur LLM)"
+            if errors:
+                out["error"] = " | ".join(errors)
         else:
             out["text"] = self.offline_answer(analysis, live) + "\n\n" + OFFLINE_NOTE
             out["mode"] = "hors-ligne"
