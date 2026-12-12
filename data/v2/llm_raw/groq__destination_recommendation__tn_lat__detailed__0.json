@@ -1,0 +1,604 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_recommendation",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:45:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Zanzibar, Naples, Turquie, Bizerte, Nice, Monastir, Malaisie, Tozeur, Médine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n9awem 3la trip l Grèce fi le 15-20 juillet 2023, 5 jours, budget 1200 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 juillet 2023",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9adni 3la tozzer, 7-10 mars 2024, 4 jours, 600 dinars, en famille de 3",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "7-10 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t7eb tji t9al l'Italie, 20-27 octobre, 1 semaine, 1800 € , 1 adulte",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "20-27 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom plan l'itinérance à Bizerte pour 2 jours, budget 300 dinars, 2 adultes",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n9awd 7yett 7yett l Zanzibar fi mars 2024, 6 jours, 2500 € , en famille de 4",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche une destination méditerranéenne, 15-22 novembre 2024, 7 jours, 1500 € , 2 adultes",
+   "entities": [
+    {
+     "text": "15-22 novembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "pour un week-end à Nice, 12-14 février, 3 jours, budget 500 € , 1 adulte",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "12-14 février",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t7eb t7arib l'Afrique du Sud, 1-10 juin 2025, 10 jours, 3200 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Afrique du Sud",
+     "label": "LOC"
+    },
+    {
+     "text": "1-10 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je souhaite un séjour à Monastir, 5 jours, 20-25 janvier, 400 dinars, 1 adulte",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la voyage à Malaisie, 12-20 février 2024, 8 jours, 2800 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "12-20 février 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je veux une escapade romantique à la Turquie, 5-12 mars 2024, 1 semaine, 2000 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je recherche un séjour détente à la Medine, 1-8 avril 2024, 7 jours, 1200 dinars, en famille de 3",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "1-8 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la trip à la Grèce pour 5 jours, 15-20 juillet 2024, budget 1400 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "15-20 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je souhaite visiter Naples, 20-25 juin 2025, 6 jours, 2000 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je veux un séjour en famille de 4 à Bizerte, 2-6 février 2025, 5 jours, 800 dinars",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "2-6 février 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la 7yett 7yett l'Italie, 5 jours, 15-20 août 2024, 1500 € , 1 adulte",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "15-20 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un week-end à la Turquie, 12-13 septembre 2024, 2 jours, 600 € , 1 adulte",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "12-13 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la voyage à Nice pour 8 jours, 10-18 janvier 2025, 1800 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "10-18 janvier 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je souhaite une excursion à l'île de Monastir, 5-12 juillet 2024, 1 semaine, 1700 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la voyage à Zanzibar, 1-7 mars 2025, 6 jours, 2600 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "1-7 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je souhaite un séjour à la Medine, 3-10 avril 2025, 7 jours, 1500 dinars, en famille de 5",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "3-10 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t7eb t9awd 7yett 7yett l'Italie, 20-27 février 2025, 8 jours, 2000 € , 2 adultes",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "20-27 février 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche une escapade à la Grèce, 15-20 mars 2025, 5 jours, 1300 € , 1 adulte",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t9awdni 3la voyage à Bizerte, 1-4 juillet 2024, 3 jours, 400 dinars, 1 adulte",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "1-4 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

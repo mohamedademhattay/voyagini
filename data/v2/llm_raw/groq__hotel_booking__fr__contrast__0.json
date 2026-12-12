@@ -1,0 +1,336 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Hammamet, Tunis, Kélibia, Sidi Bou Saïd, Rome, Zanzibar, Paris, Bangkok, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je voudrais réserver une chambre double à Hammamet du 12 au 15 août pour deux adultes.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me confirmer la disponibilité d'une suite à Tunis du 5 au 10 septembre ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais booker une chambre simple à Sidi Bou Saïd pour une semaine en juillet.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en juillet",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi un hôtel à La Mecque du 20 déc. au 27 déc. pour 3 personnes.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "20 déc. au 27 déc.",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je désire réserver une chambre familiale à Rome du 1er au 5 avril pour 4 adultes.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous bloquer une chambre économique à Paris du 10 au 13 novembre ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 13 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un studio à Zanzibar pour le weekend du 14 au 16 mai, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 16 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une chambre twin à Bangkok du 3 au 8 juin pour deux voyageurs.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 8 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un hébergement à Kélibia du 22 au 28 juillet pour ma famille de 5.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 28 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Merci de confirmer ma réservation d'une chambre deluxe à Le Caire du 2 au 6 mars pour 1 personne.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 6 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver une chambre avec petit‑déjeuner inclus à Hammamet du 18 au 22 septembre.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "18 au 22 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une suite senior à Tunis du 30 octobre au 4 novembre pour deux adultes et un enfant.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "30 octobre au 4 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais bloquer une chambre standard à Sidi Bou Saïd du 15 au 20 décembre pour un couple.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous réserver une chambre twin à La Mecque du 1er au 5 janvier 2025 ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 janvier 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un hôtel 4* à Rome du 10 au 13 février pour 2 adultes, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 13 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réserver une chambre simple à Paris du 25 au 28 mars pour une personne.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 28 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je désire réserver une villa à Zanzibar du 5 au 12 avril pour 6 personnes.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "6 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Confirmez ma réservation d'une chambre double à Bangkok du 20 au 25 juin pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une chambre familiale à Kélibia du 8 au 14 juillet, budget 800 dinars.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "8 au 14 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite bloquer une chambre luxe à Le Caire du 30 novembre au 4 décembre pour trois personnes.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre au 4 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

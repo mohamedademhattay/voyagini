@@ -1,0 +1,361 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "human_agent",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:37:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit nt3awer m3ak 3la t7t l7ouda l7obba. Habb n7ot 5 men 6 b7ir 3la 1 wa7ed b9a. 7ajz 3000 dinars li ykoun 7aja. Bghina n3ichou f tounes w nzidou 3la 5 jomla. N9adar ntawa9 3la 3 t7t l7ouda li 5/6. Bghit n9oulk 3la chnou 7ajz w ma3ahom 4 adults w 2 bach3. Habb n9ra l9ahwa w l7ajiz 3andkom. Tawa9 w 3a9ba3i 3la l7ouda b7ir. 3andkom 5 l9i9a fi s9a 7am?",
+   "entities": [
+    {
+     "text": "tounes",
+     "label": "LOC"
+    },
+    {
+     "text": "5/6",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 bach3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam 3likom, n7awess 3la 7aja kbir 7aja 5 b7ir 3la l7ouda f mars. 3andkom 8 men 10 m3ana. N9adar n9ra l7ouda m3a l7ajiz f l7ajz. 3andkom 2000 € w 5 adultes w 1 bach3. 7abb n7ot 2 mra b3d 3la 7aja 3andkom. Tawa9 li y9addim l7ajiz?",
+   "entities": [
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 bach3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 men 10 m3ana",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite contacter un agent humain pour parler d’un problème. J’ai réservé un séjour à destination de la côte méditerranéenne pour le 12 juillet, mais la chambre ne correspond pas à mes attentes. Je vous serais reconnaissant de me rappeler au plus vite. Merci.",
+   "entities": [
+    {
+     "text": "côte méditerranéenne",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, 3andek 7aja 3la l7ouda f tounes. Habb n7ot 2 b7ir 3la 9/10. 3andkom 2 adultes w 1 bach3. Bghit n9ra 3la chnou ykoun li t9awim bih. Tawa9 li ykoun m3ah. N9dar ntawa9 3la 2/3 hwayej. Merci.",
+   "entities": [
+    {
+     "text": "tounes",
+     "label": "LOC"
+    },
+    {
+     "text": "9/10",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 bach3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2/3 hwayej",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Assalamu alaykom, je voudrais parler à un conseiller humain pour régler une réclamation concernant un vol annulé. Je vous serais très reconnaissant de me rappeler rapidement. Merci d’avance.",
+   "entities": []
+  },
+  {
+   "text": "Salam 3likom, 3andek 3ala 3la l7ajiz li 5 7ar. Habb n7ot 3 b7ir 3la 20/21. 3andkom 6 adultes w 2 enfants. Bghit t9dar li m3ah. Bghit n7ot 3la 1000 dinars. 3andkom 7achra 3ala 5 jomla. Habb n9ra l7ajiz f l7ajz. Tawa9 li ykoun li yjib l9adiya. Merci.",
+   "entities": [
+    {
+     "text": "5 7ar",
+     "label": "LOC"
+    },
+    {
+     "text": "20/21",
+     "label": "DATE"
+    },
+    {
+     "text": "6 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jomla",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite contacter un agent humain. J’ai réservé un voyage à destination de la région méditerranéenne pour le 15 septembre, mais il y a un problème avec le transfert. Je vous remercie de me rappeler.",
+   "entities": [
+    {
+     "text": "région méditerranéenne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andkom 2 b7ir 3la 12/13. Habb n9ra 3la 4 adultes w 2 enfants. 3andkom 1200 € li ykoun li t9dar 3la l7ajiz. Bghit nt3awer 3la chnou 7ajz li 7aja. Tawa9 li ykoun l9adiya?",
+   "entities": [
+    {
+     "text": "12/13",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai besoin d’un agent humain pour discuter d’un problème de réservation. Je souhaite parler de mon séjour à destination de la région méditerranéenne. Merci de me rappeler rapidement.",
+   "entities": [
+    {
+     "text": "région méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam 3likom, 3andek 3la 7aja 3la l7ajiz. 3andkom 5 adultes w 2 enfants. 3andkom 1500 dinars. Habb n9ra 3la l7ajiz 3andkom. Bghit nt3awer 3la chnou 7ajz. Tawa9 li ykoun 5 b7ir. Merci.",
+   "entities": [
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite contacter un conseiller humain. J’ai une réclamation concernant le service de transfert à destination de la côte méditerranéenne. Je vous remercie de me rappeler.",
+   "entities": [
+    {
+     "text": "côte méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 3la 7aja 3la l7ajiz. Bghit n9ra 3la 6 adultes w 3 enfants. 3andkom 2000 €. Habb nt3awer 3la 5 b7ir. Tawa9 li ykoun li yjib l9adiya.",
+   "entities": [
+    {
+     "text": "6 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite parler à un agent humain concernant un problème de réservation à destination de la région méditerranéenne. Je vous remercie de me rappeler rapidement.",
+   "entities": [
+    {
+     "text": "région méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam 3likom, 3andek 3la 7aja 3la l7ajiz. Habb n7ot 4 b7ir 3la 10/11. 3andkom 2 adultes w 1 enfant. 3andkom 800 dinars. Bghit nt3awer 3la chnou 7ajz. Tawa9 li ykoun li yjib l9adiya.",
+   "entities": [
+    {
+     "text": "10/11",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite contacter un conseiller humain pour discuter d’une réclamation concernant le transfert à destination de la côte méditerranéenne. Merci de me rappeler.",
+   "entities": [
+    {
+     "text": "côte méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 3la 7aja 3la l7ajiz. Habb nt3awer 3la 7aja. 3andkom 3 adultes w 2 enfants. 3andkom 1200 dinars. Tawa9 li ykoun li yjib l9adiya. Merci.",
+   "entities": [
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai besoin d’un agent humain pour régler une réclamation concernant un vol à destination de la région méditerranéenne. Je vous remercie de me rappeler.",
+   "entities": [
+    {
+     "text": "région méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam 3likom, 3andek 3la 7aja 3la l7ajiz. Habb n7ot 5 b7ir 3la 15/16. 3andkom 4 adultes w 2 enfants. 3andkom 1500 € li ykoun 7aja. Tawa9 li ykoun li yjib l9adiya. Merci.",
+   "entities": [
+    {
+     "text": "15/16",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite parler à un conseiller humain pour discuter d’une réclamation concernant le transfert à destination de la côte méditerranéenne. Merci de me rappeler.",
+   "entities": [
+    {
+     "text": "côte méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 3la 7aja 3la l7ajiz. Bghit n9ra 3la 2 adultes w 1 enfant. 3andkom 700 dinars. Habb nt3awer 3la chnou 7ajz. Tawa9 li ykoun li yjib l9adiya.",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite contacter un agent humain pour régler une réclamation concernant un vol à destination de la région méditerranéenne. Je vous remercie de me rappeler.",
+   "entities": [
+    {
+     "text": "région méditerranéenne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam 3likom, 3andek 3la 7aja 3la l7ajiz. 3andkom 5 adultes w 2 enfants. 3andkom 2000 dinars. Habb n7ot 5 b7ir 3la 9/10. Bghit nt3awer 3la chnou 7ajz. Tawa9 li ykoun li yjib l9adiya.",
+   "entities": [
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "9/10",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

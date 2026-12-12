@@ -1,0 +1,162 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:53:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Santorin, Doha, Le Caire, Kélibia, Genève, Espagne, Munich, Monastir, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Need 5 days package in Rome",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Looking for all-inclusive in Santorin",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Budget 1200 € for trip",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Family of 4 wants a flight+hotel",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Do you have a package to Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want a tour for two",
+   "entities": [
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Montre-moi un séjour tout compris",
+   "entities": []
+  },
+  {
+   "text": "Any 3 days offer in Kélibia",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un voyage à Munich",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Prix pour un vol + hôtel à Le Caire",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Weekend package for 1 adult",
+   "entities": [
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Montagne en Espagne, 7 jours",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quelles offres de 2000 dinars",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Séjour en famille à Genève",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un voyage pour deux en décembre",
+   "entities": [
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

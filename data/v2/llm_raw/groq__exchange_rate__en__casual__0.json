@@ -1,0 +1,333 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:14:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What's the current USD to EUR rate?",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hey, give me the TND/EUR exchange today",
+   "entities": [
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    },
+    {
+     "text": "EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how many dinars for 100 dollars",
+   "entities": [
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "100 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Rate for GBP to TND?",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need the euro to usd rate asap",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "what's 50€ in usd",
+   "entities": [
+    {
+     "text": "50€",
+     "label": "BUDGET"
+    },
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "tnd to gbp now plz",
+   "entities": [
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "gbp",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "currrent rate usd/gbp",
+   "entities": [
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "gbp",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how much is 200 euros in dinars",
+   "entities": [
+    {
+     "text": "200 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "usd to tnd  ?",
+   "entities": [
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "exchange rate for GBP/EUR",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "what's the dinnar value vs $",
+   "entities": [
+    {
+     "text": "dinnar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "eur  to  usd today",
+   "entities": [
+    {
+     "text": "eur",
+     "label": "BUDGET"
+    },
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need usd/tnd rate fast",
+   "entities": [
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how many euros for 300 dollars",
+   "entities": [
+    {
+     "text": "euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "300 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "gbp in dinars?",
+   "entities": [
+    {
+     "text": "gbp",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "tell me tnd/euro",
+   "entities": [
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "what's the rate for $ to €",
+   "entities": [
+    {
+     "text": "$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "rate usd->gbp",
+   "entities": [
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "gbp",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how many dinars 1000$",
+   "entities": [
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1000$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "eur/tnd today?",
+   "entities": [
+    {
+     "text": "eur",
+     "label": "BUDGET"
+    },
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need exchange for 50 GBP",
+   "entities": [
+    {
+     "text": "50 GBP",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "usd to eur now",
+   "entities": [
+    {
+     "text": "usd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "eur",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "what's the current tnd to $ rate",
+   "entities": [
+    {
+     "text": "tnd",
+     "label": "BUDGET"
+    },
+    {
+     "text": "$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how many euros i get for 2000 dinars",
+   "entities": [
+    {
+     "text": "euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

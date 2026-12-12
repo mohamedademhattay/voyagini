@@ -1,0 +1,251 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:10:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Bali, Maroc, Tozeur, Japon, Lyon, Rome, Oran, Marseille, Hammamet (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد معرفة سعر إيجار سيارة لمدة أسبوع في لشبونة خلال شهر يوليو 2024.",
+   "entities": [
+    {
+     "text": "لشبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفت سيارة مستأجرة لرحلة عمل إلى طوكيو لمدة ثلاثة أيام؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني الحصول على عرض سعر لتأجير سيارة في مرسيليا للرحلة العائلية التي تستغرق 5 أيام في أغسطس؟",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر استئجار سيارة في ريما للزيارة لمدة أسبوعين؟",
+   "entities": [
+    {
+     "text": "ريما",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة تكلفة سيارة للإيجار في هامامات لعطلة نهاية أسبوع من الجمعة إلى الأحد.",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة إلى الأحد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم يدفع العميل لتأجير سيارة في تونس للرحلة السياحية لمدة 10 أيام في شهر ديسمبر؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد سعر سيارة للإيجار في بوردو لرحلة عمل مدتها أربعة أيام في نوفمبر.",
+   "entities": [
+    {
+     "text": "بوردو",
+     "label": "LOC"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر استئجار سيارة في مراكش لمدة 3 أيام للقيام بجولة في الصحراء؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد عروض لتأجير سيارة في كولومبيا لرحلة عائلية تستغرق أسبوعين في الربيع؟",
+   "entities": [
+    {
+     "text": "كولومبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة استئجار سيارة في ليل لمدة 5 أيام في موسم الصيف؟",
+   "entities": [
+    {
+     "text": "ليل",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة سعر سيارة للإيجار في طهران لرحلة سياحية لمدة 7 أيام في شهر مارس.",
+   "entities": [
+    {
+     "text": "طهران",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو السعر اليومي لتأجير سيارة في باريس للرحلة التي تستغرق ثلاثة أسابيع في شهر مايو؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أسابيع",
+     "label": "DURATION"
+    },
+    {
+     "text": "مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى عرض سعر لتأجير سيارة في ريو دي جانيرو لعطلة نهاية أسبوع في سبتمبر.",
+   "entities": [
+    {
+     "text": "ريو دي جانيرو",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر استئجار سيارة في طوكيو لرحلة عمل لمدة يومين في بداية الشهر المقبل؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "بداية الشهر المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم يكلف استئجار سيارة في أستراليا لرحلة صيفية تستمر 14 يوماً؟",
+   "entities": [
+    {
+     "text": "أستراليا",
+     "label": "LOC"
+    },
+    {
+     "text": "14 يوماً",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

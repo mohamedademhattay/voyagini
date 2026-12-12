@@ -1,0 +1,314 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "airport_transfer",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Sousse, Cappadoce, Rome, Séville, Prague, Budapest, Tozeur, Berlin, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey j'arrive a Athènes, besoin d'un taxi vers l'hôtel",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'une navette a l'aeroport de Sousse demain matin",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "peux tu m'organiser un transfer du aeroport a mon hotel a Rome",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un taxi a l'aéroport de Prague ce soir",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Transfer a Budapest pour 2 personnes le 12/07",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un chauffeur pour l'aeroport de Tozeur s'il vous plait",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "navette airport a Alger 3 jours apres mon arrival",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un transfer de l'aéroport de Berlin vers l'hôtel",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un taxi à l'aéroport de Séville pour 1500 €",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "cava j'ai besoin d'un transfer a l'aeroport d'Athènes",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Transfer pour 2 adultes a l'aéroport de Sousse",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "navette airport a cappadoce pour 5 jours",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "J'arrive à Berlin, besoin d'un taxi a l'aéroport",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un transfer pour 1 personne a l'aéroport de Prague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Taxi a l'aéroport de Rome, budget 800 dinars",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Transfer a l'aeroport de Tozeur le 15 juin",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "navette a l'aéroport de Budapest pour 4 personnes",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un taxi a l'aéroport d'Alger apres mon vol",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Transfer a l'aéroport de Séville dans 2 semaines",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "j'ai besoin d'un chauffeur pour l'aéroport de Cappadoce",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Taxi pour l'aéroport de Athens ce soir",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Navette a l'aeroport de Rome pour 3 adultes",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Transfer a l'aéroport de Prague le 01/09",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "01/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un taxi a l'aéroport de Sousse apres 5 jours",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux une navette à l'aéroport de Berlin pour 2000 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Transfer a l'aéroport d'Alger le 20 mars pour famille de 4",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

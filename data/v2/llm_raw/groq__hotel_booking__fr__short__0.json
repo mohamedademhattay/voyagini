@@ -1,0 +1,165 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:44:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Mahdia, Tataouine, Zanzibar, Charm el-Cheikh, Bruxelles, Alger, Djerba, Séville, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "je voudrais réserver un hôtel",
+   "entities": []
+  },
+  {
+   "text": "hotel à Kairouan 5 nuits",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chambre deux lits à Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "salle de bain double, 1500 €",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "séjour à Zanzibar 2025",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je suis seul, chambre simple",
+   "entities": [
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "budget 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7 jours à Djerba",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "2 adultes à Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chambre 3 pièces 2 nuits",
+   "entities": [
+    {
+     "text": "3 pièces",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "toute chambre disponible en août",
+   "entities": [
+    {
+     "text": "août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je cherche hôtel 2 étoiles",
+   "entities": []
+  },
+  {
+   "text": "réservation de 4 nuits, 2 adultes",
+   "entities": [
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chambre pour famille à Séville",
+   "entities": [
+    {
+     "text": "famille",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je souhaite un hôtel à New York",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

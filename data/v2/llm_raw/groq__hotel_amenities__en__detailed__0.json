@@ -1,0 +1,531 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_amenities",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:20:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Athènes, Nice, Santorin, Munich, Alger, Genève, Le Caire, Istanbul, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to stay in a hotel in Santorini from 10th to 17th July for 7 days, with a budget of 1800 € for two adults and a free WiFi and breakfast included.",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 17th July",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you recommend a hotel in Monastir that offers a pool and pet-friendly rooms for a family of four, staying from 5th to 12th August?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th August",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am searching for a hotel in Athens that has free parking and a 24/7 front desk, for a single traveler on 20th September for 5 nights.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "20th September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a luxury hotel in Nice with a spa, WiFi and breakfast, from 15th to 22nd November for 7 days for two adults with a budget of 2500 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 22nd November",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you find me a hotel in Geneva that offers free WiFi, breakfast, and pet-friendly rooms for a family of 5 staying from 1st to 8th December?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 8th December",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a hotel in Istanbul with a swimming pool, free WiFi and a parking spot for a couple, from 10th to 18th April, with a budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 18th April",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find a hotel in Munich that includes breakfast, WiFi, and a private parking for a single guest, from 22nd to 25th June, for a duration of 4 nights and a budget of 600 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd to 25th June",
+     "label": "DATE"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single guest",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I'm looking for a hotel in Algiers with free WiFi and a pool, for a family of 3 staying from 5th to 12th July, and I can spend up to 900 dinars.",
+   "entities": [
+    {
+     "text": "Algiers",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a hotel in Le Caire that has breakfast, free parking, and a 24/7 reception for two adults from 20th to 27th August?",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th August",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to book a hotel in Santorini with a pool, WiFi, and a free breakfast for a group of six, staying from 12th to 19th October for 7 days, budget 2600 €.",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "12th to 19th October",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "group of six",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a hotel in Athens that offers free WiFi, parking and breakfast for a couple, from 3rd to 10th September, 7 days, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd to 10th September",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please recommend a hotel in Nice with free WiFi, pet-friendly rooms, and a swimming pool for a single traveler staying 2 weeks from 1st to 14th January.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 14th January",
+     "label": "DATE"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a hotel in Geneva with free parking, breakfast, and WiFi for a family of four from 15th to 22nd February, budget 1400 €.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 22nd February",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find me a hotel in Istanbul that includes a pool, free WiFi, and breakfast for a couple, from 5th to 12th March, 7 nights. Budget is 1100 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th March",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want a hotel in Munich with a private parking and WiFi for a single guest, staying from 10th to 15th May, 5 nights, budget 700 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 15th May",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single guest",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a hotel in Algiers with free WiFi, pool, and breakfast for a family of 5 from 20th to 27th June, budget 1200 dinars?",
+   "entities": [
+    {
+     "text": "Algiers",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th June",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a hotel in Le Caire that offers free parking, a pool and breakfast for a single traveler, from 1st to 8th July, 7 nights, budget 800 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 8th July",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a hotel in Santorini with free WiFi, pet-friendly rooms, and a pool for a group of 3, staying from 15th to 22nd August, 7 days, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 22nd August",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "group of 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a hotel in Athens that includes breakfast, free parking, WiFi, and a pool for two adults from 10th to 17th September?",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 17th September",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to book a hotel in Nice with a swimming pool, free WiFi, and pet-friendly rooms for a family of 4, from 20th to 27th October, 7 days, budget 2100 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th October",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a hotel in Geneva that has free parking, breakfast, WiFi, and a pool for a couple from 5th to 12th November, 7 nights, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th November",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a hotel in Istanbul with free WiFi, parking, and breakfast for a single traveler, staying from 22nd December to 29th December, 7 nights, budget 900 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd December to 29th December",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you find a hotel in Munich that offers a pool, free WiFi, and pet-friendly rooms for a family of 3, from 15th to 22nd January, 7 days, budget 1300 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 22nd January",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

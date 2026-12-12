@@ -1,0 +1,294 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "hard_neg",
+ "rep": 0,
+ "created": "2026-12-11T22:58:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux acheter une voiture d'occasion à Sousse, pas cher, genre 5000 dinars max.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Peux-tu me dire où louer un appartement à Tunis pour un an ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un stand de nourriture dans le souk de Sfax pour mon restaurant.",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais acheter des draps d'hôtel en gros, livraison à Djerba.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Comment faire pour obtenir un permis de conduire à Hammamet ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un billet pour le concert de demain à Paris, pas de voyage, juste le spectacle.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il faut que je répare ma voiture avant le week-end, un garagiste à Sousse, vous avez des contacts ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je dois m'inscrire à l'université de Tunis pour la rentrée de septembre, quelles sont les démarches ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherche à acheter un terrain à Djerba pour construire ma maison, budget autour de 200000 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "200000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un local commercial à Sfax pour mon nouveau café, idéalement 50 m².",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un médecin à Hammamet pour une consultation urgente, merci de me recommander quelqu'un.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un billet de match de foot à Paris pour la prochaine saison.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un emploi à l'aéroport de Tunis, idéalement dans la maintenance.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix moyen d'un hôtel de luxe à Djerba si je veux acheter le mobilier ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter une voiture neuve à Paris, budget 30000 € maximum.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "30000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je dois faire renouveler ma carte d'identité à Sousse, quelles sont les heures d'ouverture de la mairie ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer un appartement à Tunis pendant 6 mois, budget 800 dinars par mois.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "6 mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter des fournitures de cuisine pour mon restaurant à Hammamet, en gros.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire où je peux vendre ma voiture à Djerba ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver une salle de conférence à l'hôtel de Sfax pour une réunion d'affaires.",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un emploi d'enseignant à Tunis, disponible dès janvier.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un billet de train pour le trajet quotidien entre Paris et Lyon, pas de vacances.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer un terrain agricole à Sousse pour cultiver des olives, 2 hectares minimum.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un service de livraison de colis à Djerba, urgente avant vendredi.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "vendredi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter des meubles pour mon petit hôtel à Hammamet, style moderne.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un billet de concert à Paris pour le 15 août, place VIP si possible.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

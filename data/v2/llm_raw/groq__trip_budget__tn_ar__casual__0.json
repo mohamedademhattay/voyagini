@@ -1,0 +1,418 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "trip_budget",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T20:03:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Genève, Italie, Douz, New York, Naples, Grèce, Tunis, Alger, Antalya, Nice (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قـدّاش لازم نخرج على سفرة 5 أيام لتونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف قداش تكلفت 3 اشخاص لرحلة لنيـس",
+   "entities": [
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نيـس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل سفرة للجنـڤي 2 اسبوع و نحب الميزانية باليورو",
+   "entities": [
+    {
+     "text": "الجنـڤي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نجم نخرج ل 800 دينار على عائلة من 4 في دوّز؟",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "عائلة من 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفرة لنيڤيو نيو يارك 10 ايام ، الميزانية ؟",
+   "entities": [
+    {
+     "text": "نيو يارك",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ايام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نمشي لأنتاليا 7 أيام برشا سكة، قداش لازم؟",
+   "entities": [
+    {
+     "text": "أنتاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نكلف سفرة عائلة 5 للغريـق صيف",
+   "entities": [
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الغريـق",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي للجزاير مع صديق واحد، 1500 € كفاية؟",
+   "entities": [
+    {
+     "text": "الجزاير",
+     "label": "LOC"
+    },
+    {
+     "text": "صديق واحد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نحتاج من فلوس لرحلة 3 ايام لتونس",
+   "entities": [
+    {
+     "text": "3 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف كم يلزم على 2 بالغين في نابل",
+   "entities": [
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نابل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش الميزانية ل 4 اشخاص في نابل صيف 2025؟",
+   "entities": [
+    {
+     "text": "4 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نابل",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سفرة للأنطـالي 14 يوم ، شنو التكلفة؟",
+   "entities": [
+    {
+     "text": "الأنطـالي",
+     "label": "LOC"
+    },
+    {
+     "text": "14 يوم",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح للنيـس 2 اسبوعين بميزانية 1200 يورو",
+   "entities": [
+    {
+     "text": "النيـس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يلزم للرحلة لعائلة 3 في نيو يارك ؟",
+   "entities": [
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نيو يارك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نخطط لسفرة 5 أيام للغريـق مع صديق",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الغريـق",
+     "label": "LOC"
+    },
+    {
+     "text": "صديق",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش الفلوس لازمة ل 1 شخص في جنيف ل 3 أيام",
+   "entities": [
+    {
+     "text": "1 شخص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل سفرة للجزاير 2 اسابيع شحال نحتاج ؟",
+   "entities": [
+    {
+     "text": "الجزاير",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يلزم نخرج على 500 دينار ل 2 بالغين في نابل",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نابل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر للأنطـالي مع عائلة 4 في الصيف ، شنو الميزانية؟",
+   "entities": [
+    {
+     "text": "الأنطـالي",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش لازم ل 3 أيام في نيس للزوجين؟",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح لنيـس 5 ايام، الميزانية تقريبا 1000 €",
+   "entities": [
+    {
+     "text": "نيـس",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نحتاج على سفرة 7 أيام للغريـق لزوجين؟",
+   "entities": [
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الغريـق",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر للدوّز مع 3 اشخاص في مارس ، شنو الكلفة؟",
+   "entities": [
+    {
+     "text": "الدوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش ميزانية 2000 يورو ل 2 اسبوع في إيطاليا ؟",
+   "entities": [
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 اسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف قداش نخرّج على سفرة ل 1 شخص للجنڤي في الخريف",
+   "entities": [
+    {
+     "text": "1 شخص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الجنڤي",
+     "label": "LOC"
+    },
+    {
+     "text": "الخريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يلزم نخرج 600 دينار ل 5 اشخاص في نابل الصيف",
+   "entities": [
+    {
+     "text": "600 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نابل",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

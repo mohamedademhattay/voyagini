@@ -1,0 +1,422 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:08:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Grèce, Marrakech, Lyon, Thaïlande, Égypte, Santorin, Charm el-Cheikh, Italie, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux savoir si mon passeport suffit pour la Grèce",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est quoi l'assurance voyage pour la Thaïlande ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'une autorisation parentale pour mon fils qui part à Marrakech",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon carte d'identité est expirée, je vais à Prague, c'est ok ?",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel doc faut‑je pour un séjour d'1 semaine à Santorin",
+   "entities": [
+    {
+     "text": "doc",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "pas sûr si mon passeport vaut pour l'Italie cet été",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’assurance voyage pour 2 adultes et 1 enfant à l’Égypte",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel type de carte d’identité accepte le consulat pour un voyage à Montréal",
+   "entities": [
+    {
+     "text": "carte d’identité",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que l'autorisation parentale suffit pour un mineur qui va à Lyon ?",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dois‑je prendre une assurance voyage pour un trek de 10 jours au Maroc",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon passeport est périmé, je pars en Grèce en juillet, problème ?",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "c est quoi l'autorisation parentale pour un enfant qui part seul à Charm el‑Cheikh",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux une assurance voyage pour mon voyage à Bangkok, budget 1200 €",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mon frère veut savoir s'il a besoin d'un passeport pour l'Italie",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je pars en famille de 4 à Santorin, faut‑je une autorisation parentale ?",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel document prouve mon identité pour un vol vers Prague ?",
+   "entities": [
+    {
+     "text": "document",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je dois acheter une assurance voyage, c’est obligatoire pour la Grèce ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On veut partir à Lyon, besoin d’une carte d’identité ou d’un passeport ?",
+   "entities": [
+    {
+     "text": "carte d’identité",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je pars seul à Marrakech, quel doc faut‑t‑il ?",
+   "entities": [
+    {
+     "text": "doc",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que l’assurance voyage couvre les maladies à l’Égypte ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ma carte d'identité expire bientôt, je vais à Montréal en mai",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je pars en Thaïlande pour 2 semaines, besoin d'une autorisation parentale ?",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel doc faut‑il pour un bébé qui part à l'Italie ?",
+   "entities": [
+    {
+     "text": "doc",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "bébé",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On veut 2 adultes et 2 enfants, assurance voyage pour la Grèce, budget 2000 €",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je vais à Santorin, c’est quoi le passeport requis ?",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour d'une semaine à Charm el‑Cheikh, faut‑je une assurance voyage ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "TRAVEL_DOCUMENT"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

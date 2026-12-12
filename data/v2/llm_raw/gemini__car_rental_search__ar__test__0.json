@@ -1,0 +1,156 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_search",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:34:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Tataouine, Doha, Antalya, Istanbul, Santorin, Malte, Canada, Londres, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ممكن حجز سيارة عائلية في لندن مدة اسبوع ابتداء من الغد",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "اسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "الغد",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلية",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار عربية صغيرة في اسطنبول لشخصين فقط",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن سيارة دفع رباعي للإيجار في انطاليا",
+   "entities": [
+    {
+     "text": "انطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر خدمات كراء السيارات في تطاوين لهذا الأسبوع",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "لهذا الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عايز اكري عربية في القاهرة لمدة ثلاث أيام",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أود تدبير سيارة فاخرة لرحلتي إلى إسبانيا الشهر القادم",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف يمكنني حجز عربة نقل في كندا",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا بصدد البحث عن مركبة للإيجار في الدوحة",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج استأجر سيارة في مالطا مع سائق لمدة خمسة أيام",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في كراء سيارة اقتصادية فور وصولي إلى جزيرة سانتوريني",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد إمكانية لكراء سيارات دفع رباعي في كندا لعدم افراد",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد سيارة واسعة لتوفر لي ولعائلتي تنقلا مريحا في لندن",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "لعائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "trip_budget",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:19:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Douz, Amsterdam, Munich, Athènes, Thaïlande, Kélibia, Budapest, Le Caire, Espagne, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "combien coute un voyage de 5 jours a barcelone pour 2 adultes",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir le budget necessaire pour passer une semaine a Douz en solo cet hiver",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "cet hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Estimation stp pour un sejour en espagne",
+   "entities": [
+    {
+     "text": "espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quel serait le cout total pour partir a athènes avec un budget de 2000 dinars",
+   "entities": [
+    {
+     "text": "athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "on aimerait connaitre les tarifs pour aller en thailande en famille de 4",
+   "entities": [
+    {
+     "text": "thailande",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Faut prevoir combien pour un weekend a kelibia au mois d aout",
+   "entities": [
+    {
+     "text": "kelibia",
+     "label": "LOC"
+    },
+    {
+     "text": "mois d aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chiffrage pour amsterdam",
+   "entities": [
+    {
+     "text": "amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien couterait un voyage de 10 jours a budapest pour deux personnes en mai",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "j aimerais avoir une idee des depenses globales pour munich",
+   "entities": [
+    {
+     "text": "munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quel prix faut il compter pour le caire avec un depart prevu le 12 octobre",
+   "entities": [
+    {
+     "text": "le caire",
+     "label": "LOC"
+    },
+    {
+     "text": "12 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "donne moi une estimation precise pour partir en vacances",
+   "entities": []
+  },
+  {
+   "text": "quel montant prevoir pour un periple de trois semaines a barcelone a trois",
+   "entities": [
+    {
+     "text": "trois semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

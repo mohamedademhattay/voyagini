@@ -1,0 +1,126 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "booking_conditions",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Zanzibar, Naples, Santorin, Antalya, Genève, Berlin, Italie, Djerba, Bangkok, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hello, what percentage do I need to pay upfront for a trip to Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "salut c'est quoi les conditions de paiment pour Djerba ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need info regarding the deposit and papers needed for Bangkok.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien de temps avant le départ on doit solder les 1500 € pour l'Italie ?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hey, do you accept payment in installments for Antalya packages?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir les règles pour reserver un p'tit voyage à Santorin pr 2 adultes stp.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What documents are required to confirm a booking?",
+   "entities": []
+  },
+  {
+   "text": "Quels sont les délais pour regler le solde d'un séjour d'une semaine à Kuala Lumpur ?",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Just wondering about the initial deposit amount for Berlin.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce qu'il y a un acompte obligatoire pour Naples et quelles st les pieces justificatives ?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tell me the deadline for final payment.",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, pour Genève on doit verser combien d'avance pour 4 voyageurs ?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "4 voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

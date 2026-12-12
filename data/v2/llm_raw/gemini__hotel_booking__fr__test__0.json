@@ -1,0 +1,180 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_booking",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:13:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Paris, Bangkok, Prague, Oran, Douz, Alger, Londres, Dubaï, Athènes, Grèce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux booker une chambre double à Dubaï pour la fin du mois.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "la fin du mois",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Faut reserver 3 nuits à Prague pour deux personnes dès le 12 mai stp.",
+   "entities": [
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On aimerait valider notre sejour d'une semaine à Bangkok pour un budget de 2500 dinars.",
+   "entities": [
+    {
+     "text": "d'une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Prends-moi l'hotel pour Oran du 4 au 10 juillet, on sera solo.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "du 4 au 10 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Procedez à la resa de l'etablissement à Paris stp.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaiterais bloquer une suite à Londres pour 4 adultes et 2 enfants du 15 aout au 22 aout.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "du 15 aout au 22 aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Enregistre ma commande pour un hotel à Douz ce weekend.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "ce weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "C'est bon, on confirme la chambre simple en Grèce pour 5 nuits max avec un max de 1200 €.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fait la reservation de la chambre d'hotes à Alger.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Passe commande pour cet hotel à Athènes en urgence stp.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je passe à l'acte, reserve l'hotel à Paris pour nous trois.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "nous trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Validez la reservation de l'hebergement pour un couple cet automne.",
+   "entities": [
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "cet automne",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

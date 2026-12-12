@@ -1,0 +1,100 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "booking_conditions",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:45:45+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Tabarka, Montréal, Grèce, Athènes, Marrakech, Paris, Tataouine, Le Caire, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi kifeh lpaiment lel voyage l Paris, 9adech nkhoulo acompte w shnowa lwatha2i9 lmatlouba",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena nlawej n3araf chnowa lkanoun mte3 lreservetion lel Caire weshnouma lwer9at elli talbin'hom",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله نحب نعرف الشروط متاع الحجز و قداش لازم ندفع صولد فالولل قبل ما نمشي لبرشلونة",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa l2ihtiyetet w l9awanin mte3 l reservation fi torkya w9teli n7eb n7ajez l sejour mte3i",
+   "entities": []
+  },
+  {
+   "text": "behi tnajou tFasrouli 9adech l'avance eli nkhalsouha l'agence ki nebda n7eb n-reserver wchmafihomch lfrai",
+   "entities": []
+  },
+  {
+   "text": " بالله شنوة الوثائق الي لازمتني باش نكمل الحجز متع سفرتي لليونان و قداش السويعات او الايام للثلاثة مدة الخلاص",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ynajem yfasserli kifesh tssir l'operation mte3 l'avance w lpaiement lel voyage mte3i l montreal",
+   "entities": [
+    {
+     "text": "montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوا الشروط باش نربط بلاصة و نقيد روحي، قداش لازم نخلص بالفلوس و اشني هما الاوراق اللازمة بالضبط",
+   "entities": []
+  },
+  {
+   "text": "brabi lawah 3lina mel ghalet, 9adech el acompte w wa9tash n5alsou el be9i mte3 reservation marrakech",
+   "entities": [
+    {
+     "text": "marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ana n7eb na3rf shnowa l'conditions mta3 tkhals w chnowa lwra9 lli lazmou ykounou m3aya lel harka l geneve",
+   "entities": [
+    {
+     "text": "geneve",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باللهي كيفاه الطريقة باش نخلص العربون متع الحجز و شنية الاوراق اللي تحطوها في ملف السفر متاعي",
+   "entities": []
+  },
+  {
+   "text": "entiouma tnajou t9oulouli chnowa l'delai elli makhoul bsh n5alsou fih l ba9i mte3 l'agence lel voyage l ttabarka",
+   "entities": [
+    {
+     "text": "ttabarka",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "itinerary",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:55:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Kélibia, Berlin, Sousse, Zanzibar, Bangkok, Lyon, La Mecque, Munich, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Plan my trip to Barcelona",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sousse itinerary 3 days",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Need a 4-day stay in Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Malaisie trip for 2 adults",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Zanzibar 1 week schedule",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bangkok 5 days plan",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Lyon 2 nights itinerary",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Munich 6 days guide",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "La Mecque 1 week agenda",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Barcelona 2 days tour",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Sousse trip 3 nights",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Berlin 4 nights plan",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Malaisie 5 days with family",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Zanzibar 2 adults 1 week",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bangkok 3 nights 800 dinars",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

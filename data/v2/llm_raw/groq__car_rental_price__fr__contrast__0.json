@@ -1,0 +1,271 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malaisie, Malte, Barcelone, Cappadoce, Tabarka, Bangkok, Berlin, Kairouan, Kuala Lumpur, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le tarif d'une location de voiture à Malte pour 3 jours ?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire combien coûte la location d'un SUV à Berlin du 12 au 18 juillet ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel prix pour une petite citadine à Bangkok pendant une semaine ?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Combien je paierai pour une voiture compacte à Tabarka du 5 au 10 août ?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût quotidien d'une location de voiture à Kuala Lumpur ?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais connaître le prix d'un van à Mahdia pour 2 adultes pendant 5 jours ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me communiquer le tarif d’une voiture de luxe à Barcelone du 20 au 25 septembre ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel sera le prix d’une location de voiture à Cappadoce pour un couple pendant trois jours ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte la location d’un 4x4 à Kairouan du 1er au 7 mai ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une petite voiture à Malaisie pour 10 jours ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir le prix d’une voiture économique à Berlin du 15 au 22 octobre ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d’une location de voiture à Barcelone pour 2 personnes pendant 4 jours ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Combien je paierais pour louer une berline à Mahdia du 3 au 8 juin ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 8 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel prix pour un minibus à Tabarka pendant 6 jours ?",
+   "entities": [
+    {
+     "text": "Taborka",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous indiquer le tarif d’une petite voiture à Kuala Lumpur du 10 au 14 juillet ?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 14 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une location d’une voiture électrique à Bangkok pour 2 adultes pendant 5 jours ?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte la location d’une voiture tout‑terrain à Cappadoce du 20 au 27 novembre ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel sera le tarif d’une voiture de ville à Kairouan pour une semaine ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une location de voiture à Malaisie du 1er au 5 décembre ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 décembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

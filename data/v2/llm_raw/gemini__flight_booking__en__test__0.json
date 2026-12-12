@@ -1,0 +1,179 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_booking",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:35+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Oran, Munich, Douz, Sousse, Thaïlande, Barcelone, Canada, Vienne, Dubaï (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to book seats on the next flight to Vienne for 2 adults leaving next Monday.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "let's secure my ticket to Dubai right now, budget is around 1200 dinars",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can u reserve a one-way trip to Munich for me and my wife?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "my wife",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "pls buy me 3 tickets to Barcelone departing on 14th of june",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "3 tickets",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "14th of june",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I wanna purchase plane tickets for Canada, flying solo this coming weekend.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "this coming weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book my flight to Thaïlande, starting August 5th for two weeks.",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "August 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Got to book a plane for Oran fast, 4 adults travelling.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter mon billet d'avion pour La Mecque, départ le 12 mai.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "12 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please confirm and pay for my flight to Sousse, staying 5 days.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "finalize my booking to Douz for 3 persons please, total under 900 €",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "3 persons",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "i want to purchase my flight tickets now.",
+   "entities": []
+  },
+  {
+   "text": "Kindly purchase my seat to Dubaï for tomorrow morning.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow morning",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:41:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What's the current exchange rate from Tunisian Dinar to Euro?",
+   "entities": [
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me the USD to TND conversion rate today?",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need the latest GBP to TND rate for my trip planning.",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How many Tunisian Dinars do I get for 100 euros?",
+   "entities": [
+    {
+     "text": "100 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the Euro to Tunisian Dinar exchange rate right now?",
+   "entities": [
+    {
+     "text": "Euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Give me the current conversion rate between CAD and TND.",
+   "entities": [
+    {
+     "text": "CAD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the latest USD to Tunisian Dinar rate?",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What's the rate for swapping 250 euros to Tunisian Dinars?",
+   "entities": [
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to know the current GBP/TND exchange figure.",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me the exchange rate for Japanese Yen to Tunisian Dinar.",
+   "entities": [
+    {
+     "text": "Japanese Yen",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the current rate of CHF to TND?",
+   "entities": [
+    {
+     "text": "CHF",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much is 500 USD in Tunisian Dinars today?",
+   "entities": [
+    {
+     "text": "500 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What's the latest exchange figure between AUD and Tunisian Dinar?",
+   "entities": [
+    {
+     "text": "AUD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Give me the current conversion rate from Euro to TND for budgeting purposes.",
+   "entities": [
+    {
+     "text": "Euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need the up‑to‑date rate for converting 300 GBP into Tunisian Dinars.",
+   "entities": [
+    {
+     "text": "300 GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the exchange rate for Moroccan Dirham to Tunisian Dinar?",
+   "entities": [
+    {
+     "text": "Moroccan Dirham",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you show me the current USD/TND rate?",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please provide the latest EUR to TND exchange rate.",
+   "entities": [
+    {
+     "text": "EUR",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What's the current rate for converting 1000 CAD to Tunisian Dinars?",
+   "entities": [
+    {
+     "text": "1000 CAD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunisian Dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

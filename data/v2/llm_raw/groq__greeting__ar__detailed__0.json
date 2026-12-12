@@ -1,0 +1,513 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "greeting",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:27:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "مرحباً، أود الاستفسار عن رحلات باريس في شهر أغسطس لمدة أسبوعين، بميزانية لا تتجاوز 2500 يورو لثلاثة بالغين.",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "السلام عليكم، هل لديكم عروض على جرينتش في بداية سبتمبر لرحلة قصيرة مدتها خمسة أيام، مع حجز طيران وفندق لشخصين بالغين؟",
+   "entities": [
+    {
+     "text": "جرينتش",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلًا، أبحث عن رحلة إلى سابا في يناير لمدة عشرة أيام، مع بودج 15000 دينار للسبعة أفراد، شملنا خمسة بالغين واثنين أطفال.",
+   "entities": [
+    {
+     "text": "سابا",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "15000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سبعة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحبا، أرغب في حجز رحلة إلى كازابلانكا خلال شهر مارس، لمدة يومين، بميزانية 500 دولار لشخص واحد فقط.",
+   "entities": [
+    {
+     "text": "كازابلانكا",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 دولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخص واحد فقط",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "صباح الخير، هل يمكنكم اقتراح تور إلى فيينا في شهر ديسمبر، مدة شهر، لثلاثة أشخاص مع أطفال؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أشخاص مع أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً وسهلاً، أريد معلومات حول رحلة إلى كوت ديفوار في صيف، لمدة أربعة أسابيع، بميزانية 12000 يورو لأسرة مكونة من أربعة أفراد.",
+   "entities": [
+    {
+     "text": "كوت ديفوار",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة أسابيع",
+     "label": "DURATION"
+    },
+    {
+     "text": "12000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أسرة مكونة من أربعة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحباً، أرغب بحجز رحلة إلى ملبورن في سبتمبر لثلاثة أيام، مع إقامة فاخرة ومتابعة الرحلة من قبل دليل، لثلاثة بالغين.",
+   "entities": [
+    {
+     "text": "ملبورن",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "صباح النور، هل لديكم عروض على رحلة إلى كوسوسو في أبريل، لمدة خمسة أيام، لخمسة أشخاص؟",
+   "entities": [
+    {
+     "text": "كوسوسو",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "خمسة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً، أبحث عن رحلات إلى أستراليا في يونيو، مدة أسبوعين، مع ميزانية 3000 دولار أمريكي لسبعة أشخاص، مع أطفال.",
+   "entities": [
+    {
+     "text": "أستراليا",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سبعة أشخاص مع أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحبا، أود حجز رحلة إلى بريسبان في منتصف مايو، لمدة ستة أيام، لثلاثة بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "بريسبان",
+     "label": "LOC"
+    },
+    {
+     "text": "متوسط مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "ستة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلا وسهلا، هل يمكنكم توفير رحلة إلى أوساك في أكتوبر، لمدة أسبوعين، لثلاثة أفراد مع أطفال؟",
+   "entities": [
+    {
+     "text": "أوساك",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أفراد مع أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "صباح الخير، أبحث عن رحلة إلى هولندا في فبراير، مدة خمسة أيام، مع ميزانية 2000 يورو لشخصين بالغين.",
+   "entities": [
+    {
+     "text": "هولندا",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحباً، هل لديكم عروض على رحلة إلى بيروت في يوليو، مدة عشرة أيام، مع ميزانية 18000 دينار للستة أشخاص؟",
+   "entities": [
+    {
+     "text": "بيروت",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "18000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ستة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً، أريد حجز رحلة إلى تورينتو في نوفمبر، لمدة أسبوعين، لثلاثة بالغين مع أطفال، مع ميزانية 2500 يورو.",
+   "entities": [
+    {
+     "text": "تورينتو",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة بالغين مع أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "صباح الخير، أرغب في رحلة إلى برشلونة في يناير، لمدة أربعة أيام، مع ميزانية 1500 يورو لشخصين بالغين، مع استئجار سيارة.",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً، هل لديكم عروض على رحلة إلى مراكش في أبريل، لمدة ثلاثة أيام، مع ميزانية 1200 دينار للثلاثة بالغين؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحباً، أبحث عن رحلة إلى سانت لوسيا في سبتمبر، مدة خمسة أيام، مع ميزانية 4000 دولار أمريكي لشخصين بالغين مع طفل.",
+   "entities": [
+    {
+     "text": "سانت لوسيا",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "4000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين بالغين مع طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلا وسهلا، أرغب في حجز رحلة إلى فيرونا في أكتوبر، لمدة أسبوعين، مع ميزانية 2000 يورو لشخصين بالغين وطفل.",
+   "entities": [
+    {
+     "text": "فيرونا",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "صباح الخير، أود حجز رحلة إلى كينغستون في مارس، مدة يومين، مع ميزانية 600 دينار لثلاثة بالغين.",
+   "entities": [
+    {
+     "text": "كينغستون",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مرحباً، هل لديكم عروض على رحلة إلى دبي في نوفمبر، لمدة أسبوع، مع ميزانية 8000 دينار للثلاثة أشخاص؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "8000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً، أبحث عن رحلة إلى شيشين في ديسمبر، لمدة سبعة أيام، مع ميزانية 2000 يورو لثلاثة بالغين مع أطفال.",
+   "entities": [
+    {
+     "text": "شيشين",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة بالغين مع أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_price",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:12:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Zanzibar, Médine, Vienne, Bizerte, Doha, Alger, Marrakech, Naples, Bali, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Combien coute un aller simple pr Vienne en avion svp",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais savoir les tarifs pr un vol vers Zanzibar pr cet été",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "C'est quoi le prix pr partir à Marrakech en fevrier",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "fevrier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Dis moi le tarif pr Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaitre le cout pr un billet d'avion pr Amsterdam pr deux personnes",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est ce que vous avez une grille des prix pr Alger stp",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Prix pr un vol pr Naples le mois prochain pour une semaine",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "C coute cb pr aller a Bali en avion ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel budget prevoir pr un vol vers Medine en famille de 4",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Tarif avion",
+   "entities": []
+  },
+  {
+   "text": "Je cherche a savoir le montant d'un billet pr Bizerte",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ça sort à combien les billets d'avion pr Doha pr 3 adultes en decembre",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "decembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:16:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Londres, Thaïlande, Bizerte, Vienne, Rome, Tabarka, La Mecque, Tataouine, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Need a cheap car in Doha for 3 days",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a rent a car in London next week",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any car rentals in Thaïlande ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can I get a suv in Bizerte for a family of 4",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "need a car in Vienna for 5 days",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Rent a car in Rome asap",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "got any cars in Tabarka 2 adults",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car in La Mecque for 1 week",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "car in Tataouine for 2 people",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "need a car rent Geneva 1500 € budget",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "rental in Doha 2 adults 7 days",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "any cheap car in London?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need a car in Bangkok next month",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "car hire Roma for solo trip",
+   "entities": [
+    {
+     "text": "Roma",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "want a car in Vienne for 3 weeks",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "car in Doha 800 dinars",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "rent a vehicle in Tabarka 5 days budget 1200 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "looking for a car in Geneva for family of 5",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "need a ride in London tomorrow",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any car in Thaïlande 2 adults summer",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "car rental in Bizerte 4 days",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "want a car in Rome 1000 €",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need a car in Tataouine for 10 days solo",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "rental in Vienne 2 adults next friday",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any car in La Mecque 3 days budget 500 €",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "looking for a car in Doha 1 adult",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@ from .config import DATA_PROCESSED, USER_AGENT
 from .destinations import CITY_COORDS
 
 HOTELS_CACHE = DATA_PROCESSED / "hotels_tunisie_osm.json"
+COAST_FILE = DATA_PROCESSED / "hotels_coast.json"  # distance à la mer (scripts/compute_coast.py)
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 QUERY = """[out:json][timeout:90];
 area["ISO3166-1"="TN"][admin_level=2]->.tn;
@@ -92,6 +93,8 @@ def load(path=None):
     df["stars"] = pd.to_numeric(df["stars"], errors="coerce")
     for c in ("address", "website", "phone"):
         df[c] = df[c].fillna("")
+    coast = json.loads(COAST_FILE.read_text(encoding="utf-8")) if COAST_FILE.exists() else {}
+    df["coast_km"] = pd.to_numeric(df["osm_id"].map(coast), errors="coerce")  # NaN si non calculée
     return df, d.get("fetched_at")
 
 

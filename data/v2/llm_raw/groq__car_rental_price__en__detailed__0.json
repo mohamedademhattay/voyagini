@@ -1,0 +1,548 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_price",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:26:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Vienne, Sidi Bou Saïd, Barcelone, Kélibia, Doha, Prague, Bizerte, Tataouine, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you please tell me the price for renting a compact car in Sidi Bou Saïd from the 15th to the 20th of September for 5 days, for two adults and one child, with a budget not exceeding 600 €?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to the 20th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a trip to Budapest and would like to know the cost of renting a luxury SUV for a week, starting on the 3rd of October, for my family of four. My budget is around 1200 USD.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd of October",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What are the rates for a mid-size car in Barcelona from 22nd November to 1st December, for a couple traveling together?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd November to 1st December",
+     "label": "DATE"
+    },
+    {
+     "text": "couple traveling together",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me an estimate for a daily rental of a small car in Rome, for a solo traveler, from 10th to 14th January?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 14th January",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need to rent a car in Prague for 7 days starting 5th March, for a group of 3 adults, with a maximum budget of 700 € per day. What are the options?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5th March",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 € per day",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you provide the cost of a compact vehicle in Doha for a single weekend trip from 18th to 20th June, for one person?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "18th to 20th June",
+     "label": "DATE"
+    },
+    {
+     "text": "single weekend trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "one person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am interested in renting a car in Kélibia for 10 days, starting 12th February, for a family of five. My budget is 2500 dinars total.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "12th February",
+     "label": "DATE"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars total",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What are the prices for a premium SUV in Bizerte for a week, from 1st to 7th July, for two adults?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 7th July",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you let me know the daily rental cost of a hatchback in Tataouine from 15th September to 20th September, for a single traveler?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "15th September to 20th September",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I'm planning a trip to Sidi Bou Saïd in April, and I need a car for 3 days from the 5th to the 8th. I would like to stay within 500 € total for the rental. How much would that be?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "April",
+     "label": "DATE"
+    },
+    {
+     "text": "5th to the 8th",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 € total",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any special offers for renting a convertible in Barcelona for a long weekend, from the 28th of February to 2nd March, for a couple?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "28th of February to 2nd March",
+     "label": "DATE"
+    },
+    {
+     "text": "long weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to rent a car in Prague for 14 days, starting 10th May, for my family of 3 adults and 2 children. My budget is 2000 € for the entire period.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "10th May",
+     "label": "DATE"
+    },
+    {
+     "text": "14 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of 3 adults and 2 children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me the cost of renting a small car in Doha for 6 days from 22nd July to 27th July, for a single person?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd July to 27th July",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I'm looking to rent a car in Rome for 2 weeks, from 1st to 15th September, for 2 adults and 1 child, with a maximum budget of 3000 € for the whole stay.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 15th September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me an estimate for a compact car rental in Budapest from 5th to 12th June, for a single traveler?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th June",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What are the rates for a family car in Bizerte from 20th August to 27th August, for 7 days, for a family of 4, with a budget limit of 1800 dinars?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "20th August to 27th August",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a car rental in Tataouine for 5 days starting 3rd November, for my family of 3 adults, and I would like the price to be under 400 € total.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd November",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 € total",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the cost for a luxury car in Prague for a 10-day trip from 15th to 25th July, for a couple?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 25th July",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to rent a car in Kélibia for 4 days, from the 1st to the 4th of September, for a single traveler, with a budget of 350 dinars.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to the 4th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any offers for renting a hatchback in Barcelona for 8 days, from 10th to 18th March, for 2 adults?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 18th March",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a car rental in Sidi Bou Saïd from 5th to 12th April for 7 days, for a family of 2 adults and 1 child, with a budget of 700 € total.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th April",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 € total",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the price of renting a small car in Doha from 30th June to 2nd July, for a single traveler, and I want it to be under 150 USD?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "30th June to 2nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "150 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Rome in December and need a car for 5 days, from the 15th to the 20th, for 2 adults. I want the total rental cost to be less than 1200 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to the 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you inform me about the cost for renting a mid-size car in Budapest for a weekend from 8th to 10th August, for a solo traveler?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "8th to 10th August",
+     "label": "DATE"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

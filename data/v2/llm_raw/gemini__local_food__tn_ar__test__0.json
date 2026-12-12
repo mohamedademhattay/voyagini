@@ -1,0 +1,115 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "local_food",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:40:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Athènes, Sousse, Nice, Zanzibar, Alger, Tunis, Italie, New York, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي شنوة الماكولات البنينة لي فما في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف شنوة نطيبو ولا ناكلو في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو هي اشهر الاكلات التقليدية فالدزاير",
+   "entities": [
+    {
+     "text": "الدزاير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ترا قول لي شنوة ناكل بنين كي نمشي لاطين",
+   "entities": [
+    {
+     "text": "اطين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماهيش الماكلة المعروفة في اسبانيا",
+   "entities": [
+    {
+     "text": "اسبانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوا ناكل في اثينا بربي فادني",
+   "entities": [
+    {
+     "text": "اثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية البنين لي ينجم الواحد ياكلو في نيس",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تحفون لوكان تدلني على اكلة شعبية في اليونان",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "زعمة شنية الاطباق الي مشهورين بها في ايطاليا",
+   "entities": [
+    {
+     "text": "ايطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوا فما ماكلة بنينة في زنجبار",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "دلني عالبلاصة الي تعمل اطيب ماكلة تقليدية",
+   "entities": []
+  },
+  {
+   "text": "شنية الاكلات لي لازم نجربهم في نيويورك",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

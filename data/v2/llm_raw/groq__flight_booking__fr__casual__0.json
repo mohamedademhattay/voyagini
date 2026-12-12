@@ -1,0 +1,422 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:05:45+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Malaisie, Munich, Bangkok, Rome, Montréal, Malte, Budapest, Alger, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Réserve moi un vol pour Tokyo le 12/05",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Jveux un billet pour Munich le 3 juin 2025",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juin 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "c est quoi le prix pour 2 adultes à Bangkok le 15/07",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "15/07",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "un vol direct pour Rome en juillet svp",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je pars à Montréal le 20/08, besoin d'un ticket",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "20/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Billet pour Malte le 5 sept, budget 1200 €",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "5 sept",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Alger le 10/10 avec 3 personnes",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "10/10",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un vol pour Marseille le 1er nov, c’est urgent",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1er nov",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réserv moi un ticket pour Budapest le 22 déc, budget 800 dinars",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "22 déc",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "vol pour Tokyo 2 adultes 6 sept",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 sept",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je veux un vol pour la Malaisie le 14/04",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "14/04",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Billet pour Munich 2 semaines, départ 30/05",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "30/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "c’est quoi le prix d’un vol pour Bangkok le 19/09 pour 1 seul",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "19/09",
+     "label": "DATE"
+    },
+    {
+     "text": "1 seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un vol pour Rome le 8/11, budget 950 €",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "8/11",
+     "label": "DATE"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réserve moi un vol pour Montréal le 23 mars 2025",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "23 mars 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "vol direct vers Malte 15/02 2 adultes",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "15/02",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux partir à Alger le 12/12, besoin d’un billet",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "12/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "un vol pour Marseille le 07/07 pour 4 pers",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "07/07",
+     "label": "DATE"
+    },
+    {
+     "text": "4 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Billet pour Budapest le 30/09, 1 adulte",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "30/09",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Réserve un vol pour Tokyo 20/01 budget 1800 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "20/01",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un vol pour la Malaisie le 03/03 pour famille de 5",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "03/03",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "vol pour Munich le 25/04, 2 adultes 1 enfant",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "25/04",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un ticket pour Bangkok le 10/10, budget 700 €",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "10/10",
+     "label": "DATE"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Rome le 14/02, c’est urgent",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "14/02",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservé un vol pour Montréal le 05/06 2 pers",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "05/06",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Billet pour Malte 8/08 1 adulte budget 500 €",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "8/08",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

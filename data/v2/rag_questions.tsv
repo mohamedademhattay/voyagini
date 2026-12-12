@@ -1,0 +1,49 @@
+question	language	expected_title	expected_section	split
+Que visiter à Tozeur ?	fr	Tozeur		tune
+Où manger du poisson à Djerba ?	fr	Djerba	Manger	tune
+Comment se déplacer dans Istanbul ?	fr	Istanbul	Circuler	tune
+Faut-il un visa pour aller en Turquie avec un passeport tunisien ?	fr	Visa requirements for Tunisian citizens	Turkey	tune
+Les Tunisiens ont-ils besoin d'un visa pour le Canada ?	fr	Visa requirements for Tunisian citizens	Canada	tune
+Comment annuler ma réservation ?	fr	Annulation et modification — agence de démonstration		tune
+Faut-il verser un acompte pour réserver ?	fr	Conditions de réservation — agence de démonstration	Acompte	tune
+Que comprend le circuit dans le Sud tunisien ?	fr	Circuits et voyages organisés — agence de démonstration	Sud tunisien	tune
+Quels sont les incontournables à Rome ?	fr	Rome		tune
+What is there to see in Kairouan?	en	Kairouan		tune
+How do I get around in Lisbon?	en	Lisbonne	Circuler	tune
+Do Tunisian citizens need a visa for Malaysia?	en	Visa requirements for Tunisian citizens	Malaysia	tune
+Can I get a refund if I cancel?	en	Annulation et modification — agence de démonstration		tune
+Is the chatbot able to book for me?	en	Questions fréquentes — agence de démonstration		tune
+ماذا أزور في سوسة؟	ar	Sousse		tune
+هل يحتاج التونسي إلى تأشيرة لدخول فرنسا؟	ar	Visa requirements for Tunisian citizens	France	tune
+ما هي الأطباق المشهورة في مراكش؟	ar	Marrakech	Manger	tune
+شنوة نزور في الحمامات؟	tn_ar	Hammamet		tune
+نحب نبطل الحجز، كيفاش؟	tn_ar	Annulation et modification — agence de démonstration		tune
+Chnowa nzour fi Monastir?	tn_lat	Monastir		tune
+Quel est le prix d'un ticket de métro à Oslo ?	fr	NONE		tune
+Quels sont les horaires du ferry pour la Corse ?	fr	NONE		tune
+What is the best ski resort in Norway?	en	NONE		tune
+ما هي أفضل الشواطئ في جزر المالديف؟	ar	NONE		tune
+Quelles plages à Hammamet ?	fr	Hammamet		test
+Où dormir à Douz ?	fr	Douz	Se loger	test
+Que voir au Caire ?	fr	Le Caire		test
+Faut-il un visa pour le Japon quand on est tunisien ?	fr	Visa requirements for Tunisian citizens	Japan	test
+Peut-on modifier la date d'un billet ?	fr	Annulation et modification — agence de démonstration	Modifier	test
+Quels documents faut-il pour réserver ?	fr	Conditions de réservation — agence de démonstration	Pièces	test
+Proposez-vous un voyage organisé à Istanbul ?	fr	Circuits et voyages organisés — agence de démonstration	Istanbul	test
+Things to do in Barcelona?	en	Barcelone		test
+How do I get to Tabarka?	en	Tabarka	Aller	test
+Do Tunisians need a visa for the United Kingdom?	en	Visa requirements for Tunisian citizens	United Kingdom	test
+Can I pay in several instalments?	en	Conditions de réservation — agence de démonstration	Acompte	test
+Is my price guaranteed by the chatbot?	en	Questions fréquentes — agence de démonstration		test
+ماذا أفعل في دبي؟	ar	Dubaï		test
+هل أحتاج تأشيرة لدخول مصر كمواطن تونسي؟	ar	Visa requirements for Tunisian citizens	Egypt	test
+ما هي شروط الدفع للحجز؟	ar	Conditions de réservation — agence de démonstration		test
+وين ناكل في تونس العاصمة؟	tn_ar	Tunis	Manger	test
+فما سيركوي في الصحراء؟	tn_ar	Circuits et voyages organisés — agence de démonstration		test
+Chnowa na3mel fi Prague?	tn_lat	Prague		test
+Kifech nemchi l Matmata?	tn_lat	Matmata		test
+Quel est le meilleur restaurant de sushi à Lima ?	fr	NONE		test
+Combien coûte un forfait de ski à Chamonix ?	fr	NONE		test
+Best surf spots in Bali?	en	NONE		test
+ما هو أفضل فندق في سنغافورة؟	ar	NONE		test
+Win nlawej 3la camping fi Norvège?	tn_lat	NONE		test

@@ -1,0 +1,140 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "exchange_rate",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:48:04+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi sidi 9oli 9adech soum el euro lyoum",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " famach shkon ya3ref el dollar b9adech yabda b dinar tounsi",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar tounsi",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "aandekch fekra al sorof taa lyoum el dinar mabilou wel dollar",
+   "entities": [
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله قadech el livre sterling 9odam dinarna el ghali",
+   "entities": [
+    {
+     "text": "livre sterling",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinarna",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله حبيت نعرف سعر الصرف متاع اليورو اليوم قداش",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "behi 3lech mat9olichch el chnwa yjib dinar fel sou9",
+   "entities": [
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb naaraf el dollar 9adech yahsouhomlna",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el tarf el raasmi ltawh el srf bin el dinar wel euro",
+   "entities": [
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله أورو قداش بفلوسنا التونسية توا في البانكة",
+   "entities": [
+    {
+     "text": "أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله اعطيني الصرف متاع الدولار كندا مقابل الدينار",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الدينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "yaatik saha 9adech el frank swisri lyoum",
+   "entities": [
+    {
+     "text": "frank swisri",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله نحب نعرف سوم صرف الأورو قداش اليوم",
+   "entities": [
+    {
+     "text": "الأورو",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

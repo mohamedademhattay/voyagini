@@ -1,0 +1,263 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:39:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Barcelone, Istanbul, Montréal, Tataouine, Londres, Mahdia, Oran, Turquie, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much does a single night cost at a hotel in Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me the price per night for a hotel in Barcelona for two adults?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the nightly rate for a hotel room in Djerba during the summer?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the cost of one night in a hotel in London for a family of four.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me the price for a hotel night in Mahdia?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How expensive is a night in a hotel in Montreal for a solo traveler?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What is the cost per night for a hotel in Kairouan in October?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tell me the price of a hotel night in Oran for 3 nights.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "How much do I pay for a single night at a hotel in Turkey?",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What's the nightly fee for a hotel in Tataouine for a couple?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Give me the price per night for a hotel in Istanbul for 2 adults during December.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to know the cost of a hotel night in Barcelona for a family of five.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me the price for a night at a hotel in Djerba in July.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much is a hotel night in London for 2 adults in the spring?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What does a single night cost at a hotel in Mahdia for a business traveler?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "business traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Price per night for a hotel in Montreal for 1 adult in August?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I get the nightly rate for a hotel in Kairouan for a group of 6?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the cost of a hotel night in Oran for a couple during the weekend?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much do I pay for a single night at a hotel in Tataouine for 2 people?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

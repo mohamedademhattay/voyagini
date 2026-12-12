@@ -1,0 +1,172 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "trip_budget",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:25:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Hammamet, Amsterdam, Mahdia, Sidi Bou Saïd, Sousse, Antalya, Égypte, New York, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much cash should I stash away for a 5 days trip to Marrakech?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "can u give me a price estimate for 2 adults visiting Dubaï next month",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "im planning to go to Antalya with my family of 4, what would be the total cost approx?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need help calculating expenses for a week in New York in December",
+   "entities": [
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the expected spending for traveling alone to Hammamet?",
+   "entities": [
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "got a budget of 2000 dinars, is that enough for Amsterdam?",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Estimating financial requirements for a trip to Égypte this summer",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "this summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "how much money do i need to bring for Sidi Bou Saïd?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We are 3 friends wanting to know the average cost for Sousse.",
+   "entities": [
+    {
+     "text": "3 friends",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Could you evaluate the overall costs for Mahdia getaway over the weekend?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Wondering about the price tag for a 10 days vacation in Dubaï",
+   "entities": [
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "is 1500 € enough to cover everything for Marrakech?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

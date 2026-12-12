@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "weather_forecast",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:23:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Cappadoce, Sousse, Douz, Malte, Doha, Alger, Monastir, Le Caire, Médine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, do you know what the weather will be like in Sousse this coming weekend?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "this coming weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can i get a forecast for Monastir next Tuesday pls",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next Tuesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Will it rain in Douz during the first week of november?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of november",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for the expected temperature in Santorin over the next 5 days.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "next 5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Any idea about climate conditions in Cappadoce for tomorrow?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "im flying to Le Caire on friday, whats the expected weather forecast?",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "tell me if it's gonna be hot in Doha next month",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "pls check forecast for Malte starting wednesday",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "wednesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the weather outlook for Alger throughout the upcoming weekend?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "upcoming weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need predictions for weather in Médine during spring.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Will it be sunny in Sousse for the next 3 days?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "next 3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Give me meteo details for Doha next monday please.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "next monday",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "local_food",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:51:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Charm el-Cheikh, Bali, Athènes, Kélibia, Budapest, Amsterdam, Vienne, Rome, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n7ebb el couscous",
+   "entities": []
+  },
+  {
+   "text": "3andkom mechwi b7al koss",
+   "entities": []
+  },
+  {
+   "text": "el zaitouni 7ajtek tawa",
+   "entities": []
+  },
+  {
+   "text": "bghit n3arraf l7obz li yjib",
+   "entities": []
+  },
+  {
+   "text": "kima 7it l7obz mta3 tounes",
+   "entities": []
+  },
+  {
+   "text": "t7eb ta9oulli 3la l3amali7a?",
+   "entities": []
+  },
+  {
+   "text": "chniya l7obz li 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "bghit n7eb el brik mta3 Sidi",
+   "entities": []
+  },
+  {
+   "text": "ch7al 7obz li n3raf?",
+   "entities": []
+  },
+  {
+   "text": "3andkom l7obz li y3ich l3alam?",
+   "entities": []
+  },
+  {
+   "text": "t9oul li n9addar el khobza?",
+   "entities": []
+  },
+  {
+   "text": "kifch 7obz el mahboob?",
+   "entities": []
+  },
+  {
+   "text": "3andkom 3la l9ahwa l7obz?",
+   "entities": []
+  },
+  {
+   "text": "bghit n9ra 3la l7obz l9alb?",
+   "entities": []
+  },
+  {
+   "text": "3andkom li7obz li ykhdem bel 3in?",
+   "entities": []
+  }
+ ]
+}

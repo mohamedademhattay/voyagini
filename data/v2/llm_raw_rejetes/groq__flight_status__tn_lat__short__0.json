@@ -1,0 +1,127 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:48:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Kélibia, Londres, Bangkok, Le Caire, Genève, Athènes, Marrakech, Mahdia, Grèce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "5 3al 7k 7anou",
+   "entities": []
+  },
+  {
+   "text": "3andkom status vol?",
+   "entities": [
+    {
+     "text": "vol",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7taj ta7t9ed l 7m7?",
+   "entities": []
+  },
+  {
+   "text": "3andkom 7m7 4t7t9ed?",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "rje3 3la 3am 3ndna",
+   "entities": []
+  },
+  {
+   "text": "l7m7 li 5tmt fih?",
+   "entities": [
+    {
+     "text": "l7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif 3ndkom 7m7 3al 9sm?",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "5r9 3al 7m7 li 3amra?",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7m7 3andkom l9dima?",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "l7m7 9adya f 3am?",
+   "entities": [
+    {
+     "text": "l7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7taj status 7m7 l 9sm",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    },
+    {
+     "text": "9sm",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif 9dyt l7m7?",
+   "entities": [
+    {
+     "text": "l7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7m7 9dam?",
+   "entities": [
+    {
+     "text": "7m7",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3ndkom status l 7m7?",
+   "entities": [
+    {
+     "text": "l 7m7",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_search",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:14:33+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kuala Lumpur, Marrakech, Berlin, Bangkok, Japon, Lisbonne, Sousse, Marseille, Naples, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, j'aimerais trouver un hotel sympa a Marrakech pour les vacs de printemps",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "vacs de printemps",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un endroit ou dormir a Sousse du 12 au 18 juillet",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 18 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On part a deux a Lisbonne bientot, faut qu'on trouve un logement",
+   "entities": [
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Des suggestions d'hebergement a Berlin svp ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux reperer un bon hotel pour un sejour d'une semaine au Japon en novembre",
+   "entities": [
+    {
+     "text": "semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Trouve moi un coin ou crecher a Naples pour le week-end prochain",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "week-end prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On cherche un hotel sur Marseille en famille de 4",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un lit douillet a Kuala Lumpur",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel pour 3 nuits au Caire avec un budget de 1200 dinars",
+   "entities": [
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Dispo pour me denicher un hotel a Bangkok ?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Où est ce qu'on peut loger pour visiter le Japon cet automne ?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "cet automne",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une chambre d'hotel",
+   "entities": []
+  }
+ ]
+}

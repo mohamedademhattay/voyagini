@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "guided_circuit",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Sidi Bou Saïd, Monastir, New York, Oran, Charm el-Cheikh, Grèce, Bali, Athènes, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل circuit guidé في Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم السعر لتجربة 5 أيام في Djerba مع guide",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "السعر",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حجز circuit guidé في Charm el-Cheikh للسبت",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في circuit guidé في Monastir مع 2 adultes",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش يستمر circuit guidé في Athènes؟",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نريد circuit guidé في Bali مع guide local",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نأمن circuit guidé في Grèce لثلاثة أيام",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل في circuit guidé في Oran مع guide francophone؟",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حجز circuit guidé في New York مع guide؟",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نريد circuit guidé في Séville مع guide، كم السعر؟",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "السعر",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد circuit guidé في Sidi Bou Saïd لمدة 7 أيام",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج circuit guidé في Djerba مع guide للفرقة",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "الفرقة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نعمل circuit guidé في Charm el-Cheikh مع guide؟",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل circuit guidé في Monastir مع guide و 4 أفراد",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش يستغرق circuit guidé في Bali مع guide؟",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حجز circuit guidé في Athènes ل2 adultes؟",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في circuit guidé في Grèce مع guide للنساء",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "النساء",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج circuit guidé في Oran مع guide، كم السعر؟",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "السعر",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحب circuit guidé في New York مع guide لمدة 4 أيام",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

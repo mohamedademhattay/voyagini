@@ -1,0 +1,542 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "trip_budget",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:26:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Canada, Zanzibar, Sidi Bou Saïd, Tabarka, Espagne, Alger, Kélibia, Oran, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to estimate the cost for a 10-day holiday in Sidi Bou Saïd from 15th June to 25th June, for a family of 4, including flights, accommodation and daily meals. Could you give me an approximate budget in USD?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "15th June",
+     "label": "DATE"
+    },
+    {
+     "text": "25th June",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you estimate the total expenditure for a trip to Canada, visiting Vancouver and Toronto, between late September and early October, for two adults and one child, with a budget target around 5000 CAD?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "late September",
+     "label": "DATE"
+    },
+    {
+     "text": "early October",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5000 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a week-long adventure in Zanzibar and would like a rough estimate of the total cost for two people, including airfare, lodging, and guided tours, in ZAR.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What would be the approximate cost for a 12-day excursion to Sousse, traveling in the month of October, for a couple of adults, with a budget of 2000 €?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "12-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple of adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you calculate an estimated budget for a trip to Spain, specifically Barcelona, from the 5th to the 12th of March, for a group of 6 friends?",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to the 12th of March",
+     "label": "DATE"
+    },
+    {
+     "text": "group of 6 friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know the total cost for a vacation in Tabarka, lasting 8 nights, from 1st July to 9th July, for a family of three, aiming for a budget of 1500 Tunisian dinars.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "1st July to 9th July",
+     "label": "DATE"
+    },
+    {
+     "text": "8 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 Tunisian dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please estimate the overall expenses for a 5-day stay in Malte, from 20th November to 25th November, for two adults, with a target budget of 700 EUR.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "20th November to 25th November",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you give me an approximate budget for a trip to Oran, during the winter season, for a couple traveling for 9 days?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "winter season",
+     "label": "DATE"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am considering a 15-day trip to Kélibia in August and would like an estimate for the total cost for two people, including flights and local transportation, in USD.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "15-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Estimate the cost for a 7-night visit to Alger, from 10th to 17th May, for a solo traveler, with a maximum budget of 600 € per day.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 17th May",
+     "label": "DATE"
+    },
+    {
+     "text": "7-night",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 € per day",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need an overall budget estimate for a trip to Sousse in the summer, from July 5th to July 12th, for a family of four, aiming for 2500 € total.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "July 5th to July 12th",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide an estimated total cost for visiting Zanzibar over 9 days in December, for two adults, with a desired budget of 3000 USD?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What would be the estimated total expenses for a 4-week trip to Canada, specifically Toronto, from mid-January to late January, for a family of five?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "Toronto",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-January to late January",
+     "label": "DATE"
+    },
+    {
+     "text": "4-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Estimate the cost for a 10-day holiday in Malte during the spring season, for a couple of adults, with a budget of 1800 €?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "spring season",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple of adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like an estimated budget for a 6-night stay in Tabarka, from 22nd to 28th June, for a solo traveler, aiming to spend around 800 dinars.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd to 28th June",
+     "label": "DATE"
+    },
+    {
+     "text": "6-night",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you calculate an approximate total cost for a 13-day trip to Sidi Bou Saïd, in early March, for a group of 7 friends?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "early March",
+     "label": "DATE"
+    },
+    {
+     "text": "13-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of 7 friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please estimate the overall expenses for a 5-day visit to Sousse, from 15th to 20th August, for a family of two adults and one child, with a budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 20th August",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 14-day vacation in Zanzibar, traveling in the month of November, for three adults, and would like an estimated budget in USD.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "14-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Estimate the cost for a 3-week trip to Canada, exploring Vancouver, from 1st to 21st September, for a family of four, with a target budget of 7000 CAD.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "Vancouver",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 21st September",
+     "label": "DATE"
+    },
+    {
+     "text": "3-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7000 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide an estimated total budget for a 2-week stay in Malte, from 10th to 24th October, for a couple traveling with a child, aiming for 3500 €?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 24th October",
+     "label": "DATE"
+    },
+    {
+     "text": "2-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple traveling with a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like an overall cost estimate for a 9-day trip to Sousse, from 5th to 14th May, for two adults, with a budget cap of 2000 dinars.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 14th May",
+     "label": "DATE"
+    },
+    {
+     "text": "9-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please estimate the budget for a 7-day vacation in Spain, specifically in Barcelona, from 1st to 8th July, for a family of five, with a target spend of 2500 €.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 8th July",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_amenities",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:07:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Tataouine, Tokyo, Italie, Doha, Bangkok, Charm el-Cheikh, Espagne, Égypte, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, l'hôtel à Oran a un wifi gratuit ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Y a t il piscine à l'hotel de Tataouine",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un hotel avec petit dej a Tokyo",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un place avec parking à l'Italie s'il vous plaît",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel hotel a wifi et animaux autorises à Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'une chambre avec piscine à Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel a Charm el-Cheikh qui accepte les chiens ?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Y a t il du petit dej a l'hotel en Espagne ?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a l'egypte avec wifi seulement",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hotel avec parking au Canada",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est ce que l'hotel à Oran propose piscine et wifi ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel à Tokyo qui donne petit dej inclus",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un hotel à Tataouine avec parking",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Y a t il wifi a l'hôtel de l'Italie",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel hotel à Doha a piscine ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel à Bangkok avec animaux autorisés",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Charm el-Cheikh, wifi et parking",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Petite question: petit dej à l'hotel en Espagne",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hotel à l'egypte qui accepte les chiens et a piscine",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un hotel au Canada avec wifi gratuit",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, piscine à Oran ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, wifi à Tokyo?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, petit dej à Tataouine",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, parking à Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, animaux acceptes a Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, wifi a Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:12:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Cappadoce, Dubaï, La Mecque, Sousse, Istanbul, Tataouine, Athènes, Kuala Lumpur, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Got any rooms left in Istanbul for 12/07?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there still space for 2 adults in Vienna next week?",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any avail for a family of 4 in Sousse end of Aug",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "end of Aug",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Check if there are seats left for Dubai 15 March",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "15 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "still rooms in Budapest 5 days from now?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "any place left in Kuala Lumpur for 3 people on 22/09",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "3 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "do u have any spot for 1 adult in Cappadocia next month",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "how many seats left for Istanbul 10th june?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "10th june",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "rooms avail in La Mecque for a couple 2/12?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2/12",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any vacancy in Athens 3 days from now?",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "looking for a room in Tataouine 25 dec",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "25 dec",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "still space for 2 adults in Budapest 1 week later?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "any rooms left in Vienna 5th July for 1500 € budget?",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "5th July",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "is there any place in Sousse for 4 people tomorrow?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "check avail for a single in Cappadocia 07/08",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "single",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "07/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any seats left in Dubai 20 dec for 800 dinars?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "20 dec",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "rooms open in La Mecque 2 weeks from now?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "still any vacancy in Athens for 3 adults 30/09?",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any space left in Istanbul for a family of 5 next summer",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "do u have room in Kuala Lumpur 14 feb?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "14 feb",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "checking availability in Budapest for 2 nights end of March",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "end of March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any place left in Tataouine for 2 adults 01/01?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "01/01",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "rooms left in Vienna for a week starting 10 apr",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 apr",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "still have seats for 1 adult in Sousse 3rd July?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3rd July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any vacancy in Cappadocia 5 days from now?",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "checking if there are rooms in Istanbul for 2 adults 2024-11-20",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2024-11-20",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

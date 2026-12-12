@@ -1,0 +1,118 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "museum_attraction",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:32:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, New York, Charm el-Cheikh, Turquie, Lisbonne, Lyon, Istanbul, Santorin, Le Caire, Bruxelles (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هي مواعيد فتح متحف باردو في اليونسكو قصدي في تونس؟ هل يفتحون يوم الأحد؟",
+   "entities": [
+    {
+     "text": "اليونسكو",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد زيارة المعالم التاريخية في اسطنبول هل تتوفر تذاكر دخول قصر توپكابي اونلاين؟",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر تذكرة الدخول لمتحف اللوفر وهل يوجد خصم للعائلات؟",
+   "entities": []
+  },
+  {
+   "text": "أنا في رحلة إلى ليون وأبحث عن جدول زيارات المتاحف الأثرية هناك ليوم غد",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "دلني لو سمحت على أسماء المتاحف المهمة في بروكسل وأوقات عملها بالتفصيل",
+   "entities": [
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز جولة مرشد سياحي داخل الأهرامات في القاهرة الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أسعار تذاكر زيارة المواقع الأثرية في قرطاج؟",
+   "entities": []
+  },
+  {
+   "text": "أين يقع المتحف الوطني في سوسة وما هي ساعات الاستقبال للزوار؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل متحف المتروبوليتان في نيويورك مفتوح طوال أيام الأسبوع وما ثمن تذكرة الدخول؟",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة توقيت زيارة قلعة قايتباي في الإسكندرية وهل هناك رسوم إضافية للتصوير؟",
+   "entities": [
+    {
+     "text": "الإسكندرية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد تفاصيل حول زيارة المعالم التاريخية في تركيا وخاصة المتاحف العثمانية القديمة",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تبلغ تكلفة زيارة قصر الباهية في مراكش لشخصين بالغين مع مرشد سياحي؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

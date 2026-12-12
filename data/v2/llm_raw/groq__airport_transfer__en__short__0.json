@@ -1,0 +1,167 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "airport_transfer",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:52:38+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Marseille, Naples, Dubaï, Bali, Vienne, Hammamet, Maroc, Monastir, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Need airport shuttle to Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Airport transfer to Marseille tomorrow",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Transfer from Dubaï airport",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Shuttle to Vienne next week",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Airport to Monastir taxi",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Transfer to Budapest",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need shuttle to Naples",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Airport to Bali drive",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Taxi from Maroc airport",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Transfer to Espagne",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Shuttle to Marseille 5 days",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Airport transfer for 2 adults",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need airport taxi to Monastir",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Shuttle to Vienne 800 dinars",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Transfer to Dubaï 1500 €",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "exchange_rate",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "combien vaut l'euro face au dinar aujourd'hui svp",
+   "entities": [
+    {
+     "text": "aujourd'hui",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "jte demande le taux de change entre le dollar et le dt",
+   "entities": []
+  },
+  {
+   "text": "c'est quoi la valeur du dollar canadien par rapport à notre monnaie",
+   "entities": []
+  },
+  {
+   "text": "stp donne moi la cotation de la livre sterling en dinars tunisiens",
+   "entities": []
+  },
+  {
+   "text": "quel est le taux actuel pour le yen japonais",
+   "entities": []
+  },
+  {
+   "text": "je voudrais connaitre le cours du franc suisse",
+   "entities": []
+  },
+  {
+   "text": "il est a combien le dirham marocain en ce moment",
+   "entities": []
+  },
+  {
+   "text": "info taux change euro dinar tunisien",
+   "entities": []
+  },
+  {
+   "text": "tu connais la parité actuelle entre le dollar us et le dinar",
+   "entities": []
+  },
+  {
+   "text": "j'aimerais savoir le taux de change pour l'euro",
+   "entities": []
+  },
+  {
+   "text": "quel est le cours du yuan chinois stp",
+   "entities": []
+  },
+  {
+   "text": "taux de change couronne norvégienne svp",
+   "entities": []
+  }
+ ]
+}

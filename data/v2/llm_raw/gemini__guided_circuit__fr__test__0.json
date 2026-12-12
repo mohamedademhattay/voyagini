@@ -1,0 +1,160 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "guided_circuit",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Italie, Dubaï, Malte, Montréal, Douz, Prague, Bizerte, Sidi Bou Saïd, Tokyo (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Coucou, on aimerait bien faire un circuit guidé dans le sud genre à Douz pr bientot",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "est ce que vous proposez un tour guidé de 5 jours en Italie pour decouvrir les villes historiques ?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un accompagnateur pr un circuit touristique à Tokyo, budget max 3500 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hello l'agence, j'cherche une formule circuit guidé pour visiter Prague cet automne",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "cet automne",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "un p'tit périple guidé à travers Bizerte et ses environs pour deux personnes",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "on cherche à partir en excursion guidée sur plusieurs étapes à Montréal avec un guide francophone",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "boucler un circuit guidé d'une semaine à Dubaï en solo",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais reserver un circuit accompagné à Malte le mois prochain stp",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "hello, dispo pour un circuit guidé à Séville pr notre famille de 4 ?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "combiens coute un tour guidé complet de Sidi Bou Saïd ?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "faut qu'on s'organise un circuit guidé à Douz pour le weekend prochain",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "stp tu peux me faire une propal pr un circuit touristique guidé à Tokyo avec 3 adultes",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

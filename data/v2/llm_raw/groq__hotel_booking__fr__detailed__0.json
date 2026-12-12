@@ -1,0 +1,554 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:06:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Tataouine, Oran, Amsterdam, Rome, Charm el-Cheikh, Sousse, Montréal, Japon, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaiterais réserver une chambre d'hôtel à Kairouan pour deux nuits, du 12 au 14 avril, pour deux adultes, avec un budget de 300 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 14 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me proposer un hôtel à Charm el‑Cheikh pour une semaine, du 5 au 12 mai, pour une famille de quatre personnes, budget 800 dinars ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "une famille de quatre personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un hôtel à Sousse pour trois nuits, du 20 au 23 septembre, pour deux adultes, budget maximum 450 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 23 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "450 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d’une réservation à Amsterdam du 1er au 5 octobre, deux personnes, budget 1000 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver une chambre à Rome pour deux nuits, du 15 au 17 mars, deux adultes, budget 600 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 17 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi un hôtel à Oran, du 25 novembre au 2 décembre, pour une famille de cinq, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre au 2 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de cinq",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Genève pour une nuit, le 30 juin, pour un adulte, budget 200 €.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "une nuit",
+     "label": "DURATION"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une chambre à Tataouine pour deux nuits, du 10 au 12 juillet, pour trois adultes, budget 350 €.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un séjour de quatre nuits à Charm el‑Cheikh, du 5 à 9 septembre, pour un couple, budget 500 €.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 à 9 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "quatre nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi un hôtel à Kairouan le 22 août pour deux nuits, pour deux adultes, budget 280 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "280 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver une chambre à Sousse pour trois nuits, du 1er au 4 juillet, pour un couple, budget 420 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 4 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "trois nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "420 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi un hôtel à Rome pour une semaine, du 15 au 22 avril, pour deux adultes et un enfant, budget 850 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Amsterdam pour une nuit, le 12 septembre, pour une personne, budget 180 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une nuit",
+     "label": "DURATION"
+    },
+    {
+     "text": "une personne",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "180 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi une chambre à Genève pour deux nuits, du 5 au 7 octobre, pour un couple, budget 250 €.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 7 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un hôtel à Oran pour trois nuits, du 15 au 18 mai, pour deux adultes, budget 400 €.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 18 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "trois nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi une chambre à Tataouine pour deux nuits, du 20 au 22 juin, pour trois personnes, budget 320 €.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 22 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "320 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Charm el‑Cheikh pour une semaine, du 1er au 8 juillet, pour deux adultes, budget 600 €.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi une chambre à Kairouan pour deux nuits, du 10 au 12 avril, pour une famille de quatre, budget 500 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un hôtel à Sousse pour une nuit, le 25 mars, pour deux adultes, budget 150 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "25 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une nuit",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "150 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une chambre à Rome pour une semaine, du 30 avril au 7 mai, pour un couple, budget 750 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "30 avril au 7 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un hôtel à Amsterdam pour deux nuits, du 20 au 22 juillet, pour deux adultes, budget 550 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "550 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi une chambre à Genève pour une nuit, le 5 août, pour un adulte, budget 170 €.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "5 août",
+     "label": "DATE"
+    },
+    {
+     "text": "une nuit",
+     "label": "DURATION"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "170 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

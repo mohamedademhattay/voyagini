@@ -1,0 +1,390 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_search",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:06:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Prague, Le Caire, Tabarka, Amsterdam, Turquie, Douz, Kélibia, Espagne, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux un hotel à Lisbonne pour 3 nuits",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Un hébergement à Prague, budget 200€ max",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "200€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un hotel à Le Caire en juillet",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un logement à Tabarka pour 2 adultes",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hotel à Amsterdam, une semaine s il te plait",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hotel en Turquie pour 5 jours",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel a Douz pour 2 pers",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un hébergement à Kélibia, budget 300 dinars",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hotel Espagne 10/08 - 15/08 2 adultes",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "10/08 - 15/08",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Berlin hotel pour 4 personnes",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais un hotel a Lisbonn pour 1 semaine",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Prague budget 150 euros",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "150 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel à Le Caire, 3 pers",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherche logement Tabarka du 12 au 18 juin",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Amsterdam hotel 2 nuits budget 250€",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "250€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Turki pour 1 mois en été",
+   "entities": [
+    {
+     "text": "Turki",
+     "label": "LOC"
+    },
+    {
+     "text": "1 mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un hotel à Douz, 5 jours, 2 adultes",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Kelibia hotel budget 400 dinars",
+   "entities": [
+    {
+     "text": "Kelibia",
+     "label": "LOC"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Espagne hotel pour famille de 4",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Berlin hotel 3 nuits 100€",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "100€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel a Lisbonne 2 pers budget 180",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "180",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Cherche logement à Prague pour juin 2025",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "juin 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hotel Le Caire 7 nuits, 1 seul",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Tabarka hotel 4 adultes budget 500 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Amsterdam logement 3 jours 2 pers",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Turquie hotel 10/09 - 15/09 2 personnes",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "10/09 - 15/09",
+     "label": "DATE"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

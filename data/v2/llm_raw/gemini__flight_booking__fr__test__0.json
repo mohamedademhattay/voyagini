@@ -1,0 +1,144 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_booking",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:13:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, Antalya, Grèce, Londres, Lisbonne, Naples, Vienne, Espagne, Rome, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, jaimerais reserver un vol pour Rome le mois prochain svp.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux booker mes billets pour Londres pour deux adultes, départ le 14.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "On part en Espagne cet été, il faut absolument me prendre les tickets d'avion.",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Procedez a lachat de mon vol destination Lisbonne stp.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Faut que je réserve un aller-retour pr Vienne au départ de Tunis.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je prends mes places pour Antalya là, on y va à 3.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Achete stp mon billet d'avion pr Naples pr une semaine à partir du 5 mai.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Confirme-moi la résa de mon vol sec pr Munich.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin de valider mon voyage en avion direction Grèce avec un budget de 1200 dinars.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite acheter mon ticket pour Monastir pour ce weekend.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Passe commande pour mon vol vers Rome pour 4 personnes.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Allez hop, achetez mes places d'avion pour Londres pour le 22 décembre.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

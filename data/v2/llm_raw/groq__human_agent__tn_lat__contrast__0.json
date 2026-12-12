@@ -1,0 +1,92 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "human_agent",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:30:47+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Sbah el khir, n7eb n7ki m3a wahed min l'agent, 3andkom wa9t n9adar n3ayetlek?",
+   "entities": []
+  },
+  {
+   "text": "3andkom service li ykhalini n3ayet le conseiller humain b3d ma n7eb n7ki 3la el reservation?",
+   "entities": []
+  },
+  {
+   "text": "N7eb n3ayet le service client, 3lach ma najmouch nkoun m3a wahed men l'agent?",
+   "entities": []
+  },
+  {
+   "text": "Bghit n3ayet le support, 7ab n9oulhom 3la chi mochkla fi tazawaj el trip",
+   "entities": []
+  },
+  {
+   "text": "3tini ra9m le conseiller li n9adar n3ayetlou bel 3asr",
+   "entities": []
+  },
+  {
+   "text": "Nheb n7ki m3a l'agent, 9olouli kif n3ayet?",
+   "entities": []
+  },
+  {
+   "text": "Mouch 3andi waqt nketb, 3tini contact le human agent bech n9oulou",
+   "entities": []
+  },
+  {
+   "text": "Nheb n7ki m3a wa7ed men l'agent, 3lach ma n9darsh n7ott message?",
+   "entities": []
+  },
+  {
+   "text": "Smah li, n7eb n7ki m3a l'agent bch n9dar n7el chi issue",
+   "entities": []
+  },
+  {
+   "text": "N9oullek, nheb n7ki m3a wahed men l'agent, 7aditha ma3a el booking",
+   "entities": []
+  },
+  {
+   "text": "N3ayetlek, nheb n3ayet le human agent, 3andek wa9t?",
+   "entities": []
+  },
+  {
+   "text": "Slawek, n7eb n7ki m3a l'agent, 3tini numéro de téléphone",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3ayet le service humain, 7ab n7ot m3ahum contact",
+   "entities": []
+  },
+  {
+   "text": "3andi sou2al, n7eb n7ki m3a l'agent, 3lach ma n9darsh ndir appel?",
+   "entities": []
+  },
+  {
+   "text": "Bghit n3ayet le conseiller, 3tini horaire li n9adar n3ayet fih",
+   "entities": []
+  },
+  {
+   "text": "Mouch nheb nkamel online, n7eb n7ki m3a wahed men l'agent",
+   "entities": []
+  },
+  {
+   "text": "N7eb n7ki m3a l'agent, 3andi complaint 3la el reservation",
+   "entities": []
+  },
+  {
+   "text": "Sbah el 3asr, n7eb n3ayet le human agent, kif n9dar n3ayet?",
+   "entities": []
+  },
+  {
+   "text": "N7eb n3ayet le conseiller, n9oulhoum 3la el problème mte3i",
+   "entities": []
+  },
+  {
+   "text": "3tini l'email wala numéro le agent, n7eb n7ki m3ah",
+   "entities": []
+  }
+ ]
+}

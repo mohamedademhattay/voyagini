@@ -1,0 +1,199 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Mahdia, Italie, Hammamet, Tataouine, Turquie, Kuala Lumpur, Lisbonne, Marseille, Munich, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "حبيت نشتري حجز فندق في حومة ماهدية ويقعد فيه 3 ليالي",
+   "entities": [
+    {
+     "text": "ماهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قداش ثمن نومة فندق في هاماتم؟",
+   "entities": [
+    {
+     "text": "هاماتم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحجز بيت فندق في تركيا للسبعة أيام",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "السبعة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد أستأجر سيارة لرحلة 2 أيام في تونس العاصمة",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أشتري تذكرة سفر للمنزل في لوسن 500 دينار",
+   "entities": [
+    {
+     "text": "لوسن",
+     "label": "LOC"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أنا في رحلة عمل في ميلان، نحتاج فندق مع Wi-Fi",
+   "entities": [
+    {
+     "text": "ميلان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قهوة شوية فندق في كوالالمبور، حابب سعر ليلة واحدة",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أطلب إقامة فندق في مونة، ومدة الإقامة 4 ليالي",
+   "entities": [
+    {
+     "text": "مونة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نريد فندق في جنيف لليلة واحدة فقط، ما ثمنها؟",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة فقط",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحب أستأجر شقة فندق في تونس العاصمة لمدة شهر",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز فندق في كازابلانكا، سعر الليلة؟",
+   "entities": [
+    {
+     "text": "كازابلانكا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقصد رحلة ترفيهية في حومة ماهدية، كم سعر فندق لثلاثة أشخاص؟",
+   "entities": [
+    {
+     "text": "ماهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أشتري حجز فندق في إسطنبول، ليلة واحدة مع إفطار",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد أستأجر منزل فندق في تونس العاصمة لمدة 2 أيام، مع مطعم",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج فندق في حومة ماهدية لمدة خمسة أيام، 2000 دينار",
+   "entities": [
+    {
+     "text": "ماهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

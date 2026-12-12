@@ -1,0 +1,2 @@
+text	language	intent	entities
+Je veux réserver un vol Tunis-Rome le 3 mars pour 2 adultes	fr	flight_booking	LOC:Tunis|LOC:Rome|DATE:3 mars|TRAVELERS:2 adultes

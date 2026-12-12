@@ -1,0 +1,390 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_info",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:45:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Égypte, Malaisie, Tabarka, Grèce, Kuala Lumpur, Douz, Alger, Tataouine, Doha (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb nemchi l Dubaï fi wa9et le 15 ta3 mazroua w tawa9i3 5 jours, 2 adultes w 7000 dinars",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ta3 mazroua",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "tawa9i3na nheb nfahem 3la 3arbiya w el aman fi Qatar, 2 adultes 8000 dinars",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "choufli el temps f 3am l 10 ta3 April fi Tunis",
+   "entities": [
+    {
+     "text": "10 ta3 April",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "n7eb 3araf 3la l ma9la fi Malaisie, 3 semaines, 2 adultes 1200 euros",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "3 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "el 3am f 20 ta3 Shawwal 3andkom kif kif?",
+   "entities": [
+    {
+     "text": "20 ta3 Shawwal",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 3andkom el aala l 30 ta3 May fi Dubaï?",
+   "entities": [
+    {
+     "text": "30 ta3 May",
+     "label": "DATE"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b7awel nji n3arf el bahr fi Tabarka 2 adultes 4000 dinars",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n3araf 3la el men 3am 8 ta3 July fi Tunis",
+   "entities": [
+    {
+     "text": "8 ta3 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "f 1 ta3 September nheb nji fi Alger, 2 adultes 5500 dinars",
+   "entities": [
+    {
+     "text": "1 ta3 September",
+     "label": "DATE"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t9adar t7eb el 3arbiya w el men 3am 12 ta3 October fi Kuala Lumpur?",
+   "entities": [
+    {
+     "text": "12 ta3 October",
+     "label": "DATE"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ni7eb n3arf el aala fi Douz, 5 jours 1 adulte 3000 dinars",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "je veux savoir si le climat est bon à 15 ta3 December à Grèce",
+   "entities": [
+    {
+     "text": "15 ta3 December",
+     "label": "DATE"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7eb l 5 ta3 Juin fi Tataouine?",
+   "entities": [
+    {
+     "text": "5 ta3 Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 3andkom info 3la l aman fi Doha 2 adultes 8500 dinars",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ni7eb n9oul 3la l men 3am 2 ta3 March fi Dubaï, 1 adulte 4000 dinars",
+   "entities": [
+    {
+     "text": "2 ta3 March",
+     "label": "DATE"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "choufli el 3arbiya fi Tabarka 3 adultes 5 weeks 6000 dinars",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "6000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "je voudrais savoir 3ala l men 3am 25 ta3 March fi Dubaï 2 adultes 7000 dinars",
+   "entities": [
+    {
+     "text": "25 ta3 March",
+     "label": "DATE"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "l 3am 10 ta3 May fi Grèce, 2 adultes 1500 euros",
+   "entities": [
+    {
+     "text": "10 ta3 May",
+     "label": "DATE"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chouf l men 3am 8 ta3 September fi Malaisie 2 adultes 1100 euros",
+   "entities": [
+    {
+     "text": "8 ta3 September",
+     "label": "DATE"
+    },
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "el 3am fi 5 ta3 October 2 adultes 3000 dinars f Dubaï",
+   "entities": [
+    {
+     "text": "5 ta3 October",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom info 3la l men 3am 22 ta3 June fi Kuala Lumpur",
+   "entities": [
+    {
+     "text": "22 ta3 June",
+     "label": "DATE"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7eb l 1 ta3 May fi Douz 2 adultes 4000 dinars",
+   "entities": [
+    {
+     "text": "1 ta3 May",
+     "label": "DATE"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

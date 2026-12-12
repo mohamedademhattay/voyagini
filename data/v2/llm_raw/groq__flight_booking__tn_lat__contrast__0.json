@@ -1,0 +1,400 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Bizerte, Tokyo, Espagne, Amsterdam, Bali, Cappadoce, Marrakech, Montréal, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n7ajjez t-tiket 3la Vienne l'7ajra, 2 adultes w 1 enfant, 15/08/2025",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/08/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "M3a s7abi, 3andna besoin n7ajzo flayt le 20 janvier 2024 lil Tokyo",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "20 janvier 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3tini prix 3la tiket li bech n7ajzu l'Bali 7it njiw 3 chahar later",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "3 chahar",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez flight direct l'Amsterdam w n7ot 5 days, 2 adults, budget 1200 €",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7ajjez tiket l'Montréal 10/12/2025 w n7ot 1 adult",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "10/12/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Sbeh el khir, n7eb n7ajjez flight lil Cappadoce m3a 3 wlad, date 01/06/2024",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "3 wlad",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "01/06/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez 2 tickets l'Marrakech li bech n3ich 1 week, budget 900 dinars",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 tickets",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T7eb n7ajjez flight direct lil Espagne b 4 nas, 15/09/2024",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nas",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/09/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ajjez 1 ticket lil Bizerte, date 30/07/2024, budget 300 €",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "30/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 ticket",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez 2 tickets l'Vienne w n3adi 7 days, budget 1500 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 tickets",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sabbah lkhir, n7eb n7ajjez flight lil Tokyo 3 wlad, date 22/11/2024",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 wlad",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22/11/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez ticket lil Amsterdam, 2 adults, date 05/05/2025, budget 800 €",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "05/05/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ajjez flight lil Bali, 1 adult, 10/10/2024, budget 600 €",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10/10/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez 3 tickets lil Marrakech 12/12/2024 w n3ich 5 days",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "3 tickets",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez flight direct l'Espagne b 2 adultes, date 01/04/2025",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "01/04/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ajzez flight lil Tabarka 4 people, 20/02/2024, budget 500 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20/02/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez ticket lil Bizerte 2 nas, 25/08/2024, budget 350 €",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nas",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25/08/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ajjez flight lil Vienne 3 adults, date 03/03/2025, budget 1800 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "03/03/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ajjez flight direct lil Tokyo 1 adult, 15/07/2024, budget 950 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ajjez 2 tickets lil Amsterdam, date 30/09/2024, budget 1100 €",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2 tickets",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30/09/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

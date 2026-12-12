@@ -1,0 +1,146 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_current",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:49:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bizerte, Kairouan, Médine, Malte, Malaisie, Italie, Lisbonne, Tozeur, Genève, Kélibia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chouf time bizerte",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif tkoun temps tozeur",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wa9tek el temps malta",
+   "entities": [
+    {
+     "text": "malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "haj l3in li wlad bizerte",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chahou7 riyadi kayn",
+   "entities": []
+  },
+  {
+   "text": "3andkom weather current tozeur",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux savoir temps genève",
+   "entities": [
+    {
+     "text": "genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif houni malaisie",
+   "entities": [
+    {
+     "text": "malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "temps à kairouan",
+   "entities": [
+    {
+     "text": "kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wesh tawa temps tozeur",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche temps malta",
+   "entities": [
+    {
+     "text": "malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif la météo à bizerte",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "temps kairouan b7al",
+   "entities": [
+    {
+     "text": "kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wa9tk temps à genève",
+   "entities": [
+    {
+     "text": "genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "weather current en famille de 4 a tozeur",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

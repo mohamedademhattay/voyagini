@@ -1,0 +1,389 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Amsterdam, Dubaï, Séville, Espagne, Thaïlande, Istanbul, Antalya, Mahdia, Barcelone, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "coute le vol pour Amsterdam le 12/05",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "c'est quoi le prix d'un billet pour Dubaï ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "prix vol séville 2 personnes 3j",
+   "entities": [
+    {
+     "text": "séville",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3j",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "combien ça coûte un vol vers la Thaïlande en juin",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "vol Istanbul 1500 € pour 1 adulte",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "prix du billet pour Antalya le 20 juillet",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "coute le vol mahdia 800 dinars",
+   "entities": [
+    {
+     "text": "mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "billet barcelone 2 adultes 500 €",
+   "entities": [
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "combien pour un vol à Genève ?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "prix vol Espagne 3 pers 700 €",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "coute le vol pour Istanbul 2 weeks",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "prix d'un vol vers Dubaï pour 4 personnes",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "coute vol Amsterdam 800€",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "800€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "billet séville 1 seul 1200 €",
+   "entities": [
+    {
+     "text": "séville",
+     "label": "LOC"
+    },
+    {
+     "text": "1 seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "vol barcelone 5 jours 450 €",
+   "entities": [
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "450 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "coute vol vers Genève 10/06",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "10/06",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "prix vol thaïlande 2 adultes 1800 €",
+   "entities": [
+    {
+     "text": "thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "vol antalya 300 € solo",
+   "entities": [
+    {
+     "text": "antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "coute vol pour Mahdia 5j 600 €",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "5j",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "billet pour séville 25 déc 2 pers",
+   "entities": [
+    {
+     "text": "séville",
+     "label": "LOC"
+    },
+    {
+     "text": "25 déc",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "prix d'un vol Amsterdam 1 semaine",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "coute vol dubaï 4 pers 2500 €",
+   "entities": [
+    {
+     "text": "dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "4 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "billet Istanbul 12/09 1 adulte 900 €",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12/09",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "prix vol genève 3 jours 400 €",
+   "entities": [
+    {
+     "text": "genève",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "coute vol vers Antalya 2 adultes 1100 €",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

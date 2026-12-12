@@ -1,0 +1,227 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:12:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Maroc, Hammamet, Bruxelles, Oran, Dubaï, Kairouan, Tabarka, Londres, Douz (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "كم تكلفة الليلة الواحدة في فندق في طوكيو لمدة أسبوعين؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الإقامة في فندق خمس نجوم في ماروك خلال شهر أغسطس",
+   "entities": [
+    {
+     "text": "ماروك",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الغرفة المزدوجة في فندق في الحمامات للعائلة التي تتكون من 4 أشخاص؟",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز غرفة في فندق في دُبَي بميزانية 1200 درهم لثلاث ليالٍ؟",
+   "entities": [
+    {
+     "text": "دُبَي",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 درهم",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاث",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات عن تكلفة الإقامة في فندق في لندن لمدة ليلة واحدة فقط",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر غرفة سوبربريميوم في فندق ببرشلونة خلال عطلة نهاية الأسبوع؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة سعر الإقامة في فندق في برغندي للزوجين لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "برغندي",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم يكلفني البقاء في فندق في أوران مع ميزانية لا تتجاوز 800 يورو للغرفة؟",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "800 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الليلة في فندق في دووز خلال موسم الصيف؟",
+   "entities": [
+    {
+     "text": "دووز",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أعرف تكلفة غرفة مفردة في فندق في كائروان لرحلة عمل لمدة يومين",
+   "entities": [
+    {
+     "text": "كائروان",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل سعر الإقامة في فندق في هاملت في تونس أعلى من 1500 دينار للثلاث ليالي؟",
+   "entities": [
+    {
+     "text": "هاملت",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاث ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر غرفة في فندق في برجيك للزوجين خلال شهر رمضان؟",
+   "entities": [
+    {
+     "text": "برجيك",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات عن سعر الإقامة في فندق في برلين لعائلة مكوّنة من 5 أفراد لسبعة أيام",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو السعر الليلي في فندق في مراكش للغرفة العائلية؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "العائلية",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك إخباري بسعر الليلة في فندق في بوسطن لرحلة عمل؟",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "رحلة عمل",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:21:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Tataouine, Lyon, New York, Alger, Amsterdam, Marseille, Munich, Doha, Istanbul (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb nemchi l Marrakech 3am n9oulkom 7ala w t7eb n9ss r7ma",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "3am",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andek 7arbiha 5la7 fi Tataouine w n7ib n9oum bi louage 7mar 3asr",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "7mar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 9oulik 5la7 b train li Marrakesh",
+   "entities": [
+    {
+     "text": "Marrakesh",
+     "label": "LOC"
+    },
+    {
+     "text": "train",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "yeb9a l9it l9albou 9ahla 9bel t9admi 3la 5 lb3da",
+   "entities": [
+    {
+     "text": "9ahla",
+     "label": "LOC"
+    },
+    {
+     "text": "5 lb3da",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "mchit toulk 3la l7mar 7amta fi l9adma w 7na b9it n9oum bi louage",
+   "entities": [
+    {
+     "text": "l9adma",
+     "label": "LOC"
+    },
+    {
+     "text": "louage",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7na fi 9ala7 w 5ouj 3lik m3a s7abek fi New York 2 weeks",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "9ahwa fi Istanbul b 2 adultes w 5 dinars w 1 week",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 3ala souk w m3ahna 9dima w bghina n9oum bi louage 7mar",
+   "entities": [
+    {
+     "text": "souk",
+     "label": "LOC"
+    },
+    {
+     "text": "louage",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t9awd t9awd 7ta b 5la7 9ouda fi Doha w 3andkom 6 jours",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n9oum bi louage 5 l7mar li Marseille w n9dar n9oum bi souk",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "louage",
+     "label": "LOC"
+    },
+    {
+     "text": "souk",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit n9oum bi train w n3ich f 3 jours a Lyon",
+   "entities": [
+    {
+     "text": "train",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "9edda t7ib n9oum bi louage 5 7mar f 2 adultes w 8 dinars",
+   "entities": [
+    {
+     "text": "louage",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom souk 3ala 7mar 7mar w n9oum 9ouda f 7la",
+   "entities": [
+    {
+     "text": "souk",
+     "label": "LOC"
+    },
+    {
+     "text": "7mar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "choufi 7al li 9albou f Istanbul 2 nuits 5 dinars",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n9oum bi train m3a 7mar li 5ouja fi Marseille w 7na fi 2 jours",
+   "entities": [
+    {
+     "text": "train",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "7mar",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

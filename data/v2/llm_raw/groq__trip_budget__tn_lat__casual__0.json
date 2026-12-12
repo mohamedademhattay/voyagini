@@ -1,0 +1,422 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "trip_budget",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:49:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Budapest, Oran, Kairouan, Alger, Mahdia, Marseille, Munich, Montréal, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chniya el budget el 3am li trip l Grèce?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b7ith n3ref ch7al bch n9ra 5 days fi Budapest",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el 1500 € li safar l Antalya bech 2 weeks?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3raf el cost l 800 dinars li trip l Mahdia",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chniya el budget li 3 days f Montreal",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "besh n7eb n3ref ch7al 3la 2 adultes li trip l Munich",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el 1200 € li safar l Oran bech 4 days?",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chniya el price l 1000 € li trip l Marseille bech 1 semaine",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ref el budget li 2 adults li trip l Kairouan",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "besh n7esb el 700 dinars li 3 days f Alger",
+   "entities": [
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ch7al bech n9dar n9ra 5 days fi Grèce?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l 900 € li trip l Budapest m3a 3 personnes",
+   "entities": [
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3raf el cost li 4 days f Antalya",
+   "entities": [
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "besh n7seb el budget li 1 week f Montreal bech 2 adults",
+   "entities": [
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chniya el price li 1100 € li trip l Mahdia bech 7 days?",
+   "entities": [
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el 500 dinars li safar l Oran m3a familty",
+   "entities": [
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "familty",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ref ch7al li 2 weeks f Munich bech 1500 €",
+   "entities": [
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "besh n7eb el cost li 600 € li 3 days f Kairouan",
+   "entities": [
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chniya el budget li 800 dinars li trip l Alger bech 5 days?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el 2000 € li 10 days fi Marseille",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ref ch7al li trip l Grèce bech 1 week m3a 2 adults",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "besh n7esb el budget li 750 € li 3 days f Budapest",
+   "entities": [
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chniya el price li 900 € li trip l Mahdia bech 2 weeks?",
+   "entities": [
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el 400 dinars li 4 days f Oran m3a 1 adult",
+   "entities": [
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3raf ch7al li 1 week f Antalya bech 1200 €",
+   "entities": [
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "besh n7esb el cost li 650 € li trip l Montreal bech 3 persons",
+   "entities": [
+    {
+     "text": "650 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "3 persons",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

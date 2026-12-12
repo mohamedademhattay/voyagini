@@ -1,0 +1,267 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:09:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Prague, Bali, Malte, Djerba, Séville, Médine, Bangkok, Marseille, Tokyo, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Do you have any rooms left for a weekend stay in Prague from July 10 to July 12?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "July 10",
+     "label": "DATE"
+    },
+    {
+     "text": "July 12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m looking to buy a boutique hotel suite in Bali for the first week of September, any availability?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there still a spot for two adults in a seaside apartment in Djerba for the Easter holidays?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Easter holidays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I rent a car for a business trip to Marseille next Monday?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any rooms available for a family of four in Tokyo for a 5‑day stay starting 15 May?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "15 May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a cheap hostel in Séville for a solo traveler on 3‑day weekend in November.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there any seats left on the flight to Bangkok for two adults on 22 December?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22 December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there still a vacancy for a weekend house in Montreal from 10‑12 June?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑12 June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any availability for a 7‑night stay in Malta for a budget of 1200 €?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking to buy a boutique suite in Médine for a 3‑day business trip in early March, any rooms left?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "early March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I book a beachfront hotel in Bali for a couple of nights in August, budget 800 €?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there still a room for one person in a guesthouse in Prague for the Christmas period?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "one person",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Christmas period",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any spots left for a family of five in a mountain cabin near Séville for a week in July?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a rental car in Tokyo for 3 days starting 5 April, any availability?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 April",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there any rooms free in Marseille for a business delegation of 8 people from 20‑22 September?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "8 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20‑22 September",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

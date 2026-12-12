@@ -1,0 +1,197 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Bali, Montréal, Marrakech, La Mecque, Alger, Sousse, Nice, Canada, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج إلى تأكيد أن جواز سفري ساري المفعول حتى تاريخ 12 يوليو",
+   "entities": [
+    {
+     "text": "12 يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الوثائق المطلوبة لضمان تأشيرة إلى المغرب؟",
+   "entities": []
+  },
+  {
+   "text": "هل يمكنني تجديد بطاقة الهوية في فرع القنصلية في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد التأكد أن وثيقة التأمين الصحي متوافقة مع متطلبات السفر إلى تركيا",
+   "entities": []
+  },
+  {
+   "text": "ما هي الخطوات اللازمة لتجديد جواز سفر العائلة التي تسافر إلى مونتريال؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى نسخة من بطاقة الهوية الوطنية الخاصة بي لأغراض السفر إلى نيس",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى ينتهي سريان جواز السفر الخاص بي؟",
+   "entities": []
+  },
+  {
+   "text": "أريد أن أعرف ما إذا كان تأشيرة الدخول إلى البلي تحتاج إلى وثيقة تأمين سفر",
+   "entities": [
+    {
+     "text": "البلي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يتطلب سفر إلى الجزائر وجود إجازة من الوالدين للطفل البالغ من العمر 12 عاماً؟",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أستفسر عن وثائق السفر المطلوبة للرحلة إلى المغرب في يناير",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الحد الأدنى من الوثائق اللازمة للرحلات إلى البلي؟",
+   "entities": [
+    {
+     "text": "البلي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف يمكنني الحصول على بطاقة سفر مؤقتة للطفل الذي سيذهب إلى سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى نسخة من شهادة تأمين السفر للرحلة إلى المغرب في أكتوبر",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد استشارة حول الوثائق المطلوبة للذهاب إلى الجزائر مع صديق واحد",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "صديق واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تأكيد أن جواز السفر ساري حتى نهاية العام، ما هو الخطوات؟",
+   "entities": [
+    {
+     "text": "نهاية العام",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الوثائق اللازمة لإثبات العمر للطفل في رحلة إلى نيس؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ما إذا كانت بطاقة الهوية الوطنية كافية للسفر إلى المغرب في الصيف",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى نسخة من شهادة تأمين صحي للرحلة إلى بلي في فصل الربيع",
+   "entities": [
+    {
+     "text": "بلي",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يجب أن أحضر إذن الوالدين للطفل البالغ من العمر 6 سنوات للسفر إلى المغرب؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد التحقق من أن جواز السفر ساري حتى 30 نوفمبر",
+   "entities": [
+    {
+     "text": "30 نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

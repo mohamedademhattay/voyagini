@@ -1,0 +1,514 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_current",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:43:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Djerba, Hammamet, Séville, Médine, Munich, Canada, New York, Bangkok, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb na3ref l hawa fi Djerba fi 15 mars 2024, 5 jours pour 2 adultes, budget 1200 dinars",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n3raf il mouja fi New York 10 avril 2024, 3 jours, 3 adultes, 3000 $",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "10 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnoua l mouja a Casablanca 1-7 mai 2024, 7 jours, 2 adultes et 1 enfant, 2500 dinars",
+   "entities": [
+    {
+     "text": "Casablanca",
+     "label": "LOC"
+    },
+    {
+     "text": "1-7 mai 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hani n3raf il mouja fi Hammamet 20-25 juin 2024, 6 jours, 4 adultes, 1800 dinars",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25 juin 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître la météo actuelle à Munich le 12 février 2025, 1 jour",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "12 février 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb 3ref il mouja fi Paris 5 juillet 2025, 2 jours, 2 adultes, 2000 €",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "5 juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps il fait à Dubaï le 22 janvier 2026, 1 jour",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "22 janvier 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Astuces météo pour Marrakech 30 août 2024, 4 jours, 1 adulte",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "30 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche la météo à Tokyo le 15 mars 2024, 2 jours, 3 adultes",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps à Genève le 28 février 2025, 1 jour, 2 adultes, budget 1500 €",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "28 février 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Météo actuelle à Seville le 5 juin 2025, 3 jours, 2 adultes et 2 enfants",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "5 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le temps à Berlin le 18 mars 2024, 2 jours, 1 adulte",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "18 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le temps à Bangkok le 10 avril 2025, 5 jours, 3 adultes, 3500 $",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "10 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Météo actuelle à New Zealand le 12 décembre 2024, 4 jours, 2 adultes, 4000 NZD",
+   "entities": [
+    {
+     "text": "New Zealand",
+     "label": "LOC"
+    },
+    {
+     "text": "12 décembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 NZD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître la météo à Lyon le 23 janvier 2025, 1 jour, 1 adulte",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "23 janvier 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps fait à Madrid le 17 septembre 2024, 3 jours, 2 adultes, 2500 €",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "17 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Météo à Tokyo le 1er février 2025, 2 jours, 1 adulte",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1er février 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais le temps à Djerba le 25 juillet 2024, 5 jours, 4 adultes, 1800 dinars",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "25 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps à Montréal le 3 mars 2025, 1 jour, 2 adultes",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Météo à Casablanca le 15 avril 2025, 2 jours, 3 adultes, 2200 dinars",
+   "entities": [
+    {
+     "text": "Casablanca",
+     "label": "LOC"
+    },
+    {
+     "text": "15 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le temps à Hambourg le 12 août 2024, 1 jour, 1 adulte",
+   "entities": [
+    {
+     "text": "Hambourg",
+     "label": "LOC"
+    },
+    {
+     "text": "12 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Météo actuelle à Marseille le 20 janvier 2025, 3 jours, 2 adultes, 2000 €",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "20 janvier 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

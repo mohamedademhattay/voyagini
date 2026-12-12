@@ -1,0 +1,120 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "thanks_goodbye",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:27:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شكراً لكم على مساعدتكم، أود أن أودعكم وأن أعبّر عن امتناني للجهود المبذولة.",
+   "entities": []
+  },
+  {
+   "text": "أشكر فريقكم على ترتيب الرحلة المذهلة، وداعاً لكم!",
+   "entities": []
+  },
+  {
+   "text": "أهلاً، شكراً جزيلاً على الدعم، أود أن أقول وداعاً مؤقتاً.",
+   "entities": []
+  },
+  {
+   "text": "أقدّر الخدمة، شكراً لكم، أود أن أختتم بالتعبير عن امتناني.",
+   "entities": []
+  },
+  {
+   "text": "شكراً على تنظيم الرحلة، وداعاً وسعيد بالاستفادة من خدماتكم.",
+   "entities": []
+  },
+  {
+   "text": "أشعر بالرضا الشديد، شكراً لكم، وداعاً لأحدكم!",
+   "entities": []
+  },
+  {
+   "text": "أشكركم على الإتقان، وداعاً، أتابع معكم في المستقبل.",
+   "entities": []
+  },
+  {
+   "text": "تقديري كبير، شكراً لكم، وداعاً!",
+   "entities": []
+  },
+  {
+   "text": "أشكركم على السعي في تنظيم الرحلة، وداعاً، وسأعود.",
+   "entities": []
+  },
+  {
+   "text": "أشعر بالامتنان، شكراً على الخدمة، وداعاً للآن.",
+   "entities": []
+  },
+  {
+   "text": "أشكركم على الاهتمام، وداعاً، أتطلع للتواصل لاحقاً.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم، وداعاً، كانت تجربة رائعة.",
+   "entities": []
+  },
+  {
+   "text": "أشكر لكم حسن تعاونكم، وداعاً، وسأوصي بخدماتكم.",
+   "entities": []
+  },
+  {
+   "text": "شكراً على سرعة الرد، وداعاً، أتمنى لكم كل خير.",
+   "entities": []
+  },
+  {
+   "text": "أقدّر جهودكم، شكراً، وداعاً، سأعود قريباً.",
+   "entities": []
+  },
+  {
+   "text": "أشكر لكم التنظيم، وداعاً، أستعد للرحلة المقبلة.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم على المساعدة، وداعاً، أود أن أرحب بفرصة مستقبلية.",
+   "entities": []
+  },
+  {
+   "text": "أشكر فريقكم، وداعاً، أرحب بالتواصل لاحقاً.",
+   "entities": []
+  },
+  {
+   "text": "أشعر بالرضا، شكراً لكم، وداعاً، أتمنى لكم يوماً سعيداً.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم على التسهيل، وداعاً، وسأحافظ على التواصل.",
+   "entities": []
+  },
+  {
+   "text": "أشكركم على الدعم، وداعاً، أود الاستفادة من عروضكم في المستقبل.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم، وداعاً، أود أن أختتم هذه المحادثة بإيجابية.",
+   "entities": []
+  },
+  {
+   "text": "أشكركم على التسهيلات، وداعاً، أود أن أتابع معكم قريباً.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم على المتابعة، وداعاً، أستعد للعودة قريباً.",
+   "entities": []
+  },
+  {
+   "text": "أشكر فريقكم، وداعاً، أقدّر تعاونكم الجيد.",
+   "entities": []
+  },
+  {
+   "text": "شكراً لكم على الخدمة، وداعاً، أتطلع إلى العمل معكم لاحقاً.",
+   "entities": []
+  },
+  {
+   "text": "أشكر جهودكم، وداعاً، أود أن أقدّم تحية شكرية.",
+   "entities": []
+  }
+ ]
+}

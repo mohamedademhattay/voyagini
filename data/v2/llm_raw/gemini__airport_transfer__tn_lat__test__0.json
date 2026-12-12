@@ -1,0 +1,136 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "airport_transfer",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:44:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Paris, Alger, Séville, Cappadoce, Sousse, Japon, Tokyo, Santorin, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi n7eb n7ajez navette t هزنا mel matar mte3 Paris lel otel",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yjibna mel matar ta3 Marseille, fama taxi securise?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nasbor 3la transfer l Cappadoce mel aeroport nhar l tnin",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "nhar l tnin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "asma3ni, famachi navette privée tconexina men matart Tokyo lel centre ville",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnwa soum el karhba tstana 3aila fiha 4 abd mel matar tawsal lel otel fi Sousse",
+   "entities": [
+    {
+     "text": "4 abd",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kifeh najmou n,hAJZO taxi ystana lfaouj mte3na mel matar mta3 Alger?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi tounsi ykalamkom, n7eb navette mel matar mte3 Santorin l bout el otel mte3i ghodwa",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "ghodwa",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chkoun y5alasni fel transfer mel matar ta3 Séville lel blasa?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "haw n7eb n,commandi taxi wela navette tirkab 3lina e7na zoz mel matar mta3 Budapest",
+   "entities": [
+    {
+     "text": "zoz",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena w s7abi n7ebou transfer b taxi mel matar mte3 Japon lel otel, b9adech?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3anna navette tji tna77ina mel matar w tdiha lel otel fi Paris?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi fama taxi yestana l 3bed mel matar tawsal lel centre f Marseille wela la?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

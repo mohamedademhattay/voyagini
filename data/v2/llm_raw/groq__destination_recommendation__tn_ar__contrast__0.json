@@ -1,0 +1,295 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_recommendation",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, Kélibia, Cappadoce, Genève, Zanzibar, Oran, Bangkok, Antalya, Marseille, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بش نصمملي رحلة لمونستير 5 أيام مع 2000 دينار",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح لكابادوكه في الصيف، و الميزانية 2500 €",
+   "entities": [
+    {
+     "text": "كابادوكه",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حاجتي رحلة 2 أيام للانتاليا، 2 بالغين",
+   "entities": [
+    {
+     "text": "الانتاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "اش نجم نصحني بمقولة للزيارة في بانكوك؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت رحلة للانفينيتي في جنيف مع 3 أسابيع",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نقترح زيارة مرسيليا مع عائلة من 4",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة من 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قراش 1500 دينار للذهاب إلى زنجبار؟",
+   "entities": [
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح لأوران مع 5 أيام، و 3000 €",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ممكن نصحني وجهة بمناسبة عيد الحب، و 2 أسبوع",
+   "entities": [
+    {
+     "text": "عيد الحب",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نعمل حجز لمونستير مع 4 بالغين",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "4 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنو نجم نعمل في كابادوكه شهر ديسمبر، و ميزانية 1800 €",
+   "entities": [
+    {
+     "text": "كابادوكه",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نصمملي رحلة للانتاليا مع 3 أيام",
+   "entities": [
+    {
+     "text": "الانتاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نجم نروح بانكوك مع 6 أيام و 2500 دينار؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بش نروح جنيف مع عائلة 5، و الميزانية 4000 €",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نصحني وجهة لقضاء عطلة نهاية الأسبوع مع 2 بالغين",
+   "entities": [
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحط لزيارة زنجبار شهر يوليو مع 1500 دينار",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "مقترح رحلة لأوران 4 أيام مع 3 بالغين",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز لمونستير مع 2 أسبوع",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نروح لكابادوكه مع 5 بالغين و 3500 €",
+   "entities": [
+    {
+     "text": "كابادوكه",
+     "label": "LOC"
+    },
+    {
+     "text": "5 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

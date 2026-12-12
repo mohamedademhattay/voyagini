@@ -61,13 +61,15 @@ def test_city_aliases():
     assert city_from_text("Atlantis") is None
 
 
-def test_voyagini_injects_real_hotels(tmp_path):
+def test_voyagini_injects_real_hotels(tmp_path, monkeypatch):
     from src.config import MODELS_DIR
-    if not (MODELS_DIR / "classifier" / "mlp_numpy.joblib").exists():
-        pytest.skip("modèles non entraînés")
+    if not (MODELS_DIR / "v2" / "selection.json").exists():
+        pytest.skip("modèles v2 non entraînés")
+    from src.integrations.base import BaseConnector, ConnectorResult
     from src.pipeline import TravelAgentPipeline
     from src.responder import Voyagini
+    monkeypatch.setattr(BaseConnector, "call", lambda self, **kw: ConnectorResult("error", self.name))  # pas de réseau
     r = Voyagini(TravelAgentPipeline.load(), hotels=H.parse_overpass(FAKE_OVERPASS)).respond(
         "Je cherche un hôtel à Djerba en juillet.")
-    assert r["analysis"]["classification"]["category"] == "accommodation"
+    assert r["analysis"]["intent"]["category"] == "accommodation"
     assert "Hôtel Test Djerba (4★)" in r["live"] and "Hôtel Test Djerba" in r["text"]

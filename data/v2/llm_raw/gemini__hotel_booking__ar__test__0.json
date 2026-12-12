@@ -1,0 +1,196 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_booking",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:28:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Maroc, Lyon, Antalya, Dubaï, Doha, Canada, Lisbonne, Paris, New York, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز غرفة في فندق بباريس لمدة ثلاثة أيام ابتداء من الغد",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الغد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك احجز لي جناحا في أنطاليا لشخصين بميزانية قدرها ألف ومائتا يورو",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ألف ومائتا يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود تثبيت حجز فندقي في دبي لفردين طوال عطلة نهاية الأسبوع",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "فردين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ممكن تأكيد الحجز في فندق بليون لمدة خمس ليال لعائلة من أربعة أفراد",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "خمس ليال",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلة من أربعة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز غرفة مزدوجة بنيويورك بدءا من يوم الاثنين القادم",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "يوم الاثنين القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز مكان للإقامة في الدوحة لشخص واحد لمدة أسبوع كامل",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع كامل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قم بحجز فندق لي في المغرب لشخصين بمبلغ ثمانمائة دينار",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ثمانمائة دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز غرفة نوم في لشبونة لشهر كامل بداية من جوان",
+   "entities": [
+    {
+     "text": "لشبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر كامل",
+     "label": "DURATION"
+    },
+    {
+     "text": "جوان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد إتمام عملية حجز نزل في كندا لثلاثة أشخاص",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز غرفة فردية بمصر في راس السنة",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "راس السنة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عجل بحجز فندق فاخر في باريس لمدة أسبوعين مع دفع ألفي يورو",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "ألفي يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد تثبيت حجزي الفندقي في تركيا لشخصين",
+   "entities": [
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

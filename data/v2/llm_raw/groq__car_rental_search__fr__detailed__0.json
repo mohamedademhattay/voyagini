@@ -1,0 +1,511 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:14:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Tabarka, Kuala Lumpur, Londres, Thaïlande, Rome, Égypte, Tozeur, Monastir, Bizerte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaiterais louer une voiture à Bizerte du 12 au 18 mai, pour deux adultes. Pouvez-vous me proposer une option économique pour un budget de 300 € ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "12",
+     "label": "DATE"
+    },
+    {
+     "text": "18 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une voiture de location à Monastir du 5 au 12 juillet, pour une famille de quatre enfants, afin de partir en vacances. Le budget maximum est de 800 dinars.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je veux louer une voiture à Budapest, du 1er au 8 octobre. C'est pour 1 adulte et j'ai un budget de 250 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, pourriez-vous me louer une voiture à Londres du 15 juillet au 22 juillet pour une personne et un budget de 400 £ ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une personne",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite louer une voiture à Kuala Lumpur du 10 septembre à 17 septembre, pour deux adultes, avec un budget de 3500 MYR.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 septembre à 17 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 MYR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais une voiture de location à Rome du 5 au 12 janvier, pour un couple, et mon budget est de 200 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Thaïlande du 20 décembre au 30 décembre et j'aimerais louer une voiture pour 5 jours. On sera deux adultes et on ne veut pas dépasser 700 €.",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "20 décembre au 30 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche une voiture à Égypte, du 15 avril à 22 avril, pour trois adultes et un budget de 1200 USD.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "15 avril à 22 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer une voiture à Tozeur du 1er au 7 juillet pour un couple et je souhaite rester dans un budget de 250 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je louerai une voiture à Tabarka du 3 au 10 février pour 2 adultes, avec un budget total de 450 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "450 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche une voiture à Bizerte pour une semaine du 20 au 27 mars, pour un couple et un budget de 600 €.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Monastir du 15 au 22 septembre, je voudrais louer une voiture pour 2 adultes, budget 700 dinars.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, louer une voiture à Budapest du 5 au 12 mai, pour 1 adulte, budget 200 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite louer une voiture à Londres du 10 au 17 juin pour deux adultes, budget 350 £.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, louer une voiture à Kuala Lumpur du 1 au 7 août, pour 3 personnes, budget 4000 MYR.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1 au 7 août",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 MYR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais louer une voiture à Rome du 12 au 18 mars, pour 2 adultes, budget 250 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Thaïlande du 5 au 12 juillet, je cherche une voiture pour 5 jours, 4 adultes, budget 800 €.",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je loue une voiture à Égypte du 20 à 27 novembre, pour 2 adultes, budget 1000 USD.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "20 à 27 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, louer une voiture à Tozeur du 10 au 15 septembre, pour 1 adulte, budget 350 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une voiture à Tabarka du 25 au 30 octobre pour un couple, budget 400 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 30 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, louer une voiture à Bizerte du 5 au 12 avril, 2 adultes, 500 € maximum.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite louer une voiture à Monastir du 12 au 20 mars, 3 adultes, budget 700 dinars.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je louerai une voiture à Budapest du 1er au 8 avril, pour un couple, budget 250 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

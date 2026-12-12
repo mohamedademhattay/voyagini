@@ -1,0 +1,330 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_forecast",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:27:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Bizerte, Montréal, Rome, Nice, Berlin, Tozeur, Tokyo, Tabarka, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة الطقس غدوة في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "برشا شمس في بوزقن الجمعة الجاية",
+   "entities": [
+    {
+     "text": "بوزقن",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قادر تشوفلي الجو في توزر 5 أيام قدام؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "برجولية الطقس في طوكيو الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "النهار في مونس؟",
+   "entities": [
+    {
+     "text": "مونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا بش تكون شتا في روما السبت",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش الطقس في نيس نهار الاثنين",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي الجو في برلين هاذا الأسبوع",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "هاذا الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة لتونس ونحب نعرف الطقس للـ3 أيام الجايين",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنو الجو في ماروك في الصيف؟",
+   "entities": [
+    {
+     "text": "ماروك",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل برشة شمس في بوزقن 2 أيام",
+   "entities": [
+    {
+     "text": "بوزقن",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "الطقس في توزر 10 أيام قدام؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي الجو في تونس الخميس الجاي",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الخميس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف الجو في طوكيو هالفترة؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف حالة الطقس في مونس للـ7 أيام",
+   "entities": [
+    {
+     "text": "مونس",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنو الجو في نيس الجمعة الجاية",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "برشا شتا في برلين الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي الطقس في توزر للـ5 أيام الجايين",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل سفاري في تونس وش نلقا من جو؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في روما اليوم",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الطقس في بوزقن للنهار",
+   "entities": [
+    {
+     "text": "بوزقن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي الجو في طوكيو غدًا",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "غدًا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش الطقس في مونس للـ4 أيام",
+   "entities": [
+    {
+     "text": "مونس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف الجو في توزر السبت",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنوة حالة الطقس في نيس للـ2 أيام الجايين",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي الطقس في تونس للجمعة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

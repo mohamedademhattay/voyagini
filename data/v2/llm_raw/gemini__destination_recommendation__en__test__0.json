@@ -1,0 +1,196 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_recommendation",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:23:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Égypte, Bangkok, Malte, Douz, Londres, Japon, Paris, Rome, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, looking for a place to visit in May with a budget around 1200 dt, maybe somewhere warm?",
+   "entities": [
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 dt",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "we want to spend a week in Bangkok this summer, got any tips for hotels?",
+   "entities": [
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "this summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u suggest a romantic spot in Rome for couples for 3 nights under 2000 euros?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Any ideas for a solo trip in autumn? Not sure where to go.",
+   "entities": [
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "autumn",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need recs for a family of 4 travelling to Egypt next month, max 4000 dinars total.",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Where should we fly for 5 days in December if we love history and good food?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "im planning a trip to Santorin with my partner, whats a good time to book?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Suggest a cheap beach destination for 2 adults leaving from Tunis in July for under 1500dt.",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "1500dt",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for advice: is Japan good for a 10 day getaway in spring?",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "10 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Recommend somewhere relaxing for a weekend getaway near the desert like Douz.",
+   "entities": [
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We want cultural city breaks, maybe Paris or London, budget is around 3000.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "3000",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Any cool island destinations for a group of friends next spring? Around 850 euros each.",
+   "entities": [
+    {
+     "text": "next spring",
+     "label": "DATE"
+    },
+    {
+     "text": "850 euros",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

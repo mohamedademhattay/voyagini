@@ -1,0 +1,357 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "cancellation_modification",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:38+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Médine, Barcelone, La Mecque, Istanbul, Malaisie, Bruxelles, Kélibia, Amsterdam, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite annuler mon vol pour Istanbul prévu le 15 août, pouvez-vous me rembourser ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Serait-il possible de modifier la date de mon billet vers la Cappadoce, je veux partir le 10 septembre au lieu du 5 septembre ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "10 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un remboursement pour la réservation de mon hôtel à Barcelone du 20 au 23 juillet, j’ai changé d’avis.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    },
+    {
+     "text": "23 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous annuler ma place pour le pèlerinage à La Mecque prévu le 1er octobre ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1er octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux changer mon vol de retour de Bruxelles à Amsterdam, le 12 décembre au lieu du 10 décembre, et obtenir le différentiel de prix.",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulez s’il vous plaît la réservation de mon circuit à Malaisie du 5 au 12 novembre, je ne pourrai pas y aller.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "DATE"
+    },
+    {
+     "text": "12 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je désire reporter mon séjour à Kélibia du 3 au 7 juin à une date ultérieure, pouvez‑vous me confirmer le report ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "DATE"
+    },
+    {
+     "text": "7 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon billet pour Tabarka du 22 juillet a été perdu, je veux l’annuler et être remboursé immédiatement.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "22 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Suite à un changement de plan, je dois annuler ma réservation de vol pour Istanbul du 18/09/2024, merci de me rembourser le montant payé.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "18/09/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que je peux déplacer mon départ pour la Cappadoce du 14 au 20 août au 21 au 27 août et ajuster le prix en conséquence ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "21 au 27 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite annuler ma réservation d’hôtel à Barcelone du 2 au 5 septembre car je ne pourrai pas voyager.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "DATE"
+    },
+    {
+     "text": "5 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci d’annuler ma participation au circuit de La Mecque prévu du 30 novembre au 5 décembre, et de procéder au remboursement.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux modifier mon vol vers Amsterdam, initialement prévu le 08/04/2025, et le repousser au 15/04/2025.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "08/04/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "15/04/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulation de ma réservation de 2 adultes à Istanbul du 12 au 16 janvier, merci de me rembourser le solde.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12",
+     "label": "DATE"
+    },
+    {
+     "text": "16 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais changer la date de mon séjour à Kélibia du 1er au 5 mai pour le 10 au 14 mai, c’est possible ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "10 au 14 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous annuler mon vol pour la Cappadoce du 25 décembre et me rembourser le billet ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "25 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin de reporter mon circuit à Tabarka prévu du 3 au 8 mars à la même durée mais en avril, merci de confirmer.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 8 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulation immédiate de mon billet pour Malaisie du 14 au 21 juillet, je ne voyagerai plus.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 21 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite changer la date de mon vol Bruxelles‑Amsterdam du 09/11/2024 au 12/11/2024, quelles sont les conditions de remboursement ?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "09/11/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "12/11/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci d’annuler ma réservation pour le pèlerinage à La Mecque du 20 février au 26 février, je demande le remboursement complet.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "20 février",
+     "label": "DATE"
+    },
+    {
+     "text": "26 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je désire modifier mon séjour à Barcelone du 5 au 9 septembre, le reporter au 12 au 16 septembre, et je veux connaître le tarif du changement.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 9 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "12 au 16 septembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

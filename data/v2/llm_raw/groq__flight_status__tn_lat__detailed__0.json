@@ -1,0 +1,308 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:39:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Munich, Sousse, Mahdia, Tozeur, Tunis, Rome, Lyon, Kélibia, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "A7eb n3raf status 9asr mta3 l9asr 2T-1234 3ayni 5h?",
+   "entities": [
+    {
+     "text": "9asr mta3 l9asr 2T-1234",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir si le vol 7T-5678 de 12 avril a un retard",
+   "entities": [
+    {
+     "text": "7T-5678",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9dar n3ref status vol 9B-3210 li yb9a m7tarr",
+   "entities": [
+    {
+     "text": "9B-3210",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "m7tarr",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit t3awdni 3la l'état d'un vol 3T-9876 li 3andou 3ayt 9ribt",
+   "entities": [
+    {
+     "text": "3T-9876",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3ayt 9ribt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n3arf status l9asr 5T-4321 li yb9a 7kik 5s",
+   "entities": [
+    {
+     "text": "5T-4321",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7kik 5s",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je suis curieux de savoir si le vol 8B-6543 est à l'heure",
+   "entities": [
+    {
+     "text": "8B-6543",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "A 3andkom status l9asr 9T-1111 li 3andou retard 2h",
+   "entities": [
+    {
+     "text": "9T-1111",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3raf 9dim l'état du vol 6T-2222 li yb9a 3am",
+   "entities": [
+    {
+     "text": "6T-2222",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3am",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref status l9asr 4B-3333 li 3andou 1h retard",
+   "entities": [
+    {
+     "text": "4B-3333",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si le vol 2B-4444 est en retard de 30 min",
+   "entities": [
+    {
+     "text": "2B-4444",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 min",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Chouf status l9asr 1T-5555 li 3andou 4h tard",
+   "entities": [
+    {
+     "text": "1T-5555",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4h tard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n3ref l'état du vol 9B-6666 li yb9a 3am 5h",
+   "entities": [
+    {
+     "text": "9B-6666",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3am 5h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir si le vol 7T-7777 est à l'heure",
+   "entities": [
+    {
+     "text": "7T-7777",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bghit l'état du vol 8B-8888 li 3andou 2h retard",
+   "entities": [
+    {
+     "text": "8B-8888",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2h retard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref status l9asr 3T-9999 3andou 1h tard",
+   "entities": [
+    {
+     "text": "3T-9999",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1h tard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n3arf status 9asr 2T-0000 li 3andou 30 min tard",
+   "entities": [
+    {
+     "text": "2T-0000",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 min tard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir si le vol 5B-1234 est à l'heure",
+   "entities": [
+    {
+     "text": "5B-1234",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bghit 3raft l'état du vol 7B-2345 li 3andou 20 min retard",
+   "entities": [
+    {
+     "text": "7B-2345",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 min retard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n3rf status l9asr 6T-3456 li 3andou 5h tard",
+   "entities": [
+    {
+     "text": "6T-3456",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5h tard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître le statut du vol 1B-4567",
+   "entities": [
+    {
+     "text": "1B-4567",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3raf l'état du vol 8T-5678 li 3andou 2h tard",
+   "entities": [
+    {
+     "text": "8T-5678",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2h tard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n3rf status l9asr 3T-6789 li 3andou 1h retard",
+   "entities": [
+    {
+     "text": "3T-6789",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1h retard",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir si le vol 4B-7890 est en retard 30 min",
+   "entities": [
+    {
+     "text": "4B-7890",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 min",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit l'état du vol 5T-8901 li 3andou 45 min tard",
+   "entities": [
+    {
+     "text": "5T-8901",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "45 min tard",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "itinerary",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:52:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Prague, Santorin, Vienne, Bali, Istanbul, Nice, Malte, Athènes, Turquie, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل برنامج 5 أيام في براغ",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قالي صديقي نحب نزور سانتوريني لثلاث اسابيع",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عايز itinerary لفيينا و عائلتي 4 اشخاص",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلتي 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنوة احسن برنامج 7 أيام في بالي",
+   "entities": [
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "بالي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نخطط نروح اسطنبول في شهر جويلي",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر جويلي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب برنامج نهار بالنهار في نيس",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج itinerary لمالطا ل3 أيام",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت جدول سفري لأثينا مع صديقين",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "صديقين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل برنامج من 10 أيام في تركيا",
+   "entities": [
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب itinerary لأنتاليا في الربيع",
+   "entities": [
+    {
+     "text": "أنتاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب برنامج 5 يوم في براغ مع 2 بالغين",
+   "entities": [
+    {
+     "text": "5 يوم",
+     "label": "DURATION"
+    },
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل itinerary لسانتوريني لأسرة مكوّنة من 5",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نستنى جدول سفرة لفيينا في شهر خريف",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر خريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب itinerary ل3 أيام في بالي مع صديقة",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "صديقة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنو البرنامج لاسطنبول لجمعة",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نخطط رحلة ل7 أيام في نيس مع عائلتي",
+   "entities": [
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ممكن itinerary لمالطا لخمسة أيام",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج جدول سفر لأثينا لزوج اسابيع",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "زوج اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب برنامج لتركيا 10 أيام مع 3 اصدقاء",
+   "entities": [
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اصدقاء",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترح itinerary لأنتاليا في الڤنتاج",
+   "entities": [
+    {
+     "text": "أنتاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "الڤنتاج",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل جدول 4 أيام في براغ",
+   "entities": [
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نخطط برنامج لسانتوريني مع 2 عائلة",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "2 عائلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب itinerary 6 أيام في فيينا",
+   "entities": [
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نروح اسطنبول ونحب برنامج نهار بنهار",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنا itinerary لمالطا في شهر مارس",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مارس",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "weather_current",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:39:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Alger, Londres, Tunis, Bizerte, Doha, Tokyo, Égypte, Canada, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "برabi kiféh el t9as fi tounis lyoum?",
+   "entities": [
+    {
+     "text": "tounis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tawé éli mchét l’Londres, kifech el jaw?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi aatini el meteo tawa fi bizerte",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chneya ahwel el ta9s fi doha fi hal lahda",
+   "entities": [
+    {
+     "text": "doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi famachi chkoun y9oli el taqs fi tokyo kiféch tawa?",
+   "entities": [
+    {
+     "text": "tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ya5i skhouna el denya fi bali tawa walla bared?",
+   "entities": [
+    {
+     "text": "bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kifech el jaw fi alger en ce moment?",
+   "entities": [
+    {
+     "text": "alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله الطقس اليوم كيفاش في كندا",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله نحب نعرف الطقس توة في تايلاند شنوا أحوالو",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شني جو السحانة اليوم في مصر",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالله كيفاش الطقس توا",
+   "entities": []
+  },
+  {
+   "text": "تجم تفهمني الجو كيفاش عامل توة",
+   "entities": []
+  }
+ ]
+}

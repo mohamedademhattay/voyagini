@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "exchange_rate",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:23:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you tell me the current exchange rate for euros to tunisian dinars?",
+   "entities": []
+  },
+  {
+   "text": "What's the rate of exchange today for usd and tnd?",
+   "entities": []
+  },
+  {
+   "text": "i wanna know how much 1 gbp is worth in local currency right now",
+   "entities": []
+  },
+  {
+   "text": "Hey, checking the exchange rates between CAD and TND.",
+   "entities": []
+  },
+  {
+   "text": "can u give me todays currency exchange rate for swiss francs",
+   "entities": []
+  },
+  {
+   "text": "What is the official exchange value for Japanese yen against dinars?",
+   "entities": []
+  },
+  {
+   "text": "Need the forex rate for US dollars into tunisian currency please",
+   "entities": []
+  },
+  {
+   "text": "how do euros stand against the local money today?",
+   "entities": []
+  },
+  {
+   "text": "Checking if you have the latest exchange rate for Australian dollars.",
+   "entities": []
+  },
+  {
+   "text": "tell me the rate between Swedish krona and tnd",
+   "entities": []
+  },
+  {
+   "text": "What's the going exchange rate for Norwegian krone right now?",
+   "entities": []
+  },
+  {
+   "text": "i need to check currency exchange rates for u.s. dollars to dinars",
+   "entities": []
+  }
+ ]
+}

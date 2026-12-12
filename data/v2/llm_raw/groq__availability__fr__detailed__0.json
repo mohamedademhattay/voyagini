@@ -1,0 +1,499 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:07:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Marrakech, Vienne, La Mecque, Oran, Séville, Bangkok, Charm el-Cheikh, Kairouan, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "J'aimerais savoir s'il reste des chambres disponibles à Marrakech du 12 au 18 juillet pour deux adultes et un enfant, avec un budget maximal de 1500 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Serait-il possible d'avoir des places libres pour une famille de quatre à Bangkok le 5 décembre, durée d'une semaine, et un budget de 2000 dinars ?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à savoir si le vol vers La Mecque du 1er septembre est complet ou non, pour deux adultes et un bébé, avec un budget de 2500 €",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un bébé",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Vienne du 15 au 22 août, combien de places restent-elles pour deux personnes adultes, budget 1800 € ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je me demandais si des places sont encore disponibles pour un voyage à Montréal en février, pour une famille de trois, budget 2200 €",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "février",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il encore du stock pour un séjour à Lisbonne du 3 au 10 mars pour un couple, budget 1400 € ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir s'il y a encore de la place pour un séjour à Oran, du 20 au 27 septembre, pour deux adultes et deux enfants, budget 900 €",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire s'il reste des chambres disponibles à Kairouan du 1er au 5 novembre, pour deux adultes, budget de 800 € ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Séville en juin, combien de places restent-elles pour un couple, budget de 1100 € ?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à savoir s'il reste encore de la place pour un voyage à Charm el-Cheikh du 10 au 17 juillet, deux adultes, budget 1200 €",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il du stock disponible pour un séjour à Marrakech du 25 au 30 août, pour trois adultes, budget de 1600 € ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 30 août",
+     "label": "DATE"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir s'il reste encore de la place pour un séjour à Bangkok du 15 au 21 décembre, pour un couple et un enfant, budget 2100 €",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 21 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il encore des places disponibles à Vienne du 5 au 12 janvier, pour deux adultes et un bébé, avec un budget de 1700 € ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un bébé",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je me demande s'il y a encore du stock pour un séjour à Montréal du 12 au 20 juin, pour une famille de cinq, budget de 3000 €",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de cinq",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Combien de places restent-elles pour un séjour à Lisbonne du 22 au 29 juillet, pour deux adultes, budget de 1300 € ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 29 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il encore du stock pour un voyage à Oran du 1er au 8 septembre, pour deux adultes et un enfant, budget de 950 €",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir s'il reste encore de la place pour un séjour à Kairouan du 20 au 25 octobre, pour deux adultes, budget de 700 €",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Combien de places restent-elles pour un séjour à Séville du 5 au 12 novembre, pour un couple, budget 1000 €",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à savoir s'il reste encore de la place pour un voyage à Charm el-Cheikh du 30 septembre au 7 octobre, pour trois adultes, budget de 1300 €",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "30 septembre au 7 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il encore du stock disponible pour un séjour à Marrakech du 1er au 8 octobre, pour deux adultes et deux enfants, budget 1900 €",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir s'il reste encore de la place pour un séjour à Bangkok du 10 au 17 mai, pour deux adultes et un bébé, budget 2200 €",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un bébé",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il encore du stock pour un séjour à Vienne du 15 au 22 mars, pour deux adultes, budget 1600 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir s'il y a encore de la place pour un séjour à Montréal du 20 au 27 avril, pour une famille de quatre, budget 2800 €",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

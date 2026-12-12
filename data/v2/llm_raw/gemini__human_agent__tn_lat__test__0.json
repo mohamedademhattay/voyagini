@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "human_agent",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:42:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": " بالله نحب نحكي مع 3abed mouch bot",
+   "entities": []
+  },
+  {
+   "text": " brabi 3awedou 3liya el tawa ma raj3touli",
+   "entities": []
+  },
+  {
+   "text": " fama mochkla fil reservation mte3i, n7eb n7ki m3a moudir wela responsable",
+   "entities": []
+  },
+  {
+   "text": " chkun najem nansa7 m3ah fi west l'agence, fammachkelt flous?",
+   "entities": []
+  },
+  {
+   "text": " ena n7eb nkalam wehed minkom besh tafhmi mlih",
+   "entities": []
+  },
+  {
+   "text": " k زهقت mel robot, na3tiwni num barcha nkalmkom wala tkalmuni",
+   "entities": []
+  },
+  {
+   "text": " bellehi a3tiwni kifech nchkiw wela nkalamou adviser fi l'agence",
+   "entities": []
+  },
+  {
+   "text": " n7eb n'annuli w nstaser l'argent mte3i, chkoun nkalem?",
+   "entities": []
+  },
+  {
+   "text": " brabi karkartouni barcha, haw bech n3ayet l wehed min equipe mte3kom",
+   "entities": []
+  },
+  {
+   "text": " famach wehed houny nansah yfhimni fel détails mte3 el voyage?",
+   "entities": []
+  },
+  {
+   "text": " yezzi min el jawawabet el automatique, eb3athli conseillère t9olli chneya el 7al",
+   "entities": []
+  },
+  {
+   "text": " ena manajmtch nkhales online, n7eb njikoum lel agence wela tmatloubni",
+   "entities": []
+  }
+ ]
+}

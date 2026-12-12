@@ -1,0 +1,199 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_forecast",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:54:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Zanzibar, Kuala Lumpur, Monastir, La Mecque, Berlin, Rome, Lisbonne, Genève, Sousse, Athènes (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How's tomorrow's weather?",
+   "entities": [
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the forecast for Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need 3 days weather in Lisbonne",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Weather next week in Berlin?",
+   "entities": [
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Will it rain Monastir on Friday?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Any idea about weather in Rome this weekend?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "this weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Show me forecast for Monastir 5 days",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Weather in Sousse on 12 July?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "12 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How sunny will it be in Genève next month?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Forecast for La Mecque next Sunday?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "next Sunday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the weather like for 2 weeks in Athens?",
+   "entities": [
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need forecast in Berlin 2024-08-15?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "2024-08-15",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the weather for Zanzibar next 5 days?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "next 5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Any rain forecast in Lisbonne tomorrow?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Show me weather forecast for Monastir this week?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "this week",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

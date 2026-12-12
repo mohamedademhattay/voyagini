@@ -1,0 +1,231 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "local_food",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, New York, Médine, Prague, Doha, Athènes, Tunis, Munich, Djerba, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد معرفة سعر وجبة الشاورما في كايروان هذا الشهر",
+   "entities": [
+    {
+     "text": "كايروان",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة طبق البريك في مطعم في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى توصية بوجبة الكسكسي في ديربا، هل يوجد أوقات محددة؟",
+   "entities": [
+    {
+     "text": "ديربا",
+     "label": "LOC"
+    },
+    {
+     "text": "أوقات محددة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز وجبة البوراك في مطعم ببراغ للغداء غدًا؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "غدًا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر طبق البرياني في مطعم في مدينة أثينا، هل أحتاج إلى حجز مسبق؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تجربة البسيسة في مطعم في مدينتي، ما هو الوقت المثالي للزيارة؟",
+   "entities": []
+  },
+  {
+   "text": "هل هناك أية عروض للوجبة الكلاسيكية في مطعم في كيرمانسير، وأرغب في حجز طاولة للثلاثة أشخاص؟",
+   "entities": [
+    {
+     "text": "كيرمانسير",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أطلب طبق السوشي في مطعم في دجنبار، كم يتكلف هذا الطبق؟",
+   "entities": [
+    {
+     "text": "دجنبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر طبق القهوة العربية في مطعم في دوزا، هل يمكنني حجز للزوجين؟",
+   "entities": [
+    {
+     "text": "دوزا",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات عن وجبة الشاورما في مطعم في كيرش، ما هو سعرها؟",
+   "entities": [
+    {
+     "text": "كيرش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تجربة طبق الطاجين في مطعم في نوفو، هل يمكن حجز طاولة ليوم الجمعة؟",
+   "entities": [
+    {
+     "text": "نوفو",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة وجبة البقلاوة في مطعم في كوفينت، أحتاج لحجز لأسرة مكوّنة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "كوفينت",
+     "label": "LOC"
+    },
+    {
+     "text": "أسرة مكوّنة من 4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز وجبة الكسكس في مطعم في سان، هل متاح في هذا الأسبوع؟",
+   "entities": [
+    {
+     "text": "سان",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد طبق التمر الهندي في مطعم في سانت، أحتاج معرفة سعره؟",
+   "entities": [
+    {
+     "text": "سانت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تجربة طبق الطاجين في مطعم في بوريج، ما هو سعره؟",
+   "entities": [
+    {
+     "text": "بوريج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز وجبة الكسكسي في مطعم في جيرس، هل هناك عروض خاصة؟",
+   "entities": [
+    {
+     "text": "جيرس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر طبق البقلاوة في مطعم في فاسيان، أريد حجز طاولة لشخصين؟",
+   "entities": [
+    {
+     "text": "فاسيان",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تجربة وجبة البرياني في مطعم في مونيه، هل يمكن حجز موعد غدًا؟",
+   "entities": [
+    {
+     "text": "مونيه",
+     "label": "LOC"
+    },
+    {
+     "text": "غدًا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة وجبة الكسكسي في مطعم في ديربا، هل أحتاج حجز مسبق للثلاثة أفراد؟",
+   "entities": [
+    {
+     "text": "ديربا",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز وجبة البقلاوة في مطعم في كايروان، ما هو الوقت المناسب للزيارة؟",
+   "entities": [
+    {
+     "text": "كايروان",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

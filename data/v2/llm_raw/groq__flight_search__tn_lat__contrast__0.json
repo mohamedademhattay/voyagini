@@ -1,0 +1,380 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:16+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Kairouan, Malte, Munich, Bruxelles, Marseille, Sousse, Tokyo, Bali, Tunis (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n9alleb 3ala flight men Tunis lil Cappadoce ba3d 10 ayyam",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom toulob 7ajet flight min Marseille le Tokyo f June?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nshouf les vols men Sousse le Bali fl saison l'kharej",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "saison l'kharej",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9adar n7ebes flight men Munich lil Bruxelles le 15/08/2024?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "15/08/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sahbi ykoun 2 adultes we 1 child, nheb flights men Tunis le Malte next week",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flights direct men Kairouan lil Tokyo?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nchoof les options flight men Marseille le Bali men 5 days to 10 days",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7awel flight men Tunis le Cappadoce fl Ramadan",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "Ramadan",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flights men Brussels lil Sousse f July 20?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "July 20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ot flight men Munich le Tokyo ba3d 2 weeks, 3 personnes",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nqder n3ayet flight men Tunis lil Malte 2025?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7awel flight men Sousse le Cappadoce f September",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech l'prix mta3 flight men Marseille le Tokyo le 12/12?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "12/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sahbi w ana, 2 adults, nheb flights men Tunis le Bali hna summer",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flight men Kairouan lil Brussels f 3 days later?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days later",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9alleb flight men Tunis le Cappadoce 2024-05-10 to 2024-05-20",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2024-05-10",
+     "label": "DATE"
+    },
+    {
+     "text": "2024-05-20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9elleb flight men Marseille le Sousse 4 days later for family of 4",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days later",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flight direct men Brussels le Tokyo f October?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nshouf flights men Tunis le Malte men 15 July le 22 July",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "15 July",
+     "label": "DATE"
+    },
+    {
+     "text": "22 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9adar n7eb flight men Sousse le Munich 2 weeks from now?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

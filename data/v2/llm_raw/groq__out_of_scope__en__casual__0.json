@@ -1,0 +1,146 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:11:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "hey can you tell me how to bake a chocolate cake",
+   "entities": []
+  },
+  {
+   "text": "i need help with my algebra homework 2x+5=15",
+   "entities": []
+  },
+  {
+   "text": "what's the best way to fix a leaky faucet",
+   "entities": []
+  },
+  {
+   "text": "any tips for training for a 5k run",
+   "entities": []
+  },
+  {
+   "text": "how do i reset my bank password",
+   "entities": []
+  },
+  {
+   "text": "who won the last election in the US",
+   "entities": []
+  },
+  {
+   "text": "i want to learn python basics fast",
+   "entities": []
+  },
+  {
+   "text": "my bike got stolen last night the vol was crazy",
+   "entities": []
+  },
+  {
+   "text": "reserve a ping-pong table at the club for friday",
+   "entities": []
+  },
+  {
+   "text": "can you recommend a good jazz playlist",
+   "entities": []
+  },
+  {
+   "text": "i've got a cold cant sleep any advice",
+   "entities": []
+  },
+  {
+   "text": "how much does a new laptop cost 1200 $",
+   "entities": [
+    {
+     "text": "1200 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need a recipe for veg lasagna",
+   "entities": []
+  },
+  {
+   "text": "my car engine makes a weird noise when i start",
+   "entities": []
+  },
+  {
+   "text": "what's the weather like in paris today",
+   "entities": [
+    {
+     "text": "paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i'm thinking of buying a house in tunisia next summer",
+   "entities": [
+    {
+     "text": "tunisia",
+     "label": "LOC"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any ideas for a romantic dinner at home",
+   "entities": []
+  },
+  {
+   "text": "how do i file my taxes online",
+   "entities": []
+  },
+  {
+   "text": "i need a new pair of running shoes size 10",
+   "entities": []
+  },
+  {
+   "text": "what's the best way to learn spanish fast",
+   "entities": []
+  },
+  {
+   "text": "i've got a meeting at 3pm tomorrow",
+   "entities": [
+    {
+     "text": "3pm tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "can you help me set up a home wifi network",
+   "entities": []
+  },
+  {
+   "text": "i want to watch the latest superhero movie tonight",
+   "entities": []
+  },
+  {
+   "text": "my laptop battery dies after 2 hours use",
+   "entities": [
+    {
+     "text": "2 hours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "i'm looking for a cheap gym membership in cairo",
+   "entities": [
+    {
+     "text": "cairo",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

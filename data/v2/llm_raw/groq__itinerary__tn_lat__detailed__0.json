@@ -1,0 +1,500 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "itinerary",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:47:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Grèce, Amsterdam, Kairouan, Montréal, Prague, Tokyo, Dubaï, Istanbul, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb nebda trip l Tokyo 3 mois a7san 3andkom 5 7 9 9 800 dinars f 2 adults.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mois",
+     "label": "DATE"
+    },
+    {
+     "text": "5 7 9 9 800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "M3a 3nafs l Istanbul b7ar, n7ab n9ra 7omou 7ala. 3andkom itinéraire 1 semaine 1200 € 3 adultes 2 enfants.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un programme jour par jour pour le Maroc, 5 jours, 1500 dinars, 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Lagrib 7omou a7san 7al 3am? nheb l itinerary 6 jours 800 € 3 adultes, en famille de 4.",
+   "entities": [
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes, en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Sbah l khir, t9addar 7ob n9der l itinéraire l Amsterdam 10 juillet 2025 7 9 800 dinars, 2 adults?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "10 juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3nafs 7ouwa, l itinerary l Prague 7 jours 1200 € 1 adult, 1 enfant?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adult, 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'espère trouver un itinéraire détaillé pour Dubaï, 4 jours en septembre, budget 2000 dinars, 2 adults, 2 enfants.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults, 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "M3ak t9dar n9der itinéraire l Kairouan 8 jours 1400 € 3 adultes 1 enfant, t7eb 7al?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un programme complet pour le Japon, 12 jours en mars 2026, 2500 € 2 adults 1 enfant.",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mars 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "L itinéraire 5 jours 1200 dinars pour l'Italie? 2 adultes 2 enfants, j'voulais l programme 4 juillet.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais un itinéraire jour par jour pour le Canada (Montréal), 7 jours, 1800 € 3 adults, 1 child.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adults, 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par un itinéraire détaillé pour le Japon, 10 jours, 900 dinars, 1 adulte.",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "L'itinéraire pour le Maroc, 6 jours, 1100 € 2 adultes, 1 enfant, je veux les activités chaque jour.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Peux-tu me fournir un itinéraire de 5 jours à Istanbul, 850 dinars, 1 adult, 2 enfants?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "850 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adult, 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'voudrais un itinéraire détaillé pour Amsterdam, 8 jours, 1400 € 2 adultes, en famille de 3.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, en famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un programme jour par jour pour le Japon en avril 2024, 12 jours, 2000 dinars, 2 adultes 1 enfant.",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un itinéraire pour l'Italie 5 jours, 950 € 2 adultes, 1 enfant, j'aimerais les restaurants locaux.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "S'il te plaît, un itinéraire de 7 jours à Dubaï, 3 adultes 1 enfant, 2100 dinars, septembre.",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un programme jour par jour pour le Maroc, 9 jours, 1700 € 2 adultes, 2 enfants, je veux le guide détaillé.",
+   "entities": [
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un itinéraire à Istanbul, 4 jours, 800 dinars, 1 adult, 2 children, avec les sites touristiques.",
+   "entities": [
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adult, 2 children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Programme détaillé pour le Japon, 7 jours, 1500 € 2 adults, 1 enfant, en juillet.",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un itinéraire complet pour l'Amalfi, 6 jours, 1800 dinars, 2 adultes, 3 enfants, à mai.",
+   "entities": [
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, 3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Programme jour par jour pour Kairouan, 5 jours, 700 € 1 adult, 2 children, je veux les horaires de visites.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adult, 2 children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "L itinéraire pour le Japon, 10 jours, 1600 dinars, 2 adultes, 1 enfant, je souhaite les activités culturelles.",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1600 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

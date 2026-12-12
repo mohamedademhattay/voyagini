@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "guided_circuit",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Berlin, Istanbul, Cappadoce, Médine, Tunis, Sousse, Budapest, Japon, Tataouine, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز جولة مسارط متعددة في كابادوكة لمدة أسبوع؟",
+   "entities": [
+    {
+     "text": "كابادوكة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم سيكلف رحلة 3 أيام في سوسة مع دليل؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تأكيد حجز جولة في برلين مع سياحة متعددة المراحل؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في برنامج سياحي مع دليل في طاووتي 10 أيام",
+   "entities": [
+    {
+     "text": "طاووتي",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سأزور إسطنبول هذا الشتاء وأحتاج إلى جولة موجهة",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "الشتاء",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توفر حزم سياحية للحديقة الوطنية في تونس مع دليل؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى رحلة 5 أيام في بودابست مع دليل باللغة الإنجليزية",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز جولة متعددة الخطوات في اليابان لمدة شهر",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف أستطيع حجز جولة في كوالالمبور مع دليل؟",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد استعلام عن سعر رحلة 8 أيام في مديين مع دليل",
+   "entities": [
+    {
+     "text": "مديين",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لتأكيد حجز رحلة في كابادوكة لمدة 7 أيام",
+   "entities": [
+    {
+     "text": "كابادوكة",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو السعر لرحلة 4 أيام في برلين مع دليل؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في جولة سياحية مدتها أسبوع في إسطنبول مع دليل",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف أؤكد حجز جولة في سوسة مع دليل؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز رحلة 6 أيام في كابادوكة مع دليل للغذاء",
+   "entities": [
+    {
+     "text": "كابادوكة",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما تكلفة جولة متعددة الخطوات في طاووتي لمدة 5 أيام؟",
+   "entities": [
+    {
+     "text": "طاووتي",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز جولة سياحية مع دليل في بودابست لمدة أسبوع",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز رحلة 2 أيام في كوالالمبور مع دليل",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد حجز جولة متعددة الخطوات في تونس لمدة 3 أيام",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

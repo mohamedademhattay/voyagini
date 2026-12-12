@@ -1,0 +1,120 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "currency_conversion",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:39:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي قداش يجيوا خمسميا أورو بالدينار التونسي",
+   "entities": [
+    {
+     "text": "خمسميا أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحول ألف دينار للدولار فماش شكون يعاوني",
+   "entities": [
+    {
+     "text": "ألف دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "صبلي مية أورو قداش يقابلو تونسي",
+   "entities": [
+    {
+     "text": "مية أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بدلي زوز ملاين من الفرانك للسلف",
+   "entities": [
+    {
+     "text": "زوز ملاين",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "برrbi قداش يطلعو 300 دولار بالعملة متاعنا",
+   "entities": [
+    {
+     "text": "300 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عندي 400 يورو نحب نعرف قداش يعملو بفلوس تونس",
+   "entities": [
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بالله تحويل مبلغ 1500 درهم إماراتي للعملة التونسية قداش جاي",
+   "entities": [
+    {
+     "text": "1500 درهم إماراتي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قداش يجيو ست ميا دينار بالدولار الأمريكي",
+   "entities": [
+    {
+     "text": "ست ميا دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف حساب عشرة آلاف فرنك فرنسي قداش بالدينار",
+   "entities": [
+    {
+     "text": "عشرة آلاف فرنك فرنسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بربي احسلي مليون دينار قداش من أورو",
+   "entities": [
+    {
+     "text": "مليون دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أعطيني قداش يساوיו خمسين أورو بالتونسي",
+   "entities": [
+    {
+     "text": "خمسين أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "تعمل مزية حول لي 250 دولار لفلوس تونس",
+   "entities": [
+    {
+     "text": "250 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

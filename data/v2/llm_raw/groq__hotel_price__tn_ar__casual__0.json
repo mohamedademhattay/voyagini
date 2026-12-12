@@ -1,0 +1,206 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:26:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Thaïlande, Berlin, Prague, Kélibia, Alger, Lisbonne, Kuala Lumpur, Londres, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قـدّاش تسوى الليلة في فندق توزر؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف السعر متاع أونو في براغ للزوجة",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تمن الغرفة في برلين ل 3 أيام",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نكلفو نكري أوطيل في كليبية",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر ليلتين في لوندن ياسر غالي؟",
+   "entities": [
+    {
+     "text": "لوندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حاب نعرف كم تكلفت ليلة في لوسيلان",
+   "entities": []
+  },
+  {
+   "text": "قـدّاش في كوالالمبور فندق 5 نجوم؟",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في تونس العاصمة سعر النُزل ياهو؟",
+   "entities": []
+  },
+  {
+   "text": "بكم أوطيل في مونستير للزوج؟",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي على سعر الليلة في طوكيو",
+   "entities": []
+  },
+  {
+   "text": "قـدّاش تخلّص نزل في لسبون للثلاثة",
+   "entities": []
+  },
+  {
+   "text": "فندق في توزر ب 200 دينار للّيلة",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعري نحب نعرفو في لا سيويل",
+   "entities": []
+  },
+  {
+   "text": "قـدّاش فندق في لاندن للزوجين؟",
+   "entities": [
+    {
+     "text": "لاندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بكم أونو في لا بوردو؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف كم أونو في لندون ل 2 ليلة",
+   "entities": [
+    {
+     "text": "لندون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش في هوتيل في ليتوانيا للناس؟",
+   "entities": []
+  },
+  {
+   "text": "سعر نزل في موناستير للسهرة",
+   "entities": [
+    {
+     "text": "موناستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بكم أوطيل في براغ للزوجة والولد؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش تسوى غرفة في طوكيو؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف الثمن متاع أوطيل في كليبية ل 3 ليلات",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر ليالي في لاندن للثلاثة؟",
+   "entities": [
+    {
+     "text": "لاندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش أونو في مونستير للزوجين",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في كوالالمبور كم تمن أوطيل للزوجة؟",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر نزل في توزر للزوجة",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش في فندق برلين للزوج والطفل",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

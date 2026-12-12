@@ -1,0 +1,255 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:53:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Paris, Monastir, Alger, Munich, Istanbul, Lisbonne, Bizerte, Prague, Nice, Japon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much is a night in Paris?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "night",
+     "label": "DURATION"
+    },
+    {
+     "text": "How much",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hotel price in Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Cost for a room in Nice?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "room",
+     "label": "DURATION"
+    },
+    {
+     "text": "Cost",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Night rate in Monastir",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "rate",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the price for one night in Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "night",
+     "label": "DURATION"
+    },
+    {
+     "text": "price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Room price in Bizerte",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much for 3 nights in Munich?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "How much",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Price of a night in Lisbonne",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "night",
+     "label": "DURATION"
+    },
+    {
+     "text": "price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Night cost in Japan?",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "cost",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Room rate in Paris this month",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "month",
+     "label": "DATE"
+    },
+    {
+     "text": "rate",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much for a night in Istanbul for two?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "night",
+     "label": "DURATION"
+    },
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "How much",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the nightly price in Nice?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "nightly price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hotel price in Monastir for 5 nights",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much is a room in Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "room",
+     "label": "DURATION"
+    },
+    {
+     "text": "How much",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Night cost in Prague this winter",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "night",
+     "label": "DURATION"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "cost",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

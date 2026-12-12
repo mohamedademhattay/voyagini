@@ -1,0 +1,276 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "greeting",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, je voudrais des infos",
+   "entities": []
+  },
+  {
+   "text": "Bonjour!",
+   "entities": []
+  },
+  {
+   "text": "Hey, c koi les tarifs?",
+   "entities": []
+  },
+  {
+   "text": "Salut, c’est possible d’avoir un devis pour 2 adultes en juillet?",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, vous avez des promos?",
+   "entities": []
+  },
+  {
+   "text": "Salut, je pars seul la semaine prochaine",
+   "entities": [
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "bonjour, je veux voyager en Tunisie en août 2024",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    },
+    {
+     "text": "août 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Coucou, je cherche un vol pour 3 personnes au mois de mai",
+   "entities": [
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, quel est le budget moyen pour 5 jours en bord de mer?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Yo, je suis pressé, vous avez des offres last minute?",
+   "entities": []
+  },
+  {
+   "text": "Salut! j’ai besoin d’un plan pour 2 adultes et 2 enfants en décembre",
+   "entities": [
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hello, je veux partir en vacances sans stress",
+   "entities": []
+  },
+  {
+   "text": "Bonjoure, vous proposez des séjours tout compris?",
+   "entities": []
+  },
+  {
+   "text": "Salut, quel prix pour un voyage 1500 € en juillet?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hey, j’ai besoin d’un vol pour 1 adulte en octobre",
+   "entities": [
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Slt, des bons plans pour un weekend à Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je veux un itinéraire pour 7 jours en été",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, on part en famille de 4 en mars, c’est possible?",
+   "entities": [
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, j’ai vu une offre 800 dinars, c’est quoi?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je veux un circuit pour 2 personnes en septembre",
+   "entities": [
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Ciao, vous avez des séjours à l’île de Djerba?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hey, je cherche un vol pas cher pour 4 adultes",
+   "entities": [
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salut, besoin d’un devis pour 10 jours en hiver",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, c’est possible d’aller à Sfax en février?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai 3 enfants, on veut partir en juin",
+   "entities": [
+    {
+     "text": "3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, vous avez des offres pour un budget de 2000 €?",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hey, besoin d’un package pour 2 adultes en automne",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "automne",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

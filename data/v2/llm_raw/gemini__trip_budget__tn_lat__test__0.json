@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "trip_budget",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:50:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Espagne, La Mecque, Sousse, Charm el-Cheikh, Thaïlande, Tozeur, Montréal, Médine, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi n7eb na3ref el budget eli lezemni bch nemchi nzor Sousse o tozeur w n3adi 10 ayam",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ayam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "9adech ykalfouni voyage l'Espagne fel saif hedha m3a 3 afrad min 3aylti",
+   "entities": [
+    {
+     "text": "l'Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "fel saif hedha",
+     "label": "DATE"
+    },
+    {
+     "text": "3 afrad",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ena w marti n5ammo namloulou seffa l Charm el-Cheikh, t9rib 9adech tosrof 7keyet hakka?",
+   "entities": [
+    {
+     "text": "marti",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3tini fekra 9adech yetklf voyage l Rome l oumri w wledi zouz?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "oumri w wledi zouz",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9adech tetcalcule el tolfa mte3 voyage l Thaïlande kol chay 5ales m3abyn el darna?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb na3ml 3omra l La Mecque w Médine, 9adech tetkalef el kol fi kol b flousna?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله قداش تكلفلي مشرة لمونتريال مدة أسبوعين وحدي",
+   "entities": [
+    {
+     "text": "لمونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "وحدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "brabi 9adech yitklf voyage l Montreal ken nchmlo tdhakr w otel?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "yodhherli bch nemchi nzor Kairouan sima jeya, 9adechylzemni flous b tadhib?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "sima jeya",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "bellahi 9adech som el voyage l Charm el-Cheikh l 3arsna fi janvier?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andi 2000 dinars, tnajem t9oli esm el blasa el ba7reya eli to5roj 3la el budget hedha?",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "netmana na3ref 9adech el mizaneya el lazma bch nsofrou l Roma ana w sahbi?",
+   "entities": [
+    {
+     "text": "Roma",
+     "label": "LOC"
+    },
+    {
+     "text": "ana w sahbi",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

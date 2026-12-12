@@ -1,0 +1,298 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "tourist_activities",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:15:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Dubaï, Kélibia, Bizerte, Naples, Le Caire, Bangkok, Douz, Marrakech, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What cool things can i do in Dubai?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any fun activities in Naples for a weekend?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for nightlife in Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i wanna try local tours in Bangkok next summer",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "suggest some outdoor stuff in Douz",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what are the top things to do in Santorin?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any ideas for family fun in Bizerte",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i need adventure activities in Kélibia",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what can i see in Italy besides the colosseum",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any cheap tours in le Caire for 2 adults",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "looking for water sports in Dubai for 5 days",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "i want a hike in Douz next month",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "what's good to do in Naples in winter?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any cultural events in Marrakech 2024?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "looking for cheap fun in Bizerte 800 dinars",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "i need a bike rent in Santorin for 3 days",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "what activities are open in Italy in spring?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any desert safari in Douz for a group of 4",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "what can i do in Bangkok at night?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i wanna see street art in le Caire",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "recommend fun for a solo trip to Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "looking for a sailing tour in Santorin 1500 €",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "any good hikes near Kélibia?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i need a cooking class in Italy for 2 adults",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "what are the best beach activities in Dubai?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for a night market in Bangkok with friends",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

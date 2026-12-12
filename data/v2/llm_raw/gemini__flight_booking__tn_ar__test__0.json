@@ -1,0 +1,152 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_booking",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:36:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Monastir, Malaisie, Le Caire, Naples, Djerba, Marrakech, Italie, Kélibia, Hammamet (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نقص بلاصة في الطيارة لباريس الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عايز نحجز زوج تذاكر لميلانو بلييز",
+   "entities": [
+    {
+     "text": "زوج",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ميلانو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربي اكonfirme لي الحجز متاع الطيارة لإسطنبول لشخصين",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عندي ميزانية 1200 دينار ونحب نعمل رزرفاسيون طيارة للمغرب",
+   "entities": [
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اكد لي البلاصة في الطيارة لدمشق في أقرب وقت",
+   "entities": [
+    {
+     "text": "دمشق",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قيدني في طيارة طالع لروما غدوة الصباح",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة الصباح",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نخلص تذكرة الطائرة لمالطا للعائلة الكل",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر لطرابلس، قص لي التذكرة من توة",
+   "entities": [
+    {
+     "text": "طرابلس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حجزلي بلاصة فالفولار ديركت لبرشلونة بـ 900 دينار",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "900 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب ندفع ثمن التذكرة لمدينتي المفضلة فيينا لشخص واحد",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عجل بحجز التذكرة لبيروت نهار الاثنين",
+   "entities": [
+    {
+     "text": "بيروت",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "اعملي رزرفاسيون فالطيارة لمدريد وبعثلي التيكيات",
+   "entities": [
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

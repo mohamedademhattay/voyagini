@@ -1,0 +1,299 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:07:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Espagne, New York, Vienne, Marseille, Cappadoce, Amsterdam, Médine, Marrakech, Djerba, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Est‑ce qu’il reste des places pour un séjour à Marrakech du 12 au 18 juillet ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12",
+     "label": "DATE"
+    },
+    {
+     "text": "18 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir si vous avez des chambres disponibles à Vienne pour une semaine en août.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il du stock pour un circuit de 5 jours en Cappadoce au mois de mai ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me confirmer la disponibilité d’une villa à Djerba du 20/09 au 27/09 ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "20/09",
+     "label": "DATE"
+    },
+    {
+     "text": "27/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nous aimerions réserver un hôtel à Amsterdam pour deux adultes du 3 au 10 octobre, avez‑vous des places ?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3",
+     "label": "DATE"
+    },
+    {
+     "text": "10 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il encore des places pour un week‑end à Marseille du 15 au 17 septembre ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "15",
+     "label": "DATE"
+    },
+    {
+     "text": "17 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer une voiture à New York du 5 au 12 novembre, est‑ce possible ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "DATE"
+    },
+    {
+     "text": "12 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Avez‑vous du stock pour un séjour en famille de 4 à Madrid du 1er au 8 juillet ?",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1er",
+     "label": "DATE"
+    },
+    {
+     "text": "8 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que des chambres sont encore libres à Alger pour deux personnes du 22 au 28 juin ?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22",
+     "label": "DATE"
+    },
+    {
+     "text": "28 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir s’il reste des places pour un séjour de 10 jours en Espagne du 10 au 20 août, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "10",
+     "label": "DATE"
+    },
+    {
+     "text": "20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il des disponibilités pour louer un appartement à Médine du 2 au 9 décembre ?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "DATE"
+    },
+    {
+     "text": "9 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nous partons en voyage d’affaires à New York, avez‑vous des chambres libres du 14 au 18 janvier ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "14",
+     "label": "DATE"
+    },
+    {
+     "text": "18 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce qu’il reste du stock pour un séjour à Vienne du 5 au 12 mars pour 3 personnes ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "DATE"
+    },
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir s’il y a encore des places pour un week‑end à Cappadoce du 30 avril au 2 mai, budget 800 dinars.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "30 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire si vous avez des chambres disponibles à Marrakech pour 2 adultes du 25 au 30 novembre ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25",
+     "label": "DATE"
+    },
+    {
+     "text": "30 novembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

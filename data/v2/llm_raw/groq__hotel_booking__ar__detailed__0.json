@@ -1,0 +1,499 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:41:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Oran, Égypte, Nice, Malte, Marseille, Malaisie, Alger, Turquie, Istanbul (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في حجز غرفة فندق في مدينة ليون اعتبارًا من 15 مايو لمدة خمسة أيام بميزانية لا تتجاوز 1200 يورو لثلاثة أشخاص بالغين.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "15 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أشخاص بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز غرفة في فندق بمدينة أوغن في 20 أغسطس لمدة أسبوع واحد مع حجز طعام نصف يوم للطفلين.",
+   "entities": [
+    {
+     "text": "أوغن",
+     "label": "LOC"
+    },
+    {
+     "text": "20 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز غرفة فندق في مصر لمدة 10 أيام تبدأ من 1 نوفمبر مع ميزانية 2000 جنيه مصري لزوجين؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "1 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 جنيه مصري",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز غرفة فندق في نيس لسبعة أيام في شهر يناير بميزانية 1000 يورو، أنا وأخي.",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "1000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أنا وأخي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز إقامة في فندق في مالطا ابتداءً من 5 أكتوبر لمدة خمسة أيام، مع طلب توفير خدمة الواي فاي، وأبلغ عن عدد 4 أفراد بالغين.",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لحجز غرفة فندق في مرسيليا لمدة 8 أيام في شهر مارس مع ميزانية 1800 يورو لثلاثة أفراد بالغين وأطفال.",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين وأطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب حجز غرفة فندق في مدينة مالايسيا في الفترة من 10 إلى 20 يونيو لثلاثة أفراد بالغين مع إمكانية تأخير تسجيل الوصول.",
+   "entities": [
+    {
+     "text": "مالايسيا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 20 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانك حجز غرفة فندق في الجزائر العاصمة من 5 إلى 12 سبتمبر لمدة أسبوعين بميزانية 1500 دينار للزوجين؟",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 12 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز غرفة فندق في تركيا لمدة 12 يومًا ابتداءً من 1 نوفمبر لثلاثة أشخاص مع توفير وجبة الإفطار.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز غرفة فندق في إسطنبول في منتصف شهر ديسمبر لمدة أسبوع مع طلب خدمة نقل من المطار.",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرجو حجز غرفة فندق في مدينة ليون لثلاثة أيام بداية من 2 يناير، مع طلب غرفة للغرفة المزدوجة وميزانية لا تتجاوز 600 يورو.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "2 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز فندق في أوغن لمدة 4 أيام مع توفير خدمة الغرف اليومية، للزوجين.",
+   "entities": [
+    {
+     "text": "أوغن",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز إقامة في فندق في مصر من 15 إلى 25 نوفمبر لسبعة أيام، مع حجز طعام نصف يوم للطفل، ميزانية 2500 جنيه.",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "15 إلى 25 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 جنيه",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز غرفة فندق في نيس لمدة خمسة أيام بدءًا من 10 أغسطس، مع طلب خدمة الواي فاي، لثلاثة أفراد بالغين.",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز فندق في مالطا من 20 إلى 27 سبتمبر لمدة سبعة أيام، مع طلب إقامة في غرفة مزدوجة، لزوجين.",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "20 إلى 27 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز غرفة فندق في مرسيليا من 5 إلى 12 أكتوبر لسبعة أيام، مع طلب خدمة غداء، لثلاثة أفراد بالغين.",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 12 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرجو حجز فندق في مدينة مالايسيا لسبعة أيام بدءًا من 15 يونيو، مع طلب غرفة مع إطلالة على البحر، لثلاثة بالغين.",
+   "entities": [
+    {
+     "text": "مالايسيا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز غرفة فندق في الجزائر العاصمة من 1 إلى 8 سبتمبر لسبعة أيام مع طلب خدمة الإفطار، لزوجين.",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "1 إلى 8 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز إقامة في تركيا لمدة 10 أيام من 10 إلى 20 نوفمبر مع طلب غرفة مع إطلالة على البحر، لثلاثة بالغين.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 20 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب حجز غرفة فندق في إسطنبول لمدة خمسة أيام من 1 ديسمبر حتى 6 ديسمبر مع توفير خدمة الغرف اليومية للزوجين.",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "1 ديسمبر حتى 6 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز غرفة فندق في ليون لمدة أربعة أيام بدءًا من 22 مارس، مع طلب خدمة الواي فاي، لثلاثة أفراد بالغين.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "22 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب حجز غرفة فندق في أوغن من 18 إلى 25 مارس لسبعة أيام مع طلب خدمة الغرف اليومية للزوجين.",
+   "entities": [
+    {
+     "text": "أوغن",
+     "label": "LOC"
+    },
+    {
+     "text": "18 إلى 25 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز فندق في مصر من 5 إلى 12 أكتوبر لسبعة أيام مع طلب إطلالة على البحر، لزوجين.",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 12 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

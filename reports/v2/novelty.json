@@ -1,0 +1,373 @@
+{
+ "model": "Isolation Forest 300 arbres, e5_fine_tune, ACP None, max_samples 1024, max_features 1.0",
+ "fit_rows": 10590,
+ "tune_rows": 1489,
+ "tune_out_of_scope": 573,
+ "selected": {
+  "features": "e5_fine_tune",
+  "pca": null,
+  "max_samples": 1024,
+  "max_features": 1.0,
+  "auc_reglage": 0.9942,
+  "f1_reglage": 0.9829,
+  "threshold": -0.585899382209536
+ },
+ "search": [
+  {
+   "features": "e5_gele",
+   "pca": null,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.7246,
+   "f1_reglage": 0.67,
+   "threshold": -0.4479604151784932
+  },
+  {
+   "features": "e5_gele",
+   "pca": null,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.7283,
+   "f1_reglage": 0.6576,
+   "threshold": -0.4547864286637992
+  },
+  {
+   "features": "e5_gele",
+   "pca": null,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.7409,
+   "f1_reglage": 0.6739,
+   "threshold": -0.42151636445658563
+  },
+  {
+   "features": "e5_gele",
+   "pca": null,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.7277,
+   "f1_reglage": 0.6612,
+   "threshold": -0.4281156046764629
+  },
+  {
+   "features": "e5_gele",
+   "pca": 16,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.4456,
+   "f1_reglage": 0.4623,
+   "threshold": -0.4467100688073336
+  },
+  {
+   "features": "e5_gele",
+   "pca": 16,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.4455,
+   "f1_reglage": 0.4541,
+   "threshold": -0.44569545240940045
+  },
+  {
+   "features": "e5_gele",
+   "pca": 16,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.4619,
+   "f1_reglage": 0.4634,
+   "threshold": -0.4342148651511084
+  },
+  {
+   "features": "e5_gele",
+   "pca": 16,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.4704,
+   "f1_reglage": 0.4805,
+   "threshold": -0.42583317538697235
+  },
+  {
+   "features": "e5_gele",
+   "pca": 32,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.3319,
+   "f1_reglage": 0.4016,
+   "threshold": -0.4414263339798462
+  },
+  {
+   "features": "e5_gele",
+   "pca": 32,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.3679,
+   "f1_reglage": 0.4163,
+   "threshold": -0.4333418045064888
+  },
+  {
+   "features": "e5_gele",
+   "pca": 32,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.3565,
+   "f1_reglage": 0.4117,
+   "threshold": -0.42393568022360395
+  },
+  {
+   "features": "e5_gele",
+   "pca": 32,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.375,
+   "f1_reglage": 0.4149,
+   "threshold": -0.41815121048577975
+  },
+  {
+   "features": "e5_gele",
+   "pca": 64,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.3643,
+   "f1_reglage": 0.4143,
+   "threshold": -0.43853196873815187
+  },
+  {
+   "features": "e5_gele",
+   "pca": 64,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.3611,
+   "f1_reglage": 0.4103,
+   "threshold": -0.4310558055817803
+  },
+  {
+   "features": "e5_gele",
+   "pca": 64,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.3627,
+   "f1_reglage": 0.4163,
+   "threshold": -0.4124490623032373
+  },
+  {
+   "features": "e5_gele",
+   "pca": 64,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.3645,
+   "f1_reglage": 0.4078,
+   "threshold": -0.41298908148997104
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": null,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.9875,
+   "f1_reglage": 0.9722,
+   "threshold": -0.5569859356753368
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": null,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.9792,
+   "f1_reglage": 0.9613,
+   "threshold": -0.550782273956583
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": null,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.9934,
+   "f1_reglage": 0.9822,
+   "threshold": -0.5734728249524511
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": null,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.9942,
+   "f1_reglage": 0.9829,
+   "threshold": -0.585899382209536
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 16,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.99,
+   "f1_reglage": 0.9786,
+   "threshold": -0.5289138711074326
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 16,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.9906,
+   "f1_reglage": 0.9771,
+   "threshold": -0.5286635229969681
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 16,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.9929,
+   "f1_reglage": 0.9814,
+   "threshold": -0.5428806960451624
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 16,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.9929,
+   "f1_reglage": 0.9829,
+   "threshold": -0.5473262079294853
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 32,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.9907,
+   "f1_reglage": 0.9778,
+   "threshold": -0.5217131411658047
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 32,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.9885,
+   "f1_reglage": 0.9792,
+   "threshold": -0.5211865862956594
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 32,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.9937,
+   "f1_reglage": 0.9829,
+   "threshold": -0.5236101300750976
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 32,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.994,
+   "f1_reglage": 0.9843,
+   "threshold": -0.5180081362319662
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 64,
+   "max_samples": 256,
+   "max_features": 0.5,
+   "auc_reglage": 0.9928,
+   "f1_reglage": 0.9829,
+   "threshold": -0.5770559875492695
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 64,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "auc_reglage": 0.9918,
+   "f1_reglage": 0.98,
+   "threshold": -0.5672033700809141
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 64,
+   "max_samples": 1024,
+   "max_features": 0.5,
+   "auc_reglage": 0.9924,
+   "f1_reglage": 0.9814,
+   "threshold": -0.5742374202102746
+  },
+  {
+   "features": "e5_fine_tune",
+   "pca": 64,
+   "max_samples": 1024,
+   "max_features": 1.0,
+   "auc_reglage": 0.9916,
+   "f1_reglage": 0.98,
+   "threshold": -0.5739105241643455
+  }
+ ],
+ "threshold_if_only": -0.585899382209536,
+ "threshold_combined": -0.6066711105983388,
+ "results": {
+  "validation": {
+   "auc_isolation_forest": 0.9914,
+   "A_classifieur_seul": {
+    "f1_macro": 0.9126,
+    "accuracy": 0.9905,
+    "hors_sujet_acceptes": "8/30",
+    "voyages_rejetes": "1/916"
+   },
+   "B_isolation_forest_seul": {
+    "f1_macro": 0.8892,
+    "accuracy": 0.9884,
+    "hors_sujet_acceptes": "10/30",
+    "voyages_rejetes": "1/916"
+   },
+   "C_classifieur_et_isolation_forest": {
+    "f1_macro": 0.9126,
+    "accuracy": 0.9905,
+    "hors_sujet_acceptes": "8/30",
+    "voyages_rejetes": "1/916"
+   }
+  },
+  "test": {
+   "auc_isolation_forest": 0.938,
+   "A_classifieur_seul": {
+    "f1_macro": 0.8043,
+    "accuracy": 0.9717,
+    "hors_sujet_acceptes": "12/60",
+    "voyages_rejetes": "46/1988"
+   },
+   "B_isolation_forest_seul": {
+    "f1_macro": 0.8127,
+    "accuracy": 0.9751,
+    "hors_sujet_acceptes": "15/60",
+    "voyages_rejetes": "36/1988"
+   },
+   "C_classifieur_et_isolation_forest": {
+    "f1_macro": 0.8043,
+    "accuracy": 0.9717,
+    "hors_sujet_acceptes": "12/60",
+    "voyages_rejetes": "46/1988"
+   }
+  },
+  "challenge": {
+   "auc_isolation_forest": 0.9681,
+   "A_classifieur_seul": {
+    "f1_macro": 0.9399,
+    "accuracy": 0.9611,
+    "hors_sujet_acceptes": "4/37",
+    "voyages_rejetes": "3/143"
+   },
+   "B_isolation_forest_seul": {
+    "f1_macro": 0.921,
+    "accuracy": 0.95,
+    "hors_sujet_acceptes": "6/37",
+    "voyages_rejetes": "3/143"
+   },
+   "C_classifieur_et_isolation_forest": {
+    "f1_macro": 0.9399,
+    "accuracy": 0.9611,
+    "hors_sujet_acceptes": "4/37",
+    "voyages_rejetes": "3/143"
+   }
+  }
+ },
+ "recommended": false
+}

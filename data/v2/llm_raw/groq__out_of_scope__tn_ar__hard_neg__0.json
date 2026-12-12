@@ -1,0 +1,262 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "hard_neg",
+ "rep": 0,
+ "created": "2026-12-11T22:58:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نشتري سيارة جديدة من سوك سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على كيفية تجديد بطاقة التعريف الوطنية في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز قاعة في فندق بجراب لعرض فرقة موسيقية",
+   "entities": [
+    {
+     "text": "جراب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى شقة للإيجار في سوسة لمدة سنة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نقدر نبيع سيارتي المستعملة في سافكس",
+   "entities": [
+    {
+     "text": "سافكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نصلح الموتور متاع سيارتي في مطار تونس قرطاج",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري أريكة للمطعم متاعي في دجراب",
+   "entities": [
+    {
+     "text": "دجراب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسجل في الجامعة في سوسة للعام 2025",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على موعد توصيل طرد إلى منزل في حمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذاكر لمباراة كرة قدم في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى خدمة كمحاسب في فندق بالجزيرة",
+   "entities": [
+    {
+     "text": "الجزيرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نبدل رخصة السياقة في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري لاب توب من محل في سافكس",
+   "entities": [
+    {
+     "text": "سافكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نستأجر مخزن لتخزين بضائع في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز قاعة احتفالية في فندق دجراب للعيد",
+   "entities": [
+    {
+     "text": "دجراب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على أسعار الإيجار السنوي لبيت في حمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذكرة حفل في باريس",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نصلح مكيف سيارتي في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب أفتح حساب بنكي في سافكس",
+   "entities": [
+    {
+     "text": "سافكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على كيفية الحصول على شهادة طبية في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري طاولة للريستوران في دجراب",
+   "entities": [
+    {
+     "text": "دجراب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستأجر شقة في سوسة للعام القادم",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "العام القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجيب سيارة من الوكالة في تونس العاصمة",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نشتري معدات طبخ لفنادق في سافكس",
+   "entities": [
+    {
+     "text": "سافكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على إجراءات تسجيل طفل في مدرسة بحمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذكرة للكونسرت في باريس في يوليو",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

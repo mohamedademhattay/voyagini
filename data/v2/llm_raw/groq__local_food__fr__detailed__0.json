@@ -1,0 +1,535 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "local_food",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:14:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Alger, Le Caire, Budapest, Tabarka, Hammamet, Dubaï, Naples, Santorin, Antalya, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite découvrir la cuisine locale à Alger pendant mon séjour du 12 au 18 juin, avec un budget de 2000 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un voyage de 7 jours à Dubaï, j'aimerais goûter les spécialités tunisiennes, je dépense 2500 dinars pour 3 personnes.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Mon séjour à Santorin, prévu du 5 au 10 juillet, comprend une exploration de la gastronomie tunisienne, budget 1200 € pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage à Budapest en septembre, je souhaite tester les plats locaux, je prévois 1800 € pour 2 voyageurs.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Antalya, du 20 au 27 août, je cherche à goûter la cuisine tunisienne, budget de 1700 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour de 10 jours à Hammamet en octobre pour explorer la cuisine locale, je dispose de 1500 dinars pour 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je m'installe à Le Caire du 1er au 15 novembre, je souhaite découvrir les spécialités tunisiennes, budget 2000 € pour 1 adulte.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 15 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Durant un voyage de 14 jours à Munich, prévu en hiver, je cherche des plats locaux, je dispose de 2500 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "hiver",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Tabarka, du 10 au 20 mars, je souhaite goûter les spécialités tunisiennes, budget 1800 dinars pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour de 5 jours à Naples en mai pour tester les plats locaux, je dépense 1200 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je pars à Tunis le 3 au 9 juin pour une semaine, je souhaite découvrir la cuisine tunisienne, budget 900 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 9 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon voyage à Dubaï du 15 au 22 novembre, je veux goûter les spécialités tunisiennes, je compte 2200 € pour 1 adulte et 1 enfant.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je m'installe à Istanbul du 5 au 12 octobre pour une semaine de cuisine, budget 1400 dinars pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Moscou, du 20 au 27 septembre, je souhaite explorer la gastronomie tunisienne, je dépense 1600 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Moscou",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour de 8 jours à Tunis en avril pour découvrir la cuisine locale, budget 800 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je vais à Antalya du 12 au 20 juillet pour une semaine, je souhaite goûter les spécialités tunisiennes, je dispose de 1900 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Paris du 1er au 7 juin, je cherche à découvrir la cuisine tunisienne, budget 1500 € pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage à Lyon du 10 au 17 juillet, je veux goûter les plats locaux tunisiens, je dispose de 1300 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Marseille, du 20 au 28 août, je souhaite découvrir la cuisine tunisienne, budget 1100 € pour 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 28 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je me rends à Lille du 5 au 12 septembre pour une semaine, je veux goûter la gastronomie tunisienne, budget 900 € pour 1 adulte.",
+   "entities": [
+    {
+     "text": "Lille",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon séjour de 6 jours à Strasbourg en avril, je souhaite explorer la cuisine locale tunisienne, je dépense 700 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Strasbourg",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage à Nice du 1er au 8 août, je veux goûter les spécialités tunisiennes, budget 1200 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je pars à Montpellier du 15 au 22 juillet pour une semaine, je souhaite découvrir la cuisine tunisienne, je dépense 1000 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Montpellier",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

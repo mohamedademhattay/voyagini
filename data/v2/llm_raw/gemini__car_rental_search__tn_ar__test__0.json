@@ -1,0 +1,148 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_search",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:41:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Santorin, Turquie, Doha, Japon, Amsterdam, Kélibia, Séville, Malaisie, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي نحب نكري كرهبة في دوحة نهارين",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهارين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عايش خويا فماش كرهبة للايجار في طبرقة للعائلة الكل",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نحجز تصويغة كرهبة في كليبية جمعية كاملة",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعية كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نلوج على كرهبة مجهزة في طوكيو مع أربعة عباد",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أربعة عباد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شكون ينجم يعاوني في كراء سيارة في امستردام لشهر جويلية",
+   "entities": [
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "جويلية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل اكسبيرونس باهية ونكري سيارة في مونتريال وحدي",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "وحدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "تنجبحشي تلقالي كرهبة نمشي بيها لتركيا سيمانة",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "سيمانة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "برlama نحب نشوف كرهبة تكريها في إشبيلية من نهار خمسة",
+   "entities": [
+    {
+     "text": "إشبيلية",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار خمسة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي السفرة لماليزيا وباش نستحق كرهبة رباعية الدفع",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "زعمة نلقى كرهبة للإيجار في سانتوريني؟",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالله نسأل على كراء سيارات في طبرقة",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكتشف دوحة بكرية مكارية عاوني في الحجز",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

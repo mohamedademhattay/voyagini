@@ -1,0 +1,267 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:13:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Istanbul, Naples, Égypte, Tozeur, Sidi Bou Saïd, Santorin, Kairouan, Tunis, Bizerte, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نكري كرهبة باش نمشي لإسطنبول نهار الجمعة للثلاث أيام",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    },
+    {
+     "text": "الثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي سفرة عمل لنيڤولس مع زوز زملاء ونحب كرهبة صغرى للمدة أسبوع",
+   "entities": [
+    {
+     "text": "نيڤولس",
+     "label": "LOC"
+    },
+    {
+     "text": "زوز زملاء",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لتوزور في الصيف وناخذ كرهبة 4 بشراب 500 دينار للنهار",
+   "entities": [
+    {
+     "text": "توزور",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري كرهبة في سيدي بو سعيد للويكاند مع عائلتي (5 أفراد)",
+   "entities": [
+    {
+     "text": "سيدي بو سعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "الويكاند",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "محتاج كرهبة في تونس العاصمة للرحلة للدار البيضاء يوم 12 مارس",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري كرهبة في بڨرت للغدوة للمدة 2 نهارات مع ميزانية 300 €",
+   "entities": [
+    {
+     "text": "بڨرت",
+     "label": "LOC"
+    },
+    {
+     "text": "الغدوة",
+     "label": "DATE"
+    },
+    {
+     "text": "2 نهارات",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لسنتورين في عطلة الصيف ونحب كرهبة سريعة لثلاث أيام",
+   "entities": [
+    {
+     "text": "سنتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج كرهبة في ليشبون لرحلة عمل لمدة يومين",
+   "entities": [
+    {
+     "text": "ليشبون",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي سفرة عائلية للجزائر ونحب كرهبة لخمسة أشخاص 4 أيام",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب كرهبة في بوزة للويكند مع صديقين",
+   "entities": [
+    {
+     "text": "بوزة",
+     "label": "LOC"
+    },
+    {
+     "text": "الويكند",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري كرهبة في إيطاليا (نابولي) لرحلة شهرية بميزانية 1500 €",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    },
+    {
+     "text": "شهرية",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل سفرة لبرشا أيام في لزبونة ونحتاج كرهبة لثلاثة أيام",
+   "entities": [
+    {
+     "text": "لزبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب كرهبة في كايروان للزيارة مع عائلتي (4 أفراد) في رمضان",
+   "entities": [
+    {
+     "text": "كايروان",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج كرهبة في إسبانيا (لشبونة) للرحلة لنهارين بميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "لشبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهارين",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري كرهبة في طبرق للسهرة مع صديقتين في شهر جويلية",
+   "entities": [
+    {
+     "text": "طبرق",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر جويلية",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقتين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

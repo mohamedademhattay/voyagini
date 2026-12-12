@@ -1,0 +1,211 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Grèce, Bangkok, Alger, Thaïlande, Djerba, Vienne, Santorin, Amsterdam, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نشتري تذكرة لبرشلونة ونشوف إذا فما بلايص",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في عطلة نهاية الأسبوع، نحب نركب طيارة للغوستين",
+   "entities": [
+    {
+     "text": "الطائرة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الغوستين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم شحال يلزمنا باش نغادرو دجربا في 10 يوليوز؟",
+   "entities": [
+    {
+     "text": "دجربا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 يوليوز",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل في هاليومات، نجم نلقاو شقة في أمستردام للثلاثة أيام؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحب نروح في طوكيو في منتصف شهر أغسطس ونستأجر سيارة",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قادر على أنتوكا لي نعمل فيها حجز فندق في سطورن يوم 15 ديسمبر؟",
+   "entities": [
+    {
+     "text": "سطورن",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر إذا فما بلايص في بيتزا ديل كروش لأسبوع واحد",
+   "entities": [
+    {
+     "text": "بيتزا ديل كروش",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "في حال كنت نحب نشتري سيارة للإجازة، شوف إذا تملك مقاعد 5 للغوستين؟",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الغوستين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي 2 أشخاص، نحب نسافر للمغرب في أكتوبر ونشوف إذا في أماكن فندق",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حابة نكون مع عائلتي في جربة في الصيف، هل في قوارير أو شقق؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "في الشهر المقبل نحب نركب طيارة للمنطقة اليونانية، شوف إذا في صالات جاهزة؟",
+   "entities": [
+    {
+     "text": "المنطقة اليونانية",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نقترح نكون في فندق في فني في أسبوعين، شوف إذا في حجز؟",
+   "entities": [
+    {
+     "text": "فني",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي 800 دينار، نحب نشتري تذكرة للقطار للبرلين",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "البرلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني أستأجر شقة في سولت، ونسافر فيها 5 أيام؟",
+   "entities": [
+    {
+     "text": "سولت",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نغادر لأمستردام في يناير، هل في فندق لسه فاضي؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

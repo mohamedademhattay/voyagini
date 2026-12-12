@@ -1,0 +1,158 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:50:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Monastir, Lyon, Istanbul, Grèce, Tozeur, Doha, Sidi Bou Saïd, Nice, Japon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "b9adech 7arija a Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb nemchi l Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7awes w9t mta3 l9ahra",
+   "entities": [
+    {
+     "text": "l9ahra",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarrat b7ar?",
+   "entities": [
+    {
+     "text": "b7ar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche une excursion",
+   "entities": []
+  },
+  {
+   "text": "5 jours a Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "une semaine à Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je veux faire un safari à Tozeur",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est combien la nuit 1500 €",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "en famille de 4 a Lyon",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche des activités 3 jours",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je veux faire de la randonnée a Grèce",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est combien 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "une journée à Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "une journée",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un vol 2 adultes",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

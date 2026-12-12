@@ -1,0 +1,192 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "test_hardneg",
+ "rep": 0,
+ "created": "2026-12-11T22:58:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste de pièges : messages qui empruntent le vocabulaire du voyage et citent une ville, mais dont le but est sans rapport avec un voyage ; courts et longs, quelques fautes.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "can i buy a used car in souusse",
+   "entities": [
+    {
+     "text": "souusse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for a 3 bedroom apartment to rent long term in tunis",
+   "entities": [
+    {
+     "text": "tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "do you sell kitchen supplies for my restaurant in djerba",
+   "entities": [
+    {
+     "text": "djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how to apply for a driving license at the municipality in sfax",
+   "entities": [
+    {
+     "text": "sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i need a mechanic to fix my broken engine near hammamet",
+   "entities": [
+    {
+     "text": "hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "are there any open jobs at the airport in paris",
+   "entities": [
+    {
+     "text": "paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "where is the best doctor in sousse",
+   "entities": [
+    {
+     "text": "sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "can you deliver this package to my house in tunis",
+   "entities": [
+    {
+     "text": "tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "i want to buy tickets for the football match in sfax",
+   "entities": [
+    {
+     "text": "sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how to register for computer science classes at the university in djerba",
+   "entities": [
+    {
+     "text": "djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "selling my old furniture from my flat in hammamet",
+   "entities": [
+    {
+     "text": "hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for a permanent job as a receptionist in a hotel in paris",
+   "entities": [
+    {
+     "text": "paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "where can i buy fresh vegetables at the local souk in sousse",
+   "entities": [
+    {
+     "text": "sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need to renew my national identity card in tunis",
+   "entities": [
+    {
+     "text": "tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "buying a land plot to build a house in sfax",
+   "entities": [
+    {
+     "text": "sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "concert tickets for tonight in djerba",
+   "entities": [
+    {
+     "text": "djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "my car insurance expired how to renew it in hammamet",
+   "entities": [
+    {
+     "text": "hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for a dentist open on sunday in paris",
+   "entities": [
+    {
+     "text": "paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "do you sell washing machines at the store in sousse",
+   "entities": [
+    {
+     "text": "sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how to pay my electricity bill in tunis",
+   "entities": [
+    {
+     "text": "tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

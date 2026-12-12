@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_amenities",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:21:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Prague, Médine, Tataouine, Bizerte, Malte, Berlin, Kairouan, Antalya, Mahdia, Lyon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, does the resort in Antalya have free wifi and a nice pool for the kids?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce qu'on peut amener notre chien au Bizerte Palace ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "parking dispo sur place ou pas du tt?",
+   "entities": []
+  },
+  {
+   "text": "I need to know if breakfast is included in the room rate for my stay in Prague.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mahdia hotel facilities : y a un spa ou une salle de sport ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do rooms in Berlin come with a coffee machine and iron?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si l'hotel à Kairouan accepte les animaux de compagnie.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Wi-Fi speed in the rooms in Malte ? Need it for remote work.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "piscine chauffée couverte ou pas à Lyon ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Are there kitchen facilities in the apartments in Médine?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "petit dej halal compris à Tataouine ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Could you check if the accommodation has air conditioning and a balcony?",
+   "entities": []
+  }
+ ]
+}

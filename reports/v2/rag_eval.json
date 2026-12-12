@@ -1,0 +1,102 @@
+{
+ "retrieval": {
+  "tune": {
+   "n": 20,
+   "hit@1": 0.85,
+   "hit@3": 0.9,
+   "mrr": 0.885
+  },
+  "test": {
+   "n": 19,
+   "hit@1": 0.737,
+   "hit@3": 0.842,
+   "mrr": 0.785
+  },
+  "by_language_all": {
+   "ar": {
+    "n": 6,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.8,
+    "hit@3": 0.9,
+    "mrr": 0.833
+   },
+   "fr": {
+    "n": 16,
+    "hit@1": 0.812,
+    "hit@3": 0.875,
+    "mrr": 0.844
+   },
+   "tn_ar": {
+    "n": 4,
+    "hit@1": 0.25,
+    "hit@3": 0.5,
+    "mrr": 0.446
+   },
+   "tn_lat": {
+    "n": 3,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   }
+  }
+ },
+ "threshold": {
+  "selected_on_tune": 0.78,
+  "tune_accuracy": 0.875,
+  "test_accuracy": 0.792,
+  "test_unanswerable_rejected": "0/5",
+  "test_answerable_kept": "19/19"
+ },
+ "latency_ms_numpy_search_incl_encoding": 9.69,
+ "segments": 1053,
+ "numpy_ms_per_query": 0.2215,
+ "faiss_ms_per_query": 0.0333,
+ "faiss_same_top3": true,
+ "errors": [
+  {
+   "question": "Comment se déplacer dans Istanbul ?",
+   "rank": NaN,
+   "top": "Istanbul / Comprendre"
+  },
+  {
+   "question": "Faut-il un visa pour aller en Turquie avec un passeport tunisien ?",
+   "rank": 2.0,
+   "top": "Tunisie / Formalités"
+  },
+  {
+   "question": "شنوة نزور في الحمامات؟",
+   "rank": 5.0,
+   "top": "Tunis / Faire"
+  },
+  {
+   "question": "Où dormir à Douz ?",
+   "rank": NaN,
+   "top": "Tunis / Faire"
+  },
+  {
+   "question": "How do I get to Tabarka?",
+   "rank": NaN,
+   "top": "Tabarka / Circuler"
+  },
+  {
+   "question": "Can I pay in several instalments?",
+   "rank": 3.0,
+   "top": "Bruxelles / Sortir"
+  },
+  {
+   "question": "وين ناكل في تونس العاصمة؟",
+   "rank": 3.0,
+   "top": "Tunis / Tunis"
+  },
+  {
+   "question": "فما سيركوي في الصحراء؟",
+   "rank": 4.0,
+   "top": "Sousse / Faire"
+  }
+ ]
+}

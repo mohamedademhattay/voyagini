@@ -1,0 +1,385 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "itinerary",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:16:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Athènes, Berlin, Dubaï, Rome, Bruxelles, Nice, Médine, Tabarka, Japon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you help me plan a 5 day itinerary in Santorin?",
+   "entities": [
+    {
+     "text": "5 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need a day by day schedule for Berlin next week",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's a good itinerary for a family of 4 in Rome for a week",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Any suggestions for a 3‑day trip to Nice?",
+   "entities": [
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a day‑by‑day plan in Dubaï for two adults",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need an itinerary for Athens in summer",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u give me a 4 day schedule in Tabarka?",
+   "entities": [
+    {
+     "text": "4 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Help me design a week‑long trip to Japan for 2 people",
+   "entities": [
+    {
+     "text": "week‑long",
+     "label": "DURATION"
+    },
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the best way to see Bruxelles in 6 days?",
+   "entities": [
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Plan a 8‑day itinerary for a solo traveler in Medine",
+   "entities": [
+    {
+     "text": "8‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a day‑to‑day guide for Berlin in October",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u sort out a 5 day trip to Santorini for us?",
+   "entities": [
+    {
+     "text": "5 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Give me a quick itinerary for a couple in Nice",
+   "entities": [
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What’s a good 7‑day plan for Athens?",
+   "entities": [
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a schedule for a family of 3 in Rome this summer",
+   "entities": [
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "this summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u help me with a 2‑day itinerary in Dubai?",
+   "entities": [
+    {
+     "text": "2‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a day‑by‑day plan for Bruxelles in March",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Plan a 10‑day adventure in Japan for 4 adults",
+   "entities": [
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want a 3 day schedule for Tabarka for me and my friend",
+   "entities": [
+    {
+     "text": "3 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "me and my friend",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need an itinerary for a solo trip to Medine in winter",
+   "entities": [
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Give me a 6‑day plan for Athens for 2 adults",
+   "entities": [
+    {
+     "text": "6‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a week‑long itinerary in Santorin for a couple",
+   "entities": [
+    {
+     "text": "week‑long",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a 5 day schedule for Berlin for my family of 5",
+   "entities": [
+    {
+     "text": "5 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can u plan a day‑by‑day trip to Nice for 2 people in June",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Help me with a 4‑day itinerary in Rome for a solo traveler",
+   "entities": [
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

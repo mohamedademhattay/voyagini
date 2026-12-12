@@ -1,0 +1,192 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "availability",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Hammamet, Oran, Naples, Prague, Budapest, Marseille, Londres, Sousse, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, do you guys still have rooms left for Hammamet next weekend?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "est ce qu'il reste de la place pr Prague en juillet pour 2 adultes et un gamin?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Checking if any seats available to Budapest around mid-August?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On serai 4 personnes, y a encore des dispo pr Sousse du 10 au 17?",
+   "entities": [
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 17",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is Antalya fully booked for the whole month of June?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "the whole month of June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, y a du stock pr Naples le weekend prochain?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "le weekend prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for remaining spots to Oran, traveling solo for 5 days starting Friday.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est-il possible de savoir si Mahdia affiche complet pour le long weekend de paques ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "le long weekend de paques",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Any rooms open in Marseille for a family of four in August?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "a family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tell me if tickets to London are still obtainable for tomorrow.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a t il encore de la place pr partir a Hammamet en all inclusive?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to check capacity for Prague starting tomorrow for 3 days for 2 adults.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "museum_attraction",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:51:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Tokyo, Mahdia, Bangkok, Turquie, Zanzibar, Oran, Espagne, Genève, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في زيارة متحف الفن الإسلامي في طوكيو خلال شهر أبريل، مع إقامتنا لمدة ثلاثة أيام، وأتوقع ميزانية قدرها 1800 يورو للمجموع الكلي للمسافرين الاثنين، من بينهم طفل واحد.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "اثنين، من بينهم طفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم إبلاغي بموعد فتح المتحف الوطني في المغرب العربي في أوائل يونيو، وكم تبلغ رسوم الدخول لكل من 4 بالغين و2 طفل؟",
+   "entities": [
+    {
+     "text": "المغرب العربي",
+     "label": "LOC"
+    },
+    {
+     "text": "أوائل يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "4 بالغين و2 طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة إلى Lisbonne في شهر ديسمبر مع أختي، نريد استكشاف المتاحف المحلية لمدة أسبوع كامل، ما هو السعر التقريبي للانضمام إلى جولة سياحية مدفوعة؟",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع كامل",
+     "label": "DURATION"
+    },
+    {
+     "text": "أختي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في زيارة المتحف التاريخي في المغرب في الفترة من 12 إلى 20 مارس، مع إقامة لسبعة أيام، والميزانية المتاحة للرحلة هي 2500 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "12 إلى 20 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الدخول إلى المتحف الوطني في تركيا لشخصين بالغين مع طفل؟ أحتاج أيضًا معلومات حول أوقات الزيارة في شهر يونيو.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين مع طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود زيارة المتحف البحري في زنجبار خلال الربيع، مع عائلتي التي تتكون من 3 بالغين و2 طفل، ما هي الرسوم المتوقعة للزيارة؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين و2 طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن متحف التاريخ في أوغن، هل هو مفتوح في 5 أكتوبر؟ أرجو أن تخبروني بتفاصيل الدخول.",
+   "entities": [
+    {
+     "text": "أوغن",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم ترتيب زيارة للمتحف الوطني في جرينفين خلال الأسبوع المقبل، مع تحديد مواعيد الزيارة للطفل البالغ؟",
+   "entities": [
+    {
+     "text": "جرينفين",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع المقبل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد زيارة متحف الفن الحديث في بودابست خلال شهر مايو، مع 2 بالغين، ما هي أسعار الدخول؟",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لزيارة المتحف الوطني في بلدة أوران في نهاية شهر فبراير، مع زوجتي، ما هو سعر الدخول؟",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في زيارة المتحف في بيج ليلان في يناير مع عائلتي من 5 بالغين و3 أطفال، ما هو إجمالي التكاليف؟",
+   "entities": [
+    {
+     "text": "بيج ليلان",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "5 بالغين و3 أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة سعر الدخول للمتحف في تركيا لشخصين بالغين، هل يمكنكم تقديم تفاصيل عن ساعات العمل في شهر يوليو؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لزيارة المتحف الوطني في زنجبار خلال 10 أيام في سبتمبر، مع 4 بالغين، ما هو السعر التقريبي للدخول؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات حول متحف في طوكيو، ما هو سعر الدخول للزوجين مع طفل واحد خلال شهر مايو؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجين مع طفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الدخول للمتاحف في Lisbonne لشخصين بالغين مع طفل خلال شهر يونيو؟",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين مع طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في زيارة المتحف الوطني في المغرب خلال الأسبوع الثاني من يوليو مع عائلتي، ما هو سعر الدخول؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الثاني من يوليو",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن متحف في جرينفين في فبراير، مع 2 بالغين وطفل، ما هو سعر الدخول؟",
+   "entities": [
+    {
+     "text": "جرينفين",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لزيارة المتحف في بودابست خلال شهر يوليو، مع زوجتي، ما هو سعر الدخول للزوجين؟",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن متحف في أوغن في شهر أغسطس، مع 2 بالغين وطفل، ما هو سعر الدخول؟",
+   "entities": [
+    {
+     "text": "أوغن",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في زيارة المتحف الوطني في زنجبار خلال 15 يومًا في شهر سبتمبر، مع 3 بالغين و2 طفل، ما هو إجمالي التكاليف؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "15 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 بالغين و2 طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الدخول للمتاحف في طوكيو لشخصين بالغين مع طفل خلال شهر يونيو؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين مع طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن متحف في Lisbonne في أوائل أبريل مع زوجتي، ما هو سعر الدخول للزوجين؟",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "أوائل أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

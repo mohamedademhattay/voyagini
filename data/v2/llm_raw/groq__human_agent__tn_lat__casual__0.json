@@ -1,0 +1,116 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "human_agent",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:43:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n7eb n3ayet li wa7ed men el agents",
+   "entities": []
+  },
+  {
+   "text": "3andkom wa9t li n9adar n5alli raji3i ykoun ma3aya?",
+   "entities": []
+  },
+  {
+   "text": "n7eb n7ot radd l call mta3i, mouch mawjoud 9bal",
+   "entities": []
+  },
+  {
+   "text": "3ayetli 3andkom, 3adi n9oul li 7aja mouch moudahra",
+   "entities": []
+  },
+  {
+   "text": "bghit n5alli wahed ykoun m3aya fi booking, ykoun contact direct",
+   "entities": []
+  },
+  {
+   "text": "y7otoli wahed ykoun 3andou 7adhra lil 3am",
+   "entities": []
+  },
+  {
+   "text": "nheb n3awdou n7eb l3ibara m3a agent, wa9t li ykoun available",
+   "entities": []
+  },
+  {
+   "text": "wa9tech najem n3ayetlek? 3andi sou2al kbir",
+   "entities": []
+  },
+  {
+   "text": "yesser t9oul li kif n9adar n3ayet lil human support?",
+   "entities": []
+  },
+  {
+   "text": "ma3lich n7eb nse2el 3ala tawajeh el 7al",
+   "entities": []
+  },
+  {
+   "text": "nheb n5alli wahed y3ayetli w yjib li solution",
+   "entities": []
+  },
+  {
+   "text": "rani n7eb n3ayet lel agent 7aja mouch fhamtha",
+   "entities": []
+  },
+  {
+   "text": "3andi mochkla w n7eb n9ra m3a wahed",
+   "entities": []
+  },
+  {
+   "text": "b9adech t9dar tkoun mawjoud 3ala phone?",
+   "entities": []
+  },
+  {
+   "text": "n7eb n3ayet le service client, mouch el bot",
+   "entities": []
+  },
+  {
+   "text": "nheb n3awdou el 7aditha m3a wahed men l'agents",
+   "entities": []
+  },
+  {
+   "text": "n9dar n7ot wa9t li n9adar n9abel wa7ed?",
+   "entities": []
+  },
+  {
+   "text": "n7eb n3ayet li support bch n9oulou el problem",
+   "entities": []
+  },
+  {
+   "text": "sbb li ykoun wahed y7otni 3ala tawassol",
+   "entities": []
+  },
+  {
+   "text": "mouch 3andi waqt, n7eb n3ayet li agent",
+   "entities": []
+  },
+  {
+   "text": "bghit n7ott contact m3a wahed men l'operators",
+   "entities": []
+  },
+  {
+   "text": "nheb n3ayet lil human, ma nhebsh bot",
+   "entities": []
+  },
+  {
+   "text": "kif n9dar n3ayet li wahed men el staff?",
+   "entities": []
+  },
+  {
+   "text": "n7eb n3ayet 3la wahed yjib li info",
+   "entities": []
+  },
+  {
+   "text": "rani m7taj contact direct, ma nhebsh reply automated",
+   "entities": []
+  },
+  {
+   "text": "n9oullek, n7eb n3ayet wa7ed ykoun m3aya",
+   "entities": []
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_price",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:21:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Oran, Charm el-Cheikh, Mahdia, Istanbul, Barcelone, Tokyo, Espagne, Lisbonne, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "combien coute une nuit a l hotel a Mahdia en juillet",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the nightly rate for a double room in Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Prix nuitée pr 2 adultes à Séville stp",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me how much a hotel room costs per night in Tokyo?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "C est combien le tarif par nuit a Barcelone ce weekend",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "ce weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much per night for a family of 4 in Charm el-Cheikh?",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tarif nuit hotel Lisbonne",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J aimerais savoir le prix d une chambre pr une nuit a Oran en aout",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the cost per night at a resort in Malte?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coute une nuit d hotel en Espagne pour 3 personnes",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Any idea about the nightly price in Lisbonne during December?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "quel est le montant pour une nuitée a Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

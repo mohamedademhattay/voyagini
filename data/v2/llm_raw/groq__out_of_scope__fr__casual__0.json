@@ -1,0 +1,175 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "j'ai besoin d'une recette rapide pour des pâtes",
+   "entities": []
+  },
+  {
+   "text": "peux tu m'expliquer comment faire une boucle en python",
+   "entities": []
+  },
+  {
+   "text": "ma voiture fait un bruit chelou depuis hier",
+   "entities": []
+  },
+  {
+   "text": "je veux reserver une table de ping-pong au club demain",
+   "entities": [
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "le vol de mon velo a disparu ce matin",
+   "entities": [
+    {
+     "text": "ce matin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "quel est le meilleur moyen de rembourser un pret bancaire",
+   "entities": []
+  },
+  {
+   "text": "c'est quoi le taux d'inflation en tunisie en 2023",
+   "entities": [
+    {
+     "text": "2023",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "j'ai mal au dos depuis deux semaines",
+   "entities": [
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "pense a mettre le chauffage a 22 degré ce soir",
+   "entities": [
+    {
+     "text": "ce soir",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "j'aimerais savoir comment accorder un bail commercial",
+   "entities": []
+  },
+  {
+   "text": "c'est qui le gagnant du dernier coupe du monde",
+   "entities": []
+  },
+  {
+   "text": "on se voit au parc a 18h pour jouer au foot",
+   "entities": [
+    {
+     "text": "18h",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "peux tu me donner la liste des ingredients pour un couscous",
+   "entities": []
+  },
+  {
+   "text": "j'ai besoin d'un plan de jardin pour mon balcon",
+   "entities": []
+  },
+  {
+   "text": "comment faire du pain sans levure",
+   "entities": []
+  },
+  {
+   "text": "je veux mettre mon ordinateur a jour sous linux",
+   "entities": []
+  },
+  {
+   "text": "le budget pour mes vacances sera 2000 € mais j'ai aussi 500 dinars",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "c'est quoi la différence entre un laptop et une tablette",
+   "entities": []
+  },
+  {
+   "text": "l'hôtel de ville de ma commune est en travaux",
+   "entities": []
+  },
+  {
+   "text": "je dois rendre mon devoir de maths avant lundi",
+   "entities": [
+    {
+     "text": "lundi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "quel film sort ce week-end ?",
+   "entities": [
+    {
+     "text": "ce week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "peux tu me dire combien de calories dans une pizza",
+   "entities": []
+  },
+  {
+   "text": "je cherche une playlist chill pour étudier",
+   "entities": []
+  },
+  {
+   "text": "comment réparer une fuite d'eau sous l'évier",
+   "entities": []
+  },
+  {
+   "text": "on part en randonnée 3 jours dans le montagne",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "c'est quoi la meilleure technique pour mediter le matin",
+   "entities": [
+    {
+     "text": "le matin",
+     "label": "TIME"
+    }
+   ]
+  }
+ ]
+}

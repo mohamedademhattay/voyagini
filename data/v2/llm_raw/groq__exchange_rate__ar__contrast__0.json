@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "exchange_rate",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:30:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هو سعر الصرف اليوم بين اليورو والدينار التونسي؟",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "CUR"
+    },
+    {
+     "text": "الدينار التونسي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم تباع الدولار مقابل الدينار اليوم؟",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "CUR"
+    },
+    {
+     "text": "الدينار",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة قيمة 2000 دينار مقابل الدولار الأمريكي.",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الدولار الأمريكي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم سيكلف 1 يورو مقابل الدينار في السوق الحالية؟",
+   "entities": [
+    {
+     "text": "1 يورو",
+     "label": "CUR"
+    },
+    {
+     "text": "الدينار",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "سعر الصرف بين الدينار والين الياباني هذا الأسبوع؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لمعرفة سعر التحويل بين الدينار والريال السعودي اليوم؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم يساوي 1000 دينار مقابل الدولار في البورصة؟",
+   "entities": [
+    {
+     "text": "1000 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الدولار",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كيف يتغير سعر صرف الدينار مقابل الجنيه المصري؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الجنيه المصري",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف بين اليورو والدينار التونسي الآن؟",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "CUR"
+    },
+    {
+     "text": "الدينار التونسي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة قيمة 500 دينار مقابل الدولار الأمريكي الآن؟",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الدولار الأمريكي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم ستحصل على 1000 دينار مقابل الجنيه الإسترليني؟",
+   "entities": [
+    {
+     "text": "1000 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الجنيه الإسترليني",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر صرف اليورو مقابل الريال السعودي اليوم؟",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "CUR"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني سعر الصرف بين الدولار واليورو الآن؟",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "CUR"
+    },
+    {
+     "text": "اليورو",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم ستكلفني 2500 دينار مقابل الجنيه المصري في السوق؟",
+   "entities": [
+    {
+     "text": "2500 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الجنيه المصري",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لمعرفة قيمة 300 دينار مقابل الدولار في البورصة اليوم؟",
+   "entities": [
+    {
+     "text": "300 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الدولار",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم يُستبدل 50 يورو مقابل الدينار التونسي في الصرافة؟",
+   "entities": [
+    {
+     "text": "50 يورو",
+     "label": "CUR"
+    },
+    {
+     "text": "الدينار التونسي",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر صرف الدولار مقابل اليورو في هذا الشهر؟",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "CUR"
+    },
+    {
+     "text": "اليورو",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة قيمة 800 دينار مقابل الجنيه المصري اليوم؟",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الجنيه المصري",
+     "label": "CUR"
+    }
+   ]
+  },
+  {
+   "text": "كم ستحصل على 2000 دينار مقابل الريال السعودي في السوق؟",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "CUR"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "CUR"
+    }
+   ]
+  }
+ ]
+}

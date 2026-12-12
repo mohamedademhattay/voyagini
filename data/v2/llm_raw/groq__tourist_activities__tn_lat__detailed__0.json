@@ -1,0 +1,487 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:44:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Égypte, Athènes, Oran, Vienne, Prague, Malte, Marseille, Tataouine, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n9ra wa7ed el safari mta3 Tataouine fil 12 awwel sbe7 2025 3adad 4 s7abna w 7000 dinar budget",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "12 awwel sbe7 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 s7abna",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9oum li Bruxelles fil 5 jema3i 2024 wa7ed semaine 2 adultes w 900 euros",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jema3i 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa n9awzou ma3a l7ala9 li 7esba l7ob l7abib fil 1 mars 2025? 3adad 5 s7ab w 1500 dinar budget",
+   "entities": [
+    {
+     "text": "1 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Jib l7aja mta3 tour guidé fi Oran m3a 3 s7ab w 2500 dinar w 4 jn",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jn",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9oum tour li 7ob mta3 a9ra fi Prague fil 15 avril 2025, 2 adultes, budget 800 euros",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "15 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa ykhdem 3andkom? 3adad 3 s7ab, 2 semaines, 1200 dinar, fil Marseilles?",
+   "entities": [
+    {
+     "text": "3 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7el fil 5 jema3i 2025, 1 famille 4, 3 tawa3ir fil Athènes, budget 2000 euros",
+   "entities": [
+    {
+     "text": "5 jema3i 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "famille 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 tawa3ir",
+     "label": "DURATION"
+    },
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit tour fil 9 tawa3ir fil 15 jema3i 2024 3 s7ab w 5000 dinar",
+   "entities": [
+    {
+     "text": "9 tawa3ir",
+     "label": "DURATION"
+    },
+    {
+     "text": "15 jema3i 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9oum 2 s7ab fil 2 jn fil 20 avril 2025, 1500 euros budget",
+   "entities": [
+    {
+     "text": "2 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa n9oum fi Munich m3a 3 s7ab w 4000 dinar 7amza fil 3 jema3i 2025?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jema3i 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit tour fil 10 jema3i 2024, 1 adulte, 3 tawa3ir, budget 1200 euros",
+   "entities": [
+    {
+     "text": "10 jema3i 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 tawa3ir",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7el fil 5 jn 2024, 2 familles 4 w 2000 dinar budget",
+   "entities": [
+    {
+     "text": "5 jn 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 familles 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa n9oum fi 5 jn fil 12 mars 2025, 3 adultes, 2500 euros budget",
+   "entities": [
+    {
+     "text": "5 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "12 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit tour li 7ob fil 9 jn fil 20 avril 2025, 5 s7ab, 3000 dinar",
+   "entities": [
+    {
+     "text": "9 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9oum 2 adultes fil 15 mars 2024 3 tawa3ir budget 1400 euros",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 tawa3ir",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit 3adad 4 s7ab n9oum fil 1 jn 2025, 2000 dinar budget",
+   "entities": [
+    {
+     "text": "4 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 jn 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa n9oum fil 3 tawa3ir fil 5 jema3i 2025, 3 adultes w 1000 euros budget",
+   "entities": [
+    {
+     "text": "3 tawa3ir",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 jema3i 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9oum tour fil 10 jn fil 15 mars 2024 2 adultes w 1500 dinar",
+   "entities": [
+    {
+     "text": "10 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "15 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9oum 5 s7ab fil 7 jn fil 20 avril 2025, 2500 euros budget",
+   "entities": [
+    {
+     "text": "5 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9oum tour fi 4 jn fil 1 mars 2025, 3 adultes w 1200 dinar",
+   "entities": [
+    {
+     "text": "4 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa n9oum fil 15 jn fil 10 avril 2025, 2 familles 5 w 3500 euros",
+   "entities": [
+    {
+     "text": "15 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 familles 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9oum tour mta3 3 s7ab fil 1 jn 2025 1800 dinar budget",
+   "entities": [
+    {
+     "text": "3 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 jn 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9oum fil 2 jn fil 15 mars 2025, 2 adultes w 1100 euros budget",
+   "entities": [
+    {
+     "text": "2 jn",
+     "label": "DURATION"
+    },
+    {
+     "text": "15 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 euros",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

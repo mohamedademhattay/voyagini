@@ -1,0 +1,323 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Londres, Tataouine, Séville, Antalya, Lyon, Munich, Italie, Thaïlande, Sidi Bou Saïd, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le prix d’une nuit d’hôtel à Londres pour deux adultes en juillet ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire combien coûte une nuit à l’hôtel à Tataouine en haute saison ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "haute saison",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le tarif d’une chambre à Séville du 10 au 15 août pour une famille de 4 personnes.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une nuitée à Antalya pour deux personnes en novembre ?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit d’hôtel à Lyon en plein été ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais connaître le tarif d’une chambre à Munich pour une semaine en décembre.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien je paie pour une nuit à l’hôtel en Italie pendant la saison des fêtes ?",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "saison des fêtes",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit d’hôtel en Thaïlande pour trois personnes en février ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "février",
+     "label": "DATE"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Donnez‑moi le tarif d’une nuit à Sidi Bou Saïd pour un couple en septembre.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une nuit d’hôtel au Canada pour deux adultes en mars ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit à l’hôtel à Londres pour un voyage d’affaires de 3 jours en octobre ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir le tarif d’une nuit à Séville pour une personne seule en avril.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "personne seule",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien ça coûte pour une nuit à Antalya en haute saison pour un couple ?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "haute saison",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit d’hôtel à Lyon pour deux adultes pendant le week‑end du 20 mai ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Donnez le tarif d’une nuit à Munich pour quatre personnes en été.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    },
+    {
+     "text": "quatre personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d’une nuit à l’hôtel en Italie pour une famille de 5 en juillet ?",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien je paie pour une nuit à l’hôtel à Thaïlande pour deux personnes en décembre ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit d’hôtel à Sidi Bou Saïd pour un séjour d’une semaine en janvier ?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le tarif d’une nuit à l’hôtel au Canada pour un couple en automne.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "automne",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

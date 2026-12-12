@@ -1,0 +1,160 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_search",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:26:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Rome, Douz, Djerba, Alger, Sidi Bou Saïd, Istanbul, Monastir, Athènes, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي نحب نشوف طيارة من تونس لروما الأسبوع جاي",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع جاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندكشي رحلات جوية نحو اسطنبول في العطلة الجاية؟",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ندور على طيارة تهزنا لأسطنبول لشخصين",
+   "entities": [
+    {
+     "text": "أسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنوا الطيارات المتوفرة لجزيرة دجربة نهار الاثنين؟",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد رحلة جوية نحو أثينا لشخص واحد في شهر ماي",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "شهر ماي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاوني نلقى طيارة لروما بربي",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر لمرامكش الأسبوع القادم",
+   "entities": [
+    {
+     "text": "مرامكش",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "تقدر تشوفلي طيارة لجزيرة سانوريني جمعة كاملة؟",
+   "entities": [
+    {
+     "text": "سانوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باعثني لالجير في رحلة جوية في أول جوان",
+   "entities": [
+    {
+     "text": "الجير",
+     "label": "LOC"
+    },
+    {
+     "text": "أول جوان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن سفرة بطيارة لمدينة دوز",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون يعطيني فكرة على الطيارات الي ماشية للمنستير؟",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد طائرات متجهة نحو روما خلال عطلة الصيف؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة الصيف",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,5 @@
-# Socle : suffit pour entraîner, évaluer, tester et lancer l'interface.
-# Versions figées : les modèles models/*.joblib ont été entraînés avec ces versions exactes
-# (scikit-learn / numpy doivent être identiques pour les recharger, y compris sur Streamlit Cloud).
+# Versions figées : les modèles de models/v2/ ont été entraînés avec ces versions exactes
+# (scikit-learn / numpy doivent être identiques pour recharger les .joblib).
 scikit-learn==1.9.1
 numpy==2.4.6
 scipy==1.17.1
@@ -11,3 +10,12 @@ matplotlib==3.11.2
 seaborn==0.13.2
 psutil==7.2.2
 pytest>=8.0
+# Encodeurs pré-entraînés (intentions, entités, RAG) : intfloat/multilingual-e5-small.
+# GPU conseillé pour l'entraînement ; l'inférence fonctionne sur CPU.
+# Avec CUDA (Windows/Linux) : pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+transformers==4.49.0
+sentencepiece==0.2.3
+safetensors==0.8.0
+pypdf==7.3.1          # import des documents PDF de l'agence dans la base documentaire (onglet 📚 Documents)
+# Optionnel (comparaison de la base vectorielle, evaluation/rag_eval.py) : pip install faiss-cpu==1.16.1

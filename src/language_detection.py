@@ -1,44 +1,29 @@
-"""MODULE 1 — Détection de la langue : fr, en, ar, tn_ar (tunisien arabe), tn_lat (tunisien latin).
+"""Détection de la langue : fr, en, ar, tn_ar (tunisien en graphie arabe), tn_lat (tunisien en graphie latine).
 
-Modèles exécutés ici :
-- CharNgramLR : n-grammes de caractères 1-4 + régression logistique.
-  C'est le même principe que fastText (sacs de n-grammes + classifieur linéaire) ;
-  la librairie fastText n'étant pas installable dans l'environnement, il est implémenté avec scikit-learn.
-- CharNgramNB : n-grammes de caractères + Naive Bayes multinomial (baseline classique en langid).
-
-Modèles préparés mais NON exécutés ici (dépendances absentes) :
-- XLM-RoBERTa fine-tuné : scripts/train_xlmr.py --task language
-- fastText officiel      : scripts/train_fasttext_lang.py
+Modèle : n-grammes de caractères (1 à 4, dans les mots) + Naive Bayes multinomial.
+Les n-grammes de caractères repèrent ce qui distingue le tunisien latin (« 9 », « 7 », « 3 », « ech »)
+du français et de l'anglais, et le dialecte tunisien de l'arabe standard (« باش », « نحب », « برشا »).
+Pourquoi Naive Bayes : sur le challenge v1, il faisait mieux (F1 1,000) que la régression logistique
+(0,989) et que XLM-RoBERTa fine-tuné (0,956), pour un modèle de moins d'un Mo. La régression
+logistique a été retirée du projet.
 """
 import joblib
 import numpy as np
-from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 
 from .text_utils import normalize_text
 
 
-def _norm_keep_case(t):
-    # pour la langue on garde l'information arabe/latin mais on normalise les variantes
-    return normalize_text(t)
-
-
 class LanguageDetector:
-    def __init__(self, kind="lr", C=10.0):
-        self.kind = kind
-        if kind == "lr":
-            self.name = "Char n-grammes + LogReg (type fastText)"
-            vec = TfidfVectorizer(preprocessor=_norm_keep_case, analyzer="char_wb", ngram_range=(1, 4), sublinear_tf=True)
-            clf = LogisticRegression(C=C, max_iter=5000)
-        elif kind == "nb":
-            self.name = "Char n-grammes + Naive Bayes"
-            vec = CountVectorizer(preprocessor=_norm_keep_case, analyzer="char_wb", ngram_range=(1, 4))
-            clf = MultinomialNB(alpha=0.1)
-        else:
-            raise ValueError(kind)
-        self.model = Pipeline([("vec", vec), ("clf", clf)])
+    name = "Char n-grammes + Naive Bayes"
+
+    def __init__(self, alpha=0.1, ngram_range=(1, 4)):
+        self.alpha, self.ngram_range = alpha, ngram_range
+        self.model = Pipeline([
+            ("vec", CountVectorizer(preprocessor=normalize_text, analyzer="char_wb", ngram_range=ngram_range)),
+            ("clf", MultinomialNB(alpha=alpha))])
 
     def fit(self, texts, labels):
         self.model.fit(list(texts), list(labels))

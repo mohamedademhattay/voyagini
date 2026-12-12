@@ -1,0 +1,216 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_recommendation",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:16:53+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Canada, Vienne, Malaisie, New York, Malte, Hammamet, Tozeur, Espagne, Athènes, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "salut, tu conseillerais quoi pour un voyage au Canada avec un budget de 3000 dt en automne ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3000 dt",
+     "label": "BUDGET"
+    },
+    {
+     "text": "automne",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "on cherche une destination sympa pr partir à 2 en juillet, max 1500 dinars par personne, t'as des idées ?",
+   "entities": [
+    {
+     "text": "à 2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Franchement je sais pas où aller pour une semaine en amoureux au mois de mai, propose-nous qqc de romantique",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Où est ce kon pourrait passer 4 jours au soleil sans se ruiner, style plage et détente ?",
+   "entities": [
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux visiter Vienne ou Malte pour les vacances de fin d'année, qu'est-ce qui correspond le mieux à un petit budget ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "fin d'année",
+     "label": "DATE"
+    },
+    {
+     "text": "petit budget",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hey l'agence, je reve de partir en Malaisie ou à New York mais g ke 2500€ pr tout le sejour, c faisable ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "2500€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'inspiration pr un weekend prolongé en famille de 4 cet hiver, pas trop loin de la Tunisie",
+   "entities": [
+    {
+     "text": "weekend prolongé",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "cet hiver",
+     "label": "DATE"
+    },
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dis-moi, Mahdia ou Hammamet c'est mieux pour un séjour détente en juin quand on voyage seul ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'hésite grave entre l'Espagne et Athènes pour le mois d'avril prochain, on part à 3 potes avec environ 800 euros chacun",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "avril prochain",
+     "label": "DATE"
+    },
+    {
+     "text": "à 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un truc dépaysant dans le desert ou dans le sud tunisien pr 3 jours, tu nous conseilles quoi ? On est un groupe de 5.",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "groupe de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "stp trouve moi une destination historique et culturelle pour un couple en novembre avec un max de 2000 dinars",
+   "entities": [
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "On aimerait s'évader à Tozeur ou ailleurs pr changer d'air ce weekend, t'as des bons plans ?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "ce weekend",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

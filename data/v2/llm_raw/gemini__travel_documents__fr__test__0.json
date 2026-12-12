@@ -1,0 +1,160 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "travel_documents",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:17:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kélibia, Monastir, Tozeur, Djerba, Berlin, Maroc, La Mecque, Lyon, Marseille, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Dis-moi svp, pour aller à Djerba ce week-end avec mes 2 gosses, il me faut quoi comme papiers d'identité ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "ce week-end",
+     "label": "DATE"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est ce que la carte d'identite suffit pour embarquer vers Lyon ou faut obligatoirement le passeport ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, mon gamin voyage seul avec son école pour Berlin la semaine prochaine, quelle autorisation parentale il doit signer ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si l'assurance voyage est obligatoire pour un séjour de 5 jours à Tozeur.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Passeport périmé de 3 mois, est ce que je peux quand même prendre mon vol pr Marseille ? URGENT !!",
+   "entities": [
+    {
+     "text": "3 mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quels sont les documents sanitaires et administratifs exigés pr aller au Maroc en famille de 4 ?",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Coucou, pr partir à La Mecque cet été, j'ai besoin de quel type de vaccin et de quel justificatif ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon passeport expire dans deux semaines, ça passe pr aller à Monastir ou faut le renouveler ?",
+   "entities": [
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une bonne assurance voyage couvrant les frais médicaux pour Kuala Lumpur.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bjr, pr louer une caisse à Kélibia pendant nos vacances, ils demandent kel genre de papier ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salut, on part à 3 adultes à Berlin, est ce que la CIN suffit largement ?",
+   "entities": [
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quelles pièces justificatives fournir pour l'assurance rapatriement lors d'un voyage à Lyon ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

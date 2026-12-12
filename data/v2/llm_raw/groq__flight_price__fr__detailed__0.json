@@ -1,0 +1,659 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_price",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:05:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Espagne, Tozeur, Genève, New York, Budapest, Naples, Tunis, Barcelone, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite connaître le prix d'un billet d'avion de Tunis à Marseille pour le 15 juillet prochain, en avion direct, pour 2 adultes, et je prévois un budget maximum de 300 € par personne.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Serait-il possible de me communiquer le tarif d'un vol aller-retour de New York à Tunis, départ le 1er novembre et retour le 15 novembre, pour une famille de 4 personnes, budget 2000 € au total ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "1er novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "15 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'un billet pour aller à Barcelone le 22 août, 5 jours seulement, 3 adultes et 1 enfant, en budget de 1200 dinars.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le tarif d'un vol direct de Tunis vers Genève pour le 5 octobre, en famille de deux adultes, budget 700 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "5 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un billet d'avion de Tozeur à Budapest le 12 décembre, 10 jours de séjour, 2 adultes, 1500 € par personne ?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le coût d'un vol de Marseille à Tunis pour le 18 mars, 8 jours, 1 adulte et 1 enfant, budget total 800 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "18 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'un billet d'avion aller-retour de Tunis à New York le 25 septembre, pour 3 adultes, 1800 € au total ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "25 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un prix pour un vol de Tunis à Naples le 7 avril, 4 jours, en famille de 2 adultes, budget 900 € par personne.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "7 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d'un billet pour aller à Barcelone le 30 juin, 6 jours, 1 adulte, budget 600 € ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le prix d'un vol direct de Tunis à Alger le 14 juillet, 7 jours, 2 adultes, budget 500 € total.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "14 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'un billet d'avion de Tunis à Genève le 3 novembre, 9 jours, 4 adultes, budget de 1600 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "3 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'un vol aller-retour de Tunis à Naples le 20 octobre, 5 jours, 2 adultes, 1100 € par personne.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "20 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d'un billet de Tunis à Tozeur le 17 février, 3 jours, 1 adulte, budget 300 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "17 février",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le tarif d'un vol de Tunis à Marseille le 2 mai, 4 jours, 3 adultes et 1 enfant, budget 1500 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un billet d'avion aller-retour de Tunis à New York le 8 juillet, 12 jours, 2 adultes, 2500 € par personne.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le tarif d'un vol de Tunis à Barcelone le 1er septembre, 6 jours, 2 adultes, 950 € total.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d'un billet d'avion de Tunis à Naples le 23 juin, 8 jours, 1 adulte, budget 700 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "23 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'un vol aller-retour de Tunis à Genève le 10 octobre, 10 jours, 2 adultes et 1 enfant, budget de 1200 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "10 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'un billet d'avion de Tunis à Tozeur le 5 avril, 3 jours, 1 adulte, 250 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me donner le prix d'un vol direct de Tunis à Alger le 28 juin, 6 jours, 2 adultes, budget 600 € ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "28 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'un billet d'avion aller-retour de Tunis à Marseille le 15 août, 5 jours, en famille de 3 adultes, budget 1300 € total.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "familie de 3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le coût d'un vol de Tunis à Naples le 11 novembre, 7 jours, 2 adultes, 900 € par personne.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "11 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un billet d'avion de Tunis à Barcelone le 3 juillet, 4 jours, 1 adulte, 600 € total ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

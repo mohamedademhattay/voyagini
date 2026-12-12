@@ -1,0 +1,295 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "trip_budget",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Espagne, Charm el-Cheikh, Japon, Genève, Le Caire, Doha, Prague, Égypte, Amsterdam, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قديش لازم نصرفو باش نمشيو لسبانيا ف شهر يونيو؟",
+   "entities": [
+    {
+     "text": "سبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أنا نحب نعرف قداش باش يكلفني رحلة لچارج el-cheikh لمدة عشرة أيام",
+   "entities": [
+    {
+     "text": "چارج el-cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم يفرق البضاع مع البضاع لرحلة جفره؟",
+   "entities": [
+    {
+     "text": "جفره",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف الميزانية الكاملة لرحلة 15 يوم في ألمانيا",
+   "entities": [
+    {
+     "text": "15 يوم",
+     "label": "DURATION"
+    },
+    {
+     "text": "ألمانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نقدر نحدود المبلغ الكلي لرحلة 3 أيام في البرازيل مع 4 مسافر؟",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "البرازيل",
+     "label": "LOC"
+    },
+    {
+     "text": "4 مسافر",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش نحتاج باش نخرج لباريس مع زوجين في شهر ديسمبر؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر رحلة 5 أيام لامستردام مع 2 بالغين؟",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم يساوي رحلة لمدة أسبوع في اليابان مع 1 شخص؟",
+   "entities": [
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "1 شخص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف المبلغ الإجمالي لرحلة 2 أيام في جنيف مع 3 أفراد؟",
+   "entities": [
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش رح يكون البضائع لرحلة لليونسيف؟",
+   "entities": [
+    {
+     "text": "ليونسيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو التكاليف الكلي لرحلة في الدوحة لمدة 4 أيام مع 2 زوجين؟",
+   "entities": [
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نعرف كم ينفق لرحلة لبراغ مع 1 شريك؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "1 شريك",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر رحلة 3 أيام في إيطاليا مع 2 أطفال؟",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش نحتاج باش نخرج لعمرو سعة 6 أيام مع 5 أشخاص؟",
+   "entities": [
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نعرف البضائع لرحلة 2 أيام فالمصر مع 3 أفراد؟",
+   "entities": [
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "المصر",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم يكلف الرحلة 1 أسبوع في أندلس مع 2 بالغين؟",
+   "entities": [
+    {
+     "text": "1 أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "أندلس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قديش نحتاج باش نخرج لجنوب تونس مع 4 أفراد؟",
+   "entities": [
+    {
+     "text": "جنوب تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو المبلغ الكلي لرحلة لامستردام لمدة 5 أيام مع 1 زوج؟",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "1 زوج",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلف رحلة 3 أيام فالمغرب مع 2 كبار؟",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "2 كبار",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "airport_transfer",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:18:38+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Médine, Athènes, Bangkok, Kélibia, Nice, Berlin, Grèce, Lyon, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج نقل من مطار مالتا إلى فندقي",
+   "entities": [
+    {
+     "text": "مالتا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد تاكسي من مطار باريس إلى الفندق؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حجز شاتل من المطار إلى كليبية",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ممكن توصيلة من مطار أثينا إلى الفندق",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار بنغوك للغرفة",
+   "entities": [
+    {
+     "text": "بنغوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شاتل من مطار نيس للبيت",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مطار برلين الى الفندق عندنا",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج توصيلة من مطار ليو إلى فندقنا",
+   "entities": [
+    {
+     "text": "ليو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار باريس للغرفة",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شاتل من مطار ميدن إلى فندقي",
+   "entities": [
+    {
+     "text": "ميدن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مطار أثينا إلى فندق قريب لو سمحت",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد نقل من مطار مالتا للمدينة؟",
+   "entities": [
+    {
+     "text": "مالتا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار نيس للبيت",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من المطار إلى فندق في برلين",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شاتل من مطار ليو للغرفة",
+   "entities": [
+    {
+     "text": "ليو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج تاكسي من مطار ميدن للفندق",
+   "entities": [
+    {
+     "text": "ميدن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ممكن توصيل من مطار بنغوك للغرفة",
+   "entities": [
+    {
+     "text": "بنغوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب شاتل من مطار مالتا للمنتجع",
+   "entities": [
+    {
+     "text": "مالتا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "توصيلة من مطار باريس إلى فندقي",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد تاكسي من مطار نيس للغرفة",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج شاتل من مطار كليبية إلى الفندق",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نطلب تاكسي من مطار برلين للغرفة",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شاتل من مطار أثينا للفندق",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج توصيلة من مطار ليو إلى بيتنا",
+   "entities": [
+    {
+     "text": "ليو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نريد تاكسي من مطار ميدن الى الفندق",
+   "entities": [
+    {
+     "text": "ميدن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر شاتل من مطار مالتا إلى فندقنا؟",
+   "entities": [
+    {
+     "text": "مالتا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

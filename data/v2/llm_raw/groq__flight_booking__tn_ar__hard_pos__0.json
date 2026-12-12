@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:13:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Amsterdam, Espagne, Barcelone, Nice, Turquie, Maroc, Athènes, Istanbul, Canada, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نحجز طيارة لبارسلونا للـ 15 مارس مع صديقي",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عندك تذاكر للطيارة إلى إسطنبول من 10 إلى 12 مارس ؟",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل حجز طيارة للماجدة لعطلة أسبوعية في مالطا",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعية",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذكرة طيران للترانسيت من تونس إلى أستني في ديسمبر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "أستني",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل حجز طيارة لعائلتي (3 بالغين وطفلين) إلى نيس في شهر يوليو؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عندي ميزانية 1200 يورو، نحب طيارة للأنسة لتركيا في الربيع",
+   "entities": [
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى فيك طيارة للندن من تونس، نحب تذكرة في أقرب وقت",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نحجز طيارة مع صديقتي إلى أستيا من 5 ل9 مارس",
+   "entities": [
+    {
+     "text": "أستيا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ل9 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري طيارة للانستيت للـ 3 أيام في إسبانيا",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيارة لبارسلون مع 2 بالغين وولد واحد في أوت",
+   "entities": [
+    {
+     "text": "بارسلون",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين وولد واحد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز طيران لتركيا مع ميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب تذكرة طيارة لفرنسا للـ 20 نوفمبر مع 4 أشخاص",
+   "entities": [
+    {
+     "text": "فرنسا",
+     "label": "LOC"
+    },
+    {
+     "text": "20 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نجيب طيارة لبارسلونة للـ 2 أسبوع من الآن؟",
+   "entities": [
+    {
+     "text": "بارسلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز طيارة للـ 12 شهر للمالطي مع عائلتي (5 أفراد)",
+   "entities": [
+    {
+     "text": "12 شهر",
+     "label": "DATE"
+    },
+    {
+     "text": "المالطي",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج طيارة إلى كندا في شهر مارس للرحلة التجارية",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "الرحلة التجارية",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

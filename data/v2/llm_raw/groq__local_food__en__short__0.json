@@ -1,0 +1,147 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "local_food",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:55:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Alger, Grèce, Athènes, Médine, Barcelone, Doha, Mahdia, Munich, Vienne, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What is the best local food in Alger?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Try couscous around Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Local dishes in Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Athènes street food guide",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Authentic meals near Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Local food near Vienne",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What to eat in Munich",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Café local in Barcelone",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Must‑try dishes in Médine",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Food at the airport in Alger",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Local specialties near Athens airport",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tunisian food near Mahdia beach",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quick lunch in Marseille center",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cheap local bites near Doha mall",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Breakfast spots in Munich old town",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

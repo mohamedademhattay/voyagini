@@ -1,0 +1,288 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "guided_circuit",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:40:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Maroc, Canada, Égypte, Dubaï, Kélibia, Berlin, Genève, Malaisie, Séville (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you book a guided circuit for 5 days across the desert and ksour in Morocco?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I would like to confirm a multi‑day guided tour visiting the ksour, dunes and oasis in the Sahara, starting next March.",
+   "entities": [
+    {
+     "text": "next March",
+     "label": "DATE"
+    },
+    {
+     "text": "Sahara",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a guided circuit that includes Barcelona and the nearby mountains for a family of four.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What is the price for a 7‑day guided circuit through the desert and ksour in Egypt?",
+   "entities": [
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need a guided tour that covers the ksour and desert landscapes in Tunisia for two adults in June.",
+   "entities": [
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Could you set up a guided circuit in Dubai that takes us through the desert and coastal ksour sites?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking to book a guided circuit for a week in the Moroccan desert, including ksour visits, for three friends.",
+   "entities": [
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Moroccan desert",
+     "label": "LOC"
+    },
+    {
+     "text": "three friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please confirm the guided tour itinerary that starts in Berlin and ends at the ksour in the desert.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want a guided circuit covering the desert, ksour, and ancient sites in Egypt for a solo traveler in September.",
+   "entities": [
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you provide a quote for a 10‑day guided circuit through the ksour and dunes in the Canadian Rockies?",
+   "entities": [
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Canadian Rockies",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We are interested in a guided circuit in Sevilla that includes a desert day trip to nearby ksour areas.",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Book a guided circuit for 4 days in the Sahara desert, covering ksour and local villages, for two adults.",
+   "entities": [
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sahara desert",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Do you have a guided tour that combines a desert safari and ksour exploration in Dubai for a group of 5?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to reserve a guided circuit in the Moroccan desert that includes ksour and camel trekking, starting on 15 July.",
+   "entities": [
+    {
+     "text": "15 July",
+     "label": "DATE"
+    },
+    {
+     "text": "Moroccan desert",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a guided circuit in Malaisie that visits the desert-like ksour regions and rainforest in one trip.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What are the options for a guided circuit covering ksour sites in Tunisia for a family of six during summer?",
+   "entities": [
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you confirm a 3‑day guided tour of the ksour and dunes in the Egyptian desert for two adults?",
+   "entities": [
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Egyptian desert",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking to book a guided circuit in Canada that includes ksour‑style rock formations and desert trails for a solo traveler.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please provide the cost for a guided circuit in the ksour region of Morocco for a group of 8, lasting 6 days.",
+   "entities": [
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 8",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a guided circuit itinerary that starts in Genève and ends with a desert ksour excursion in the Alps, for three adults.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

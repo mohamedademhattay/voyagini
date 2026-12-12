@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:07:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "c c quoi le taux du dollar aujourd'hui",
+   "entities": []
+  },
+  {
+   "text": "taux euro to usd svp",
+   "entities": []
+  },
+  {
+   "text": "peux tu me dire le cours du GBP ?",
+   "entities": []
+  },
+  {
+   "text": "quel est le taux du dinar tunisien vs euro",
+   "entities": []
+  },
+  {
+   "text": "taux change yen 1000",
+   "entities": []
+  },
+  {
+   "text": "c le change du franc suisse?",
+   "entities": []
+  },
+  {
+   "text": "donne moi le taux du dollar contre le dinar",
+   "entities": []
+  },
+  {
+   "text": "cote du dollar en euros",
+   "entities": []
+  },
+  {
+   "text": "taux de conversion euro to usd",
+   "entities": []
+  },
+  {
+   "text": "le taux du rial iranien aujourd'hui",
+   "entities": []
+  },
+  {
+   "text": "c est quoi le cours du dollar australien",
+   "entities": []
+  },
+  {
+   "text": "taux du franc CFA contre euro",
+   "entities": []
+  },
+  {
+   "text": "combien vaut 1 euro en dollars",
+   "entities": []
+  },
+  {
+   "text": "taux de change du dirham marocain",
+   "entities": []
+  },
+  {
+   "text": "prix du euro en livres sterling",
+   "entities": []
+  },
+  {
+   "text": "c le taux du peso mexicain?",
+   "entities": []
+  },
+  {
+   "text": "exchange rate GBP to EUR",
+   "entities": []
+  },
+  {
+   "text": "taux du dollar canadien aujourd'hui",
+   "entities": []
+  },
+  {
+   "text": "cote du yen contre le dollar",
+   "entities": []
+  },
+  {
+   "text": "dollar a quoi il vaut en euros",
+   "entities": []
+  },
+  {
+   "text": "quel est le taux du dinar algérien",
+   "entities": []
+  },
+  {
+   "text": "taux de l'euro vs franc suisse",
+   "entities": []
+  },
+  {
+   "text": "taux du rouble russe s'il te plait",
+   "entities": []
+  },
+  {
+   "text": "taux du dollar au yen",
+   "entities": []
+  },
+  {
+   "text": "exchange rate EUR to DZD",
+   "entities": []
+  }
+ ]
+}

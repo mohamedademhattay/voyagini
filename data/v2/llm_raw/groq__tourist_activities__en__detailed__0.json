@@ -1,0 +1,560 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:23:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Amsterdam, Antalya, Santorin, New York, Kuala Lumpur, Espagne, Médine, Djerba, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to explore some beautiful beaches and water sports in Antalya this summer, spending around 2000 USD for a 7-day stay for my family of four.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you recommend any cultural festivals in Santorin between June 10 and June 15, with a budget of 1500 € for 3 adults?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "June 10",
+     "label": "DATE"
+    },
+    {
+     "text": "June 15",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a weekend hiking trip in the Atlas Mountains near Tataouine, arriving on November 5, and I hope to stay for 4 nights, spending no more than 500 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "November 5",
+     "label": "DATE"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would love to attend a music concert in Amsterdam during the first week of August for 2 adults, with a budget of 2500 € total.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of August",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What are the best snorkeling spots near Djerba in July for a group of 5 travelers?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "5 travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am interested in a guided city tour in New York next month, targeting both food and historical sites, for a solo traveler, budget 300 USD.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a cultural immersion program in Médine for 2 adults in late September, with a maximum spend of 1200 dinars?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "late September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to experience traditional markets and craft workshops in Kuala Lumpur from March 12 to March 20, for a family of three, and my budget is 1800 USD.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "March 12",
+     "label": "DATE"
+    },
+    {
+     "text": "March 20",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you suggest a weekend of adventure sports in Antalya, arriving on October 22, staying for 2 days, budget 700 EUR for 2 adults?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "October 22",
+     "label": "DATE"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 EUR",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a culinary tour in Spain during the month of May, for 1 adult, with an overall budget of 900 €.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a scenic boat trip around Santorin in early October, for 4 people, with a budget limit of 4000 USD.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "early October",
+     "label": "DATE"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a 5-day trekking adventure in the Atlas Mountains near Tataouine, departing on December 1, with a budget of 2500 dinars for 2 adults.",
+   "entities": [
+    {
+     "text": "Atlas Mountains",
+     "label": "LOC"
+    },
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "December 1",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you plan a cultural heritage tour in La Mecque during Ramadan, for 3 adults, with a budget of 3500 AED?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "Ramadan",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 AED",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need an itinerary that includes city walking tours and night markets in Amsterdam from 5th to 12th June for 2 people, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "5th June",
+     "label": "DATE"
+    },
+    {
+     "text": "12th June",
+     "label": "DATE"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Djerba for a 3-night beach vacation in mid-April, spending no more than 800 dinars for 2 adults.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-April",
+     "label": "DATE"
+    },
+    {
+     "text": "3-night",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What are the best desert safari experiences near Tataouine for a solo traveler in late November, budget 1000 dinars?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "late November",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would love to enjoy a week of kayaking and local cuisine tours in Antalya, arriving on April 15, for a family of six, with a budget of 3500 USD.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "April 15",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you suggest a weekend of jazz concerts and street food in New York, from July 20 to 22, for 2 adults, budget 600 USD?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "July 20",
+     "label": "DATE"
+    },
+    {
+     "text": "July 22",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for a cultural immersion in Médine for 3 adults in October, with a budget of 2000 dinars, including guided tours.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to explore the historic sites and local markets in Amsterdam from September 5 to 10, for 1 adult, with a budget of 700 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "September 5",
+     "label": "DATE"
+    },
+    {
+     "text": "September 10",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you plan a 10-day adventure in Spain that includes hiking, tapas tasting, and a flamenco show for 4 travelers, budget 4000 USD?",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a sunset boat cruise and wine tasting in Santorin in early November for 2 adults, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "early November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What activities can I do in La Mecque during the Hajj season for 5 adults, staying for a week, budget 5000 AED?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "Hajj season",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "5000 AED",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to experience the nightlife and art scene in New York in the second half of July for 2 people, with a budget of 1000 USD.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "second half of July",
+     "label": "DATE"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

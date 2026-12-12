@@ -1,0 +1,184 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Berlin, La Mecque, Dubaï, Prague, Maroc, Tunis, Japon, Zanzibar, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n3ref chnowa el watha2 el 5assra n7otha 9bal ma nmsi l Marrakech?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom carte d'identité t9adar t9raha b'kolli l 7iwar?",
+   "entities": []
+  },
+  {
+   "text": "Bch n3mel assurance voyage l 2 semaines li jayin f Berlin, chnowa el prix?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mouch n7eb visa, ama 7ab n3raf el pasport li ykoun valid 6 chhor bech nsafar l Japan",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awen b'kolli el autorisation parentale l ibna li bech yemchi l Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el watha2 li yelzemni 3la l trip l Zanzibar, wila passport wa7ed ykafi?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fikra 3la el insurance m3a el passport, bech nrouh l Prague f may?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "may",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom formulaire ta3 l autorisation parentale lil tifla?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf ki n7ott el passport w assurance 7ata n5allihom ready l Dubaï",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bech n3mel booking l Tunis, w chnoua el documentation li n7tajha?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al el frais 3la el pasport w l'assurance voyage l 3 days trip l La Mecque?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3ref kif n7ot el carte d'identité m3a l assurance pour l 10 days stay f Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Sahha, chnoua el documents li yelzemni nji bihom l Berlin sans visa?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ot l'autorisation parentale w passport fi dossier ta3 l trip l Djerba 2 weeks",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom assurance voyage li tghatti el maladie pendant l safari fi Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf el procedure li n7ott biha el carte d'identité w passport ba3d ma n7eb nmsi l Prague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch nrou7 l Dubaï w bech n7taj visa? La, nheb n3ref ghir el passport w l assurance",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Kif n7awel n3ml l autorisation parentale w n7otha fl dossier mta3 l trip l Tokyo?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf el watha2 li n7tajha bech nrouh l Morocco, mouch visa, bark passport w insurance",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al ykoun el prix l assurance voyage w el passport li ykoun valid 12 chhor bech nsafar l Tokyo?",
+   "entities": []
+  }
+ ]
+}

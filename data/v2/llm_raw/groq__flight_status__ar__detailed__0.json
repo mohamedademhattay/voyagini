@@ -1,0 +1,504 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:29:09+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Istanbul, Lyon, Dubaï, Doha, Paris, Bali, Djerba, Turquie, Séville (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود الاطلاع على حالة طيران رقم EZ123 المارخ 12 من تونس إلى باريس، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "EZ123",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "مارخ 12",
+     "label": "DATE"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني ما هو موعد وصول الرحلة التي تحمل الرقم AF987 من دُبي إلى إسكندرية في 18 أكتوبر، وهل يوجد أي تأخير؟",
+   "entities": [
+    {
+     "text": "AF987",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "18 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    },
+    {
+     "text": "إسكندرية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة حالة الطائرة LH456 التي ستصل إلى لُيون في الساعة 14:30 يوم 5 مارس، هل تم تأخير؟",
+   "entities": [
+    {
+     "text": "LH456",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "لُيون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تحديث حالة الطيران Emirates 789 المارخ 20 من الدوحة إلى القاهرة، هل على موعد؟",
+   "entities": [
+    {
+     "text": "Emirates 789",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "مارخ 20",
+     "label": "DATE"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة حالة الطائرة Qatar 101 من تونس إلى دُبي يوم 25 نوفمبر، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "Qatar 101",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني عن موعد وصول الرحلة رقم SN987 من إيطاليا إلى دَجربة يوم 30 مارس، وهل تم تأخير؟",
+   "entities": [
+    {
+     "text": "SN987",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "دَجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تزويدي بحالة الطيران Turkish Airlines 202 الذي يرحل إلى إسطنبول في 10 أبريل؟",
+   "entities": [
+    {
+     "text": "Turkish Airlines 202",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرجو معرفة موعد وصول الخطوط الجوية الفرنسية 456 من باريس إلى تونس في 8 يناير، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية الفرنسية 456",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة حالة الطيران Emirates 777 من دبي إلى بلي في 22 يونيو، هل على موعد؟",
+   "entities": [
+    {
+     "text": "Emirates 777",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "بلي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد تأخير في رحلة الخطوط الملكية السعودية 333 من الرياض إلى مراكش في 15 فبراير؟",
+   "entities": [
+    {
+     "text": "الخطوط الملكية السعودية 333",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة موعد وصول الخطوط الجوية التركية 555 من إسطنبول إلى دُبي في 5 مايو، وهل تم تأخير؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية التركية 555",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد تحديث حالة الطائرة Qatar 2024 من الدوحة إلى مراكش يوم 12 يونيو، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "Qatar 2024",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني ما هو موعد وصول الرحلة Lufthansa 777 من برلين إلى دَجربة في 30 يوليو، وهل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "Lufthansa 777",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "دَجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة حالة الطائرة Emirates 12345 التي ستصل إلى سِيفيل في الساعة 9 صباحاً يوم 14 مارس، هل تم تأخير؟",
+   "entities": [
+    {
+     "text": "Emirates 12345",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "14 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "سِيفيل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تحديث حالة الطيران Qatar 987 من الدوحة إلى دَجربة في 2 أكتوبر، هل على موعد؟",
+   "entities": [
+    {
+     "text": "Qatar 987",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "دَجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة موعد وصول الخطوط الجوية التركية 888 من إسطنبول إلى باريس في 18 نوفمبر، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية التركية 888",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "18 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني عن حالة الطيران Emirates 5555 من دبي إلى لُيون يوم 7 ديسمبر، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "Emirates 5555",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "لُيون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة موعد وصول الرحلة الخطوط الجوية الفرنسية 222 من باريس إلى دُبي في 12 يناير، هل على موعد؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية الفرنسية 222",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة حالة الطائرة Turkish Airlines 3333 من إسطنبول إلى دَجربة في 25 فبراير، هل تم تأخير؟",
+   "entities": [
+    {
+     "text": "Turkish Airlines 3333",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "دَجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني ما هو موعد وصول الرحلة Qatar 4444 من الدوحة إلى لُيون في 4 مارس، وهل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "Qatar 4444",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "لُيون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة حالة الطيران Emirates 6666 من دبي إلى إسطنبول يوم 22 مارس، هل على موعد؟",
+   "entities": [
+    {
+     "text": "Emirates 6666",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد تأخير في رحلة الخطوط الجوية التركية 7777 من إسطنبول إلى دَجربة في 10 يونيو؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية التركية 7777",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "دَجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة موعد وصول الخطوط الجوية الفرنسية 999 من باريس إلى مراكش في 15 أغسطس، هل هناك تأخير؟",
+   "entities": [
+    {
+     "text": "الخطوط الجوية الفرنسية 999",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني عن حالة الطيران Qatar 7777 من الدوحة إلى إسطنبول في 3 سبتمبر، هل على موعد؟",
+   "entities": [
+    {
+     "text": "Qatar 7777",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

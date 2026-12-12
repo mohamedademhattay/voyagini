@@ -1,0 +1,336 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "restaurant_search",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:48:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Bangkok, Bruxelles, Alger, Tokyo, Doha, Djerba, Mahdia, Zanzibar, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n9alleb 3la restaurant fi Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chay restaurant fi Berlin?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yezzi, nheb matbakh tunisien fi Tokyo w ma3a 2 personnes",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Famma restaurant jdid f Mahdia li yjib 5 7r9?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besh n3ich 3la 3 days f Djerba, nheb restaurant near beach",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Wen 3andkom restaurant fi Zanzibar b budget 2000 TND",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "B9adech l'price ta3 restaurant fi Doha?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb makan bech naklou m3a 4 familes fi Brussels",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "4 familes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Fama restaurant mte3 seafood fi Bangkok?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andi 3 friends w n7eb n9ra7 3la restaurant fi Vienne",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa a7san restaurant 3andkom f Alger le weekend",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "le weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9alleb restaurant 5 stars fi Tokyo bel 1500 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Taw nheb makan mta3 pizza fi Berlin w nheb n7ott 1 enfant",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Sahha, 3andkom restaurant cheap fi Djerba?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb makan near hotel fi Zanzibar 2 days",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Fi Bangkok fama restaurant bil kebab?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mouch 3aref win n7eb n3ich, nheb restaurant fi Vienne",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom restaurant ma3a view fi Doha le 5 mars?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb restaurant pour 3 adults f Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bch n3ich 1 week f Berlin w nheb restaurant near metro",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Yezzi, n7eb restaurant fi Brussels b prix 80 €",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "80 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb makla tounsiya f Tokyo, 2 personnes",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa restaurant le best fi Djerba w 3 days stay",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3arraf restaurant cheap fi Bangkok, budget 500 dinars",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fi Mahdia 3andkom restaurant m3a terrace?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb restaurant fi Alger le 12 june 2024",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "12 june 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9alleb restaurant near beach fi Zanzibar, 2 adults",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb restaurant bel 5 star rating fi Vienne",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

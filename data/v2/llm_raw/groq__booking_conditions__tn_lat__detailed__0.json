@@ -1,0 +1,494 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "booking_conditions",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:41:04+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Djerba, Égypte, Kairouan, Mahdia, Dubaï, Tataouine, Kuala Lumpur, Berlin, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit n9i9 l'3om l Djerba 3la 15 ta men 3Sana 7in l'7aouiya w 3andkom akhri 3am li ykhdem 5% d3 akhte",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ta men 3Sana",
+     "label": "DATE"
+    },
+    {
+     "text": "5% d3",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa hiya conditions lil booking mta3 l'Hotel el Kairouan? 3andkom 2 adultes w 1 tifli f l7it tawa",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 tifli",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9i9 l'7amra 3la Mahdia l'mar7 9dima 20 j3d 5 jours w 1200 dinars li b9a",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "20 j3d",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9i9 l'7ar l'9ayda f Berlin w n9i9 2 adultes 8 days 3000 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Aji 7kira, 3andkom booking conditions 7adfa 3la 3am 7ouma l'7yeb 2 adultes w 800 dinars",
+   "entities": [
+    {
+     "text": "3am 7ouma l'7yeb",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sme7li, nheb n9i9 l'7ar 3la Dubaï 5 weeks w 2 adultes w 5% de d3 li ykhdem 5 days",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "5 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "5% de d3",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hbibti, 3andkom conditions lil booking mta3 l'Hotel Charm el-Cheikh? 3andkom 2 adults w 3 days",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Moul ykhdem 3la booking conditions f Kuala Lumpur? 3andkom 4 adultes w 1 tifli 7 days 2500 €",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 tifli",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Smeh 3lik, 3andkom conditions booking l'Hotel Tataouine? 3andkom 1 adulte 5 jours 600 dinars",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Aji, chnouwa hkeya mta3 l'booking conditions f Bruxelles 10 avril 2025? 3andkom 2 adultes 4 days 2000 €",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "10 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom bghit n9i9 l'7ar 3la l'Egypte f 20 mars 2024 3days w 2 adultes 1200 €",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sme7li, 3andkom conditions booking 7kira 7la l'7mar 3la Mahdia 7 sab3 2 adultes w 900 dinars",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "7 sab3",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9i9 l'7ar 3la Dubaï 1 month 10 jours w 3 adultes w 3000 dinars",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "1 month 10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Aji 7kira 3andkom booking conditions 3la 10 3Sana l'7ar l'9ayda 4 days 2 adults 2500 €",
+   "entities": [
+    {
+     "text": "10 3Sana",
+     "label": "DATE"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Tn9is 3lik, chnouwa conditions lil booking mta3 l'Hotel l'Kairouan? 3andkom 3 adultes 7 days 1800 dinars",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Smehni 3lik, 3andkom booking conditions mta3 l'Hotel Charm el-Cheikh? 3andkom 2 adultes w 1 tifli 6 days 2200 €",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 tifli",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hbibti, 3andkom conditions booking 3la 25 mars 2025 l'7ar l'9ayda 2 adults 5 days 1000 dinars",
+   "entities": [
+    {
+     "text": "25 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom bghit n9i9 l'Hotel l'Bruxelles 3 days 2 adultes 2500 €",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sme7li, 3andkom conditions booking 7kira 3la l'7mar l'Egypte 12 april 2024 3 adultes 5 days 1500 €",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "12 april 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9i9 l'7ar l'Mahdia 9 jours 1 adulte w 2000 dinars 3kira 4 avril 2025",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 avril 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji 7kira 3andkom booking conditions l'Hotel l'Tataouine 6 days 2 adultes 1200 dinars 20 mars 2024",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "20 mars 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Smeh liya, 3andkom conditions booking 3la 7 November 2025 l'Hotel l'Kuala Lumpur 1 adulte 7 days 3000 €",
+   "entities": [
+    {
+     "text": "7 November 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "currency_conversion",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb na3ref ch7al ykoun thaman 100 USD ila dinar tounsi?",
+   "entities": [
+    {
+     "text": "100 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9olili sh7al t9addar t7awel 250€ lil dinar?",
+   "entities": [
+    {
+     "text": "250€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom conversion ta3 500 dinar l'euro?",
+   "entities": [
+    {
+     "text": "500 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch na3mil conversion min GBP l'USD, 75£ kifesh?",
+   "entities": [
+    {
+     "text": "75£",
+     "label": "BUDGET"
+    },
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Kifech najem n7awel 3000 TND lil dollar?",
+   "entities": [
+    {
+     "text": "3000 TND",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3aref ch7al ykoun 2000 dinar bil euros",
+   "entities": [
+    {
+     "text": "2000 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnoua taux de conversion ta3 150£ l'euro?",
+   "entities": [
+    {
+     "text": "150£",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3tini thaman 400 USD fil dinar tounsi",
+   "entities": [
+    {
+     "text": "400 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9ess 600€ lil dinar, ch7al yb9a?",
+   "entities": [
+    {
+     "text": "600€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3arraf 1000 dinar kifash yt7awel l'GBP",
+   "entities": [
+    {
+     "text": "1000 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa ykoun thaman 50€ fil TND?",
+   "entities": [
+    {
+     "text": "50€",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Na7eb na3ref conversion ta3 2500 dinar l'USD",
+   "entities": [
+    {
+     "text": "2500 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Kifesh n7awel 75 EUR l'dinar tounsi?",
+   "entities": [
+    {
+     "text": "75 EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9oul li ch7al ykoun 1200€ lil dinar?",
+   "entities": [
+    {
+     "text": "1200€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch na3ref thaman 350£ b dinar",
+   "entities": [
+    {
+     "text": "350£",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7awel 900 USD l'euro, kif?",
+   "entities": [
+    {
+     "text": "900 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al yb9a 800 dinar ba3d conversion lil GBP?",
+   "entities": [
+    {
+     "text": "800 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3tini taux ta3 200€ l'TND",
+   "entities": [
+    {
+     "text": "200€",
+     "label": "BUDGET"
+    },
+    {
+     "text": "TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3aref conversion ta3 450 dinar lil dollar americain",
+   "entities": [
+    {
+     "text": "450 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollar americain",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Kif n7awel 100£ lil dinar tounsi?",
+   "entities": [
+    {
+     "text": "100£",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

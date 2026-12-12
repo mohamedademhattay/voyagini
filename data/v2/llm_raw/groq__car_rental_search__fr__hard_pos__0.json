@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:06:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Londres, Médine, Nice, Hammamet, Kuala Lumpur, Égypte, Mahdia, Zanzibar, Montréal, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je voudrais louer une voiture à Nice du 12 au 19 juillet pour deux adultes.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me réserver une petite citadine à louer à Hammamet pour un week‑end en septembre ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un road‑trip à Zanzibar et j’ai besoin d’un SUV à louer pour une semaine.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je pars en voyage d’affaires à Londres et il me faut une berline de location du 3 au 5 mai pour un seul voyageur.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "un seul voyageur",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nous voulons louer un monospace à Monastir du 15 au 20 août pour notre famille de 4 personnes.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce possible d’obtenir une petite voiture à louer à Montréal pendant les vacances de Noël ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "vacances de Noël",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer une voiture économique à Mahdia pour trois jours, budget 200 dinars.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon séjour à Kuala Lumpur, je voudrais une berline à louer du 1er au 7 juin.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je suis seul et j’ai besoin d’une décapotable à louer à Nice pour le weekend du 10 juillet.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend du 10 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nous allons visiter l’Égypte et souhaitons louer un 4x4 à Alexandrie pendant 10 jours.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me proposer une voiture à louer à Hammamet pour le 14/02, juste pour la journée ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "14/02",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un minibus à Monastir du 20 au 27 juillet pour un groupe de 6 personnes.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "groupe de 6 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’une petite citadine à louer à Nice pour un séjour de cinq nuits en octobre.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "cinq nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour notre voyage à Zanzibar, nous cherchons une voiture tout‑terrain à louer du 5 au 12 août, budget 500 € maximum.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je compte faire un road‑trip à Londres et j’aimerais louer un break pour deux semaines, départ le 1er septembre.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

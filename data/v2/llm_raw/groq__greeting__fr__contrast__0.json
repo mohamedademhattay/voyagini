@@ -1,0 +1,92 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "greeting",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:38:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je viens de visiter votre site et je voulais simplement dire bonjour.",
+   "entities": []
+  },
+  {
+   "text": "Salut, j’espère que vous allez bien ?",
+   "entities": []
+  },
+  {
+   "text": "Hello, je suis curieux de connaître vos offres, mais avant tout bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour l’équipe, je me demandais comment vous allez aujourd’hui ?",
+   "entities": []
+  },
+  {
+   "text": "Salut, je voulais juste vous saluer avant de parler de mon voyage.",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, pourriez‑vous me dire comment ça se passe chez vous ?",
+   "entities": []
+  },
+  {
+   "text": "Salut, c’est mon premier message, juste pour dire bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je suis intéressé par vos circuits, mais avant tout une petite salutation ?",
+   "entities": []
+  },
+  {
+   "text": "Salut, je me présente, je m’appelle Ahmed, et je vous dis bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, j’ai une question plus tard, mais pour l’instant je voulais vous saluer.",
+   "entities": []
+  },
+  {
+   "text": "Salut, comment ça va de votre côté ?",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je viens d’arriver sur votre page et je vous adresse un petit coucou.",
+   "entities": []
+  },
+  {
+   "text": "Salut, je me sens bien et je voulais simplement vous dire bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je voulais vérifier que vous êtes disponibles aujourd’hui ?",
+   "entities": []
+  },
+  {
+   "text": "Salut, j’espère que votre journée se passe bien, bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je vous contacte juste pour un petit salut avant de discuter voyage.",
+   "entities": []
+  },
+  {
+   "text": "Salut, je suis nouveau ici, bonjour et merci d’avance pour votre aide.",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, petite question : êtes‑vous en ligne ?",
+   "entities": []
+  },
+  {
+   "text": "Salut, je me demande comment vous allez, bonjour !",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je vous adresse un salut chaleureux avant de parler de mes projets.",
+   "entities": []
+  }
+ ]
+}

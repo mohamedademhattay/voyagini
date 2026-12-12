@@ -1,0 +1,371 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:44:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, Alger, Istanbul, Santorin, Égypte, Prague, Berlin, Kuala Lumpur, Mahdia, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n7ajz chambre fi Charm el-Cheikh b 2 adults",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom offre pour 3 nights fi Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb booking 5 days fi Mahdia b 800 dinars",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l prix l hotel fi Prague le 15 juy",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juy",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "a7eb n7ot reservation le 2 mars fi Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb chambre 4 personnes fi Kuala Lumpur",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom discount l hotel fi Santorin le 20?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n7ajz chambre fi Tataouine 7 days",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "a9oul li budget 1200 € l hotel fi Alger",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb reservation 1 adult fi Egypte b 500 €",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnowa l prix l room fi Prague 3 nights",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b7eth 3la hotel fi Charm el-Cheikh le 10 joun",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 joun",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb chambre 2 adults fi Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "a9tarah l reservation le 5 may fi Mahdia",
+   "entities": [
+    {
+     "text": "5 may",
+     "label": "DATE"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n7ajz l hotel b 1500 € fi Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l tarif l room fi Santorin 4 nights",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb chambre le 12 june fi Kuala Lumpur",
+   "entities": [
+    {
+     "text": "12 june",
+     "label": "DATE"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "a7eb n7ot reservation 3 adults fi Tataouine",
+   "entities": [
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n7ajz room le 22 august fi Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "22 august",
+     "label": "DATE"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l price l hotel fi Alger 7 nights",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb booking fi Egypte b 900 dinars",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chambre pour 2 adults fi Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb reservation le 30 sept fi Istanbul",
+   "entities": [
+    {
+     "text": "30 sept",
+     "label": "DATE"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "a9tarah l prix l hotel fi Mahdia b 600 €",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n7ajz chambre 5 days fi Kuala Lumpur",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l tarif l room fi Charm el-Cheikh 1 week",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb chambre le 15 nov fi Santorin",
+   "entities": [
+    {
+     "text": "15 nov",
+     "label": "DATE"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

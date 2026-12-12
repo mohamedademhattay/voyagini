@@ -1,0 +1,494 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:11:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Djerba, Tunis, Doha, Kuala Lumpur, Bangkok, Charm el-Cheikh, Athènes, Espagne, Monastir, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite organiser des activités touristiques à Djerba pour deux adultes, du 15 au 22 juillet, avec un budget de 1200 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, nous prévoyons une semaine d’activités culturelles à Athènes, du 5 au 12 mars, en famille de quatre, budget total 2500 €.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par des excursions dans les ruelles de Charm el-Cheikh, du 1er au 7 avril, 3 adultes, budget 900 dinars.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais des activités nautiques à Monastir entre le 20 et le 27 juin, avec un budget de 1500 € pour deux personnes.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "20 et 27 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je planifie un week-end d’activités de montagne à Doha, du 10 au 12 mai, avec un budget de 800 dinars pour un couple.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je recherche des visites guidées à Kuala Lumpur pour 5 jours, du 15 au 20 septembre, budget 2000 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite des activités culturelles à Bangkok du 2 au 9 octobre, pour une famille de 3, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais un circuit d’activités à Tunis, du 12 au 19 janvier, 4 adultes, budget 2200 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je cherche des activités de randonnée à Marrakech du 5 au 12 mars, pour 2 adultes, budget 1400 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite découvrir les plages et sports nautiques à Djerba, du 1er au 8 juillet, en couple, budget 1100 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "en couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un séjour d’activités de 10 jours à Athènes, du 20 juillet au 29 juillet, 2 adultes, 2500 €.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juillet au 29 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je planifie des excursions culturelles à Charm el-Cheikh pour 5 jours du 15 au 20 septembre, en famille de 3, budget 1300 €.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite des activités de plein air à Monastir, du 10 au 17 avril, pour 2 adultes, budget 1000 dinars.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche des activités urbaines à Doha du 3 au 8 février, 2 adultes, budget 750 dinars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 8 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais un circuit d’activités à Kuala Lumpur pendant 7 jours, du 12 au 18 mai, 2 adultes, budget 2100 €.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite des activités de découverte à Bangkok, du 1er au 7 juin, 2 adultes, budget 1900 €.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche des activités de plage à Tunis, du 20 au 28 mai, 3 adultes, budget 1700 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 28 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un week-end d’activités à Marrakech du 5 au 7 juillet, 1 adulte, budget 700 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 7 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite découvrir les musées et monuments à Djerba du 10 au 15 septembre, 2 adultes, budget 900 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche des activités de randonnée à Athènes, du 22 au 30 novembre, 2 adultes, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 30 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je planifie un circuit d’activités à Charm el-Cheikh du 1er au 5 octobre, en famille de 4, budget 2000 dinars.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite des activités de safari à Marrakech du 12 au 20 décembre, 3 adultes, budget 2500 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

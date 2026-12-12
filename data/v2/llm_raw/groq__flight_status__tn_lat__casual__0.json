@@ -1,0 +1,288 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_status",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:44:04+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Montréal, Zanzibar, Amsterdam, Hammamet, Monastir, Turquie, Bruxelles, Charm el-Cheikh, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Chnowa ta9dima mta3 el flight l Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom update 3la le vol li bech yjib 14h?",
+   "entities": []
+  },
+  {
+   "text": "B9a 3lik t9oul lina ki ykoun el retard fi Paris?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Flight men Hammamet l Brussels ta3 12/05",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sbe7 el khir, ki n3aref if flight l Charme el Cheikh delay?",
+   "entities": [
+    {
+     "text": "Charme el Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref status ta3 el flight li bech ykoun ma3a 3:45",
+   "entities": []
+  },
+  {
+   "text": "Mouch 3andkom info 3la el flight li bech ykoun l Monastir l 3arba?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3raf ki t9adar el plane li 3andkom ytwassal",
+   "entities": []
+  },
+  {
+   "text": "Flight men Tunis l Amsterdam bech ykoun fel 7ajra",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andek schedule ta3 el flight men Mahdia l Zanzibar?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Kif el flight li bech ykoun m3a 2:30 ykoun delayed?",
+   "entities": []
+  },
+  {
+   "text": "Saa3a 9dima fel flight li men Montreal l Tunis",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf kif 9ad ma ykoun el flight l Charme el Cheikh",
+   "entities": [
+    {
+     "text": "Charme el Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9a t3atini status ta3 el flight l Turkey",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el wa9t li ykoun fih flight men Doha l Brussels?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom info 3la flight li bech ykoun fel 5 days?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Maa 3andich wa9t n3raf status ta3 flight li bech yjib 09:00",
+   "entities": []
+  },
+  {
+   "text": "Flight men Le Caire l Amsterdam, 22/06, 2 adultes",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "22/06",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref kif ykoun el delay ta3 el flight li bech yji 7:15",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el update 3la flight men Tunis l Mahdia",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9a t3atini info 3la el flight men Hammamet l Bruxelles?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom status el flight men Montreal l Turkey li bech ykoun 3:00?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Flight li bech yjib 12h, kif ykoun el retard?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf flight men Charme el Cheikh l Zanzibar, 3 days",
+   "entities": [
+    {
+     "text": "Charme el Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit status ta3 el plane men Le Caire l Brussels",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Kif n3arf if flight men Mahdia l Amsterdam ykoun delayed?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sbe7 el khir, chnowa el wa9t el flight men Istanbul l Toronto?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Toronto",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "greeting": {
+  "fr": "Bonjour et bienvenue ! Je suis Voyagini 🧳 Où aimeriez-vous partir ?",
+  "en": "Hello and welcome! I'm Voyagini 🧳 Where would you like to go?",
+  "ar": "مرحبا بك! أنا Voyagini 🧳 إلى أين تود السفر؟",
+  "tn_ar": "عسلامة! أنا Voyagini 🧳 وين تحب تسافر؟",
+  "tn_lat": "3aslema! Ena Voyagini 🧳 Win t7eb tsafer?"
+ },
+ "thanks_goodbye": {
+  "fr": "Avec plaisir ! Bon voyage et à bientôt 👋",
+  "en": "You're welcome! Have a great trip 👋",
+  "ar": "بكل سرور! رحلة سعيدة 👋",
+  "tn_ar": "بالسلامة، سفرة مبروكة 👋",
+  "tn_lat": "Bslema, safra mabrouka 👋"
+ },
+ "human_agent": {
+  "fr": "Je transmets votre demande à un conseiller de l'agence, qui vous recontactera.",
+  "en": "I'm passing your request to an agency advisor, who will get back to you.",
+  "ar": "سأحيل طلبك إلى أحد مستشاري الوكالة، وسيتواصل معك.",
+  "tn_ar": "باش نبعث طلبك لمستشار في الوكالة، ويرجعلك.",
+  "tn_lat": "Bech nab3eth talbek l conseiller fel agence, w yarja3lek."
+ },
+ "out_of_scope": {
+  "fr": "Je suis Voyagini, spécialisé dans le voyage 🧳 Je ne peux pas répondre à cette question, mais je peux vous aider pour un vol, un hôtel, un circuit, la météo, le change ou un visa !",
+  "en": "I'm Voyagini, a travel assistant 🧳 I can't help with that, but I can help with flights, hotels, tours, weather, currency exchange or visas!",
+  "ar": "أنا Voyagini، مساعد مختص في السفر 🧳 لا أستطيع الإجابة عن هذا السؤال، لكن يمكنني مساعدتك في الطيران أو الفنادق أو الرحلات أو الطقس أو الصرف أو التأشيرات!",
+  "tn_ar": "أنا Voyagini، نعاون كان في السفر 🧳 ما نجمش نجاوب على السؤال هذا، أما نجم نعاونك في طيارة، أوتيل، سيركوي، الطقس، الصرف ولا الفيزا!",
+  "tn_lat": "Ena Voyagini, n3awen ken fel safar 🧳 Ma najjamch njewbek 3al so2al hedha, ama najjem n3awnek fi vol, hotel, circuit, météo, change wala visa!"
+ },
+ "flight_search": {
+  "fr": "J'ai bien compris : Transport. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: transport. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: النقل. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: النقل. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Transport. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "flight_price": {
+  "fr": "J'ai bien compris : Transport. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: transport. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: النقل. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: النقل. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Transport. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "flight_status": {
+  "fr": "J'ai bien compris : Transport.",
+  "en": "Got it: transport.",
+  "ar": "فهمت طلبك: النقل.",
+  "tn_ar": "فهمت طلبك: النقل.",
+  "tn_lat": "Fhemt talbek : Transport."
+ },
+ "ground_transport": {
+  "fr": "J'ai bien compris : Transport. Quelle destination vous intéresse ?",
+  "en": "Got it: transport. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: النقل. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: النقل. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Transport. Win t7eb temchi?"
+ },
+ "airport_transfer": {
+  "fr": "J'ai bien compris : Transport. Quelle destination vous intéresse ?",
+  "en": "Got it: transport. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: النقل. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: النقل. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Transport. Win t7eb temchi?"
+ },
+ "flight_booking": {
+  "fr": "J'ai bien compris : Réservation. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: booking. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الحجز. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الحجز. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Réservation. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "hotel_booking": {
+  "fr": "J'ai bien compris : Réservation. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: booking. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الحجز. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الحجز. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Réservation. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "availability": {
+  "fr": "J'ai bien compris : Réservation. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: booking. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الحجز. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الحجز. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Réservation. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "booking_conditions": {
+  "fr": "J'ai bien compris : Réservation.",
+  "en": "Got it: booking.",
+  "ar": "فهمت طلبك: الحجز.",
+  "tn_ar": "فهمت طلبك: الحجز.",
+  "tn_lat": "Fhemt talbek : Réservation."
+ },
+ "cancellation_modification": {
+  "fr": "J'ai bien compris : Réservation.",
+  "en": "Got it: booking.",
+  "ar": "فهمت طلبك: الحجز.",
+  "tn_ar": "فهمت طلبك: الحجز.",
+  "tn_lat": "Fhemt talbek : Réservation."
+ },
+ "hotel_search": {
+  "fr": "J'ai bien compris : Hébergement. Quelle destination vous intéresse ?",
+  "en": "Got it: accommodation. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الإقامة. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الإقامة. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Hébergement. Win t7eb temchi?"
+ },
+ "hotel_price": {
+  "fr": "J'ai bien compris : Hébergement. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: accommodation. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الإقامة. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الإقامة. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Hébergement. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "hotel_amenities": {
+  "fr": "J'ai bien compris : Hébergement.",
+  "en": "Got it: accommodation.",
+  "ar": "فهمت طلبك: الإقامة.",
+  "tn_ar": "فهمت طلبك: الإقامة.",
+  "tn_lat": "Fhemt talbek : Hébergement."
+ },
+ "package_tour": {
+  "fr": "J'ai bien compris : Voyages organisés et circuits. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: tours. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الرحلات المنظمة. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الرحلات المنظمة. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Voyages organisés et circuits. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "guided_circuit": {
+  "fr": "J'ai bien compris : Voyages organisés et circuits. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: tours. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الرحلات المنظمة. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الرحلات المنظمة. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Voyages organisés et circuits. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "weather_current": {
+  "fr": "J'ai bien compris : Météo. Quelle destination vous intéresse ?",
+  "en": "Got it: weather. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الطقس. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الطقس. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Météo. Win t7eb temchi?"
+ },
+ "weather_forecast": {
+  "fr": "J'ai bien compris : Météo. Quelle destination vous intéresse ?",
+  "en": "Got it: weather. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الطقس. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الطقس. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Météo. Win t7eb temchi?"
+ },
+ "currency_conversion": {
+  "fr": "J'ai bien compris : Change de devises.",
+  "en": "Got it: currency exchange.",
+  "ar": "فهمت طلبك: الصرف.",
+  "tn_ar": "فهمت طلبك: الصرف.",
+  "tn_lat": "Fhemt talbek : Change de devises."
+ },
+ "exchange_rate": {
+  "fr": "J'ai bien compris : Change de devises.",
+  "en": "Got it: currency exchange.",
+  "ar": "فهمت طلبك: الصرف.",
+  "tn_ar": "فهمت طلبك: الصرف.",
+  "tn_lat": "Fhemt talbek : Change de devises."
+ },
+ "tourist_activities": {
+  "fr": "J'ai bien compris : Activités touristiques. Quelle destination vous intéresse ?",
+  "en": "Got it: activities. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الأنشطة. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الأنشطة. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Activités touristiques. Win t7eb temchi?"
+ },
+ "museum_attraction": {
+  "fr": "J'ai bien compris : Activités touristiques. Quelle destination vous intéresse ?",
+  "en": "Got it: activities. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الأنشطة. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الأنشطة. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Activités touristiques. Win t7eb temchi?"
+ },
+ "destination_recommendation": {
+  "fr": "J'ai bien compris : Destinations. À quelles dates souhaitez-vous partir ?",
+  "en": "Got it: destinations. What dates are you thinking of?",
+  "ar": "فهمت طلبك: الوجهات. ما هي تواريخ السفر؟",
+  "tn_ar": "فهمت طلبك: الوجهات. وقتاش تحب تسافر؟",
+  "tn_lat": "Fhemt talbek : Destinations. Wa9tech t7eb tsafer?"
+ },
+ "destination_info": {
+  "fr": "J'ai bien compris : Destinations. Quelle destination vous intéresse ?",
+  "en": "Got it: destinations. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الوجهات. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الوجهات. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Destinations. Win t7eb temchi?"
+ },
+ "visa_requirements": {
+  "fr": "J'ai bien compris : Documents et visas. Quelle destination vous intéresse ?",
+  "en": "Got it: documents & visas. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الوثائق والتأشيرات. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الوثائق والتأشيرات. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Documents et visas. Win t7eb temchi?"
+ },
+ "travel_documents": {
+  "fr": "J'ai bien compris : Documents et visas.",
+  "en": "Got it: documents & visas.",
+  "ar": "فهمت طلبك: الوثائق والتأشيرات.",
+  "tn_ar": "فهمت طلبك: الوثائق والتأشيرات.",
+  "tn_lat": "Fhemt talbek : Documents et visas."
+ },
+ "restaurant_search": {
+  "fr": "J'ai bien compris : Restaurants et gastronomie. Quelle destination vous intéresse ?",
+  "en": "Got it: food. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الأكل. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الأكل. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Restaurants et gastronomie. Win t7eb temchi?"
+ },
+ "local_food": {
+  "fr": "J'ai bien compris : Restaurants et gastronomie. Quelle destination vous intéresse ?",
+  "en": "Got it: food. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: الأكل. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: الأكل. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Restaurants et gastronomie. Win t7eb temchi?"
+ },
+ "car_rental_search": {
+  "fr": "J'ai bien compris : Location de voitures. Quelle destination vous intéresse ?",
+  "en": "Got it: car rental. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: كراء السيارات. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: كراء السيارات. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Location de voitures. Win t7eb temchi?"
+ },
+ "car_rental_price": {
+  "fr": "J'ai bien compris : Location de voitures. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: car rental. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: كراء السيارات. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: كراء السيارات. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Location de voitures. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ },
+ "itinerary": {
+  "fr": "J'ai bien compris : Planification de voyage. Quelle destination vous intéresse ?",
+  "en": "Got it: trip planning. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: تخطيط الرحلة. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: تخطيط الرحلة. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Planification de voyage. Win t7eb temchi?"
+ },
+ "trip_budget": {
+  "fr": "J'ai bien compris : Planification de voyage. Je n'ai pas accès aux prix ni aux disponibilités en temps réel : un conseiller vous enverra un devis daté. Quelle destination vous intéresse ?",
+  "en": "Got it: trip planning. I don't have access to real-time prices or availability: an advisor will send you a dated quote. Which destination do you have in mind?",
+  "ar": "فهمت طلبك: تخطيط الرحلة. لا أملك وصولا إلى الأسعار أو التوفر في الوقت الحقيقي: سيرسل لك مستشار عرض سعر مؤرخا. ما هي الوجهة التي تهمك؟",
+  "tn_ar": "فهمت طلبك: تخطيط الرحلة. ما عنديش الأسوام والبلايص الفارغة في الوقت هذا: مستشار باش يبعثلك devis. وين تحب تمشي؟",
+  "tn_lat": "Fhemt talbek : Planification de voyage. Ma3andich les prix w el disponibilité taw: conseiller bech yab3athlek devis. Win t7eb temchi?"
+ }
+}

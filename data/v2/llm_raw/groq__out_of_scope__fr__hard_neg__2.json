@@ -1,0 +1,237 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "hard_neg",
+ "rep": 2,
+ "created": "2026-12-11T22:59:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux acheter une voiture d'occasion à Sousse, vous avez des modèles ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire s'il y a un concessionnaire où louer un appartement à Tunis pour l'année prochaine ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais réserver un billet pour le concert de mon groupe préféré à Paris, c’est possible ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à acheter un four professionnel pour mon restaurant à Djerba, avez‑vous des fournisseurs ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'une voiture neuve à Sfax, je veux l'acheter rapidement",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un local commercial à Hammamet pour ouvrir ma boutique de tissus",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que vous pouvez me dire où je peux réparer ma voiture près de Tunis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un billet pour le match de foot à Sousse ce week‑end",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous m’aider à trouver un emploi à l'aéroport de Tunis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer un appartement à Djerba pour y vivre toute l'année",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un nouveau canapé pour mon hôtel à Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche des fournitures de cuisine pour mon restaurant à Sfax, où les commander ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un billet pour le spectacle de danse à Paris le mois prochain",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux vendre ma vieille voiture à Sousse, vous avez un service ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux m’inscrire à l'université de Tunis pour la prochaine rentrée",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à acheter un terrain à Djerba pour construire une maison",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un billet pour le concert de jazz à Sfax, c’est urgent",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un nouveau système de climatisation pour mon hôtel à Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer une maison à Tunis pour ma famille, quelles sont les options ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un sac à main dans le souk de Sousse, avez‑vous des recommandations ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux faire réparer ma voiture chez le garagiste de Sfax, c’est possible ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à acheter un ordinateur pour mon bureau à Paris, où le trouver ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un local à Djerba pour y installer mon studio de yoga",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un billet pour le match de basket à Paris ce samedi",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un nouveau système de sonorisation pour mon restaurant à Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

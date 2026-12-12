@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "restaurant_search",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:40:47+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Kairouan, Bizerte, Zanzibar, Istanbul, Berlin, Barcelone, Alger, Séville, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي فammachi بلاص باهية ناكل فيها فـ نابولي",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وين فama مطعم مزيان فـ اسطنبول",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل جو ونعرف بلاص ناكل فيها حاجة بنينة فـ برلين",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "دلني على ريستو باهي فـ الجزائر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون يعرف مطعم شعبى و باهى فـ القيروان",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تعرفش قahwa ولا بلاصة ناكل فيها فـ إيطاليا",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عاوني نحب نلقى وين ناكل الليلة فـ بنزرت",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربي نحب ندبر ريستو هادئ فـ برشلونة",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فammaش بلاص باهية للماكلة فـ زنجبار",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "دلوني على مطعم ناكل فيه غdemت العشاء فـ إشبيلية",
+   "entities": [
+    {
+     "text": "إشبيلية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نفتش على ريستورون باهي ناكل فيه ماكلة بنينة",
+   "entities": []
+  },
+  {
+   "text": "بربي وين نلقى بلاصة ناكل فيها مع العيلة",
+   "entities": []
+  }
+ ]
+}

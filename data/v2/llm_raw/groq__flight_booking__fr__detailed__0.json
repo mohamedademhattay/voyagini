@@ -1,0 +1,511 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_booking",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:06:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Dubaï, Barcelone, Médine, Marrakech, Amsterdam, Monastir, Antalya, Nice, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite réserver un vol pour Athènes les 15 et 20 mars, pour deux adultes, avec un budget de 900 € pour le billet aller-retour.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "15 et 20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un billet pour Monastir, départ le 1er juin, retour le 5 juin, en famille de 4 personnes, et je n’ai pas de préférence de budget.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "1er juin",
+     "label": "DATE"
+    },
+    {
+     "text": "5 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me proposer un vol vers Paris pour une semaine, du 10 au 17 juillet, pour une personne seule, avec un budget maximal de 750 €?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "une personne seule",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un aller‑retour pour Barcelone les 5 et 12 octobre, avec deux adultes, et je ne voudrais pas dépasser 1200 €.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 et 12 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais un vol aller‑retour pour Marrakech, départ le 25 juillet et retour le 2 août, pour deux adultes, avec un budget de 850 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "25 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un vol pour Dubaï, départ le 30 novembre, retour le 5 décembre, pour une famille de trois, sans budget fixe.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un billet d'avion pour Amsterdam, du 15 au 22 février, pour deux adultes, et je ne veux pas dépasser 1000 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez un vol aller‑retour pour Antalya, départ le 1er septembre, retour le 7 septembre, pour deux adultes, avec un budget de 950 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "7 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Nice, le 20 mars aller, retour le 27 mars, pour une personne, sans budget fixé.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "27 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous réserver un aller‑retour pour Athènes, du 10 au 15 avril, pour deux adultes, budget 800 €?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite réserver un vol pour Monastir, départ le 5 décembre, retour le 12 décembre, en famille de deux enfants et deux adultes, sans budget défini.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux enfants et deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un billet vers Paris, départ le 22 novembre et retour le 29 novembre, pour trois adultes, budget 1100 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "22 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "29 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez un vol aller‑retour vers Barcelone, du 5 au 12 juin, pour deux adultes, sans limite de budget.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un billet pour Dubaï, départ le 1er janvier, retour le 8 janvier, pour une personne, avec un budget maximum de 1300 €.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "1er janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "8 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "une personne",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais réserver un vol aller‑retour pour Amsterdam, du 10 au 17 juillet, pour deux adultes, sans budget précis.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un billet vers Antalya, départ le 15 août, retour le 22 août, pour une famille de cinq, budget de 2000 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de cinq",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Réservez un vol pour Nice, du 3 au 10 février, pour deux adultes, budget 900 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un billet vers Athènes, départ le 20 septembre, retour le 27 septembre, pour deux adultes et un enfant, sans budget défini.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "27 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais réserver un aller‑retour vers Monastir, du 1er au 8 mars, pour trois adultes, avec un budget de 1400 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un vol pour Paris, départ le 12 octobre, retour le 19 octobre, pour deux adultes, sans limite de budget.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "19 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Réservez un vol aller‑retour pour Barcelone, du 25 novembre au 2 décembre, pour une famille de quatre, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre au 2 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un billet d’avion pour Dubaï, départ le 5 décembre, retour le 12 décembre, pour deux adultes, avec un budget de 1200 €.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite réserver un aller‑retour vers Amsterdam, du 15 au 22 janvier, pour deux adultes et un enfant, sans budget fixé.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

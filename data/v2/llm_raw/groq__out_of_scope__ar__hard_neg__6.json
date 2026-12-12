@@ -1,0 +1,254 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "hard_neg",
+ "rep": 6,
+ "created": "2026-12-12T10:27:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد شراء سيارة مستعملة في سوسة، هل يمكنكم إرشادي إلى أفضل السُّوق؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد معرض لتأجير شقق في تونس للعام القادم؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز تذكرة لحضور حفل موسيقي في باريس، هل تتوفر؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن وظيفة في مطعم قريب من مطار دجيربا، هل هناك فرص؟",
+   "entities": [
+    {
+     "text": "دجيربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد استبدال سيارتي القديمة بأخرى جديدة من الوكالة في سفاقس",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني شراء طاولة مكتبية من متجر هوتيل في حمامات؟",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تجديد رخصة القيادة في تونس العاصمة قبل نهاية الشهر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار أرض لبناء منزل في سوسة لمدة عام كامل",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد عروض لشراء تذاكر مباريات كرة القدم في سفاقس؟",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى فحص طبي عاجل في مستشفى تونس، كيف أحجز؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز سيارة للتوصيل إلى منزلي في دجيربا",
+   "entities": [
+    {
+     "text": "دجيربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم توصيل طرد من متجر في سوسة إلى عنواني في تونس؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في شراء أثاث لمطعم جديد في حمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استشارة قانونية بخصوص عقار في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز مقعد في عرض أوبرا في باريس هذا الأسبوع",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مركز صيانة سيارات في سفاقس؟",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن شقة للإيجار في تونس للعام الدراسي المقبل",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء تذكرة لحضور مباراة كرة السلة في دجيربا",
+   "entities": [
+    {
+     "text": "دجيربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار مكتب صغير في سوسة لمدة ستة أشهر",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم توجيهي إلى أقرب صيدلية في حمامات؟",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تجديد بطاقة الهوية في سفاقس قبل العطلة",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في شراء طقم ملابس من متجر هوتيل في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك ورشة لتصليح سيارتي في دجيربا؟",
+   "entities": [
+    {
+     "text": "دجيربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز مقعد لحضور حفل موسيقي في سوسة في شهر يوليو",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد استشارة حول فتح مشروع مطعم في سفاقس",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني شراء تذكرة للمتنزه العلمي في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

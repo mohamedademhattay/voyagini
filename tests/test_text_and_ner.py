@@ -1,4 +1,4 @@
-from src.ner import RuleNER, bio_to_spans, spans_to_bio
+from src.ner import RuleNER
 from src.resources import tok
 from src.text_utils import normalize_token
 
@@ -28,13 +28,3 @@ def test_rule_ner_brief_examples_with_exact_offsets():
         assert [(e["text"], e["label"]) for e in ents] == expected
         for e in ents:
             assert text[e["start"]:e["end"]] == e["text"]
-
-
-def test_bio_roundtrip():
-    text = "Vol de Tunis vers Le Caire du 10 au 15 juillet"
-    ents = RuleNER().predict(text)
-    toks = tok(text)
-    labels, bad = spans_to_bio(toks, ents)
-    assert bad == 0
-    back = bio_to_spans(text, toks, labels)
-    assert [(e["start"], e["end"], e["label"]) for e in back] == [(e["start"], e["end"], e["label"]) for e in ents]

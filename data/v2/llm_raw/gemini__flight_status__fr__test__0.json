@@ -1,0 +1,123 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_status",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:13:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Bizerte, Canada, Le Caire, Cappadoce, Espagne, Turquie, Kuala Lumpur, Thaïlande, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Est ce que le vol vers Le Caire a du retard ou il part à l'heure prevue stp",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si l'avion pour Doha est bien à l'heure pour mon depart prévu ce 14 octobre",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "14 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol pr Kuala Lumpur est prevu qd exactement ?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On m'a dit que l'appareil pr le Canada est cloué au sol, vrac info stp ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Des news de la rotation vers l'Espagne pr demain matin ?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je stresse un max, est ce que la liaison vers la Thaïlande est maintenue ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Statut de mon embarquement vers la Turquie svp c urgent",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "A quelle heure atterrit vraiment l'avion en provenance de Malaisie ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol vers Bizerte affiche complet ou annulé sur les ecrans ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bjr j'aimerais verifier si le vol pr la Cappadoce subit des perturbations",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dis moi si le départ de ce soir est repoussé",
+   "entities": []
+  },
+  {
+   "text": "Je cherche à suivre en direct l'acheminement de mon vol pr Le Caire",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

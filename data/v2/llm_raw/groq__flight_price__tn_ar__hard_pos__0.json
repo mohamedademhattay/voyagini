@@ -1,0 +1,283 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:13:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Grèce, Montréal, Sidi Bou Saïd, Londres, Genève, Bangkok, New York, Italie, Tokyo (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قـدّاش سعر طـيـر من تونس لتونس سـفـر لـسـنـة 2025؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري تذكرة طيارة للـمـنـتـال من 10 مارس 2024 لثلاث أيام",
+   "entities": [
+    {
+     "text": "المنتال",
+     "label": "LOC"
+    },
+    {
+     "text": "10 مارس 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نعمل عطلة في سـويسـة، قداش تطيّـر من تونس لباريس لسبتية؟",
+   "entities": [
+    {
+     "text": "سـويسـة",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتية",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش تـكـلف طيارة من تونس إلى نيو يـورك في الخريف؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "نيو يـورك",
+     "label": "LOC"
+    },
+    {
+     "text": "الخريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر طيارة لجنـوة في شهر يوليو للزوجة",
+   "entities": [
+    {
+     "text": "جنـوة",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نمشي لتونس سـفـر 5 أيام، قـدّاش تـكـلف تذكرة ذهاب وإياب؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري تذكرة طيران للـكـنـدة من 15 ديسمبر لزوجي وانا",
+   "entities": [
+    {
+     "text": "الكـنـدة",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجي وانا",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش طيارة من سيدي بوعصيدة إلى لندن للنهار التالي؟",
+   "entities": [
+    {
+     "text": "سيدي بوعصيدة",
+     "label": "LOC"
+    },
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "النهار التالي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر الطيارة لطوكيو من تونس في الربيع للثلاثة اشخاص",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "الثلاثة اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش تـكـلف طيارة لـجـربة من تونس في شهر مارس لأسرة مكوّنة من 4 أفراد",
+   "entities": [
+    {
+     "text": "جـربة",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري تذكرة من تونس للـمـدينة سـنـدـرا 2 اسابيع",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سـنـدـرا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يطلع الطيران من تونس إلى جـنـوڤا في شهر اوت للزوجة وحدها",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جنـوڤا",
+     "label": "LOC"
+    },
+    {
+     "text": "اوت",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري تذكرة لطيارة لباريس من تونس في شهر نوفمبر للزوجين",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش سعر طيارة من سوسة إلى إيطاليا في الصيف للستة اشخاص",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "الستة اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف تكلفة طيران للـبـانكـوك من تونس في شهر يناير لعائلة مكوّنة من 5",
+   "entities": [
+    {
+     "text": "البـانكـوك",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

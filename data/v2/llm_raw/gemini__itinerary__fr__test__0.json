@@ -1,0 +1,164 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "itinerary",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:18:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Tunis, Tozeur, Santorin, Dubaï, Douz, Tokyo, Bizerte, Médine, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "tu pourrais me préparer un p'tit programme d'une semaine à Tozeur pour le mois prochain stp",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un itinéraire détaillé pour un séjour de 4 jours à Dubaï avec des visites guidées.",
+   "entities": [
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux kiffer à Santorin pendant 5 jours, tu me conseilles quoi comme planning jour par jour ?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "On part à deux à Douz ce week-end, est-ce que tu peux nous faire un circuit dans le désert ?",
+   "entities": [
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "ce week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais visiter Tunis et ses environs sur trois jours, fais-moi un beau programme stp.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Tokyo en solo, t'as un bon plan d'itinéraire pour 10 jours ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Donne-moi un programme sympa pour un weekend prolongé à Bizerte en amoureux.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hello, on débarque à Sousse en famille de 4 pour les vacances de pâques, qlq idées de visites?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "les vacances de pâques",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à organiser mon voyage à Médine, tu me fais le planning des activités ?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dis-moi, tu peux me concocter un road trip de 6 jours au départ d'Oran ?",
+   "entities": [
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un planning complet pour explorer la ville de Tozeur et ses oasis pendant mes vacances.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un programme détaillé jour par jour pour mon prochain voyage à Tunis.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

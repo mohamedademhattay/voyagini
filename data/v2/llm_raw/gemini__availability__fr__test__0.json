@@ -1,0 +1,180 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "availability",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:14:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Espagne, Berlin, Marrakech, Amsterdam, Malte, Djerba, La Mecque, Alger, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Dis voir, est ce qu'il reste des places pr le Japon au mois d'aout ?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a t-il encore de la dispo pour un départ a Djerba en juillet pour 4 personnes ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce complet pour Marrakech la semaine prochaine ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si vous avez des chambres libres a Berlin ce week-end.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "ce week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il vous reste des places pr Amsterdam du 10 au 17 juin ?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S'il vous plait, y a de la place pr l'Espagne en Septembre ?",
+   "entities": [
+    {
+     "text": "l'Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "Septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien de places dispo pour Malte en avril pr un groupe de 5 ?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Puis je savoir s'il reste des chambres pr La Mecque la saison pro ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On est 3 adultes, reste t il des dispo pour Alger cet été ?",
+   "entities": [
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est ce qu'il y a encore de la place pour la Cappadoce ce mois ci ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "ce mois ci",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a des dispos pr un voyage au Japon de 10 jours en automne ?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "automne",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S'il vous plait, y a t-il encore des places pr Djerba pr 2 adultes et un enfant ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

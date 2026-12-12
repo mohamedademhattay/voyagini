@@ -1,0 +1,271 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:06:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, Tabarka, Dubaï, Istanbul, Le Caire, Berlin, Vienne, Paris, Marrakech, Nice (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le prix d'un billet d'avion pour aller à Paris le 15 août pour deux adultes ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître le tarif d'un vol vers Istanbul en juillet pour une semaine de vacances.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un aller-retour à Dubaï pour un voyage d'affaires du 3 au 10 septembre ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le prix d'un billet pour Nice en haute saison, budget max 1200 € pour 3 personnes ?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "haute saison",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le tarif d'un vol vers le Caire pour un séjour de 5 jours en décembre.",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un vol low cost à Berlin pour un seul voyageur en avril ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Donnez-moi le coût d'un billet d'avion pour Vienne du 20 au 27 juin, budget de 800 €.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un billet pour Tabarka en juillet, pour deux adultes et un enfant.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un vol direct vers Marrakech pour un week-end du 5 au 7 septembre ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 7 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un vol à Charme el‑Cheikh pour un séjour de 10 jours en mars, budget 1500 € ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le tarif d'un vol pour Berlin du 1er au 5 octobre, en famille de 4.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'un billet d'avion pour Istanbul en basse saison, sans contrainte de budget ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "basse saison",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le coût d'un vol vers Nice pour deux adultes, départ le 22 novembre ?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "22 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'un vol pour le Caire du 10 au 15 janvier, budget 900 € pour trois personnes.",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un billet d'avion pour Dubaï en juillet, pour un séjour d'une semaine, budget 2000 € ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

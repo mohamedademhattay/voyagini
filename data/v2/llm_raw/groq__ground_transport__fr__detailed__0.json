@@ -1,0 +1,622 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:06:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Antalya, Zanzibar, Égypte, Lisbonne, Djerba, Munich, Espagne, Bangkok, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite me rendre à Naples avec mon mari le 15 juillet pour un séjour de 7 jours, le budget total étant de 1200 euros pour deux adultes, et nous aimerions prendre le train le plus direct possible.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire quel est le meilleur moyen de transport en bus entre Tunis et Djerba pour une famille de quatre, voyageant le 1er août, avec un budget de 600 dinars ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "1er août",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Zanzibar en septembre, je voudrais louer un ferry depuis l'île de Pemba, deux adultes et un enfant, pour une durée d'une semaine, en restant sous 2000 USD.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "Pemba",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais réserver un train de nuit de Tunis à Marseille, voyageant le 12 novembre avec ma femme, budget de 850 euros, deux personnes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "12 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "850 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je planifie un séjour à Tozeur le 5 juillet, je cherche un moyen de transport économique en bus pour une famille de trois, le budget maximum étant de 400 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais prendre un ferry de Tunis à Marseille le 20 octobre, avec deux adultes, pour un voyage de 4 jours, budget 1000 euros.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "20 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le meilleur moyen de transport en métro de Tunis à La Goulette le 18 mars, 2 adultes, budget 50 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "La Goulette",
+     "label": "LOC"
+    },
+    {
+     "text": "18 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "50 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais louer un bus depuis Tunis jusqu'à Sfax le 7 juin pour deux adultes et un enfant, 5 jours, budget 350 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "7 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "350 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Munich en septembre, je veux prendre le train le plus rapide depuis Tunis, pour une durée de 3 jours, 2 adultes, budget 1400 euros.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je souhaite aller à Lisbonne le 25 juillet en bus, 2 adultes et 1 enfant, pour une semaine, budget 700 euros.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "25 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un moyen de transport en train pour me rendre à Antalya le 14 septembre, 2 adultes, 6 jours, budget 800 euros.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "14 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite voyager de Tunis à Djerba en ferry le 3 août, avec ma famille de 4, durée de 5 jours, budget 1200 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3 août",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un déplacement à Tozeur le 12 juillet, je cherche le train le plus confortable pour 3 adultes, 2 nuits, budget 300 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je veux prendre un ferry depuis Tunis vers Marseille le 9 octobre, pour une famille de deux adultes et deux enfants, 4 jours, budget 1500 euros.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "9 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je cherche un moyen de transport en bus entre Tunis et Sfax le 22 juillet, 2 adultes, 3 jours, budget 250 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite voyager à Zanzibar le 2 novembre en ferry depuis la ville de Pemba, 2 adultes, 7 jours, budget 2200 USD.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "Pemba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais prendre le train de nuit de Tunis à Marseille le 30 novembre, 2 adultes, 2 nuits, budget 900 euros.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je planifie un déplacement à Tozeur le 5 septembre en bus, 2 adultes, 3 jours, budget 350 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite prendre un ferry de Tunis à Marseille le 14 octobre, en famille de quatre, 5 jours, budget 1200 euros.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "14 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un moyen de transport en train de Tunis à Djerba le 20 août, 2 adultes et un enfant, 2 jours, budget 400 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je veux prendre le bus de Tunis à Sfax le 18 septembre, 3 adultes, 2 nuits, budget 280 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "18 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "280 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un voyage à Munich le 25 novembre en train, 2 adultes, 5 jours, budget 1500 euros.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 euros",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:33:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Séville, Naples, Munich, Marrakech, Nice, Tozeur, Bangkok, Alger, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche un vol direct de Tunis vers Nice pour le 15 août prochain.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me montrer les options de vol entre Marseille et Séville la semaine prochaine ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur vol pas cher de Tunis à Marrakech pour deux adultes en juillet ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux partir en vol de Tunis à Bangkok le 5 septembre, c’est possible ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "5 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aidez-moi à trouver un vol Tunis‑Munich pour un voyage d’une semaine en septembre.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quelles sont les compagnies qui assurent le trajet Tunis‑Alger pour le 20/10 ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "20/10",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol économique de Tunis à Sousse pour trois personnes le 12 juin.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Existe‑t‑il un vol direct de Tunis à Naples le 1er mai ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "1er mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol me proposeriez‑vous de Tunis à Tozeur pour un week‑end en avril ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux partir en vol de Tunis vers l’Égypte le 22 décembre, idéalement le matin.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "22 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me lister les vols disponibles de Tunis à Nice entre le 10 et le 15 juillet ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "10 et le 15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un vol pour deux adultes de Tunis à Séville le 3 mars prochain.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur horaire de vol de Tunis à Munich pour le 30 novembre ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche un vol pas cher de Tunis à Bangkok pour un séjour d’une semaine en octobre.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Des vols directs existent‑ils entre Tunis et Alger le 18 avril ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "18 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux trouver un vol de Tunis à Naples pour trois personnes le 25 février.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol me conseillez‑vous de Tunis à Marrakech pour un départ le 7 juin ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "7 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol économique de Tunis à Sousse pour le 14 septembre, en solo.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "14 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me montrer les options de vol de Tunis vers l’Égypte du 1er au 5 décembre ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol direct existe‑t‑il entre Tunis et Nice pour le 20 août, budget 300 € max ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

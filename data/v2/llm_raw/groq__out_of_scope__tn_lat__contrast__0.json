@@ -1,0 +1,121 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andek wa9t t3allem Python wla JavaScript?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3awd n7ot tabkh tounsi fi dar, chnowa l'ingredients?",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el tarif 1500 dinars 3ala 5 ayyam de gym?",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "B9a t7eb t3ayet lil medecin 3andek rassek?",
+   "entities": []
+  },
+  {
+   "text": "Kif n7ot l'cafe fil 3asr?",
+   "entities": []
+  },
+  {
+   "text": "Le vol de mon vélo m3a l'khdma lyoum, chnowa n3amel?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n7seb ch7al ykoun l'budget mta3 800 € lil toul?",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnouwa el 3adiyya mta3 l'hotel de ville fi commune?",
+   "entities": []
+  },
+  {
+   "text": "Kif n3ml reservation tabla ping-pong fil club?",
+   "entities": []
+  },
+  {
+   "text": "Nheb ne5dem 3la projet web, chnoua les frameworks el mnihin?",
+   "entities": []
+  },
+  {
+   "text": "3andek ay khadma fi banque 3la 3awen?",
+   "entities": []
+  },
+  {
+   "text": "M3a ay tari5 n7eb na3mel 5 ayyam sport?",
+   "entities": [
+    {
+     "text": "5 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3raf kif n9ra l'math wla calculus?",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el 9adiya el siyasiya ta3 Tunisia tawa?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3mel bricolage, chnoua l'outils li n7taj?",
+   "entities": []
+  },
+  {
+   "text": "Kif n9der n3ml plan 7ajet el music?",
+   "entities": []
+  },
+  {
+   "text": "Chnoua el menu li n3mlou fi leftat?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf ch7al ykoun el 9ima mta3 2 adultes fil salon?",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb na3ref ch7al tkoun l'khdma b 3 months?",
+   "entities": [
+    {
+     "text": "3 months",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb ne5tar l'kifaya li t9der t3awni fil health?",
+   "entities": []
+  }
+ ]
+}

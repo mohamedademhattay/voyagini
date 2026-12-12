@@ -1,0 +1,282 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_status",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:12:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Istanbul, Genève, Dubaï, Charm el-Cheikh, Turquie, Barcelone, Oran, Bizerte, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, any update on my flight to Istanbul?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What's the status of the Dubai flight tomorrow?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u tell me if the Egypt flight is delayed?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Flight to Genève, still on time?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo, my barcelone flight got cancelled?",
+   "entities": [
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to know if the Lisbon plane is on schedule",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is my charter to Charm el-Cheikh leaving at 10am?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10am",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "Check flight status for Oran, please",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Any delay on the Bizerte flight?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "when does my turkey flight depart?",
+   "entities": [
+    {
+     "text": "turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo can u see if my Dubai flight is on time",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Flight to Egypt still on schedule?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is the Geneva flight delayed due to weather?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "my barcelone flight 5pm status?",
+   "entities": [
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5pm",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "Check my Lisbon flight for tomorrow morning",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow morning",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any news on the Oran plane?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need the status of my flight to Istanbul next week",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is the Charm el-Cheikh departure still on time?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's up with the Bizerte flight?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "my Egypt flight might be late",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Check flight to Dubai 12:30 today",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "12:30",
+     "label": "TIME"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any delay on the Turkey flight?",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is my Genève flight still on schedule?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need status for barcelone flight tomorrow",
+   "entities": [
+    {
+     "text": "barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Flight to Oran at 8am, is it on time?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "8am",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "Yo, what's the status of my Lisbon flight?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

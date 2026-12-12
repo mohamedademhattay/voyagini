@@ -1,0 +1,535 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:13:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Charm el-Cheikh, Marseille, Barcelone, Japon, Thaïlande, Médine, Santorin, Berlin, La Mecque (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je prévois de voyager à Barcelone du 15 au 22 juillet, pour une semaine avec ma femme et notre fille de 3 ans. Nous aimerions savoir si nous avons besoin d’un visa pour la France. Notre budget total est de 2000 € pour l’ensemble du voyage.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "ma femme et notre fille de 3 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je suis un touriste tunisien et je souhaite visiter le Japon en septembre. J’ai 30 jours de voyage prévu et je prévois d’arriver le 1er septembre. Pourriez‑vous me dire s’il me faut un visa, et quels sont les documents à fournir ?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "30 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je pense aller à Santorin du 5 au 20 août. Je voyage seul et mon budget est de 1800 € pour l’ensemble du séjour. Dois‑je demander un visa avant de partir ?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 20 août",
+     "label": "DATE"
+    },
+    {
+     "text": "un",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je compte visiter la ville de Budapest pendant deux semaines, du 10 au 24 avril. Ma famille compte 3 adultes et 1 enfant de 7 ans. Nous avons un budget de 2500 € pour le voyage. Est‑il nécessaire d’obtenir un visa pour ces dates ?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 24 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant de 7 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite planifier un voyage à la Méditerranée, à Charm el‑Cheikh, du 12 au 25 juillet, avec 2 adultes et 2 enfants. Le budget est de 3000 dinars. Dois‑je obtenir un visa ou est‑ce que la France me couvre ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 25 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de me rendre à Marseille pour une courte visite de trois jours du 15 au 18 juin. Mon budget est de 500 € et je voyage en famille de 4. Dois‑je obtenir un visa tunisien avant de partir ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 18 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite partir en Thaïlande en octobre, du 10 au 30 octobre. J’ai deux adultes et un enfant, et mon budget total est de 4000 € pour le séjour. Est‑ce que je dois demander un visa avant l’arrivée ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 30 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de visiter Berlin du 5 au 15 juillet, pour une durée de 10 jours. Mon voyage se fera en famille de deux adultes et un enfant de 6 ans, et nous avons un budget de 2200 €. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux adultes et un enfant de 6 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais voyager à la Mecque en novembre. J’ai prévu d’y aller du 1er au 10 novembre avec mon épouse, pour une durée de 10 jours. Notre budget est de 1500 € pour l’ensemble du voyage. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mon épouse",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je planifie un voyage à la Méditerranée, à Charm el‑Cheikh, du 15 au 22 août, pour deux adultes et deux enfants. Le budget total est de 2800 dinars. Dois‑je demander un visa tunisien avant de partir ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir si je dois obtenir un visa pour aller à la Méditerranée, à Charm el‑Cheikh, du 25 au 30 septembre. Mon budget est de 3500 dinars. J’ai 2 adultes et un enfant.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 30 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de visiter la Méditerranée à Charm el‑Cheikh pour une semaine du 4 au 10 juin, avec ma famille de 3 adultes et 1 enfant de 5 ans. Mon budget est de 3000 dinars. Dois‑je obtenir un visa avant le départ ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "4 au 10 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant de 5 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite voyager à Barcelone du 20 au 27 mars, pour une semaine, avec 2 adultes et 2 enfants. Mon budget est de 1700 €. Dois‑je demander un visa avant de partir ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de visiter la Méditerranée à Charm el‑Cheikh du 2 au 12 mai, avec ma famille de 4 personnes. Mon budget est de 2600 dinars. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille de 4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux partir en Thaïlande du 15 au 25 juillet, pour 10 jours, avec 2 adultes et 1 enfant. Mon budget est de 5000 €. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de me rendre à la Méditerranée, à Charm el‑Cheikh, du 10 au 20 novembre, avec deux adultes et un enfant. Le budget est de 3000 dinars. Dois‑je demander un visa avant mon départ ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite voyager à Paris, mais j’ai entendu dire qu’il faut un visa. Je prévois de rester du 1er au 7 janvier, avec deux adultes. Mon budget est de 1200 €. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais savoir si un visa est nécessaire pour aller à la Méditerranée, à Charm el‑Cheikh, du 5 au 12 juin. Je voyage en famille de 3 adultes. Le budget total est de 2800 dinars.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je planifie un voyage à la Méditerranée, à Charm el‑Cheikh, du 20 au 27 mars, pour une semaine avec 2 adultes et 1 enfant de 8 ans. Mon budget total est de 2600 dinars. Dois‑je obtenir un visa ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 1 enfant de 8 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite visiter Budapest du 1er au 10 avril, avec 2 adultes et 2 enfants de 4 ans. Mon budget est de 2200 €. Dois‑je demander un visa avant le départ ?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 2 enfants de 4 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de voyager à la Méditerranée, à Charm el‑Cheikh, du 15 au 30 juillet, pour deux adultes. Le budget total est de 3000 dinars. Dois‑je obtenir un visa avant mon départ ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 30 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite voyager à Berlin du 5 au 15 mars, pour une durée de 10 jours, avec 2 adultes. Mon budget est de 2100 €. Dois‑je demander un visa ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je planifie un voyage à la Méditerranée, à Charm el‑Cheikh, du 22 au 30 septembre, avec ma famille de 2 adultes et 2 enfants. Mon budget est de 3100 dinars. Dois‑je obtenir un visa avant le départ ?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 30 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille de 2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3100 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:07:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Londres, Malaisie, New York, Nice, Douz, Antalya, Athènes, Espagne, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le tarif pour une nuit à l'hôtel à Dubaï en juillet ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le prix d'une nuit d'hôtel à Nice pour 2 adultes du 12 au 15 août.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 au 15 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une chambre à l'hôtel à Antalya pour une semaine en été ?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le prix d'une nuit d'hôtel à Athènes en septembre pour un couple ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d'une nuit d'hôtel à New York pendant le week-end du 5 mars ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "week-end du 5 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'une nuit à l'hôtel à Douz pour 3 personnes en hiver.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel sera le tarif d'une nuit d'hôtel à Malaisie pour une famille de 4 pendant les fêtes de fin d'année ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "une famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "fêtes de fin d'année",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire le prix d'une nuit d'hôtel à Londres pour 1500 € de budget ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une nuit à l'hôtel à Espagne pour deux personnes en mai ?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'une nuit d'hôtel à Monastir pour un voyage d'affaires le 20 juin ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "voyage d'affaires",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître le prix d'une nuit à l'hôtel à Dubaï pour 800 dinars la nuit.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d'une nuit à l'hôtel à Nice pour un séjour de 5 jours en septembre ?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me fournir le prix d'une nuit d'hôtel à Athènes pour un couple en plein été ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une nuit d'hôtel à Antalya pour un budget de 200 € ?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'une nuit à l'hôtel à Londres pour 3 adultes pendant le week-end du 14 avril ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "week-end du 14 avril",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

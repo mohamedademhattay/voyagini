@@ -1,0 +1,132 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_info",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:17:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Hammamet, Marrakech, Cappadoce, Tabarka, Bizerte, Paris, Lyon, Genève, Italie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, tu peux me dire c'est quoi la monnaie locale à Paris et si c'est craignos la nuit là-bas ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J aimerais savoir c'est quand la meilleure saison pour aller en Italie pour pas crever de chaud.",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "C'est comment le climat en Cappadoce au mois de novembre ? Fait froid ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Infos sur l'Égypte svp : niveau securité en ce moment ça donne quoi pour les touristes ?",
+   "entities": [
+    {
+     "text": "l'Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est ce qu'il faut un visa pour les tunisiens qui partent à Lyon ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux des renseignement sur Hammamet, genre les coutumes à respecter et la langue officielle stp.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quels sont les papiers administratifs exigés pour un voyage à Genève ?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bizerte c'est comment en été ? Il y a du monde ou c'est calme ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Donne-moi un aperçu des us et coutumes à Marrakech avant que je bouge.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On m'a dit que Tabarka c'est top, mais c'est quoi la meilleure période pour profiter de la mer là-bas ?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il faut prévoir quel type de prise électrique si je vais en Italie ?",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche des infos pratiques sur l'Égypte : décalage horaire avec Tunis et conseils sanitaires.",
+   "entities": [
+    {
+     "text": "l'Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

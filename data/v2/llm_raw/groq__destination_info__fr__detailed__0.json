@@ -1,0 +1,370 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_info",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:12:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, Londres, Égypte, Séville, Lisbonne, Bruxelles, New York, Grèce, Tataouine, Dubaï (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pour mon voyage à Charm el-Cheikh en septembre, j'aimerais savoir quel est le climat, la sécurité et la période idéale pour visiter les plages.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Londres du 15 au 22 juin, je voudrais connaître la langue parlée, les risques de sécurité et quand il fait le plus beau temps.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nous voyons le projet d'un voyage à l'Égypte du 1er au 10 octobre pour 4 adultes, quel est le meilleur moment pour visiter les pyramides et quelles sont les mesures de sécurité à prendre ?",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par un séjour à Séville du 5 au 12 juillet, j'aimerais connaître la langue officielle, le niveau de sécurité et les périodes où le climat est le plus agréable.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche des infos sur Lisbonne pour une visite du 20 au 27 août, avec un budget de 1200 €, deux adultes et un enfant, je voudrais savoir la langue, la sécurité et la meilleure saison.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Bruxelles en novembre, je souhaite connaître la langue locale, les risques de sécurité et les périodes où la météo est idéale.",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un séjour à New York du 10 au 20 septembre pour deux adultes, quel est le climat, la sécurité et la période la plus agréable à visiter ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Grèce du 1er au 15 juillet pour une famille de 4, je voudrais savoir la langue, la sécurité et quand il fait le plus doux.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un séjour à Tataouine en février pour deux adultes et un enfant, quel est le climat, la sécurité et la meilleure période pour visiter les dunes ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par un séjour à Dubaï du 5 au 15 mars pour trois adultes, je voudrais connaître la langue, les risques de sécurité et la période la plus agréable pour faire du shopping.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois une visite à Charm el-Cheikh du 10 au 15 juillet, quel est le climat, la sécurité et quand il fait le plus chaud pour profiter de la mer ?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un séjour à Londres en août, deux adultes, quel est le climat, la sécurité et la meilleure saison pour visiter les musées ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à l'Égypte du 15 au 25 janvier pour une famille de 5, quel est le climat, la sécurité et quand il fait le plus frais ?",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par un séjour à Séville en avril pour deux adultes, quel est le climat, la sécurité et la meilleure période pour profiter des festivals ?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un voyage à Lisbonne du 22 au 30 octobre pour une famille de 3, quel est le climat, la sécurité et quand il fait le plus agréable pour marcher ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 30 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Bruxelles du 1er au 7 décembre pour deux adultes, quel est le climat, la sécurité et quand il fait le plus doux pour les balades ?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un voyage à New York du 12 au 20 mars pour une famille de 4, quel est le climat, la sécurité et la période la plus agréable pour voir les gratte-ciel ?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Grèce en septembre pour trois adultes, quel est le climat, la sécurité et quand il fait le plus chaud pour la mer ?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un voyage à Tataouine du 5 au 12 juillet pour deux adultes, quel est le climat, la sécurité et la meilleure période pour visiter les châteaux de sable ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Dubaï en mars pour 2 adultes, quel est le climat, la sécurité et quand il fait le plus doux pour profiter des plages ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un voyage à Charm el-Cheikh du 1er au 7 décembre pour un adulte, quel est le climat, la sécurité et la meilleure période pour faire des activités nautiques ?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Londres en juin pour trois adultes et un enfant, quel est le climat, la sécurité et quand il fait le plus agréable pour les parcs ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

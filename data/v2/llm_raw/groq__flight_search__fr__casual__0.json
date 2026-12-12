@@ -1,0 +1,453 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Turquie, Kairouan, Séville, Thaïlande, Naples, Lisbonne, Oran, Vienne, Hammamet, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, tu peux me filer les vols pour Istanbul depuis Tunis la semaine prochaine ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherche vol direct vers Séville pour 2 adultes, départ 15/06",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/06",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Vols pas chers pour la Thaïlande, 1 personne, fin juillet",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "fin juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Napoli du 5 au 12 août, budget 800 €",
+   "entities": [
+    {
+     "text": "Napoli",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Des vols pour Vienne le 3/9, 2 pers, pas trop cher",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3/9",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "vols Istanbul 2 juil à 9 juil 1 adulte",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 juil à 9 juil",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "c est quoi les vols pour Oran du 20 aout ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "20 aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin vol pour Lisbonne le 12/10, 3 pers, budget 1200 €",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "12/10",
+     "label": "DATE"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "vol pour Hammamet 10/11 2 adultes",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "10/11",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol pour Charme l-Cheikh fin decembre, 1 fam de 4",
+   "entities": [
+    {
+     "text": "Charme l-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "fin decembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 fam de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Voyage à Séville, vol direct 22/09, 2 pers",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "22/09",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vols Turquie du 01/05 au 10/05, budget 900 €",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "01/05 au 10/05",
+     "label": "DATE"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Vienne 15 sept, 1 pers",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 sept",
+     "label": "DATE"
+    },
+    {
+     "text": "1 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "vol Istanbul 12-18 nov 2 adultes",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12-18 nov",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherche vol pour Oran du 3 fev, 3 pers, pas cher",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 fev",
+     "label": "DATE"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "vols Naples 7/6, 1 adulte, budget 500 €",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "7/6",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Lisbonne le 25 dec, 2 pers",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "25 dec",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vol pour la Thaïlande du 10 au 20 janv, famille de 4",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 janv",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vol Istanbul 15/03 2 pers budget 700 €",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "15/03",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "des vols pour Séville 5-12 avril 1 pers",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "1 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "cherche vol Oran 20/07 2 adultes",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "20/07",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "vols Vienne 30 oct 3 pers budget 1100 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "30 oct",
+     "label": "DATE"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Vol pour Hammamet 14/09 1 adulte",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "14/09",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche vols pour Charme l-Cheikh 22 nov, 2 pers",
+   "entities": [
+    {
+     "text": "Charme l-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "22 nov",
+     "label": "DATE"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vols Istanbul 1-8 dec 1 pers budget 650 €",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "1-8 dec",
+     "label": "DATE"
+    },
+    {
+     "text": "1 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "650 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

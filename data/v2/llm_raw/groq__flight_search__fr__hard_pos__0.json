@@ -1,0 +1,287 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:06:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Marseille, Oran, Prague, Lisbonne, Tokyo, Kélibia, Japon, Grèce, Tunis (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux acheter un billet d’avion pour aller de Tunis à Prague le 15 juillet prochain.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me chercher un vol pas cher de Marseille à Kélibia pour le week‑end du 3 au 5 août ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 5 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour de 10 jours en Grèce et j’ai besoin d’un vol depuis Oran.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol recommandez‑vous pour un voyage d’affaires de Tokyo à Tunis le 12/09 ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol pour deux adultes de Kairouan à Lisbonne au mois de septembre.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Aidez‑moi à trouver un vol low‑cost de Marseille à Tokyo pour une semaine en décembre.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en décembre",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un billet pour un aller simple de Tunis à Prague, budget 800 € maximum.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur vol pour un week‑end à Oran depuis Kélibia, départ le 20 juin ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol direct de Lisbonne à Tokyo pour une famille de 4, départ le 5 mai.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherchez un vol pas cher de Kairouan à Marseille pour deux personnes en juillet.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prépare un voyage de 14 nuits à la Grèce et j’ai besoin d’un vol depuis Tunis le 1er août.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "14 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol me conseillez‑vous pour aller de Tokyo à Oran avec un budget de 1200 € ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol économique de Marseille à Kélibia pour un séjour d’une semaine en septembre.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en septembre",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me trouver un vol direct de Lisbonne à Tunis pour un voyage d’affaires le 22 avril ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "22 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un billet pour un vol de Kairouan à Tokyo, départ le 10 juin, pour deux adultes.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "10 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

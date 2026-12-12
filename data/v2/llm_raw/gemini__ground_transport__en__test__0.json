@@ -1,0 +1,130 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "ground_transport",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Dubaï, Marrakech, Doha, Kélibia, Lyon, Kairouan, Berlin, Japon, Bizerte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "whats the best way to catch a louage from Bizerte to Kairouan tmrw morning?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "tmrw morning",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there a train from Lyon?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how much is the bus ticket heading to Kélibia for 2 adults",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "need to check ferry schedules between cities",
+   "entities": []
+  },
+  {
+   "text": "can i book a shared taxi or louage for next weekend",
+   "entities": [
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "whats quicker to get around in Berlin, metro or bus?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "im looking for ground transport options from Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "train times to Kairouan please, travelling alone",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "are buses running late tonight towards Bizerte?",
+   "entities": [
+    {
+     "text": "tonight",
+     "label": "DATE"
+    },
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "whats the cheapest coach available for a family of 4",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "metro lines map needed for my trip",
+   "entities": []
+  },
+  {
+   "text": "how do people usually travel by road from Kélibia to Tunis",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

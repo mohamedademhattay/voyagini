@@ -1,0 +1,556 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "exchange_rate",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:51:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود معرفة معدل الصرف الحالي بين الجنيه المصري والريال السعودي لتحديد تكلفة رحلتي المقصودة إلى الرياض في نوفمبر المقبل",
+   "entities": [
+    {
+     "text": "الجنيه المصري",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن أن تخبرني بالتحويل الحالي بين الدولار الأمريكي واليورو لرحلتي المخطط لها إلى برلين في الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "الدولار الأمريكي",
+     "label": "LOC"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة سعر الصرف اليومي للين الياباني مقابل الدينار التونسي قبل حجز تذكرتي للذهاب إلى طوكيو في أسابيع القليل",
+   "entities": [
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    },
+    {
+     "text": "الدينار التونسي",
+     "label": "LOC"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم هو معدل الصرف بين الجنيه الاسترليني واليواني للرحلة التي أخطط لها في شهر ديسمبر مع عائلتي المكونة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "الجنيه الاسترليني",
+     "label": "LOC"
+    },
+    {
+     "text": "اليواني",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الصرف الحالي بين الدولار الكندي والفرنك السويسري لحساب الميزانية للرحلة التي ستدوم أسبوعين في مونتريال",
+   "entities": [
+    {
+     "text": "الدولار الكندي",
+     "label": "LOC"
+    },
+    {
+     "text": "الفرنك السويسري",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تبلغ نسبة الصرف بين اليورو والين الياباني في هذا الشهر لرحلتنا المتوقعة إلى كيوتو مع 2 بالغين وطفلين؟",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الشهر",
+     "label": "DATE"
+    },
+    {
+     "text": "كيوتو",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة سعر الصرف بين الدولار الأسترالي واليوان الصيني قبل حجز رحلتي إلى بكين في منتصف الشهر القادم",
+   "entities": [
+    {
+     "text": "الدولار الأسترالي",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "بكين",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف الشهر القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف بين الجنيه المصري والدرهم المغربي لتحديد تكلفة رحلة عائلية إلى الدار البيضاء لمدة 10 أيام مع 3 بالغين وطفل واحد؟",
+   "entities": [
+    {
+     "text": "الجنيه المصري",
+     "label": "LOC"
+    },
+    {
+     "text": "الدرهم المغربي",
+     "label": "LOC"
+    },
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 بالغين وطفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الصرف اليومي بين الدولار الأمريكي والريال السعودي للرحلة التي أخطط لها في أغسطس مع زوجتي",
+   "entities": [
+    {
+     "text": "الدولار الأمريكي",
+     "label": "LOC"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم هو معدل الصرف بين اليورو والدينار السوري للرحلة التي ستدوم ثلاثة أسابيع في دمشق مع عائلتي المكونة من 2 بالغين وطفلين؟",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الدينار السوري",
+     "label": "LOC"
+    },
+    {
+     "text": "دمشق",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أسابيع",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانك إخباري سعر الصرف الحالي بين الدولار الكندي واليوان الصيني لرحلتي إلى شنغهاي في شهر سبتمبر؟",
+   "entities": [
+    {
+     "text": "الدولار الكندي",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "شنغهاي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف بين الجنيه الاسترليني والين الياباني لتقدير تكلفة رحلتي في أبريل مع زوجتي وأطفالنا البالغين؟",
+   "entities": [
+    {
+     "text": "الجنيه الاسترليني",
+     "label": "LOC"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وأطفالنا البالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لمعرفة سعر الصرف بين اليورو واليوان الصيني قبل حجز رحلتي إلى شيان في نهاية الشهر الجاري مع زوجتي",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر الجاري",
+     "label": "DATE"
+    },
+    {
+     "text": "شيان",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم يبلغ معدل الصرف بين الدولار الأمريكي والريال السعودي للرحلة التي سأستأجر فيها فندقًا في الرياض لمدة أسبوع مع عائلتي المكونة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "الدولار الأمريكي",
+     "label": "LOC"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الصرف بين الجنيه المصري واليوان الصيني قبل السفر إلى بكين في نوفمبر مع زوجتي وطفلين",
+   "entities": [
+    {
+     "text": "الجنيه المصري",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "بكين",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف الحالي بين الدولار الكندي والين الياباني لتقدير تكلفة رحلة إلى طوكيو في نهاية العام مع عائلتي المكونة من 3 بالغين وطفل؟",
+   "entities": [
+    {
+     "text": "الدولار الكندي",
+     "label": "LOC"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية العام",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة سعر الصرف بين اليورو والريال السعودي لتقدير ميزانية رحلة إلى جدة في مارس مع زوجتي",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "جدة",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم هو معدل الصرف بين الجنيه المصري واليواني للرحلة التي تخطط لها في أكتوبر مع عائلتي المكونة من 2 بالغين وطفلين؟",
+   "entities": [
+    {
+     "text": "الجنيه المصري",
+     "label": "LOC"
+    },
+    {
+     "text": "اليواني",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الصرف الحالي بين الدولار الأسترالي والريال السعودي قبل حجز تذكرة السفر إلى الرياض في نهاية شهر يوليو مع 2 بالغين",
+   "entities": [
+    {
+     "text": "الدولار الأسترالي",
+     "label": "LOC"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف بين الجنيه الاسترليني واليوان الصيني للرحلة التي سأستأجر فيها منزلًا في كينيا في أغسطس مع عائلتي المكونة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "الجنيه الاسترليني",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "كينيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة سعر الصرف بين اليورو واليوان الصيني قبل حجز رحلتي إلى شنغهاي في نهاية الشهر مع زوجتي وطفل",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "شنغهاي",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم يبلغ معدل الصرف بين الجنيه المصري والريال السعودي لتقدير تكلفة رحلة في يوليو مع 2 بالغين وطفلين؟",
+   "entities": [
+    {
+     "text": "الجنيه المصري",
+     "label": "LOC"
+    },
+    {
+     "text": "الريال السعودي",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الصرف اليومي بين الدولار الأمريكي واليوان الصيني قبل حجز رحلتي إلى بكين في شهر يناير مع عائلتي المكونة من 3 بالغين وطفل",
+   "entities": [
+    {
+     "text": "الدولار الأمريكي",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوان الصيني",
+     "label": "LOC"
+    },
+    {
+     "text": "بكين",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الصرف بين اليورو والين الياباني قبل حجز رحلة إلى طوكيو في نهاية الشهر المقبل مع زوجتي",
+   "entities": [
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,537 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "guided_circuit",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:11:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Sousse, Santorin, Kairouan, Doha, Marrakech, Munich, Kélibia, Mahdia, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite réserver un circuit guidé de 7 jours en Tunisie, incluant un séjour à Kairouan et un passage dans le désert de Sahara, avec un budget maximum de 2000 € pour deux adultes.",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "désert de Sahara",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Serait-il possible d'avoir un itinéraire guidé de 10 jours à Sousse, avec visites de ksour et nuits dans des riads, pour un couple, dans les prochaines vacances d'été ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais organiser un circuit touristique de 8 jours à Tunis, comprenant une excursion guidée au site du Musée du Bardo, avec un budget de 1500 dinars et un accompagnement pour ma famille de 4 personnes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Musée du Bardo",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "famille de 4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par un circuit guidé de 5 jours à Kélibia, incluant un voyage en mer et des visites des plages locales, pour 2 adultes et 1 enfant, dans les mois de juillet.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Proposez-moi un circuit guidé de 12 jours à Mahdia, avec des activités nautiques et visites guidées des ruines antiques, pour 3 personnes, dans l'automne 2025, en respectant un plafond budgétaire de 2500 €.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "automne 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé de 9 jours à Marrakech, incluant une excursion dans les dunes du désert, pour un couple, avec un budget de 1800 euros, en novembre prochain.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "novembre prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un circuit guidé de 6 jours à Munich, avec visites de musées et promenades en ville, pour une famille de trois, en fin d'année 2024, sans dépasser 3000 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "fin d'année 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Organisez-moi un circuit guidé de 11 jours à Doha, incluant une visite du Souk Waqif et une excursion dans le désert, pour deux adultes, en septembre 2026, avec un budget de 2800 dollars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "septembre 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "2800 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit guidé de 4 jours à New York, avec visites de musées, shopping et un tour de la ville en bus, pour un couple, en août 2025, sans dépasser 3500 $.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "août 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Proposez un circuit guidé de 7 jours à Santorin, incluant visites de sites archéologiques et dégustation de vins, pour 2 adultes, en avril 2024, avec un budget de 2200 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un circuit guidé de 13 jours à Tunis, comprenant des visites de la médina, un safari dans le désert et un séjour à Kairouan, pour une famille de cinq, en décembre 2023, avec un budget de 4000 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "13 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "désert",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de cinq",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "décembre 2023",
+     "label": "DATE"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé de 6 jours à Kélibia, avec visites guidées de la ville et activités de plage, pour 1 adulte, en juillet 2024, avec un budget de 1200 €.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un circuit guidé de 8 jours à Sousse, incluant des visites de ksour et un séjour dans un hôtel de 5 étoiles, pour 3 adultes, en septembre 2025, avec un plafond de 3000 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "septembre 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Organisez-moi un circuit guidé de 9 jours à Marrakech, avec visites guidées, excursion dans le désert, pour 2 adultes, en octobre 2024, avec un budget de 2800 euros.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "octobre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé de 10 jours à Munich, incluant visites de musées et de la vieille ville, pour 2 adultes, en février 2026, sans dépasser 3200 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "février 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "3200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit guidé de 5 jours à Doha, avec visites du Souk et de la Marina, pour un couple, en avril 2025, avec un budget de 1900 dollars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1900 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé de 7 jours à New York, incluant visites de musées, un tour en bateau, pour 2 adultes, en juin 2026, avec un budget de 3500 $.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juin 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un circuit guidé de 4 jours à Santorin, avec visites de sites archéologiques, pour 2 adultes, en mai 2024, avec un budget de 2100 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit guidé de 12 jours à Kairouan, incluant visite du sanctuaire, un safari dans le désert, pour 3 adultes, en juillet 2025, avec un budget de 3500 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé de 6 jours à Mahdia, avec visites guidées, activités nautiques, pour un couple, en septembre 2024, avec un plafond de 2200 €.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un circuit guidé de 9 jours à Tunis, comprenant visites historiques, excursion guidée dans le désert, pour 2 adultes, en décembre 2024, avec un budget de 4000 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "décembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "local_food",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Dubaï, Djerba, Budapest, Cappadoce, Tunis, Bizerte, Bali, Kairouan, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb njareb l kousksi b 7al tounsi f Djerba, chnowa l aw9at el a7san?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "f 3id el 3id, chnowa el ma9loub el mawjouda f Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit na3ref echna3ml m3a l brika fel 7afra l 7amra fel Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb na9ra 3la el couscous bil 7out fel Cappadoce, 9olili l details?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kaifech n9adar njarreb l mbazara tounsiya f Bali?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n3raf chnouwa el menu mta3 el mloukhiya fel Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a 3andkom tajiat l brik bel 9ouds f Dubaï?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ch9a9 l ma7loul el tounsi f Bizerte, w chnouwa t3abro?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb na7ki 3la l makla el 9adima mta3 el tagine f Marrakech, fama?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3raf el 7alawa tounsiya kima l baklawa f Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kaifech n9dar nal9a l mejma3 el ma9li b 5oudra f Djerba?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "f ssa3a el 9adima, chnouwa el ma3louma 3ala l chakchouka fel Budapest?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb njareb l harissa tounsiya b 7ot f Dubaï, wsh t3awni b details?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b3d ma n9ra 3la el couscous bel 3dida fel 7afra, chnouwa el tari9?",
+   "entities": []
+  },
+  {
+   "text": "nheb na3raf kifech na7l el msakna b el mhalab fel Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "f 3id el ma3id, chnouwa el makla el moshhoura f Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb na9ra 3la l makla el 7amra f Djerba, w chnouwa l prix?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kaif n9dar njarreb l mloukhiya el jdid fel Bali?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "f 9adiya tounsiya, chnouwa l ma9loub el akthar m3ruf fel Budapest?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ref el kta3a tounsiya f Bizerte, 5alli t3atini details",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a 3andkom el tajine l 9dim fi Marrakech, n7eb n3ref ingredients",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

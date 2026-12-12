@@ -1,0 +1,222 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:33:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Paris, Amsterdam, Doha, Grèce, Oran, Santorin, La Mecque, Séville, Tataouine, Zanzibar (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بش نحجز package_tour للجمعة الجاية في باريس",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنو سعر package_tour لمبارك في زنجبار 3 أيام",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أؤكد حجز package_tour في أندماسن 6 أيام",
+   "entities": [
+    {
+     "text": "أندماسن",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف نعمل package_tour في جلالة وادي في العطلة الصيفية؟",
+   "entities": [
+    {
+     "text": "العطلة الصيفية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "مطلوب package_tour لزيارة سيبيلية مع طيران و فندق",
+   "entities": [
+    {
+     "text": "سيبيلية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نأجل package_tour في تاتاوين للحد من 500 دينار",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حبيت أني أجيب 2 بالغين لpackage_tour في سانتوريني",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نختار package_tour في دوحة مع حجز فندق في فندق 5 نجوم",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق 5 نجوم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى يبدأ package_tour في غريس في أكتوبر؟",
+   "entities": [
+    {
+     "text": "غريس",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لتأكيد package_tour مع شقة فندقية في سانتوريني",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر على package_tour إلى لامكم مع سفره؟",
+   "entities": [
+    {
+     "text": "لامكم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مقدار package_tour في لامكم لشهر يناير",
+   "entities": [
+    {
+     "text": "لامكم",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بش نبدل package_tour في طرابلس 4 أيام",
+   "entities": [
+    {
+     "text": "طرابلس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نرغب في حجز package_tour في سيفيلي لمدة أسبوع",
+   "entities": [
+    {
+     "text": "سيفيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف نطلب package_tour مع طيران إلى أوران؟",
+   "entities": [
+    {
+     "text": "اوران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى تفتح عروض package_tour للعام المقبل؟",
+   "entities": []
+  },
+  {
+   "text": "بش نطلب package_tour مع مطعم في جربة",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نريد أن نؤكد package_tour في سانتوريني مع قهوة على الشاطئ",
+   "entities": [
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استفسار عن package_tour للـ 1 مارس في تونس العاصمة",
+   "entities": [
+    {
+     "text": "1 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

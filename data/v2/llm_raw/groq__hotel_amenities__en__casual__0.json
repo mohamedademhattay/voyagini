@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_amenities",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:13:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Dubaï, Rome, Charm el-Cheikh, Budapest, Monastir, Bangkok, Tabarka, Tunis, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Got a hotel with free wifi in Dubai?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for a place with pool near Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "do they serve breakfast at hotels in Rome?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need parking and pet friendly in Tabarka",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any hotel with wifi and pool in Monastir",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wifi pls for a hotel in Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "love a good breakfast, any hotel in Mahdia?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "pet allowed? need a place in Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "pool and free parking in Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking 4 a hotel with wifi in Budapest",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any hotel has breakfast in dubai",
+   "entities": [
+    {
+     "text": "dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need pool in hotel marseille",
+   "entities": [
+    {
+     "text": "marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wifi and pet friendly pls tuni",
+   "entities": [
+    {
+     "text": "tuni",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "parking and breakfast in rome",
+   "entities": [
+    {
+     "text": "rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "hotel with pool in monastir",
+   "entities": [
+    {
+     "text": "monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wifi in the hotel tabarka",
+   "entities": [
+    {
+     "text": "tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "breakfast included in hotel budapest",
+   "entities": [
+    {
+     "text": "budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need pet friendly hotel in Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "free parking at hotel in Charme el-Cheikh",
+   "entities": [
+    {
+     "text": "Charme el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "looking for pool and wifi in Dubai",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "hotel with breakfast near tunis",
+   "entities": [
+    {
+     "text": "tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "pool please hotel in Rome",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "anyplace with wifi and pets in Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need parking at hotel in Budapest",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "breakfast and pool in Bangkok pls",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "wifi only in hotel tabarka",
+   "entities": [
+    {
+     "text": "tabarka",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

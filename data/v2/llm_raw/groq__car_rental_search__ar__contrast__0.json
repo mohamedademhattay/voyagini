@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:30:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Santorin, Tabarka, Lisbonne, Espagne, Djerba, Alger, Oran, Kélibia, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز سيارة للإيجار في هامامات في الأسبوع القادم",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف أستأجر سيارة في الدّجّارة لمدة يومين؟",
+   "entities": [
+    {
+     "text": "الدّجّارة",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة بركز في سبتنور لحجز، ما الخطوات؟",
+   "entities": [
+    {
+     "text": "سبتنور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأجير سيارة في أوغوا ب 500 دينار، هل ممكن؟",
+   "entities": [
+    {
+     "text": "أوغوا",
+     "label": "LOC"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرجو تأجير سيارة في دّجّارة مع ضمان طاقة لمدة أسبوعين",
+   "entities": [
+    {
+     "text": "دّجّارة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني استئجار سيارة في الجزائر في نوفمبر؟",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار سيارة في كِليبيا للرحلة القادمة",
+   "entities": [
+    {
+     "text": "كِليبيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة للإيجار في طابرك لمدة 3 أيام، هل متوفر؟",
+   "entities": [
+    {
+     "text": "طابرك",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استئجار سيارة في قرطاجيّة لمدة أسبوع، ما السعر؟",
+   "entities": [
+    {
+     "text": "قرطاجيّة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة في أوكران للسفر مع عائلتي 4 أفراد",
+   "entities": [
+    {
+     "text": "أوكران",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أستأجر سيارة في طابرك مع مقصّرة 700 دينار",
+   "entities": [
+    {
+     "text": "طابرك",
+     "label": "LOC"
+    },
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز سيارة في سمارت للموسم الصيفي",
+   "entities": [
+    {
+     "text": "سمارت",
+     "label": "LOC"
+    },
+    {
+     "text": "الموسم الصيفي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأجير سيارة في دّجّارة مع قفل سيارتي لمدة 4 أيام",
+   "entities": [
+    {
+     "text": "دّجّارة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار سيارة في لوسبان لرحلة قصيرة",
+   "entities": [
+    {
+     "text": "لوسبان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز سيارة في الدّجّارة في 15 يوليو 2025",
+   "entities": [
+    {
+     "text": "الدّجّارة",
+     "label": "LOC"
+    },
+    {
+     "text": "15 يوليو 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استئجار سيارة في كِليبيا مع خدمة نقل متكاملة",
+   "entities": [
+    {
+     "text": "كِليبيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة للإيجار في هامامات مع خيار تأمين 800 دينار",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بحجز سيارة في سبتنور لمدة شهر",
+   "entities": [
+    {
+     "text": "سبتنور",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة في أندلس مع 2 أفراد للرحلة",
+   "entities": [
+    {
+     "text": "أندلس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

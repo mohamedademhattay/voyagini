@@ -1,0 +1,241 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_current",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:46:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Bangkok, Malaisie, Maroc, Amsterdam, Berlin, Athènes, Nice, Kélibia, Séville (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chnowa el jaww tawa fi Nice",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom t9dima 3la el weather fi Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el temperature fi Kélibia",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "sba7 el khir, chnowa el hawwa fi Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "yom el jom3a el 5ir fi Berlin?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7eb n3arf el jaww tawa fi Bruxelles",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih el hawa lyoma fi Athènes",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif el temperature elyoma fi Malaisie",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el weather fi Madrid",
+   "entities": []
+  },
+  {
+   "text": "3andek info 3la el jaww fi Séville",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tawa el temperature fi Nice 7aja t9dir t9oulha",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih el hawwa lyoma fi Kélibia?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "mchit nheb n3raf el weather fi Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "s7i7, chnowa el temperature tawa fi Brussels",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el jaww lyoma fi Amsterdam chnoua",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a nheb n3ref el weather fi Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el temperature lyoma fi Athènes?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih el hawwa tawa fi Malaisie",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "yom el 7ad el weather fi Nice",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom el weather 3la Brussels?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t7eb n3raf el temperature fi Séville",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "sba7 el khir, chnowa el weather lyoma fi Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el temperature fi Brussels",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el hawwa fi Amsterdam tawa",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom update 3la el weather fi Kélibia",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t9der t9oul liya el temperature lyoma fi Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

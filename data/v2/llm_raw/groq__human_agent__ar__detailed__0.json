@@ -1,0 +1,366 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "human_agent",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:28:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود التحدث إلى أحد من مستشاريكم حول إمكانية ترتيب رحلة إلى البحر الأبيض المتوسط في نهاية شهر أغسطس مع 3 أشخاص، إن شاء الله",
+   "entities": [
+    {
+     "text": "البحر الأبيض المتوسط",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في الاتصال بشخص بشري لتعديل تفاصيل حجزنا المتعلق بمدينتي لزيارة تونس خلال شهر ديسمبر، لدينا 4 أفراد، مع إمكانية دفع 2000 دينار",
+   "entities": [
+    {
+     "text": "مدينتي",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم تزويدي بمعلومات حول التواصل مع موظف بشري لمناقشة استفسار حول تأخر رحلاتنا، نحن نخطط للذهاب في 15 يوليو مع عائلتنا المؤلفة من 2 بالغين و 1 طفل",
+   "entities": [
+    {
+     "text": "15 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين و 1 طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى محادثة مع أحد موظفيكم لحل مشكلة فواتيرنا الخاصة بالرحلة الأخيرة، يرجى الاتصال بي على الرقم 123456789، لدينا 1 شخص فقط",
+   "entities": [
+    {
+     "text": "123456789",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في الحصول على مساعدة بشريّة لتغيير موعد رحلتي المقترحة في أبريل، حيث سيكون هناك 5 أفراد من العائلة",
+   "entities": [
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد من العائلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم تزويدي بمعلومات حول أجنحة الفنادق في الرياض، أريد الحجز لأسبوع كامل في شهر يونيو مع 2 بالغين، ميزانيتي 1200 دولار",
+   "entities": [
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع كامل",
+     "label": "DURATION"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى التحدث مع أحد مستشاريكم بشأن حجز رحلة عائلية في أوائل أكتوبر، أود أن يكون لدينا 3 بالغين و 2 طفل، ونحتاج إلى معرفة تكلفة الرحلة، 1500 يورو",
+   "entities": [
+    {
+     "text": "أوائل أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين و 2 طفل",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التواصل مع شخص بشري لتنسيق تفاصيل رحلة سياحية إلى مراكش في يناير، مع 4 أشخاص، الميزانية 2000 دينار",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد استشارة أحد موظفيكم حول تعديل موعد رحلتي في يوليو المقبل، مع 2 بالغين، أحتاج إلى إجابة في أقرب وقت ممكن",
+   "entities": [
+    {
+     "text": "يوليو المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى التواصل مع أحد مستشاريكم لتحديد تفاصيل سفرنا في نهاية شهر نوفمبر، نحن 3 أشخاص، الميزانية 1800 دينار",
+   "entities": [
+    {
+     "text": "نهاية شهر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التحدث إلى ممثل بشري لتسوية مشكلة حجزنا، نحن 2 بالغين و 1 طفل، وريد أن نعرف ما إذا كان بإمكاننا تغيير تاريخ الرحلة إلى منتصف يونيو",
+   "entities": [
+    {
+     "text": "2 بالغين و 1 طفل",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "منتصف يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أتحدث مع أحد مستشاريكم عن إمكانية حجز رحلة لمدة أسبوعين في فصل الصيف المقبل مع 4 أفراد، ميزانيتي 2500 دينار",
+   "entities": [
+    {
+     "text": "أسبوعين في فصل الصيف المقبل",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم توصيلني بشخص بشري لتسوية استفسار حول فواتير الرحلة التي كانت في مارس، مع 2 بالغين؟",
+   "entities": [
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى محادثة مع أحد موظفيكم لتحديد موعد رحلتي في ديسمبر مع عائلتي المكونة من 3 بالغين و 2 طفل، وطلبت معرفة التكلفة، 3000 يورو",
+   "entities": [
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين و 2 طفل",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التواصل مع مستشاريكم لتعديل تفاصيل حجزنا الذي يبدأ في 10 سبتمبر، مع 2 أشخاص، الميزانية 900 دولار",
+   "entities": [
+    {
+     "text": "10 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد التحدث إلى شخص بشري لمعالجة تأخير فواتيرنا الخاصة برحلة فبراير، نحن 1 بالغ",
+   "entities": [
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "1 بالغ",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استشارة أحد موظفيكم بشأن حجز رحلة إلى البحر في أكتوبر المقبل، مع 2 بالغين، أحتاج إلى معرفة التكلفة، 1000 دينار",
+   "entities": [
+    {
+     "text": "أكتوبر المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في الاتصال بشخص بشري لتنسيق رحلة عائلية في منتصف شهر نوفمبر، نحن 4 أفراد، الميزانية 1600 دينار",
+   "entities": [
+    {
+     "text": "منتصف شهر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد التحدث مع أحد مستشاريكم حول تعديل موعد رحلة قادمة في أوائل يونيو، مع 3 بالغين، وطلب استرداد مبلغ 200 دينار",
+   "entities": [
+    {
+     "text": "أوائل يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى محادثة مع موظف بشري لمعالجة شكاوى فواتيرنا للرحلة التي ستبدأ في 5 أكتوبر، مع 2 بالغين",
+   "entities": [
+    {
+     "text": "5 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التحدث إلى أحد المستشارين حول حجز رحلة إلى البحر الأبيض المتوسط في يناير، مع 2 بالغين و 1 طفل، الميزانية 1200 دينار",
+   "entities": [
+    {
+     "text": "البحر الأبيض المتوسط",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين و 1 طفل",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد التواصل مع شخص بشري لتسوية مشكلة فواتيرنا الخاصة برحلة يناير، نحن 2 بالغين، أحتاج إلى إجابة سريعة",
+   "entities": [
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

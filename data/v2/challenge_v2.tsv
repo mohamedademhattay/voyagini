@@ -1,0 +1,184 @@
+text	language	intent	entities	source
+Y a-t-il un vol direct entre Tunis et Lisbonne la semaine prochaine ?	fr	flight_search	LOC:Tunis|LOC:Lisbonne|DATE:la semaine prochaine	challenge_v1_relabel
+C'est combien un aller-retour Paris Monastir en juillet ?	fr	flight_price	LOC:Paris|LOC:Monastir|DATE:juillet	challenge_v1_relabel
+Je dois réserver une chambre pour deux nuits à Tabarka.	fr	hotel_booking	LOC:Tabarka|DURATION:deux nuits	challenge_v1_relabel
+L'hôtel à Sousse a-t-il une piscine ?	fr	hotel_amenities	LOC:Sousse	challenge_v1_relabel
+Il va pleuvoir à Bizerte demain ?	fr	weather_forecast	LOC:Bizerte|DATE:demain	challenge_v1_relabel
+Combien de dinars pour 50 dollars ?	fr	currency_conversion	BUDGET:50 dollars	challenge_v1_relabel
+Qu'est-ce qu'on peut faire le soir à Hammamet ?	fr	tourist_activities	LOC:Hammamet	challenge_v1_relabel
+Tu me conseilles quelle ville pour des vacances au soleil en avril ?	fr	destination_recommendation	DATE:avril	challenge_v1_relabel
+Mon passeport est-il suffisant pour voyager en Turquie ?	fr	travel_documents	LOC:Turquie	challenge_v1_relabel
+Un bon couscous au poisson à Kélibia, tu connais ?	fr	restaurant_search	LOC:Kélibia	challenge_v1_relabel
+Je cherche une agence pour louer une voiture à l'aéroport de Monastir.	fr	car_rental_search	LOC:Monastir	challenge_v1_relabel
+Prépare-moi un programme de trois jours à Kairouan.	fr	itinerary	LOC:Kairouan|DURATION:trois jours	challenge_v1_relabel
+Je veux aller à Djerba en décembre.	fr	ambiguous	LOC:Djerba|DATE:décembre	challenge_v1_relabel
+Quelle est la recette du couscous ?	fr	out_of_scope		challenge_v1_relabel
+Qui a gagné le match hier soir ?	fr	out_of_scope		challenge_v1_relabel
+Corrige les fautes de ma lettre de motivation.	fr	out_of_scope		challenge_v1_relabel
+Comment calculer une dérivée ?	fr	out_of_scope		challenge_v1_relabel
+Donne-moi une blague.	fr	out_of_scope		challenge_v1_relabel
+Quel est le meilleur téléphone cette année ?	fr	out_of_scope		challenge_v1_relabel
+Any cheap flights from London to Tunis in May?	en	flight_price	LOC:London|LOC:Tunis|DATE:May	challenge_v1_relabel
+Is there a shuttle from Enfidha airport to Sousse?	en	airport_transfer	LOC:Enfidha|LOC:Sousse	challenge_v1_relabel
+Book me a room in Tozeur for the weekend.	en	hotel_booking	LOC:Tozeur|DATE:the weekend	challenge_v1_relabel
+Does your hotel in Djerba have a pool and free parking?	en	hotel_amenities	LOC:Djerba	challenge_v1_relabel
+How hot is it in Tozeur in July?	en	weather_forecast	LOC:Tozeur|DATE:July	challenge_v1_relabel
+How many dinars will I get for 100 pounds?	en	currency_conversion	BUDGET:100 pounds	challenge_v1_relabel
+What are fun things to do in Sidi Bou Said?	en	tourist_activities	LOC:Sidi Bou Said	challenge_v1_relabel
+Where should I go for a beach holiday this summer?	en	destination_recommendation	DATE:this summer	challenge_v1_relabel
+Do Tunisians need a visa for Canada?	en	visa_requirements	LOC:Canada	challenge_v1_relabel
+What traditional food should I eat in Sfax?	en	local_food	LOC:Sfax	challenge_v1_relabel
+How much to rent an SUV in Monastir for a week?	en	car_rental_price	LOC:Monastir|DURATION:a week	challenge_v1_relabel
+Help me plan a 4-day trip around Douz and Tozeur.	en	itinerary	LOC:Douz|LOC:Tozeur|DURATION:4-day	challenge_v1_relabel
+Find me a hotel in Paris next week.	en	hotel_search	LOC:Paris|DATE:next week	challenge_v1_relabel
+Write a poem about the sea.	en	out_of_scope		challenge_v1_relabel
+What is the square root of 144?	en	out_of_scope		challenge_v1_relabel
+Fix this Python error for me.	en	out_of_scope		challenge_v1_relabel
+Who is the president of France?	en	out_of_scope		challenge_v1_relabel
+Recommend a good laptop for programming.	en	out_of_scope		challenge_v1_relabel
+How do I bake chocolate cookies?	en	out_of_scope		challenge_v1_relabel
+أريد حجز تذكرة طيران من تونس إلى الدار البيضاء يوم 15 مارس.	ar	flight_booking	LOC:تونس|LOC:الدار البيضاء|DATE:15 مارس	challenge_v1_relabel
+كم ثمن القطار من تونس إلى سوسة؟	ar	ground_transport	LOC:تونس|LOC:سوسة	challenge_v1_relabel
+هل يوجد مسبح في فندق المنستير؟	ar	hotel_amenities	LOC:المنستير	challenge_v1_relabel
+كم تكلفة الليلة في فندق بالحمامات؟	ar	hotel_price	LOC:الحمامات	challenge_v1_relabel
+هل ستمطر في بنزرت غدا؟	ar	weather_forecast	LOC:بنزرت|DATE:غدا	challenge_v1_relabel
+ما سعر الدولار مقابل الدينار التونسي اليوم؟	ar	exchange_rate		challenge_v1_relabel
+ما هي أفضل الأنشطة في طبرقة؟	ar	tourist_activities	LOC:طبرقة	challenge_v1_relabel
+أين أقضي عطلة الربيع مع العائلة؟	ar	destination_recommendation	DATE:الربيع	challenge_v1_relabel
+ما هي شروط الحصول على تأشيرة شنغن؟	ar	visa_requirements		challenge_v1_relabel
+ما هي الأطباق التقليدية في صفاقس؟	ar	local_food	LOC:صفاقس	challenge_v1_relabel
+أبحث عن سيارة للإيجار في جربة لمدة أسبوع.	ar	car_rental_search	LOC:جربة|DURATION:أسبوع	challenge_v1_relabel
+كم أحتاج من المال لرحلة إلى مراكش؟	ar	trip_budget	LOC:مراكش	challenge_v1_relabel
+ما هي فوائد الرياضة؟	ar	out_of_scope		challenge_v1_relabel
+اكتب لي رسالة إلى مديري.	ar	out_of_scope		challenge_v1_relabel
+من هو مؤلف رواية البؤساء؟	ar	out_of_scope		challenge_v1_relabel
+كيف أحل معادلة من الدرجة الثانية؟	ar	out_of_scope		challenge_v1_relabel
+ما هي أعراض الزكام؟	ar	out_of_scope		challenge_v1_relabel
+ما هو أفضل هاتف ذكي؟	ar	out_of_scope		challenge_v1_relabel
+فما طيارة من تونس لباريس نهار السبت؟	tn_ar	flight_search	LOC:تونس|LOC:باريس|DATE:نهار السبت	challenge_v1_relabel
+قداش تكلف التران من تونس لسوسة؟	tn_ar	ground_transport	LOC:تونس|LOC:سوسة	challenge_v1_relabel
+نلوج على أوتيل رخيص في المنستير الجمعة الجاية.	tn_ar	hotel_search	LOC:المنستير|DATE:الجمعة الجاية	challenge_v1_relabel
+الأوتيل اللي في الحمامات فيه بيسين؟	tn_ar	hotel_amenities	LOC:الحمامات	challenge_v1_relabel
+باش تصب المطر غدوة في بنزرت؟	tn_ar	weather_forecast	LOC:بنزرت|DATE:غدوة	challenge_v1_relabel
+قداش يسوى الدولار بالدينار؟	tn_ar	exchange_rate		challenge_v1_relabel
+وين نخرج نتفسح في الليل في سوسة؟	tn_ar	tourist_activities	LOC:سوسة	challenge_v1_relabel
+شنية أحسن بلاصة نعدي فيها الصيف؟	tn_ar	destination_recommendation	DATE:الصيف	challenge_v1_relabel
+لازمني فيزا باش نمشي لفرنسا؟	tn_ar	visa_requirements	LOC:فرنسا	challenge_v1_relabel
+وين ناكل كسكسي بالحوت باهي في المهدية؟	tn_ar	restaurant_search	LOC:المهدية	challenge_v1_relabel
+نحب نكري كرهبة في مطار قرطاج.	tn_ar	car_rental_search	LOC:قرطاج	challenge_v1_relabel
+قداش يلزمني فلوس لسفرة لإسطنبول؟	tn_ar	trip_budget	LOC:إسطنبول	challenge_v1_relabel
+نحب نمشي لجربة في ديسمبر.	tn_ar	ambiguous	LOC:جربة|DATE:ديسمبر	challenge_v1_relabel
+شنوة أحسن تيليفون نشريه؟	tn_ar	out_of_scope		challenge_v1_relabel
+عاوني نكتب إيمايل للمدير.	tn_ar	out_of_scope		challenge_v1_relabel
+شكون ربح الماتش البارح؟	tn_ar	out_of_scope		challenge_v1_relabel
+كيفاش نطيب الكسكسي؟	tn_ar	out_of_scope		challenge_v1_relabel
+فسرلي الذكاء الاصطناعي.	tn_ar	out_of_scope		challenge_v1_relabel
+قداش عمر الأرض؟	tn_ar	out_of_scope		challenge_v1_relabel
+Famma vol men Tunis l Paris nhar sebt?	tn_lat	flight_search	LOC:Tunis|LOC:Paris|DATE:nhar sebt	challenge_v1_relabel
+B9adech el train men Tunis l Sousse?	tn_lat	ground_transport	LOC:Tunis|LOC:Sousse	challenge_v1_relabel
+Lawajli 3la hotel rkhis fi Monastir el weekend hedha.	tn_lat	hotel_search	LOC:Monastir|DATE:el weekend hedha	challenge_v1_relabel
+El hotel fi Hammamet fih piscine?	tn_lat	hotel_amenities	LOC:Hammamet	challenge_v1_relabel
+Bech tsob ghodwa fi Bizerte?	tn_lat	weather_forecast	LOC:Bizerte|DATE:ghodwa	challenge_v1_relabel
+9adech yeswa el dollar bel dinar?	tn_lat	exchange_rate		challenge_v1_relabel
+Chnowa najem na3mel fi Tabarka?	tn_lat	tourist_activities	LOC:Tabarka	challenge_v1_relabel
+Win nemchi fi sif m3a l3ayla?	tn_lat	destination_recommendation	DATE:sif	challenge_v1_relabel
+Lezmni visa bech nemchi l Italie?	tn_lat	visa_requirements	LOC:Italie	challenge_v1_relabel
+Win nlawej 3la restaurant hout behi fi Mahdia?	tn_lat	restaurant_search	LOC:Mahdia	challenge_v1_relabel
+B9adech tekri karhba fi Djerba jem3a?	tn_lat	car_rental_price	LOC:Djerba|DURATION:jem3a	challenge_v1_relabel
+A3melli programme 3 iyem fi Kairouan.	tn_lat	itinerary	LOC:Kairouan|DURATION:3 iyem	challenge_v1_relabel
+Nheb nemchi l Djerba fi décembre.	tn_lat	ambiguous	LOC:Djerba|DATE:décembre	challenge_v1_relabel
+Chkoun reb7 el match lbare7?	tn_lat	out_of_scope		challenge_v1_relabel
+Kifech netayeb couscous?	tn_lat	out_of_scope		challenge_v1_relabel
+3aweni nekteb email lel modir.	tn_lat	out_of_scope		challenge_v1_relabel
+Chnowa a7sen telephone?	tn_lat	out_of_scope		challenge_v1_relabel
+Fasserli el intelligence artificielle.	tn_lat	out_of_scope		challenge_v1_relabel
+9addech 3omr el ardh?	tn_lat	out_of_scope		challenge_v1_relabel
+Bonjour !	fr	greeting		challenge_v2_manual
+Salut, vous êtes là ?	fr	greeting		challenge_v2_manual
+Hello, anyone there?	en	greeting		challenge_v2_manual
+Good evening, I have a question	en	greeting		challenge_v2_manual
+مساء الخير	ar	greeting		challenge_v2_manual
+عسلامة، لاباس؟	tn_ar	greeting		challenge_v2_manual
+Aslema, cv?	tn_lat	greeting		challenge_v2_manual
+Merci beaucoup pour votre aide	fr	thanks_goodbye		challenge_v2_manual
+Parfait, bonne soirée	fr	thanks_goodbye		challenge_v2_manual
+Thanks a lot, that's all I needed	en	thanks_goodbye		challenge_v2_manual
+شكرا جزيلا، مع السلامة	ar	thanks_goodbye		challenge_v2_manual
+يعيشك، بالسلامة	tn_ar	thanks_goodbye		challenge_v2_manual
+Ya3ychek barcha, bslema	tn_lat	thanks_goodbye		challenge_v2_manual
+Je veux parler à un conseiller	fr	human_agent		challenge_v2_manual
+Est-ce qu'une vraie personne peut me rappeler ?	fr	human_agent		challenge_v2_manual
+Can I talk to a real agent please?	en	human_agent		challenge_v2_manual
+أريد التحدث مع موظف من الوكالة	ar	human_agent		challenge_v2_manual
+نحب نحكي مع عبد مش روبو	tn_ar	human_agent		challenge_v2_manual
+3tini numero mta3 l agence nkalmkom	tn_lat	human_agent		challenge_v2_manual
+Mon vol TU712 pour Paris a du retard ?	fr	flight_status	LOC:Paris	challenge_v2_manual
+Is flight AF1185 from Tunis on time today?	en	flight_status	LOC:Tunis|DATE:today	challenge_v2_manual
+هل أقلعت طائرة الخطوط التونسية القادمة من روما؟	ar	flight_status	LOC:روما	challenge_v2_manual
+الطيارة متاع جربة تأخرت ولا لا؟	tn_ar	flight_status	LOC:جربة	challenge_v2_manual
+Win wsolt el tayara mte3 Istanbul?	tn_lat	flight_status	LOC:Istanbul	challenge_v2_manual
+Quel est le meilleur moyen d'aller de Tunis à Sousse ?	fr	ground_transport	LOC:Tunis|LOC:Sousse	challenge_v2_manual
+Y a-t-il un ferry entre Sfax et Kerkennah ?	fr	ground_transport	LOC:Sfax|LOC:Kerkennah	challenge_v2_manual
+How do I get from Tunis to Tozeur by bus?	en	ground_transport	LOC:Tunis|LOC:Tozeur	challenge_v2_manual
+فما لواج من صفاقس لقابس؟	tn_ar	ground_transport	LOC:صفاقس|LOC:قابس	challenge_v2_manual
+Famma louage men Tunis l Nabeul?	tn_lat	ground_transport	LOC:Tunis|LOC:Nabeul	challenge_v2_manual
+Réservez-moi un aller simple Tunis-Rome le 3 mars pour 2 adultes	fr	flight_booking	LOC:Tunis|LOC:Rome|DATE:3 mars|TRAVELERS:2 adultes	challenge_v2_manual
+Je confirme, prenez le billet pour Istanbul	fr	flight_booking	LOC:Istanbul	challenge_v2_manual
+Please book two seats on the next flight to Dubai	en	flight_booking	TRAVELERS:two seats|LOC:Dubai	challenge_v2_manual
+احجز لي تذكرة إلى القاهرة يوم الجمعة	ar	flight_booking	LOC:القاهرة|DATE:يوم الجمعة	challenge_v2_manual
+حجزلي بلاصة في الطيارة لباريس	tn_ar	flight_booking	LOC:باريس	challenge_v2_manual
+A7jezli billet l Marseille nhar 12 jwilia	tn_lat	flight_booking	LOC:Marseille|DATE:12 jwilia	challenge_v2_manual
+Je voudrais réserver une chambre double à Hammamet du 10 au 15 août	fr	hotel_booking	LOC:Hammamet|DATE:10 au 15 août	challenge_v2_manual
+Book a family room in Antalya for 4 people, 7 nights	en	hotel_booking	LOC:Antalya|TRAVELERS:4 people|DURATION:7 nights	challenge_v2_manual
+أرغب في حجز غرفة في فندق بتونس لليلتين	ar	hotel_booking	LOC:تونس|DURATION:ليلتين	challenge_v2_manual
+نحب نحجز بيت في أوتيل في سوسة للويكاند	tn_ar	hotel_booking	LOC:سوسة|DATE:ويكاند	challenge_v2_manual
+Nheb na7jez chambre fi Djerba l 3 lyeli	tn_lat	hotel_booking	LOC:Djerba|DURATION:3 lyeli	challenge_v2_manual
+Il reste des places pour Djerba le 15 juillet ?	fr	availability	LOC:Djerba|DATE:15 juillet	challenge_v2_manual
+Vous avez encore des chambres libres à Tozeur pour Noël ?	fr	availability	LOC:Tozeur|DATE:Noël	challenge_v2_manual
+Are there any seats left on the Saturday flight to Rome?	en	availability	DATE:Saturday|LOC:Rome	challenge_v2_manual
+هل توجد غرف متاحة في الحمامات الأسبوع القادم؟	ar	availability	LOC:الحمامات|DATE:الأسبوع القادم	challenge_v2_manual
+مازال فما بلايص في الرحلة متاع إسطنبول؟	tn_ar	availability	LOC:إسطنبول	challenge_v2_manual
+Mazel fama blayes fel circuit mta3 Douz?	tn_lat	availability	LOC:Douz	challenge_v2_manual
+Quelles sont les conditions de réservation ?	fr	booking_conditions		challenge_v2_manual
+Faut-il verser un acompte pour réserver un séjour ?	fr	booking_conditions		challenge_v2_manual
+Can I pay in installments for a package?	en	booking_conditions		challenge_v2_manual
+ما هي الوثائق المطلوبة لتأكيد الحجز؟	ar	booking_conditions		challenge_v2_manual
+قداش لازم نخلص مسبقا باش نأكد الحجز؟	tn_ar	booking_conditions		challenge_v2_manual
+Kifech nkhallas, cash wala carte?	tn_lat	booking_conditions		challenge_v2_manual
+Je voudrais annuler ma réservation	fr	cancellation_modification		challenge_v2_manual
+Comment modifier la date de mon billet ?	fr	cancellation_modification		challenge_v2_manual
+Can I get a refund if I cancel my hotel in Rome?	en	cancellation_modification	LOC:Rome	challenge_v2_manual
+أريد تغيير موعد رحلتي إلى باريس	ar	cancellation_modification	LOC:باريس	challenge_v2_manual
+نحب نبطل الحجز متاعي	tn_ar	cancellation_modification		challenge_v2_manual
+Nheb nbaddel date mta3 rihla l Tozeur	tn_lat	cancellation_modification	LOC:Tozeur	challenge_v2_manual
+Vous avez des voyages organisés à Istanbul ?	fr	package_tour	LOC:Istanbul	challenge_v2_manual
+Un séjour tout compris en Égypte pour 2 personnes en avril ?	fr	package_tour	LOC:Égypte|TRAVELERS:2 personnes|DATE:avril	challenge_v2_manual
+Do you sell all-inclusive packages to Turkey with flights?	en	package_tour	LOC:Turkey	challenge_v2_manual
+هل لديكم عروض عمرة لشهر رمضان؟	ar	package_tour	DATE:رمضان	challenge_v2_manual
+عندكم رحلة منظمة لتركيا في الصيف؟	tn_ar	package_tour	LOC:تركيا|DATE:الصيف	challenge_v2_manual
+3andkom voyage organisé l Maroc?	tn_lat	package_tour	LOC:Maroc	challenge_v2_manual
+Un circuit dans le désert de 5 jours	fr	guided_circuit	DURATION:5 jours	challenge_v2_manual
+c'est combien le tour de Tozeur ?	fr	guided_circuit	LOC:Tozeur	challenge_v2_manual
+Is there a guided tour of the ksour around Tataouine?	en	guided_circuit	LOC:Tataouine	challenge_v2_manual
+أبحث عن جولة سياحية في الجنوب التونسي	ar	guided_circuit	LOC:الجنوب التونسي	challenge_v2_manual
+فما سيركوي في الصحراء من دوز؟	tn_ar	guided_circuit	LOC:دوز	challenge_v2_manual
+Fama excursion l Chenini w Ksar Ouled Soltane?	tn_lat	guided_circuit	LOC:Chenini|LOC:Ksar Ouled Soltane	challenge_v2_manual
+Je veux voyager en Turquie en août avec un budget de 1 500 €	fr	package_tour	LOC:Turquie|DATE:août|BUDGET:1 500 €	challenge_v2_manual
+Où partir en juin avec 800 dinars par personne ?	fr	destination_recommendation	DATE:juin|BUDGET:800 dinars	challenge_v2_manual
+We are a family of five looking for a cheap beach destination	en	destination_recommendation	TRAVELERS:a family of five	challenge_v2_manual
+I have 2000 dollars, where can I go for 10 days?	en	destination_recommendation	BUDGET:2000 dollars|DURATION:10 days	challenge_v2_manual
+Combien coûte un séjour d'une semaine à Rome pour deux ?	fr	trip_budget	DURATION:une semaine|LOC:Rome|TRAVELERS:deux	challenge_v2_manual
+Nheb nsafer m3a mrati w zouz sghar, 3000 dt yekfiw l Turkia?	tn_lat	trip_budget	BUDGET:3000 dt|LOC:Turkia	challenge_v2_manual
+Quel temps fait-il en ce moment à Tunis ?	fr	weather_current	LOC:Tunis	challenge_v2_manual
+Kifech el jaw taw fi Sousse?	tn_lat	weather_current	LOC:Sousse	challenge_v2_manual
+Quel est le taux de l'euro aujourd'hui ?	fr	exchange_rate	DATE:aujourd'hui	challenge_v2_manual
+Convertis 250 euros en dinars	fr	currency_conversion	BUDGET:250 euros	challenge_v2_manual
+Le musée du Bardo est ouvert le lundi ?	fr	museum_attraction	DATE:lundi	challenge_v2_manual
+Quels documents pour un enfant qui voyage sans ses parents ?	fr	travel_documents		challenge_v2_manual
+Ecris-moi un résumé du livre Le Petit Prince	fr	out_of_scope		challenge_v2_manual
+Je cherche l'hôtel de ville de Sfax pour un acte de naissance	fr	out_of_scope	LOC:Sfax	challenge_v2_manual
+Comment réserver une salle de sport à la fac ?	fr	out_of_scope		challenge_v2_manual
+My bike was stolen, how do I report the theft?	en	out_of_scope		challenge_v2_manual
+كيف أتعلم البرمجة بلغة بايثون؟	ar	out_of_scope		challenge_v2_manual
+عاوني نحضر للباك	tn_ar	out_of_scope		challenge_v2_manual
+Chnowa a7sen ordinateur l gaming?	tn_lat	out_of_scope		challenge_v2_manual

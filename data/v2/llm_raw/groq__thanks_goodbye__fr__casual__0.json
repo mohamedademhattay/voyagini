@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "thanks_goodbye",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Merci beaucoup, c'était top",
+   "entities": []
+  },
+  {
+   "text": "Super, on se revoit bientôt",
+   "entities": []
+  },
+  {
+   "text": "Merci, ca m'aide a choisir",
+   "entities": []
+  },
+  {
+   "text": "Trop cool, merci !",
+   "entities": []
+  },
+  {
+   "text": "Merci pour l'info, au revoir",
+   "entities": []
+  },
+  {
+   "text": "Bien reçu, merci et a+",
+   "entities": []
+  },
+  {
+   "text": "Merci, tout est clair maintenant",
+   "entities": []
+  },
+  {
+   "text": "C'est bon, merci et a plus tard",
+   "entities": []
+  },
+  {
+   "text": "Merci, c'est parfait",
+   "entities": []
+  },
+  {
+   "text": "Ok merci, je reviens vers vous",
+   "entities": []
+  },
+  {
+   "text": "merci pour le suivi, a la prochaine",
+   "entities": []
+  },
+  {
+   "text": "Top, merci !",
+   "entities": []
+  },
+  {
+   "text": "Merci, je suis satisfait",
+   "entities": []
+  },
+  {
+   "text": "Super, merci, a bientôt",
+   "entities": []
+  },
+  {
+   "text": "Merci, c'est exactement ce que je cherchais",
+   "entities": []
+  },
+  {
+   "text": "Merci, ca me convient",
+   "entities": []
+  },
+  {
+   "text": "Merci beaucoup, a+",
+   "entities": []
+  },
+  {
+   "text": "Merci, tout bon",
+   "entities": []
+  },
+  {
+   "text": "C'est noté, merci",
+   "entities": []
+  },
+  {
+   "text": "Merci, a la prochaine fois",
+   "entities": []
+  },
+  {
+   "text": "Merci, ca fait plaisir",
+   "entities": []
+  },
+  {
+   "text": "Merci, je reviendrai",
+   "entities": []
+  },
+  {
+   "text": "merci, bien reçu",
+   "entities": []
+  },
+  {
+   "text": "Merci, a tout",
+   "entities": []
+  },
+  {
+   "text": "merci, c'est super",
+   "entities": []
+  }
+ ]
+}

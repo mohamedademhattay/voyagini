@@ -1,0 +1,318 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "museum_attraction",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:08:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Marseille, Prague, New York, Bizerte, Sidi Bou Saïd, Tokyo, Munich, Barcelone, Turquie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "C koi les horaires du musée à Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tu sais si le musée de Tozeur ferme avant midi?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux voir le site historique de Prague la semaine prochaine",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'entrée du musée à Barcelone pour 2 adultes",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Des bons plans pour le musée à Tokyo en avril",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On part en famille de 4 à Munich, quelles expositions sont ouvertes?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Le musée de New York c'est quoi les tarifs?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche les horaires du site de Bizerte, y a-t-il un guide?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cest quoi l'entrée du musée à Marseille pour 1500 €",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "On veut visiter le musée à Istanbul, combien de temps on y reste?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel jour le musée de Tokyo est fermé?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Les horaires du musée à Sidi Bou Saïd sont-ils changés cet été?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux le plan du site à Prague pour 3 jours",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Des infos sur le musée à Tozeur pour un budget de 800 dinars",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "C ou le musée à Marseille, je suis seul",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix du billet du site à Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On part en couple à New York, quels musées sont ouverts le dimanche?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "en couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "dimanche",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tu as les horaires du musée à Prague pour la prochaine semaine?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "la prochaine semaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte l'entrée du musée à Munich pour 2 adultes?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux visiter le site à Istanbul pendant 5 jours",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "C koi les tarifs du musée à Barcelone pour un budget de 1200 €",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Les heures d'ouverture du musée à Tokyo en été?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On part à Tozeur, c'est quel jour le musée ferme?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le site à Sidi Bou Saïd, c'est gratuit?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'entrée du musée à Marseille pour 2 personnes?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Des bons plans pour le musée à Prague, budget 500 €",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "airport_transfer",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:36:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Douz, Médine, Séville, Kairouan, Vienne, Naples, Bruxelles, Tunis, Barcelone, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي شكون يوصلنا من مطار تونس قرطاج للوطيل في تونس؟",
+   "entities": [
+    {
+     "text": "تونس قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز كرهبة تهزنا من مطار النفيضة لمدينتنا Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون يعمل خدمة طرونسفير للدوظ Douz غدوة صباحا؟",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "توصلنا للوطيل متاعنا ولا لازم نبحث وحدنا على تاكسي من المطار؟",
+   "entities": []
+  },
+  {
+   "text": "عنا شوتين صغار معاه ونسحقو شكون يستقبلنا في الايربور باص خاصة بينا",
+   "entities": []
+  },
+  {
+   "text": "هل فمة نافات تنجم تهزنا من مطار تونس لوسط البلاد؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربى فما شكون ينجم يستنانا في المطار كيف نهبطو ونمشيوا لوسط البلاد؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نوصي على تاكسي يستانا فينا نهار الاثنين للسياسة المعتادة",
+   "entities": [
+    {
+     "text": "نهار الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شكون ينجم يوفرلي تسطير طريق من المطار للوتيل بصفة مريحة؟",
+   "entities": []
+  },
+  {
+   "text": "قداش يسوى الكار المخصصة للترونسفير من مطار تونس لمدينة Kairouan؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالله نسألك، فمة شكون يوصلنا من المطار بالسيارة الخاصة لDouz؟",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عايش خويا نحب نأكد الحجز متاع النافات اللي باش تهزنا من الايربور للوتيل",
+   "entities": []
+  }
+ ]
+}

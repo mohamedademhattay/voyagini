@@ -8,3 +8,17 @@ data/feedback/
 models/*/xlmr/
 # Secrets Streamlit (la clé se met dans l'interface Streamlit Cloud, jamais dans le dépôt)
 .streamlit/secrets.toml
+# Journaux et cache des API (recréés automatiquement)
+logs/
+data/cache/
+# Modèles fine-tunés v2 (~470 Mo chacun ; recréés par scripts/train_nlu.py)
+models/v2/intent_ft_e5/
+models/v2/ner_e5/
+models/v2/travel_binary/*
+!models/v2/travel_binary/filter_config.json
+# Profils clients (mémoire durable, données personnelles locales)
+data/profiles/
+# Trait de côte téléchargé (2,6 Mo, recréé par scripts/compute_coast.py ; le résultat hotels_coast.json est gardé)
+data/processed/tunisia_coastline.json
+# Documents fictifs désactivés depuis l'interface
+data/kb/_desactive/

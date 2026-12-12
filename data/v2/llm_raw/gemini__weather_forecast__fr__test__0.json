@@ -1,0 +1,164 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "weather_forecast",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Turquie, Bali, Munich, Maroc, Charm el-Cheikh, Montréal, Séville, Alger, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, tu sais kel temps il va faire a Montreal la semaine prochaine ?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J aimerais savoir les prévisions météo pr Séville stp, on part du 12 au 18 juin.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 18 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "C'est comment le climat prévu en Turquie d'ici trois jours ?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "d'ici trois jours",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est ce qu'on aura du soleil a Bali ce week-end ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "ce week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaitre la meteo pour nos 5 jours a Dubai.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il va pleuvoir a Munich demain ou apres-demain ?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    },
+    {
+     "text": "apres-demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Donne moi le bulletin meteo pr le Maroc prevu ce mois ci.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "ce mois ci",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "On prévoit quoi comme temperatures a Charm el-Cheikh pour le mois d'aout ?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois d'aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "A quoi doit on s'attendre niveau temps a Alger vendredi prochain ?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "vendredi prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tu aurais les previsions meteo pour Kuala Lumpur durant notre sejour de 10 jours ?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps fera-t-il la bas au printemps ?",
+   "entities": [
+    {
+     "text": "printemps",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Fait-il beau les prochains jours ?",
+   "entities": [
+    {
+     "text": "les prochains jours",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

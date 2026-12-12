@@ -1,0 +1,461 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:51:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Marseille, Budapest, Tataouine, Lyon, Sidi Bou Saïd, Maroc, Thaïlande, Berlin, Turquie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في معرفة الأنشطة التي يمكن القيام بها في مدينة سيدي بوسعيد خلال رحلتي المتوقعة من 5 إلى 10 يونيو مع زوجتي، وبميزانية لا تتجاوز 2000 دينار تونسي للموقعين.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 10 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم اقتراح أنشطة ممتعة في برلين مع عائلتي التي تتكون من خمسة أفراد، سنزور المدينة في شهر يوليو ونقترح أن تستغرق الرحلة أسبوعًا كاملًا؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعًا كاملًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "خمسة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن جولات سياحية في ملالة، تونس، في الأسبوع الثاني من سبتمبر، مع ثلاثة أطفال وبدون حدود ميزانية.",
+   "entities": [
+    {
+     "text": "مالالة",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الثاني من سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد أنشطة للغوص في البحر الأحمر حول جزر المالديف؟ أرغب في زيارتهم خلال شهر نوفمبر مع زوجتي، وبميزانية 2500 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "جزر المالديف",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى برنامج للأنشطة الثقافية في بودابست لخمسة أيام، مع زيارتي للمعالم السياحية من 12 إلى 17 سبتمبر، مع شخصين بالغين.",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "12 إلى 17 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة التي يمكن القيام بها في مارسيليا خلال الزيارة التي ستستمر لثلاثة أيام في بداية أكتوبر مع عائلتي المكونة من أربعة أفراد؟",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "أربعة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في رحلة نشاطات في تونس العاصمة لمدة أسبوع في شهر أغسطس مع زوجي، والميزانية المخصصة حوالي 1500 دينار.",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم ترتيب جولات مشي على الواجهة البحرية في سيدي بوسعيد خلال 4 أيام في يوليو، مع حجز فندق بميزانية 3000 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "3000 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أعرف الأنشطة التي يمكن القيام بها في تركيا خلال شهر نوفمبر مع عائلتي، الذين يتألفون من زوجتي وثلاثة أطفال.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وثلاثة أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن جولات تسوق وتجربة طعام في طوكيو لمدة 10 أيام في شهر ديسمبر، مع زوجي وطفلنا الوحيد.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجي وطفلنا الوحيد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة الممكنة في المالديف خلال عطلة نهاية الأسبوع الأخيرة من يونيو مع زوجتي؟",
+   "entities": [
+    {
+     "text": "المالديف",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع آخر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى اقتراح لرحلة استكشاف الطبيعة في طاتاونين لمدة 6 أيام في شهر يونيو مع زوجي، مع ميزانية 1200 دينار.",
+   "entities": [
+    {
+     "text": "طاتاونين",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في ترتيب جولة سياحية في مراكش خلال شهر أكتوبر مع زوجتي، مع إقامة لمدة 7 أيام بميزانية 2000 درهم.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 درهم",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة التي يمكن القيام بها في طوكيو مع عائلتي المكوّنة من ثلاث أطفال، في شهر سبتمبر، مع ميزانية 3500 دولار؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 دولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاث أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن أنشطة ثقافية في برلين لمدة أسبوعين في منتصف أكتوبر مع زوجتي وطفلتين.",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "منتصف أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وطفلتين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم ترتيب جولة ركوب الدراجات في سيدي بوسعيد خلال 5 أيام في يوليو مع عائلتي المكونة من شخصين بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد اقتراح أنشطة في مارسيليا خلال 8 أيام في شهر مايو مع زوجتي، مع ميزانية 1800 يورو.",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة الممكنة في بوسطن خلال شهر سبتمبر مع زوجتي وطفلنا الوحيد، مع ميزانية 2500 دولار؟",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 دولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي وطفلنا الوحيد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن جولات سياحية في مراكش لمدة 9 أيام في شهر يوليو مع عائلتي المكونة من خمسة أشخاص، مع ميزانية 3000 درهم.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "9 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 درهم",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في أنشطة على البحر في مالطا خلال 7 أيام في شهر أغسطس مع زوجتي، مع ميزانية 1400 يورو.",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "1400 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة الممكنة في طاتاونين خلال شهر سبتمبر مع عائلتي المكوّنة من ثلاث أطفال؟",
+   "entities": [
+    {
+     "text": "طاقاونين",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاث أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

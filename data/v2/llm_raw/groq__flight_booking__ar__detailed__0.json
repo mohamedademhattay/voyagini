@@ -1,0 +1,455 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_booking",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:40:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Istanbul, Lyon, Sidi Bou Saïd, Tozeur, Tataouine, Grèce, Oran, Bali, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود حجز رحلة طيران إلى مونتريال بتاريخ 12 يوليو مع عودة بعد عشرة أيام، من فضلك أطلعني على الأسعار المتاحة.",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز تذكرة طيران إلى إسطنبول للاثنين المقبل مع طيارين شابين؟",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز رحلة طيران إلى لويون في الأسبوع القادم، مع عودة في يوم الجمعة، بميزانية لا تتجاوز 1500 يورو.",
+   "entities": [
+    {
+     "text": "لويون",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرجو ترتيب رحلة طيران إلى سيدي بوسعيد في شهر يناير لمدة أسبوع مع زوجتي.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سوف أزور تونس وتوزر مع عائلتي، هل تملك حجز طيران إلى توزر في 5 أغسطس؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى تاتاوين في شهر ديسمبر مع عودة في الأسبوع المقبل، مع دفع 800 دينار.",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الأسبوع المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز تذكرة طيران إلى غرينلاند مع حجز مريح في الرحلة المقبلة؟",
+   "entities": [
+    {
+     "text": "غرينلاند",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز رحلة طيران إلى أوزان في يوم الأربعاء المقبل مع عودة يوم الجمعة، بميزانية 1200 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "أوزان",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران إلى بولندا خلال عطلة الصيف مع عائلتي، بحدود 2000 يورو.",
+   "entities": [
+    {
+     "text": "بولندا",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى مونتريال مع عودة في 25 سبتمبر، مع أنني أسافر مع زوجتي.",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "25 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن ترتيب حجز طيران إلى إسطنبول في الأسبوع القادم مع عودة يوم الأحد؟",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الأحد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران إلى لويون في منتصف أكتوبر مع عودة في نهاية الشهر، مع دفع 1500 يورو.",
+   "entities": [
+    {
+     "text": "لويون",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى سيدي بوسعيد في 12 يناير مع عودة بعد أسبوعين، بميزانية 1200 دينار.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز تذكرة طيران إلى توزر مع عودة يوم الخميس القادم، مع أنني أسافر مع زوجتي.",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الخميس القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى تاتاوين في 5 أغسطس مع عودة يوم الثلاثاء، مع دفع 800 دينار.",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الثلاثاء",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرجو ترتيب حجز طيران إلى بولندا في أواخر الشهر المقبل مع عودة يوم السبت، مع دفع 1800 يورو.",
+   "entities": [
+    {
+     "text": "بولندا",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر الشهر المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم السبت",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز رحلة طيران إلى مونتريال في 2 سبتمبر مع عودة في 12 سبتمبر، مع أنني أسافر مع زوجتي.",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "2 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "12 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى إسطنبول في شهر ديسمبر مع عودة يوم الإثنين، مع دفع 1500 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الإثنين",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز تذكرة طيران إلى لويون في منتصف يناير مع عودة في نهاية الشهر، مع أنني أسافر مع عائلتي.",
+   "entities": [
+    {
+     "text": "لويون",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى سيدي بوسعيد في 15 فبراير مع عودة بعد عشرة أيام، مع دفع 1200 دينار.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "15 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز تذكرة طيران إلى توزر في 10 أغسطس مع عودة يوم الأحد، مع أنني أسافر مع زوجتي.",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الأحد",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب حجز رحلة طيران إلى تاتاوين في 20 أغسطس مع عودة يوم الأربعاء، مع دفع 800 دينار.",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "20 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم الأربعاء",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز رحلة طيران إلى بولندا في بداية ديسمبر مع عودة يوم السبت، مع دفع 2000 يورو.",
+   "entities": [
+    {
+     "text": "بولندا",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يوم السبت",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

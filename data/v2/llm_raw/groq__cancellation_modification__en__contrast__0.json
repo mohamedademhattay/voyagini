@@ -1,0 +1,296 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "cancellation_modification",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:40:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Tunis, Turquie, Mahdia, Istanbul, Canada, Charm el-Cheikh, Séville, Tozeur, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to cancel my flight to Istanbul that was booked for next Friday.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you please modify my hotel reservation in Mahdia to extend the stay by two nights?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "two nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I would like a refund for the ticket I purchased to Canada last month.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "last month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel the booking I made for the tour in Sevilla on 12 July.",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    },
+    {
+     "text": "12 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to change my travel dates from 5th June to 10th June for the Athens trip?",
+   "entities": [
+    {
+     "text": "5th June",
+     "label": "DATE"
+    },
+    {
+     "text": "10th June",
+     "label": "DATE"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need to get a refund for the family package to Turkey that we paid 2000 € for.",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can I amend my reservation in Tozeur to include an extra day?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "extra day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel my booking for the cruise to Spain scheduled for August 15th.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "August 15th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to change the dates of my Tunis city tour from the 20th to the 22nd of September.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "20th",
+     "label": "DATE"
+    },
+    {
+     "text": "22nd of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you process a refund for the solo trip to Charm el‑Cheikh that was canceled?",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need to cancel the flight I booked for 2 adults to Athens on the 3rd of May.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3rd of May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please modify my hotel stay in Istanbul to a suite for the same dates.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can I get a refund for the 5‑day tour in Spain that we had to cancel due to illness?",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I want to change my booking from a double room to a family room in Mahdia for 4 people.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel the reservation I made for the Canada ski trip on 10 December.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "10 December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you modify my flight to Turkey, moving the departure to the 18th of June?",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "18th of June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a refund for the 1500 € I paid for the group tour to Athens.",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "group",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you cancel the hotel booking in Tozeur for the weekend of 23‑25 July?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "23‑25 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to change my travel dates for the Sevilla excursion from 2nd to 5th September.",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd",
+     "label": "DATE"
+    },
+    {
+     "text": "5th September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please process a refund for the ticket I bought for the solo traveler to Charm el‑Cheikh on 30 November.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 November",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

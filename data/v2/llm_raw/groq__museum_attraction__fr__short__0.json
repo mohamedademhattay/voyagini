@@ -1,0 +1,150 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "museum_attraction",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:45:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Espagne, Londres, Berlin, Tataouine, Douz, Hammamet, Amsterdam, Prague, Dubaï, Lyon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "quelles musées à Londres",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tous les horaires à Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "entrée musée à Prague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tarifs musée à Dubaï",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "horaires musée à Lyon",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien l'entrée à Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "musée gratuit à Douz",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "entrée musée en famille de 4",
+   "entities": [
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "durée 5 jours musée à Tataouine",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 1500 € musées Espagne",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tous musées à Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "entrée musée en 2 adultes",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "combien entrée à musée",
+   "entities": []
+  },
+  {
+   "text": "horaires musée de la semaine",
+   "entities": [
+    {
+     "text": "de la semaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "visiter musée à 2024-05",
+   "entities": [
+    {
+     "text": "2024-05",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

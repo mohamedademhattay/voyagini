@@ -1,0 +1,307 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:10:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Hammamet, Djerba, Cappadoce, Sidi Bou Saïd, Bizerte, Tabarka, Sousse, Égypte, Nice (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد استئجار سيارة لمدة أسبوعين لرحلتي إلى طوكيو في شهر مارس",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز سيارة أجرة لزيارة سيدي بوسعيد مع عائلتي المكوّنة من 4 أشخاص لمدة 5 أيام؟",
+   "entities": [
+    {
+     "text": "سيارة أجرة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى سيارة للذهاب إلى الحمامات في عطلة نهاية الأسبوع القادمة",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استئجار سيارة فاخرة لرحلة عمل إلى نيس لمدة ثلاثة أيام",
+   "entities": [
+    {
+     "text": "سيارة فاخرة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك احجز لي سيارة اقتصادية للذهاب إلى دجربة مع صديقي لمدة يومين",
+   "entities": [
+    {
+     "text": "سيارة اقتصادية",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة لتجول في كابادوكيا خلال عطلة الصيف",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر سيارات دفع رباعي للرحلات إلى سوسة بميزانية 1200 يورو؟",
+   "entities": [
+    {
+     "text": "سيارات دفع رباعي",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار سيارة صغيرة للذهاب إلى بوزقطة مع عائلتي المكوّنة من 5 أفراد لمدة أسبوع",
+   "entities": [
+    {
+     "text": "سيارة صغيرة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "بوزقطة",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك احجز لي سيارة للذهاب إلى طوكيو في عيد الفطر المقبل",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "عيد الفطر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى سيارة للانتقال من الحمامات إلى بئر السبع في رحلة عمل لمدة يوم واحد",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "بئر السبع",
+     "label": "LOC"
+    },
+    {
+     "text": "يوم واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد سيارة دفع رباعي للذهاب إلى تونس العاصمة في شهر يوليو مع زوجتي",
+   "entities": [
+    {
+     "text": "سيارة دفع رباعي",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني استئجار سيارة اقتصادية لرحلة إلى إغريق في فصل الربيع؟",
+   "entities": [
+    {
+     "text": "سيارة اقتصادية",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "إغريق",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى سيارة للذهاب إلى جزيرة جربة خلال عطلة نهاية الأسبوع للزوجين",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استئجار سيارة لمدة 10 أيام لزيارة سيدي بوسعيد وسوسة في الصيف",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد سيارة مناسبة لرحلة عائلية إلى بئر القطار مع ميزانية 800 دينار؟",
+   "entities": [
+    {
+     "text": "سيارة",
+     "label": "CAR_RENTAL"
+    },
+    {
+     "text": "بئر القطار",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "عائلية",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

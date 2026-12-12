@@ -1,0 +1,171 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_info",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:50:44+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Mahdia, La Mecque, Tunis, Amsterdam, Égypte, Thaïlande, Kairouan, Japon, Lyon, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb nemchi l Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 3andkom 3afal 3la la Mecque",
+   "entities": [
+    {
+     "text": "la Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche une ville en Thaïlande",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est combien la nuit à Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quel temps fait-il en juillet à Rome",
+   "entities": [
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je voudrais infos sécurité à Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "la meilleure saison pour visiter Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je pars à 5 jours en Égypte",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un vol 1500 € pour Lyon",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux savoir le prix de 800 dinars pour la semaine",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je suis en famille de 4 à Tokyo",
+   "entities": [
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche infos 7 jours en Japon",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux infos météo à Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche meilleur moment à Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux savoir sécurité à Rome",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

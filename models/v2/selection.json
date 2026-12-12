@@ -1,0 +1,20 @@
+{
+ "language": {
+  "path": "lang_nb.joblib",
+  "name": "Char n-grammes + Naive Bayes"
+ },
+ "intent": {
+  "kind": "finetuned",
+  "path": "intent_ft_e5",
+  "name": "multilingual-e5-small fine-tuné",
+  "candidate": "ft_e5"
+ },
+ "entities": {
+  "kind": "hybrid",
+  "path": "ner_e5",
+  "name": "Hybride (règles prioritaires + modèle) — règles pour BUDGET",
+  "rule_labels": [
+   "BUDGET"
+  ]
+ }
+}

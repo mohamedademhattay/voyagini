@@ -1,0 +1,346 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:48:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Nice, Tozeur, Charm el-Cheikh, Alger, Bruxelles, Antalya, Turquie, Tabarka, Djerba, Kairouan (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "salam, chnowa thaman car rent fi Nice?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech t3ti li location voiture l Tozeur l7al?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom prix 3 jours location fl Charm el-Cheikh?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b7ath 5 euros per km fl Alger?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "5 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al t9adar tkoun location car fi Bruxelles le semaine jayya",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "t3ref thaman location voiture l Antalya?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech car rent fi Djerba w 2 adultes?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "salam, thaman car rent 7 days fil Turquie?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom offre 1500 € car rental fi Tabarka?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bghit na3ref thaman location voiture l Kairouan 3 nights",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "salam, car rent price fl Nice w 1 adult?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l rent d'auto a Tozeur 5 jours?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarif 800 dinars l car rent fl Djerba?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al thaman location car fl Antalya 2 weeks?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3ref thaman car rent fl Charm el-Cheikh b 300 €",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "salam, chnowa thaman location car fl Tabarka 3 days?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l prix d'auto rent l Brussels 1 week?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom discount 10% car rent l Kairouan 4 days?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "bghit thaman location voiture l Nice w 2 adults?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ch7al t9adar tkoun l prix l car rental fl Tozeur 7 days?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "salam, car rent price fl Djerba 5 euros per day?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "5 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech location voiture l Antalya 3 persons?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "3 persons",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarif 1200 € l car rent fl Charm el-Cheikh 1 week?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ch7al thaman car rent fl Brussels 800 dinars 2 days?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3ref thaman location voiture fl Kairouan 4 adults?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "salam, thaman car rental fi Tabarka l 6 jours?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

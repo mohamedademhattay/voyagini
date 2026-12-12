@@ -1,0 +1,262 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Marseille, Cappadoce, Malaisie, Monastir, Genève, Vienne, Nice, Antalya, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n3mil booking 5 nites fi Sousse men 12-janv 2025",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "12-janv 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nites",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "7ebbi n9ta3 hotel fi Monastir b 700 dinars 2 jours",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "mchiti f Marrakech t7eb t7taj hotel b 1 semaine",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andek souk hotel 5 nites fi Vienne 300 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech n9dar n7ot 3aboud fi Nice 4 nites 2 adultes",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t7eb t3ti hotel fi Antalya 3 jours 250 dinars",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "250 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b7al 3andkom 5 nites fi Geneva b 1 semaine",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "7ebb t7taj hotel fi Oran 2 nuits 200 €",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n9dar n9ta3 4 nites fi Sousse men 23 mars 2026",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "23 mars 2026",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 5 nites fi Monastir 2 adultes 400 dinars",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t7eb t9adar t3ti hotel 1 semaine fi Nice men 15-janv",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "15-janv",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "7ebb n9ta3 hotel fi Antalya 7 jours 1 semaine 3 adultes",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb 3ti hotel 2 nuits 1 semaine fi Geneva men 5 mars",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "t9dar t7ott 4 nites fi Sousse b 300 dinars men 12-janv 2025",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "12-janv 2025",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

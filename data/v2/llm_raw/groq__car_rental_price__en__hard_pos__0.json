@@ -1,0 +1,247 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:08:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Grèce, Sousse, Paris, Japon, Espagne, Doha, Tabarka, Malaisie, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you tell me the price for renting a car in Bangkok for a week?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I need the cost of a 3‑day car hire in Paris during the summer vacation.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the daily rate for a car rental in Sousse for my family of four?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me a quote for a weekend car rental in Doha?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "How much would it cost to rent a car in Greece for 10 days in August?",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m planning a business trip to Tokyo and need the price for a compact car for 5 days.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "business trip",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please provide the rental price for a sedan in Malaisie for two weeks.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What’s the cost of a car hire in Tabarka for a solo traveler for 4 nights?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Give me the price per day for a car in Spain during the Easter holidays.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "Easter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to know the total price for renting a car in Tataouine for 6 days with a budget of 500 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How expensive is a luxury car rental in Japan for a week-long stay?",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "a week-long",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you send me the rates for a car in Barcelona for a 3‑night weekend getaway?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What’s the price for a car rental in the Greek islands for 12 days in September?",
+   "entities": [
+    {
+     "text": "Greek islands",
+     "label": "LOC"
+    },
+    {
+     "text": "12 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the cost of a compact car in Doha for 2 adults for 5 days in November.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me the daily price for renting a car in Paris for a family of three during the Christmas season.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Christmas",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

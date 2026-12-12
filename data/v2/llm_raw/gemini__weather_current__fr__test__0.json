@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "weather_current",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Monastir, Vienne, Munich, Dubaï, Barcelone, Tabarka, Bali, Bizerte, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Dis-moi c'est quoi le temps à Monastir en ce moment stp ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il fait quel temps à Dubaï en ce moment ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tu saurais me dire si il pleut actuellement à Rome ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ambiance climatique sur place à Vienne ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On se les gèle ou pas à Munich aujourd'hui ?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux connaitre la temperature actuelle à Tabarka",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quel temps fait il à Bizerte ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "C'est comment la météo là tout de suite à Barcelone ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il fait chaud en Égypte en ce moment ?",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin de savoir le climat présent à Bali",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fait beau en ce moment ou c'est la cata ?",
+   "entities": []
+  },
+  {
+   "text": "Donne moi les conditions meteo actuelles",
+   "entities": []
+  }
+ ]
+}

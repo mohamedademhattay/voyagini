@@ -1,0 +1,154 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "availability",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:29:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bali, Espagne, Londres, Djerba, Bruxelles, Marseille, Athènes, Japon, Bizerte, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل توجد أماكن شاغرة لرحلة جماعية نحو دجربة في آخر الشهر؟",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "آخر الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي هل ما زال هناك متسع في الفنادق في أثينا الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن غرف خالية في بالي لمدة خمسة أيام لشخصين",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل من إمكانية للحجز نحو اسبانيا في شهر أوت القادم؟",
+   "entities": [
+    {
+     "text": "اسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أوت القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توفرون مقاعد متاحة للسفر إلى لندن؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ما إذا كانت البلاصة فارغة في الرحلات نحو بروكسل يوم الجمعة",
+   "entities": [
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    },
+    {
+     "text": "يوم الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد أي مكان متبقي نحو اليابان لأربعة أشخاص؟",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "لأربعة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مساء الخير، هل توجد طاقة استيعاب لثلاثة أفراد في نزل بمدينة بنزرت خلال عطلة نهاية الأسبوع؟",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل ما زالت الشقق المتاحة في بودابست متوفرة لفترة أسبوعين؟",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عسلامة، هل هناك شواغر في رحلات مرسيليا هذا الصيف؟",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر أماكن خالية حاليا؟",
+   "entities": []
+  },
+  {
+   "text": "بربي شوفولي فماشي بلايص فارغة للتمتع بالعرض السياحي؟",
+   "entities": []
+  }
+ ]
+}

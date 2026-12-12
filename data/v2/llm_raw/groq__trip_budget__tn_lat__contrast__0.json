@@ -1,0 +1,384 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "trip_budget",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Turquie, Budapest, Hammamet, Bangkok, Lisbonne, Thaïlande, Le Caire, Munich, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Chnowa budget li n7taj n7otou bech n5alli 5 days f Istanbul?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9adar n9oul 2000 € li 2 adultes w 3 nights f Budapest?",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al na9der n7seb 1200 dinars lil 1 semaine f Tunis?",
+   "entities": [
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besh n3ref ch7al n7taj fl budget lil 7 days f Thailand?",
+   "entities": [
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb na3ref kifeh na9der n3mil budget 1500 € lil 4 personnes f Marrakech l'été?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "l'été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa le coût total 800 dinars lil 3 nights f Hammamet?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9a le budget li ykoun 2500 € lil 10 jours f Le Caire?",
+   "entities": [
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3arf ch7al n7taj fl budget li ykoun 1800 € lil 2 weeks f Lisbonne?",
+   "entities": [
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al fl budget 900 € lil 5 jours f Munich?",
+   "entities": [
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B7eb n3ref ch7al ykoun le budget 1100 dinars lil 6 nights f Bangkok?",
+   "entities": [
+    {
+     "text": "1100 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa le prix total 1300 € lil 3 days f Istanbul w 2 nights f Ankara?",
+   "entities": [
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Ankara",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7seb le budget li ykoun 2100 € lil 7 days f Tunisia?",
+   "entities": [
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al fl budget 750 dinars lil 4 personnes f Budapest l'hiver?",
+   "entities": [
+    {
+     "text": "750 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb ne3ref ch7al n7taj fl budget lil 2 adults w 1 child f Dubai 5 nights?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9adech ykoun le budget 1650 € lil 8 jours f Lisbonne?",
+   "entities": [
+    {
+     "text": "1650 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa le total 950 dinars lil 3 days w 2 nights f Hammamet?",
+   "entities": [
+    {
+     "text": "950 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n3ref le coût total li ykoun 1400 € lil 2 weeks f Munich?",
+   "entities": [
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ch7al ykoun le budget 1200 € lil 5 personnes f Marrakech f été?",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb na3ref le coût total 1800 € lil 9 days f Bangkok w 2 days f Phuket?",
+   "entities": [
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "Phuket",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B7eb n3ref ch7al n7taj fl budget 2000 dinars lil 6 nights f Tunis?",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

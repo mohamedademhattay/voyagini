@@ -1,0 +1,462 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "booking_conditions",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T20:04:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Munich, Doha, Italie, Rome, Kairouan, Vienne, Berlin, Naples, Médine, Bangkok (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود حجز رحلة إلى مومنخ في نهاية شهر أغسطس لمدة خمسة أيام، مع دفع مقدماً 500 يورو. هل يمكنني تقديم بطاقة هوية وتوقيع العقد؟",
+   "entities": [
+    {
+     "text": "مومنخ",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل تحتاجون إلى دفعة مقدمة عند حجز رحلة إلى بوخارست؟ أريد السفر مع زوجتي في الأسبوع القادم، بميزانية 800 دينار تونسي.",
+   "entities": [
+    {
+     "text": "بوخارست",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى روما خلال شهر سبتمبر لمدة أسبوع، مع دفع نصف المبلغ مقدماً. هل أحتاج إلى وثائق خاصة؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "نصف المبلغ مقدماً",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى فيينا مع عائلتي من 4 أفراد في 15 أكتوبر، هل يمكنني دفع 300 يورو كدفع مقدّم؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة شروط الدفع عند حجز رحلة إلى بانكوك خلال شهر ديسمبر. أود دفع 200 دولار كدفعة مقدّمة.",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "200 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز رحلة إلى كايرو مع 2 أطفال في بداية شهر يناير، مع دفع 400 يورو مسبقاً؟",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية شهر يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أطفال",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى إيطاليا لمدة 10 أيام في فصل الربيع، مع دفع 600 يورو مقدماً. ما هي المستندات المطلوبة؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة إلى كايرو مع زوجتي في 5 مارس، هل يمكن دفع 250 يورو كدفعة مقدّمة؟",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "5 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى برلين مع عائلتي 3 أفراد في 20 فبراير، هل أحتاج إلى دفع 350 يورو مقدماً؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "20 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز رحلة إلى نابل لمدة أسبوعين في أغسطس، مع دفع 700 يورو كدفعة مقدّمة. ما هي الشروط؟",
+   "entities": [
+    {
+     "text": "نابل",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز رحلة إلى ميدين مع 2 أطفال في منتصف شهر سبتمبر، مع دفع 500 دينار تونسي مقدماً؟",
+   "entities": [
+    {
+     "text": "ميدين",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أطفال",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة إلى دبي في 10 نوفمبر مع زوجتي، مع دفع 300 دولار كدفعة مقدّمة. ما المستندات المطلوبة؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "10 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى كايرو مع عائلتي 5 أفراد في 12 أبريل، هل يمكن دفع 400 يورو كدفعة مقدّمة؟",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "12 أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى فيينا خلال شهر يناير مع 2 أطفال، هل أحتاج إلى دفع 200 يورو مقدماً؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أطفال",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة إلى روما مع 3 أفراد في 15 سبتمبر، هل يمكن دفع 250 يورو كدفعة مقدّمة؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "15 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز رحلة إلى كايرو مع 4 أفراد في بداية شهر أكتوبر، مع دفع 350 يورو مقدماً؟",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية شهر أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى فيينا خلال شهر مايو لمدة خمسة أيام، مع دفع 400 يورو مقدماً. ما هي الوثائق المطلوبة؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى برلين مع عائلتي في 22 سبتمبر، هل يمكن دفع 300 يورو كدفعة مقدّمة؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "22 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "300 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى نابل في 5 نوفمبر مع 2 أطفال، مع دفع 250 دينار تونسي كدفعة مقدّمة. ما هو الحد الأقصى للتأخير؟",
+   "entities": [
+    {
+     "text": "نابل",
+     "label": "LOC"
+    },
+    {
+     "text": "5 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أطفال",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز رحلة إلى ميدين مع عائلتي 3 أفراد في 10 ديسمبر، مع دفع 350 يورو مقدماً؟",
+   "entities": [
+    {
+     "text": "ميدين",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى بوسطن في 1 يناير مع زوجتي، مع دفع 200 دولار كدفعة مقدّمة. هل أحتاج إلى تأشيرة؟",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "1 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة إلى كايرو مع عائلتي 4 أفراد في 30 أبريل، مع دفع 400 يورو كدفعة مقدّمة. هل هناك شروط خاصة؟",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "30 أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

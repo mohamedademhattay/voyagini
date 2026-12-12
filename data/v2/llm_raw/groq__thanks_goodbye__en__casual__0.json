@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "thanks_goodbye",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:11:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Thanks for the help, see ya!",
+   "entities": []
+  },
+  {
+   "text": "Appreciate it, bye",
+   "entities": []
+  },
+  {
+   "text": "thx, that was great",
+   "entities": []
+  },
+  {
+   "text": "Thanks a lot, I'm all set",
+   "entities": []
+  },
+  {
+   "text": "Cool, thanks!",
+   "entities": []
+  },
+  {
+   "text": "Thanks, that's all i need",
+   "entities": []
+  },
+  {
+   "text": "Great service, goodbye!",
+   "entities": []
+  },
+  {
+   "text": "Thanks u",
+   "entities": []
+  },
+  {
+   "text": "Thanks! See you later",
+   "entities": []
+  },
+  {
+   "text": "Thanks for everything, ciao",
+   "entities": []
+  },
+  {
+   "text": "Thanks a bunch, I'm good",
+   "entities": []
+  },
+  {
+   "text": "Ok thanks, that'll do",
+   "entities": []
+  },
+  {
+   "text": "Thx, all good now",
+   "entities": []
+  },
+  {
+   "text": "Thanks, that's perfect",
+   "entities": []
+  },
+  {
+   "text": "Thanks for the info, talk later",
+   "entities": []
+  },
+  {
+   "text": "Thanks! I'm done",
+   "entities": []
+  },
+  {
+   "text": "thanks for the quick reply!",
+   "entities": []
+  },
+  {
+   "text": "thanks u, see u later",
+   "entities": []
+  },
+  {
+   "text": "Thx, that's it",
+   "entities": []
+  },
+  {
+   "text": "Thanks! Bye",
+   "entities": []
+  },
+  {
+   "text": "Thanks a lot, have a good day",
+   "entities": []
+  },
+  {
+   "text": "Thanks, I got it, cheers",
+   "entities": []
+  },
+  {
+   "text": "thanks for the support, goodbye",
+   "entities": []
+  },
+  {
+   "text": "Thank you, that's all",
+   "entities": []
+  },
+  {
+   "text": "thanks i guess that's it",
+   "entities": []
+  }
+ ]
+}

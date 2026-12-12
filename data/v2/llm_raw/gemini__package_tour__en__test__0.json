@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "package_tour",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:21:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Munich, Malaisie, Égypte, Tokyo, Athènes, Genève, Séville, Vienne, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, looking for an all inclusive resort deal in Sousse for next month please",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book me a flight and hotel package to Tokyo? 2 adults, 7 days.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "um wanna find a cheap omra formula for december under 2500 dinars",
+   "entities": [
+    {
+     "text": "december",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Got any good vacation bundles for Vienna? Need flight + accommodation for family of 4.",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "organise trip to Malaisie all inclusive please",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Im planning a getaway to Egypt next week, want a complete holiday package with flights included",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for flight + hotel deal to London for 3 persons starting summer",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "3 persons",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "sevilla vacation package price?",
+   "entities": [
+    {
+     "text": "sevilla",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any nice stay in Geneve with everything paid? transport and hotel for solo traveler",
+   "entities": [
+    {
+     "text": "Geneve",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a weekend getaway package to Athens for two, max 900 euros",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "hoping to book a complete tour package to Munich including plane tickets for 5 days",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "do you have omra packages for this season?",
+   "entities": [
+    {
+     "text": "this season",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

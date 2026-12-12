@@ -1,0 +1,330 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_forecast",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:46:35+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Oran, Maroc, Hammamet, Kuala Lumpur, Sousse, Bali, Vienne, Naples, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chnowa el jowwa fi Sousse l'khmis?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "khmis",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom forecast ta3 l'meteo fi Bali lebes?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech bech ybda l chita fi Napoli?",
+   "entities": [
+    {
+     "text": "Napoli",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa l temperature fi Rome 3la 2 jom3a?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jom3a",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "choufi el jaw w9t 7ob 5 days fi Vienne",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andi safar l Kuala Lumpur, chnowa el weather forecast?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el forecast ta3 l'jowwa fi Oran 1 semaine?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b7al chnowa el jaw fi Hammamet baad el 15 March?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "15 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el temperature fi Japon l'ghodwa?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "l'ghodwa",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "forecast l'jowwa fi Maroc next week",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnebech n7eb n3raf el weather forecast fi Sousse 3 days",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "el meteo fi Bali 10/12/2024?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "10/12/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chna7seb el temperature fi Rome 3la 5 jom3a",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jom3a",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b7a7, forecast l'jowwa fi Vienne weekend?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el jaw fi Kuala Lumpur 2 weeks later?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chb9a 7aja fel forecast ta3 l'jowwa fi Oran?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el weather forecast fi Napoli 3 months?",
+   "entities": [
+    {
+     "text": "Napoli",
+     "label": "LOC"
+    },
+    {
+     "text": "3 months",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnewa el temperature forecast fi Hammamet 7 days",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chna9dar n7eb n3aref el jowwa fi Japon next mon?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "next mon",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9a fi el forecast fi Maroc 4 days?",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "el weather forecast ta3 l'jowwa fi Sousse ba3d l 20 Oct?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "20 Oct",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el jowwa fi Bali l'sb3a?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "l'sb3a",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "forecast ta3 l'jowwa fi Oran le mois jey?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois jey",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chne9ra el weather forecast fi Vienne 6/6?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "6/6",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el temperature forecast fi Rome l'7al?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el jaw fi Kuala Lumpur 5 days?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

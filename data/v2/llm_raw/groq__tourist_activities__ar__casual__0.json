@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "tourist_activities",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:21:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, Montréal, Tozeur, Égypte, Kuala Lumpur, Prague, Rome, Médine, Nice, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هي الأنشطة اللي نعملها في شاطئ شاطئ شريف في تونس؟",
+   "entities": [
+    {
+     "text": "شريف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حاب نعمل جولة في القرى التقليدية بــ توزر",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو أحسن رياضة مائية نعملها في تونس؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نجرب سفاري في الصحراء، كم المدة المطلوبة؟",
+   "entities": []
+  },
+  {
+   "text": "نقترح عليك تروح للـ كابادوكيا، المناظر ساحرة",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في أي وقت من السنة يكون الطقس ممتاز للغوص في تونس؟",
+   "entities": []
+  },
+  {
+   "text": "نقترح رحلة مشي في جبال الأندلس، هل تحبها؟",
+   "entities": []
+  },
+  {
+   "text": "كم تكلف رحلة 5 أيام في روم للزوجين؟",
+   "entities": [
+    {
+     "text": "روم",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل تور في مدينة نيس، هل عندكم عروض؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو الأنشطة المتوفرة في مونتريال للطلاب؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترح زيارة المتنزهات الوطنية في كوالالمبور",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حاب نعمل جولة بالدراجة في العاصمة تونس لمدة يومين",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نشاط عائلي في مدينتنا تونس للطفل الصغير",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل في رحلات سفاري في الصحراء للمتزوجين فقط؟",
+   "entities": []
+  },
+  {
+   "text": "نقترح جولة بحرية في البحر المتوسط لمدة 3 أيام",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأنشطة الليلية المشهورة في براغ؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نريد تجربة ركوب الخيل في صحراء توزر، كم التكلفة؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل رحلة مشي في جبال الأطلس، هل عندكم دليل؟",
+   "entities": []
+  },
+  {
+   "text": "كم عدد الأشخاص اللي يقدروا يشاركوا في رحلة القوارب بــ شاطئ شريف؟",
+   "entities": [
+    {
+     "text": "شريف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترح نشاط تزلج على الرمال في الصحراء، هل هو ممتع؟",
+   "entities": []
+  },
+  {
+   "text": "ما هي الأنشطة الثقافية المتوفرة في المدينة القديمة بــ ميدان؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعمل تور للغواصين في البحر الأحمر بمصر، 2 بالغين",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترح زيارة معالم طبيعية في كابادوكيا، هل تحب التجربة؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نشاط للترفيه في شاطئ شريف لليومين، ميزانية 200 دينار",
+   "entities": [
+    {
+     "text": "شريف",
+     "label": "LOC"
+    },
+    {
+     "text": "200 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "اليومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الفعاليات الموسمية في نيس خلال الصيف؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نقترح رحلة سفاري للغابة في تونس، 4 أفراد",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نشاط ممتع للأطفال في مدينة مونتريال، هل عندكم اقتراحات؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

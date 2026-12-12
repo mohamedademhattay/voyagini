@@ -1,0 +1,366 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:25:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Oran, Canada, Japon, Santorin, Le Caire, Barcelone, Dubaï, Amsterdam, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نحجز كطلة فدار لافن سابا في مارسيليا 2 لالي",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 لالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي عائلة و نحب غرفة ل 3 أيام في سانتورين",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نحجز ل 2 بالغين ف دُبي ل 5 أيام",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدَّاش تكمّل كطلة في بارسلونا للناس 4",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب كطلة في ل كاير ل 1 اسبوع",
+   "entities": [
+    {
+     "text": "ل كاير",
+     "label": "LOC"
+    },
+    {
+     "text": "1 اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حجز غرفة ل عائلة 5 في امستردام",
+   "entities": [
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري بيت لل 2 في مراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قعدة ل 3 اشخاص في كندا في شهر ماي",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ماي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحب نكمل كطلة في اوران 4 ليالي",
+   "entities": [
+    {
+     "text": "اوران",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حجز فندق لزوجين في طوكيو 7 ايام",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 ايام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستنى في سوسن في مارسيليا",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كطلة ل 1 شخص في ساندري في سابا",
+   "entities": [
+    {
+     "text": "ساندري",
+     "label": "LOC"
+    },
+    {
+     "text": "1 شخص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز غرفة ل 3 لالي في ليون",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "3 لالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل ريزرف فندق 2 بالغين في دبي",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز ل 6 اشخاص في هوتيل في بارسلون",
+   "entities": [
+    {
+     "text": "بارسلون",
+     "label": "LOC"
+    },
+    {
+     "text": "6 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقصد ساندري ف ساندري",
+   "entities": [
+    {
+     "text": "ساندري",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز ل 3 أيام في امستردام",
+   "entities": [
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "غرفة للزوجين في سابا",
+   "entities": [
+    {
+     "text": "سابا",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب حجز 2 بالغين ف مراكش ل 4 ليالي",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري فندق في كندا لل عائلة 5",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحب نحجز غرفة في طوكيو ل 5 أيام",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل ريزرف في سانتورين ل 2 اشخاص",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قَدَّاش ثمن غرفة ل 1 في دُبي",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    },
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب حجز سبيت في اوران لل 3 اسابيع",
+   "entities": [
+    {
+     "text": "اوران",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "غرفة لزوجين في مارسيليا 1500 €",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حجز ل 4 بالغين في بارسلونا 800 دينار",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "4 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

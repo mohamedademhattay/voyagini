@@ -1,0 +1,663 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:05:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Zanzibar, Tozeur, Istanbul, Italie, Monastir, Paris, Marseille, Bangkok, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je cherche un vol aller-retour de Paris à Rome du 5 au 12 mai pour deux adultes, budget maximum 1500 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez-vous me proposer les meilleures options de vol entre Marseille et Bangkok du 10 au 20 juin, pour une famille de quatre personnes, avec un budget de 3500 € ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un aller simple de Monastir à Londres, départ le 15 juillet, en classe économique, pour un seul voyageur.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un seul voyageur",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est-il possible de trouver un vol de Tozeur à Istanbul pour le 22 octobre, deux adultes, avec un budget de 1200 € ?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "22 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un vol de Rome à Paris, aller le 3 septembre et retour le 10 septembre, pour une famille de trois, budget 2500 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "3 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Planifiez un vol entre Istanbul et Londres, départ le 5 décembre, arrivée le 6 décembre, pour un adulte, budget 900 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "5 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un aller simple de Marseille à Tozeur, le 18 novembre, pour deux adultes, avec un budget de 1100 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "18 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Proposez-moi un vol de Bangkok à Istanbul, le 12 avril, 5 jours de séjour, pour un couple, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un aller-retour de Paris à Monastir, départ 28 février, retour 5 mars, 8 adultes, budget 2200 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "28 février",
+     "label": "DATE"
+    },
+    {
+     "text": "5 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "8 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce que vous avez des vols de Rome à Bangkok le 1er mars, 7 jours, pour trois enfants, budget 1400 € ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "1er mars",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "trois enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un aller simple de Londres à Tozeur, le 10 octobre, pour un adulte, budget 950 €.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Proposez-moi un vol de Marseille à Istanbul, le 20 juin, retour le 27 juin, pour deux adultes, 6 jours, budget 1300 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "27 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un aller-retour de Monastir à Bangkok, départ le 15 août, retour le 22 août, pour un couple, 7 jours, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Vous avez des vols de Rome à London le 5 juillet, 10 jours de séjour, pour trois adultes, budget 3000 € ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "5 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol de Istanbul à Marseille, départ le 25 mars, retour le 2 avril, pour un adulte seul, budget 800 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "25 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Planifiez un aller simple de Paris à Zanzibar, le 30 septembre, pour une famille de cinq, budget 2700 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "30 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de cinq",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un vol de Tozeur à Bangkok, départ le 1er décembre, retour le 10 décembre, pour deux enfants, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "1er décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Proposez-moi un aller-retour de Marseille à Istanbul, départ le 12 avril, retour le 20 avril, pour une famille de quatre, 8 jours, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "20 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol de Rome à Londres, le 23 janvier, retour le 30 janvier, pour trois adultes, 7 jours, budget 2100 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "23 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "30 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que vous avez des vols de Monastir à Tozeur, le 8 mars, aller simple, pour un adulte, budget 600 € ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "8 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un aller-retour de Paris à Istanbul, départ le 18 février, retour le 25 février, pour deux enfants, 7 jours, budget 1400 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "18 février",
+     "label": "DATE"
+    },
+    {
+     "text": "25 février",
+     "label": "DATE"
+    },
+    {
+     "text": "deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol de Londres à Marseille, le 9 juin, retour le 16 juin, pour deux adultes, 1 semaine, budget 1700 €.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "9 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "16 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Proposez un aller simple de Tozeur à Bangkok, le 4 juillet, pour un adulte, budget 1200 €.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "4 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

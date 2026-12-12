@@ -1,0 +1,251 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Maroc, Tozeur, Kairouan, Amsterdam, Égypte, Genève, Canada, Japon, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بش نحب نأجر سيارة في مارسيلي 5 أيام",
+   "entities": [
+    {
+     "text": "مارسيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أنا وحبيبتي نحبوا نأجر سيارة في طوسير من 10 إلى 15 فبراير",
+   "entities": [
+    {
+     "text": "طوسير",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 15 فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأجر سيارة للذهاب للبرج العالي في قيروان",
+   "entities": [
+    {
+     "text": "قيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة في أمانسـت 3 أيام مع صرافة",
+   "entities": [
+    {
+     "text": "أمانسـت",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ممكن نأجر سيارة في كيرمنغست 2 شبّات",
+   "entities": [
+    {
+     "text": "كيرمنغست",
+     "label": "LOC"
+    },
+    {
+     "text": "2 شبّات",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أطلب أستأجر سيارة في كايرو 4 أيام",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأجر عربية في جنيف مع ناقل",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عايد نأجر سيارة في كندا لأسبوع واحد",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد أستأجر سيارة في اليابان 7 أيام",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأجر سيارة في أُوران 2 أيام",
+   "entities": [
+    {
+     "text": "أُوران",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج أستأجر سيارة في باريس من 15 إلى 20 مارس",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 إلى 20 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأجر سيارة في سطيف 3 أيام مع مساعدة",
+   "entities": [
+    {
+     "text": "سطيف",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأجر سيارة في تونس العاصمة 4 أيام مع شاحن",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أطلب أستأجر سيارة في صقلية 5 أيام",
+   "entities": [
+    {
+     "text": "صقلية",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأجر سيارة في بوسطن 2 شبّات",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "2 شبّات",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأجر سيارة في مراكش 1 أسبوع",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "1 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج أستأجر سيارة في جزر الكناري 6 أيام",
+   "entities": [
+    {
+     "text": "جزر الكناري",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أطلب أستأجر سيارة في برازيل 10 أيام",
+   "entities": [
+    {
+     "text": "برازيل",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأجر سيارة في إيطاليا 3 أيام مع حجز مسبق",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

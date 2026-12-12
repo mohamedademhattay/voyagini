@@ -1,0 +1,199 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "restaurant_search",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:53+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Grèce, Munich, Santorin, Monastir, Espagne, Hammamet, Bizerte, Tokyo, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى مطعم مالح في Barcelone، وين نقدر نحجز؟",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعاود نلقى مطعم في Santorin، بش نأكل مع العائلة",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "لو سمحت، شنية الأسعار في مطعم في Monastir؟",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نختار مطعم في Hammamet، ممكن تريني العناوين؟",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح لمطعم في Naples، مع عدد من 4 أشخاص",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أهلاً، نحب نبحث على مطعم في Tokyo، واش الأكلات التقليدية؟",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن مطعم في Bizerte، وبالخصم للطلاب",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نلقى مطعم في Espagne يناسب 2 بالغين؟",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى مطعم في Munich، مع حجز للغداء",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية الأطباق الشعبية في مطعم في Santorin؟",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ممكن تفرجوني مطاعم في Barcelone على الأسعار؟",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد أبحث مطعم في Monastir للغداء اليوم",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شوف لي مطعم في Naples يناسب 3 أشخاص، مع حجز",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف مطعم في Bizerte يقدّم الأطباق البحرية",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نلقى مطعم في Munich للغداء بعد ظهر",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث مطعم في Tokyo مع أطباق الحوت المدخّن",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نلقى مطعم في Espagne يناسب 2 بالغين و2 أطفال؟",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين و2 أطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في مطعم في Hamburg لليلة الغداء مع أصدقاء",
+   "entities": [
+    {
+     "text": "Hamburg",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج مطعم في Grèce يقيم على البحر",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

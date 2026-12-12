@@ -1,0 +1,286 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "destination_info",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:15:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Grèce, Bizerte, Hammamet, Cappadoce, Dubaï, Munich, Budapest, Tataouine, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, what's the best time to visit Malta?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me about safety in Greece summer?",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any info on language in bizerte",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How safe is Hammamet for solo travelers?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the weather like in Cappadoce in april?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "april",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need deets on Dubai visa and language",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "when is the best season for munich?",
+   "entities": [
+    {
+     "text": "munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Budapest in winter, is it safe?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "tataouine climate during fall",
+   "entities": [
+    {
+     "text": "tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "fall",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What language do they speak in Canada?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Any safety tips for Malta night life?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is Greek the main language in Greece?",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How many days is ideal in Cappadoce?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 1500 € for Dubai trip, what season?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "when should i go to Budapest for nice weather",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is it safe to travel alone to Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "best time for family of 4 in Canada?",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's the official language in Malta?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any safety concerns in Tataouine summer?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "how long should i stay in Munich?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is Greek spoken in the streets of Greece?",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What season is best for beach in Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can i travel solo to Budapest?",
+   "entities": [
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is it safe to walk around bizerte at night?",
+   "entities": [
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "when is peak tourist season in Canada?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to know language and safety in Dubai",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

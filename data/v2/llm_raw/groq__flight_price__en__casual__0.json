@@ -1,0 +1,435 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:11:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Paris, Lyon, Sousse, Tunis, Malte, Tabarka, Bali, Djerba, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much for a flight to Seville next week?",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "price of a ticket to Paris 12/05",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "what's the cost flyin to Lyon 2 adults",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ticket price to Sousse for 3 days stay",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "how cheap can a flight to Tunis be?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any deals for Malta 1500 € roundtrip",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "price for flight Tabarka summer",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "cost of a Bali ticket for 1 person",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1 person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "flight to Djerba 800 dinars?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how much is a Lisbon flight 2 kids",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "price 2 adult flight to Seville 07/08",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "07/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight cost to Paris next month",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "what does a 5 day Bali trip cost?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "5 day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "price of a ticket to Lyon 3000 €",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "cheapest flight to Sousse for family of 4",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "how much fly to Tunis 2 adults 1 child",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any offers Malta 2024-06-15",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "2024-06-15",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ticket price Tabarka 600 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "cost of Bali flight 1 adult",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "flight to Djerba cheap 5 days stay",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Lisbonne flight price 2 adults 2 nights",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "how much 2adlt flight to Seville?",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "2adlt",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "price for Paris flight 07/10 1500 €",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "07/10",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "fly to Lyon cost 3 people 2025 summer",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2025 summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ticket price Sousse 800 €",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how cheap is flight to Tunis for 2?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any price for Malta 4 adults 2024-12",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2024-12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "cost flight Tabarka 1 week 500 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "how much Bali flight 2 adults 2024 spring",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2024 spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "price for Djerba ticket 3 persons",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3 persons",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Lisbonne flight cost?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

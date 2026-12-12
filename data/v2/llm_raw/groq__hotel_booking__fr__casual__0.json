@@ -1,0 +1,405 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:05:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Séville, Malte, Naples, Tabarka, Paris, Bizerte, Turquie, Marseille, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux réserver une chambre à Paris du 12 au 15 juillet",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un petit hôtel à Tabarka pour 3 nuits s.v.p",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais booker un room à Naples pour 2 pers du 5 au 10 août",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 au 10 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel cheap a Marseille du 20/09 au 23/09",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "20/09 au 23/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve moi une suite à la Cappadoce du 1er juin",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1er juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'une chambre a Tozeur pour 5 jours en juillet",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Une nuit à Séville pour 2 adultes, budget 200 €",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un hotel à Bizerte du 10/10 au 15/10 pour ma famille",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "10/10 au 15/10",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Reservez moi une chambre double à Turquie du 12 au 17 septembre",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 17 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Malte 3 nuits, 1 pers, budget 300€",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux une petite chambre à Paris du 2 au 4 mai",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 4 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "un room a Cappadoce pour 2 adultes du 15 au 20 juin",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 au 20 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Tabarka 1 semaine pour 4 pers",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Napoli du 8 a 12 mars, budget 250 euros",
+   "entities": [
+    {
+     "text": "Napoli",
+     "label": "LOC"
+    },
+    {
+     "text": "8 a 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Jvoul réserver un hotel à Marseille du 22/11 au 25/11",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "22/11 au 25/11",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un petit hotel à Tozeur 2 nuits, seul",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un double a Séville du 3 au 7 juillet",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 7 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Resrv un room à Bizerte 4 jours pour 2 adultes",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un hôtel à Turquie du 10 au 15 août pour 3 pers",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Malte pour 1 semaine, budget 600 €",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais un chalet a Paris du 5 au 9 septembre",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 9 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un room a Cappadoce 3 pers du 20 au 25 nov",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 au 25 nov",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hotel a Tabarka 2 nuits pour 1500 dinars",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Resrve moi un petit hôtel à Marseille du 12 au 14 avril pour 2 adultes",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 14 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un chambre à Tozeur du 1er au 4 juin pour ma famille de 5",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 4 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

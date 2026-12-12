@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Barcelone, Vienne, Japon, Istanbul, Munich, Amsterdam, Séville, Tozeur, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل تبقى أية غرف متاحة في هوتيل فندق في أثينا لليوم الخامس من أكتوبر؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "الخامس من أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة ما إذا كان هناك مكان متاح في فندق في برشلونة في نهاية الشهر الجاري.",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر الجاري",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل لا تزال هناك مقاعد متاحة في الرحلة إلى اليابان في بداية الشهر القادم؟",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "أولى الشهر القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر غرفًا إضافية في فندق في اسطنبول بتاريخ 12 نوفمبر؟",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "12 نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ماذا عن توافر مكاتب في فندق في مюнخ في الأسبوع المقبل؟",
+   "entities": [
+    {
+     "text": "مюнخ",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل ستستمر العروض الخاصة في هوتيل في أمستردام في عطلة نهاية الأسبوع؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ما إذا كانت هناك نوافذ متاحة في فندق في سيلي في 3 أكتوبر.",
+   "entities": [
+    {
+     "text": "سيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل ما زالت هناك مساحات خالية في فندق في توزر في يوليو؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك مقاعد متاحة لرحلة إلى أنطاليا في نهاية الشهر؟",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تبقى أماكن متوفرة في فندق في أثينا لليلة 20 سبتمبر؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "20 سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مكان متاح في فندق في برشلونة في يوم 15 نوفمبر؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "15 نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هي حالة التوفر في فندق في اليابان في الأسبوع الثاني من يناير؟",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الثاني من يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تبقى أماكن في فندق في اسطنبول بتاريخ 25 ديسمبر؟",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "25 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل لا تزال هناك غرف متاحة في فندق في مюнخ في الأسبوع الثالث من مارس؟",
+   "entities": [
+    {
+     "text": "مюнخ",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الثالث من مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يتوفر شيء في فندق في أمستردام يوم الجمعة المقبل؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو وضع التوفر في فندق في سيلي في شهر أبريل؟",
+   "entities": [
+    {
+     "text": "سيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد مقاعد متاحة في فندق في توزر في منتصف شهر مايو؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف شهر مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل ما زالت هناك أماكن متاحة في فندق في أنطاليا في نهاية شهر يونيو؟",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل تبقى غرفًا متاحة في فندق في أثينا في منتصف شهر يوليو؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف شهر يوليو",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

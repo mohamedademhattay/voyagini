@@ -1,0 +1,6639 @@
+{
+ "system": "v2 : language = Char n-grammes + Naive Bayes, intent = multilingual-e5-small fine-tuné, entities = Hybride (règles prioritaires + modèle) — règles pour BUDGET",
+ "challenge_v2": {
+  "system": "v2",
+  "n": 183,
+  "n_intent": 180,
+  "intent": {
+   "accuracy": 0.8444,
+   "precision_macro": 0.8662,
+   "recall_macro": 0.8479,
+   "f1_macro": 0.8312
+  },
+  "entities": {
+   "LOC": {
+    "precision": 0.8968,
+    "recall": 0.9658,
+    "f1": 0.93,
+    "support": 117
+   },
+   "DATE": {
+    "precision": 0.8125,
+    "recall": 0.65,
+    "f1": 0.7222,
+    "support": 40
+   },
+   "DURATION": {
+    "precision": 0.9167,
+    "recall": 0.8462,
+    "f1": 0.88,
+    "support": 13
+   },
+   "BUDGET": {
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1": 0.8235,
+    "support": 7
+   },
+   "TRAVELERS": {
+    "precision": 0.5714,
+    "recall": 0.6667,
+    "f1": 0.6154,
+    "support": 6
+   },
+   "ALL": {
+    "precision": 0.861,
+    "recall": 0.8798,
+    "f1": 0.8703,
+    "support": 183
+   }
+  },
+  "latency_ms": {
+   "median": 30.43,
+   "mean": 32.01
+  },
+  "confusion": {
+   "labels": [
+    "airport_transfer",
+    "availability",
+    "booking_conditions",
+    "cancellation_modification",
+    "car_rental_price",
+    "car_rental_search",
+    "currency_conversion",
+    "destination_recommendation",
+    "exchange_rate",
+    "flight_booking",
+    "flight_price",
+    "flight_search",
+    "flight_status",
+    "greeting",
+    "ground_transport",
+    "guided_circuit",
+    "hotel_amenities",
+    "hotel_booking",
+    "hotel_price",
+    "hotel_search",
+    "human_agent",
+    "itinerary",
+    "local_food",
+    "museum_attraction",
+    "out_of_scope",
+    "package_tour",
+    "restaurant_search",
+    "thanks_goodbye",
+    "tourist_activities",
+    "travel_documents",
+    "trip_budget",
+    "visa_requirements",
+    "weather_current",
+    "weather_forecast"
+   ],
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     34,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4
+    ]
+   ]
+  },
+  "errors": [
+   {
+    "text": "Un bon couscous au poisson à Kélibia, tu connais ?",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "Je cherche une agence pour louer une voiture à l'aéroport de Monastir.",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Any cheap flights from London to Tunis in May?",
+    "gold": "flight_price",
+    "pred": "flight_search"
+   },
+   {
+    "text": "هل يوجد مسبح في فندق المنستير؟",
+    "gold": "hotel_amenities",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "وين نخرج نتفسح في الليل في سوسة؟",
+    "gold": "tourist_activities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "وين ناكل كسكسي بالحوت باهي في المهدية؟",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "Famma vol men Tunis l Paris nhar sebt?",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "Bech tsob ghodwa fi Bizerte?",
+    "gold": "weather_forecast",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "Win nemchi fi sif m3a l3ayla?",
+    "gold": "destination_recommendation",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Kifech netayeb couscous?",
+    "gold": "out_of_scope",
+    "pred": "local_food"
+   },
+   {
+    "text": "9addech 3omr el ardh?",
+    "gold": "out_of_scope",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "يعيشك، بالسلامة",
+    "gold": "thanks_goodbye",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Win wsolt el tayara mte3 Istanbul?",
+    "gold": "flight_status",
+    "pred": "destination_info"
+   },
+   {
+    "text": "Réservez-moi un aller simple Tunis-Rome le 3 mars pour 2 adultes",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "A7jezli billet l Marseille nhar 12 jwilia",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "نحب نحجز بيت في أوتيل في سوسة للويكاند",
+    "gold": "hotel_booking",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "Mazel fama blayes fel circuit mta3 Douz?",
+    "gold": "availability",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "Can I pay in installments for a package?",
+    "gold": "booking_conditions",
+    "pred": "human_agent"
+   },
+   {
+    "text": "Comment modifier la date de mon billet ?",
+    "gold": "cancellation_modification",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "نحب نبطل الحجز متاعي",
+    "gold": "cancellation_modification",
+    "pred": "human_agent"
+   },
+   {
+    "text": "Vous avez des voyages organisés à Istanbul ?",
+    "gold": "package_tour",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "هل لديكم عروض عمرة لشهر رمضان؟",
+    "gold": "package_tour",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "عندكم رحلة منظمة لتركيا في الصيف؟",
+    "gold": "package_tour",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "أبحث عن جولة سياحية في الجنوب التونسي",
+    "gold": "guided_circuit",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "فما سيركوي في الصحراء من دوز؟",
+    "gold": "guided_circuit",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Fama excursion l Chenini w Ksar Ouled Soltane?",
+    "gold": "guided_circuit",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Je veux voyager en Turquie en août avec un budget de 1 500 €",
+    "gold": "package_tour",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "عاوني نحضر للباك",
+    "gold": "out_of_scope",
+    "pred": "human_agent"
+   }
+  ],
+  "legacy_subset_accuracy": [
+   0.8919,
+   111
+  ]
+ },
+ "test_gen": {
+  "system": "v2",
+  "n": 2048,
+  "n_intent": 2048,
+  "intent": {
+   "accuracy": 0.7026,
+   "precision_macro": 0.7444,
+   "recall_macro": 0.7032,
+   "f1_macro": 0.7077
+  },
+  "entities": {
+   "LOC": {
+    "precision": 0.8283,
+    "recall": 0.9196,
+    "f1": 0.8715,
+    "support": 1542
+   },
+   "DATE": {
+    "precision": 0.5237,
+    "recall": 0.5898,
+    "f1": 0.5548,
+    "support": 412
+   },
+   "DURATION": {
+    "precision": 0.7926,
+    "recall": 0.734,
+    "f1": 0.7621,
+    "support": 203
+   },
+   "BUDGET": {
+    "precision": 0.6989,
+    "recall": 0.8075,
+    "f1": 0.7493,
+    "support": 161
+   },
+   "TRAVELERS": {
+    "precision": 0.6693,
+    "recall": 0.605,
+    "f1": 0.6355,
+    "support": 281
+   },
+   "ALL": {
+    "precision": 0.7525,
+    "recall": 0.8119,
+    "f1": 0.781,
+    "support": 2599
+   }
+  },
+  "latency_ms": {
+   "median": 30.39,
+   "mean": 32.36
+  },
+  "confusion": {
+   "labels": [
+    "airport_transfer",
+    "availability",
+    "booking_conditions",
+    "cancellation_modification",
+    "car_rental_price",
+    "car_rental_search",
+    "currency_conversion",
+    "destination_info",
+    "destination_recommendation",
+    "exchange_rate",
+    "flight_booking",
+    "flight_price",
+    "flight_search",
+    "flight_status",
+    "greeting",
+    "ground_transport",
+    "guided_circuit",
+    "hotel_amenities",
+    "hotel_booking",
+    "hotel_price",
+    "hotel_search",
+    "human_agent",
+    "itinerary",
+    "local_food",
+    "museum_attraction",
+    "out_of_scope",
+    "package_tour",
+    "restaurant_search",
+    "thanks_goodbye",
+    "tourist_activities",
+    "travel_documents",
+    "trip_budget",
+    "visa_requirements",
+    "weather_current",
+    "weather_forecast"
+   ],
+   "matrix": [
+    [
+     42,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     3,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     35,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     4,
+     0,
+     0,
+     0,
+     4,
+     1,
+     2,
+     1,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     38,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     8,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     35,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     2,
+     1,
+     0,
+     2,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     52,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     33,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     0,
+     8,
+     0,
+     0,
+     0,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     50,
+     0,
+     0,
+     7,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     38,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     8,
+     35,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     53,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     25,
+     6,
+     5,
+     2,
+     0,
+     3,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     2,
+     2,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     41,
+     4,
+     3,
+     1,
+     3,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     0,
+     2,
+     5,
+     33,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     5,
+     0,
+     39,
+     1,
+     3,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     49,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     44,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     53,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     0,
+     2,
+     0,
+     0,
+     0,
+     6,
+     0,
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     33,
+     2,
+     5,
+     0,
+     0,
+     4,
+     0,
+     4,
+     1,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     0,
+     46,
+     3,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     5,
+     4,
+     28,
+     0,
+     0,
+     7,
+     0,
+     3,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     48,
+     0,
+     1,
+     0,
+     3,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     37,
+     3,
+     0,
+     1,
+     0,
+     1,
+     0,
+     9,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     49,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     6,
+     40,
+     0,
+     0,
+     0,
+     0,
+     4,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     4,
+     0,
+     53,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     4,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     4,
+     0,
+     0,
+     3,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     38,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     17,
+     0,
+     4,
+     0,
+     37,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     47,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     1,
+     0,
+     0,
+     0,
+     45,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     48,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     1,
+     0,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     39,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     18,
+     0,
+     33,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     41,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     42
+    ]
+   ]
+  },
+  "errors": [
+   {
+    "text": "سلام، نحب نحجز تاكسي يستناني في المطار وقت نوصل لـ تونس.",
+    "gold": "airport_transfer",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "مرحبا، هل يمكنكم تأمين سيارة أجرة تأخذ عائلتي من مطار مونتريال فور هبوط الطائرة؟",
+    "gold": "airport_transfer",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "بخصوص النزول في مطار مالطا، هل يوجد سائق ينتظرنا عند البوابة بـ 120 دينار؟",
+    "gold": "airport_transfer",
+    "pred": "human_agent"
+   },
+   {
+    "text": "صباح الخير، أبحث عن خدمة نقل مكثفة من مطار برشلونة نحو النزل الخاص بنا.",
+    "gold": "airport_transfer",
+    "pred": "flight_status"
+   },
+   {
+    "text": "أرغب في ترتيب خدمة الاستقبال بالسيارة عند الوصول لمطار تركيا.",
+    "gold": "airport_transfer",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "We land on 14th June at midnight, looking for a private cab to take us to Mahdia.",
+    "gold": "airport_transfer",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "dropping off at New York airport, need a van for 6 travelers",
+    "gold": "airport_transfer",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "we need transport from the tarmac to our hotel in Djerba for solo traveler",
+    "gold": "airport_transfer",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "Salut, je veux reserver une voiture avec chauffeur pour le 3 janvier pr aller de l'aeroport à Sousse",
+    "gold": "airport_transfer",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "نحب نحجز كرهبة تهزنا من مطار النفيضة لمدينتنا Kairouan",
+    "gold": "airport_transfer",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "شكون يعمل خدمة طرونسفير للدوظ Douz غدوة صباحا؟",
+    "gold": "airport_transfer",
+    "pred": "flight_status"
+   },
+   {
+    "text": "توصلنا للوطيل متاعنا ولا لازم نبحث وحدنا على تاكسي من المطار؟",
+    "gold": "airport_transfer",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "عنا شوتين صغار معاه ونسحقو شكون يستقبلنا في الايربور باص خاصة بينا",
+    "gold": "airport_transfer",
+    "pred": "human_agent"
+   },
+   {
+    "text": "بربى فما شكون ينجم يستنانا في المطار كيف نهبطو ونمشيوا لوسط البلاد؟",
+    "gold": "airport_transfer",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "نحب نوصي على تاكسي يستانا فينا نهار الاثنين للسياسة المعتادة",
+    "gold": "airport_transfer",
+    "pred": "restaurant_search"
+   },
+   {
+    "text": "شكون ينجم يوفرلي تسطير طريق من المطار للوتيل بصفة مريحة؟",
+    "gold": "airport_transfer",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "عايش خويا نحب نأكد الحجز متاع النافات اللي باش تهزنا من الايربور للوتيل",
+    "gold": "airport_transfer",
+    "pred": "human_agent"
+   },
+   {
+    "text": "chnwa soum el karhba tstana 3aila fiha 4 abd mel matar tawsal lel otel fi Sousse",
+    "gold": "airport_transfer",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "هل توجد أماكن شاغرة لرحلة جماعية نحو دجربة في آخر الشهر؟",
+    "gold": "availability",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "هل من إمكانية للحجز نحو اسبانيا في شهر أوت القادم؟",
+    "gold": "availability",
+    "pred": "flight_search"
+   },
+   {
+    "text": "مساء الخير، هل توجد طاقة استيعاب لثلاثة أفراد في نزل بمدينة بنزرت خلال عطلة نهاية الأسبوع؟",
+    "gold": "availability",
+    "pred": "greeting"
+   },
+   {
+    "text": "عسلامة، هل هناك شواغر في رحلات مرسيليا هذا الصيف؟",
+    "gold": "availability",
+    "pred": "greeting"
+   },
+   {
+    "text": "بربي شوفولي فماشي بلايص فارغة للتمتع بالعرض السياحي؟",
+    "gold": "availability",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "Tell me if tickets to London are still obtainable for tomorrow.",
+    "gold": "availability",
+    "pred": "flight_status"
+   },
+   {
+    "text": "Y a t il encore de la place pr partir a Hammamet en all inclusive?",
+    "gold": "availability",
+    "pred": "package_tour"
+   },
+   {
+    "text": "زعمة نلقى بلاصة في الرحلة الجاية لـ دبي؟",
+    "gold": "availability",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "مزالو بلايص في الدوحة ليومين اخرين؟",
+    "gold": "availability",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "هل يوجد شواغر نحو برشلونة في أواخر جوان؟",
+    "gold": "availability",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "بربي فammach بلاصة خالية لليونان بـ 1200 دينار؟",
+    "gold": "availability",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "باللهي فama بلاصة فارغة لـ الدوحة غدوة؟",
+    "gold": "availability",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "brabi fama blayes l tounes fi aout?",
+    "gold": "availability",
+    "pred": "destination_info"
+   },
+   {
+    "text": "mazelou 9a3din fi hotel fi douz ?",
+    "gold": "availability",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "echmazel fihom barcha blayes l rome",
+    "gold": "availability",
+    "pred": "flight_search"
+   },
+   {
+    "text": "belehi fama 9houch l boudapest wala nlawej f blasra okhra",
+    "gold": "availability",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "mazeltou tacceptiw f ness l bruxelles",
+    "gold": "availability",
+    "pred": "package_tour"
+   },
+   {
+    "text": "3andkomchi disponibilitè lel thaïlande wela krib tesfa",
+    "gold": "availability",
+    "pred": "local_food"
+   },
+   {
+    "text": "chmazel blayes l new york",
+    "gold": "availability",
+    "pred": "flight_search"
+   },
+   {
+    "text": "brabi chnoua lwaqt eli fama fih blayes l athènes",
+    "gold": "availability",
+    "pred": "destination_info"
+   },
+   {
+    "text": "fama blayes l prague mte3 3 jours",
+    "gold": "availability",
+    "pred": "flight_search"
+   },
+   {
+    "text": "أريد معرفة الوثائق المطلوبة والأوراق الرسمية لإنهاء حجز رحلة إلى بانكوك في شهر أوت.",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "كم تبلغ قيمة العربون الضروري لتثبيت السفر نحو مدريد مع عائلتي المكونة من 4 أفراد؟",
+    "gold": "booking_conditions",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "شنوا الأوراق والشهائد اللازمة باش نكمل إجراءات السفر لماليزيا وحدي؟",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Bonjour, pour Genève on doit verser combien d'avance pour 4 voyageurs ?",
+    "gold": "booking_conditions",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "Quelles sont les pièces à fournir sur le dossier pour un séjour de 5 jours à Malte ?",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Quels documents exigés par l'agence si on réserve pour Bruxelles au mois de juin ?",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Il faut avancer combien en dinars pour bloquer mon départ vers Kairouan ?",
+    "gold": "booking_conditions",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "Expliquez-moi le fonctionnement des échéances de paiement svp.",
+    "gold": "booking_conditions",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Quelles sont les formalités et papiers demandés pour un week-end à Bizerte ?",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "شنوا الأوراق المطلوبة باش ناكد البوكنغ و الأوانس قداش من بالمية",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "عائشوشتك فهممني في السروط متاع البايمان و قداش نهبط الفونس",
+    "gold": "booking_conditions",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "وقتاش اخر أجل للفلوس و شنوما البابيي لي لازمين لرحلة بالي",
+    "gold": "booking_conditions",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "كيفاش نعمل باش نخلص و شنية الأوراق اللي طالبينهم فالكونديسيون",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "شنوة القواعد متاع الكونفيرماسيون و الأكمبت لرحلة الدوحة",
+    "gold": "booking_conditions",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "ena nlawej n3araf chnowa lkanoun mte3 lreservetion lel Caire weshnouma lwer9at elli talbin'hom",
+    "gold": "booking_conditions",
+    "pred": "museum_attraction"
+   },
+   {
+    "text": "chnowa l2ihtiyetet w l9awanin mte3 l reservation fi torkya w9teli n7eb n7ajez l sejour mte3i",
+    "gold": "booking_conditions",
+    "pred": "human_agent"
+   },
+   {
+    "text": "behi tnajou tFasrouli 9adech l'avance eli nkhalsouha l'agence ki nebda n7eb n-reserver wchmafihomch lfrai",
+    "gold": "booking_conditions",
+    "pred": "human_agent"
+   },
+   {
+    "text": "entiouma tnajou t9oulouli chnowa l'delai elli makhoul bsh n5alsou fih l ba9i mte3 l'agence lel voyage l ttabarka",
+    "gold": "booking_conditions",
+    "pred": "local_food"
+   },
+   {
+    "text": "مرحبا، هل يمكنني تأجيل رحلتي إلى مونستير المقررة في تاريخ 15 ماي القادم بسبب ظروف طارئة؟",
+    "gold": "cancellation_modification",
+    "pred": "greeting"
+   },
+   {
+    "text": "أريد إلغاء التذكرة تماما واسترجاع المبلغ المدفوع ضروري جدا.",
+    "gold": "cancellation_modification",
+    "pred": "human_agent"
+   },
+   {
+    "text": "عندي حجز فندق في نابولي وأود إضافة شخصين آخرين ليوم غد.",
+    "gold": "cancellation_modification",
+    "pred": "package_tour"
+   },
+   {
+    "text": "هل من الممكن تقديم موعد السفر إلى لشبونة بسبعة أيام كاملة؟",
+    "gold": "cancellation_modification",
+    "pred": "itinerary"
+   },
+   {
+    "text": "لقد ضاعت مني الطائرة، هل تستطيعون تحويل حجزي نحو بودابست نحو تاريخ آخر؟",
+    "gold": "cancellation_modification",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "لدي طارئ عائلي يحتم علي فسخ العقد الخاص بالرحلة المقررة يوم الأحد القادم.",
+    "gold": "cancellation_modification",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "أريد تقديم رحلتنا إلى سانتوريني لتكون في شهر جوان بدلا من جويلية.",
+    "gold": "cancellation_modification",
+    "pred": "flight_search"
+   },
+   {
+    "text": "Emergency came up, gotta push our departure to Zanzibar for next month.",
+    "gold": "cancellation_modification",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "We booked for 2 adults last week but now my cousin wants to join us, how do we update the reservation?",
+    "gold": "cancellation_modification",
+    "pred": "human_agent"
+   },
+   {
+    "text": "Dropping the Tataouine excursion. How do I claim my money back?",
+    "gold": "cancellation_modification",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "Need to reschedule my booking because of work. Can I move it to next weekend?",
+    "gold": "cancellation_modification",
+    "pred": "human_agent"
+   },
+   {
+    "text": "Annulation de dernière minute pour mon billet vers Tunis, combien on va me retenir ?",
+    "gold": "cancellation_modification",
+    "pred": "flight_status"
+   },
+   {
+    "text": "Mon patron a changé mes congés donc je dois absolument décaler le départ prévu en fin de semaine.",
+    "gold": "cancellation_modification",
+    "pred": "human_agent"
+   },
+   {
+    "text": "عايش خويا، نجمكنسل الحجز وناخذ فلوسي فيبالي بيهم يرجعو؟",
+    "gold": "cancellation_modification",
+    "pred": "greeting"
+   },
+   {
+    "text": "باللهي حبيت نبدل التيكيت لتركيا خاطر الڤيزا تعطلت، فما حل؟",
+    "gold": "cancellation_modification",
+    "pred": "visa_requirements"
+   },
+   {
+    "text": "بربي حبست معاهم، نحب نلغي ريزرڤاسيوناسيون الأوتيل في الحمامات ونشوف غيرها",
+    "gold": "cancellation_modification",
+    "pred": "local_food"
+   },
+   {
+    "text": "نحب نغري التذكرة متاع مصر، قداش يقصو عليا خسارة؟",
+    "gold": "cancellation_modification",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "ياخي نجم نبدل فطور الصباح وعدد الأشخاص في الحجز ولا فوت الأوان؟",
+    "gold": "cancellation_modification",
+    "pred": "greeting"
+   },
+   {
+    "text": "بدلت رأيي في الوجبة والغروب، نحب نعدل البلان متاع نهار السبت",
+    "gold": "cancellation_modification",
+    "pred": "restaurant_search"
+   },
+   {
+    "text": "زعمة ينجمو يرجعولي فلوس الكارطة متاع وهران خاطر بطلت؟",
+    "gold": "cancellation_modification",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnowa elprocedure ken nheb annuli el reservations lkol f Tabarka?",
+    "gold": "cancellation_modification",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "tarja3li floussi ken nannuli el voyage mta3 Prague mel yawm?",
+    "gold": "cancellation_modification",
+    "pred": "flight_status"
+   },
+   {
+    "text": "brabi fama possibilité bech n'badlo el wilaya w nemchiw l Kairouan?",
+    "gold": "cancellation_modification",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "belahi nheb n'a5er el wakit mta3 el flight lel Berlin lelfoutra jeya",
+    "gold": "cancellation_modification",
+    "pred": "flight_status"
+   },
+   {
+    "text": "ena l'itinerary mta3i l Égypte tbadlét, nheb n'rigel el mawdhou3",
+    "gold": "cancellation_modification",
+    "pred": "itinerary"
+   },
+   {
+    "text": "Any cheap rates for renting an SUV for a weekend?",
+    "gold": "car_rental_price",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chbih soum location karhba l wienne ena nlawej 3la soum mte3 3 ayam",
+    "gold": "car_rental_price",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "kn nheb nkri taswira fel matar mte3 marseille 9adech tetkalef mel soum?",
+    "gold": "car_rental_price",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "walahi la3dhim n7eb na3rf soum el karhba fi djerba l chhar kamel",
+    "gold": "car_rental_price",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "brabi tnajmo t9olouli soum l location fel 3asema wela fi bruxelles 9adech b dharba wa7da?",
+    "gold": "car_rental_price",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "chkoun ya3rf 9adech tetsawer lokasyon karhba fi munich l familia fiha 4 wled?",
+    "gold": "car_rental_price",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "هل تتوفر خدمات كراء السيارات في تطاوين لهذا الأسبوع",
+    "gold": "car_rental_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "كيف يمكنني حجز عربة نقل في كندا",
+    "gold": "car_rental_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "هل يوجد إمكانية لكراء سيارات دفع رباعي في كندا لعدم افراد",
+    "gold": "car_rental_search",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "looking to book a ride for exploring Vienna from june 12 to june 20",
+    "gold": "car_rental_search",
+    "pred": "flight_booking"
+   },
+   {
+    "text": "need wheels for getting around Amsterdam",
+    "gold": "car_rental_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "finding a ride in Djerba for tomorrow",
+    "gold": "car_rental_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "faut que je trouve un 4x4 pr bouger sur Tabarka la semaine pro",
+    "gold": "car_rental_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "cherche agence loc auto aeroport nice",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "je cherche à louer un utilitaire pour déménager a Sidi Bou Saïd",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "je veux un tacot pour rouler un peu",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "bonjour j'ai besoin d'une voiture automatique pour mes vacances",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "عايش خويا فماش كرهبة للايجار في طبرقة للعائلة الكل",
+    "gold": "car_rental_search",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "باش نحجز تصويغة كرهبة في كليبية جمعية كاملة",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "شكون ينجم يعاوني في كراء سيارة في امستردام لشهر جويلية",
+    "gold": "car_rental_search",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "نحب نعمل اكسبيرونس باهية ونكري سيارة في مونتريال وحدي",
+    "gold": "car_rental_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "عندي السفرة لماليزيا وباش نستحق كرهبة رباعية الدفع",
+    "gold": "car_rental_search",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "زعمة نلقى كرهبة للإيجار في سانتوريني؟",
+    "gold": "car_rental_search",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "بالله نسأل على كراء سيارات في طبرقة",
+    "gold": "car_rental_search",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "نحب نكتشف دوحة بكرية مكارية عاوني في الحجز",
+    "gold": "car_rental_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "brabi n7eb nakri karhba fel 3asma wela f Djerba kan fama",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnwa el wosoul bch nkriw tsawer wela kenoto l Mahdia wensa7ni",
+    "gold": "car_rental_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "belehi fama outo disponibil fel les agences ta3kom fel 3asema wela f Djerba?",
+    "gold": "car_rental_search",
+    "pred": "human_agent"
+   },
+   {
+    "text": "chkoun ysa3edni bach n'loueri karhba s'il vous plaît",
+    "gold": "car_rental_search",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "ena w 3ayla mte3i b 4 n7ebou nkriw kaskouta grande place",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chkoun ydir el location mte3 les voitures fi Tunis wla Alger",
+    "gold": "car_rental_search",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "bellehi chkoun najem na7ki m3ah 3la kriya ta3 karhba men Gafsa",
+    "gold": "car_rental_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "بربي قداش يجي ثمن 350 أورو بالفلوس متاعنا؟",
+    "gold": "currency_conversion",
+    "pred": "flight_price"
+   },
+   {
+    "text": "أحتاج لحساب صريف 2000 ريال سعودي إلى الأورو حالاً.",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "بدي أعرف كم يطلعوا 90 دينار تونسي بالدولار الأمريكي.",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "عندي مبلغ 150 يورو عايز اعرف قداش يعادل بالدينار.",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "بربي قداش يجيوا خمسميا أورو بالدينار التونسي",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "صبلي مية أورو قداش يقابلو تونسي",
+    "gold": "currency_conversion",
+    "pred": "local_food"
+   },
+   {
+    "text": "بدلي زوز ملاين من الفرانك للسلف",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "عندي 400 يورو نحب نعرف قداش يعملو بفلوس تونس",
+    "gold": "currency_conversion",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "أعطيني قداش يساوיו خمسين أورو بالتونسي",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "ken 3andi 300 dollar 9adech ye3tiwni bel dinar",
+    "gold": "currency_conversion",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "أود معرفة أفضل وقت لزيارة كيروان وما هي حالة الطقس هناك في الشتاء",
+    "gold": "destination_info",
+    "pred": "weather_forecast"
+   },
+   {
+    "text": "أرغب في زيارة بنزرت ولكنني أجهل أحوال الطقس وأفضل الشهور للزيارة",
+    "gold": "destination_info",
+    "pred": "weather_current"
+   },
+   {
+    "text": "Salut, tu peux me dire c'est quoi la monnaie locale à Paris et si c'est craignos la nuit là-bas ?",
+    "gold": "destination_info",
+    "pred": "local_food"
+   },
+   {
+    "text": "C'est comment le climat en Cappadoce au mois de novembre ? Fait froid ?",
+    "gold": "destination_info",
+    "pred": "weather_forecast"
+   },
+   {
+    "text": "Est ce qu'il faut un visa pour les tunisiens qui partent à Lyon ?",
+    "gold": "destination_info",
+    "pred": "visa_requirements"
+   },
+   {
+    "text": "Quels sont les papiers administratifs exigés pour un voyage à Genève ?",
+    "gold": "destination_info",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Bizerte c'est comment en été ? Il y a du monde ou c'est calme ?",
+    "gold": "destination_info",
+    "pred": "greeting"
+   },
+   {
+    "text": "Donne-moi un aperçu des us et coutumes à Marrakech avant que je bouge.",
+    "gold": "destination_info",
+    "pred": "local_food"
+   },
+   {
+    "text": "Il faut prévoir quel type de prise électrique si je vais en Italie ?",
+    "gold": "destination_info",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "برلين باهية في الصيف و شنوة لازمنا من اوراق و وثائق للسفر",
+    "gold": "destination_info",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "قداش تخلص الكارطة ديبي في اليونان و الا لازم نقبيو فلوس كاش معاك و كيفاش الجو غادي",
+    "gold": "destination_info",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "عطيني معلومات عامة على تركيا، شنوا هي العادة لي يلزم نعرفوها و هل النقل العمومي ساهل",
+    "gold": "destination_info",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "باللهي بنزرت كيفاش تكون في فصل الشتاء، هل الكار و الشوانز يخدمو بانتظام و الا فما مشاكل",
+    "gold": "destination_info",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "نححب نعرف الإجراءات الصحية و الفيزا للي باش يسافر للقرية فاليونان للأسواق التاريخية",
+    "gold": "destination_info",
+    "pred": "visa_requirements"
+   },
+   {
+    "text": "بربي شنوة العملة المتداولة في المدينة المنورة و هل فما بلاصت تخلص بالکارطة و الا كان الكاش",
+    "gold": "destination_info",
+    "pred": "local_food"
+   },
+   {
+    "text": "belehi n7eb na3ref 2w9at el 5oroj el mliha lel Caire w kifach el amon famachi mochkol?",
+    "gold": "destination_info",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnwa n-najmou na3mlo f Tozeur w chneya el fabel el jaw fiha fil seif?",
+    "gold": "destination_info",
+    "pred": "weather_forecast"
+   },
+   {
+    "text": "brabi aatini fekra 3la el lo8a w el thakafa f Tokyo, s3ibch el t3amoul m3a el 3bed?",
+    "gold": "destination_info",
+    "pred": "local_food"
+   },
+   {
+    "text": "est-ce que tnajjem t9olli wa9tash a7san wa9t l'seفر lel Gherass w kifach el 7ala temma?",
+    "gold": "destination_info",
+    "pred": "weather_current"
+   },
+   {
+    "text": "chkoun ya3rfelna el jaw f Napoli fel shita? w chneya el adab el 3ama w el lo8a el mosta5dema?",
+    "gold": "destination_info",
+    "pred": "weather_current"
+   },
+   {
+    "text": "ما هي أفضل المدن في إيطاليا لعشاق التاريخ والثقافة؟",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "أريد رحلة إلى أمستردام تكلف حوالي 1200 يورو لمدة ثلاثة أيام.",
+    "gold": "destination_recommendation",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "im planning a trip to Santorin with my partner, whats a good time to book?",
+    "gold": "destination_recommendation",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "Looking for advice: is Japan good for a 10 day getaway in spring?",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "salut, tu conseillerais quoi pour un voyage au Canada avec un budget de 3000 dt en automne ?",
+    "gold": "destination_recommendation",
+    "pred": "greeting"
+   },
+   {
+    "text": "Je veux visiter Vienne ou Malte pour les vacances de fin d'année, qu'est-ce qui correspond le mieux à un petit budget ?",
+    "gold": "destination_recommendation",
+    "pred": "flight_search"
+   },
+   {
+    "text": "Hey l'agence, je reve de partir en Malaisie ou à New York mais g ke 2500€ pr tout le sejour, c faisable ?",
+    "gold": "destination_recommendation",
+    "pred": "greeting"
+   },
+   {
+    "text": "Dis-moi, Mahdia ou Hammamet c'est mieux pour un séjour détente en juin quand on voyage seul ?",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "J'hésite grave entre l'Espagne et Athènes pour le mois d'avril prochain, on part à 3 potes avec environ 800 euros chacun",
+    "gold": "destination_recommendation",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "Un truc dépaysant dans le desert ou dans le sud tunisien pr 3 jours, tu nous conseilles quoi ? On est un groupe de 5.",
+    "gold": "destination_recommendation",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "نحب نقضي الجمعة الجاية في نابولي بوget محدود",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "شنوا تقترح عليا لجولة في إسبانيا مدتها أسبوعين؟",
+    "gold": "destination_recommendation",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "بربي دلني على بلاصة سياحية طيارة في تركيا بالضبط أنطاليا، الميزانية في حدود 3000 دينار",
+    "gold": "destination_recommendation",
+    "pred": "flight_search"
+   },
+   {
+    "text": "بربي نحب نعمل فكاهونس في كليبية جمعة كاملة",
+    "gold": "destination_recommendation",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أعطيني أقترح لبلاصة مزيونة في المغرب كيما مراكش لشهر العسل",
+    "gold": "destination_recommendation",
+    "pred": "local_food"
+   },
+   {
+    "text": "brabi n7eb voyage b budget mta3 1200 dt mel 10 f oktobour l 20 f oktobour, trah chnowa tnas7ni ?",
+    "gold": "destination_recommendation",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "chkoun yensa baddel جو w nchouf blasa tunsnasib m3a mrakeb el 3ayla fi sif.",
+    "gold": "destination_recommendation",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnowa t9oul ken n5ammam n3addi el vacances fi Tataouine wela Sousse ?",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "3andekchi fekra 3la blasa romansiya f Italy wela f Turkey nro7ou beha l ba3d el 3ers?",
+    "gold": "destination_recommendation",
+    "pred": "local_food"
+   },
+   {
+    "text": "par example n7eb nemchi l Berlin wela Budapest ama b soum mezyan, chnowa t9tara7 3liya?",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "ena wa7di n7eb nsafer fi février w ma3andi hata fekra win, a3tini a7sen blasa l wa7dou.",
+    "gold": "destination_recommendation",
+    "pred": "human_agent"
+   },
+   {
+    "text": "brabi 3awenni nlawej 3la blasa b 9adech haka men 800 dinars tji mta3 weekend fi Sidi Bou Saïd.",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "chft sa7bi mcha l Bali, trah chnowa tnas7ni n2ejri m3ahom ena w marti w sgharha b 4000 €.",
+    "gold": "destination_recommendation",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "n7eb na3mel week end fi Kairouan ama n7eb naraf aken blasa t5asni w tkon fi 3awmtna.",
+    "gold": "destination_recommendation",
+    "pred": "destination_info"
+   },
+   {
+    "text": "belehi a3tini conseil, win tnas7ni nemchi f mars men ghir ma ndafer barcha flous?",
+    "gold": "destination_recommendation",
+    "pred": "human_agent"
+   },
+   {
+    "text": "هل بإمكاني الاطلاع على جدول أسعار الصرف الحالية في السوق",
+    "gold": "exchange_rate",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "i wanna know how much 1 gbp is worth in local currency right now",
+    "gold": "exchange_rate",
+    "pred": "currency_conversion"
+   },
+   {
+    "text": "نحب نثبت قداش 100 أورو بالدينار قداش يجيو",
+    "gold": "exchange_rate",
+    "pred": "currency_conversion"
+   },
+   {
+    "text": "عزمنا على السفر إلى برشلونة لشخصين، هل يمكنكم إتمام الحجز نهائيا؟",
+    "gold": "flight_booking",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "سجلوا لي حجزا فوريا لرحلة طيران باتجاه جنيف لشهر جوان القادم.",
+    "gold": "flight_booking",
+    "pred": "visa_requirements"
+   },
+   {
+    "text": "أرغب في تأكيد الحجز على متن الطائرة نحو ميونخ ليوم الثلاثاء المقبل.",
+    "gold": "flight_booking",
+    "pred": "flight_status"
+   },
+   {
+    "text": "أريد حجز تذكرة ذهاب فقط إلى الجزائر العاصمة وحدي في أقرب وقت.",
+    "gold": "flight_booking",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "نود بشدة شراء تذاكر السفر لرحلة إلى كابادوكيا أواخر الشهر الحاضر.",
+    "gold": "flight_booking",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أرجو منكم حجز أربع تذاكر طيران نحو بالي ضمن ميزانية تقارب 6000 يورو.",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "من فضلك قم بإصدار التذاكر الجوية الخاصة برحلتي القادمة نحو شرم الشيخ.",
+    "gold": "flight_booking",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "أريد قطع تذاكر السفر للتو نحو نيس لعائلتي المكونة من خمسة أفراد.",
+    "gold": "flight_booking",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "Can u reserve a one-way trip to Munich for me and my wife?",
+    "gold": "flight_booking",
+    "pred": "package_tour"
+   },
+   {
+    "text": "I wanna purchase plane tickets for Canada, flying solo this coming weekend.",
+    "gold": "flight_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Please confirm and pay for my flight to Sousse, staying 5 days.",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "finalize my booking to Douz for 3 persons please, total under 900 €",
+    "gold": "flight_booking",
+    "pred": "package_tour"
+   },
+   {
+    "text": "i want to purchase my flight tickets now.",
+    "gold": "flight_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Je prends mes places pour Antalya là, on y va à 3.",
+    "gold": "flight_booking",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "Confirme-moi la résa de mon vol sec pr Munich.",
+    "gold": "flight_booking",
+    "pred": "flight_status"
+   },
+   {
+    "text": "نحب نقص بلاصة في الطيارة لباريس الأسبوع الجاي",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "عايز نحجز زوج تذاكر لميلانو بلييز",
+    "gold": "flight_booking",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "عندي ميزانية 1200 دينار ونحب نعمل رزرفاسيون طيارة للمغرب",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "اكد لي البلاصة في الطيارة لدمشق في أقرب وقت",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "قيدني في طيارة طالع لروما غدوة الصباح",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "باش نسافر لطرابلس، قص لي التذكرة من توة",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "نحب ندفع ثمن التذكرة لمدينتي المفضلة فيينا لشخص واحد",
+    "gold": "flight_booking",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "عجل بحجز التذكرة لبيروت نهار الاثنين",
+    "gold": "flight_booking",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "اعملي رزرفاسيون فالطيارة لمدريد وبعثلي التيكيات",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "ensawef ena w marti l New York, 5ali n9oso el twarek men tawa",
+    "gold": "flight_booking",
+    "pred": "human_agent"
+   },
+   {
+    "text": "kifeh najmou n'confirmiw ticket mte3 tyara l Mahdia nchalah ljem3a jeya",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "3andekchi blasa fel car avion ghodwa 9abel el 3asr lel Douz?",
+    "gold": "flight_booking",
+    "pred": "flight_price"
+   },
+   {
+    "text": "yé5i famma amkenya bech n'reserviw 3 drouj lel Sousse b 800 dinars",
+    "gold": "flight_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "ena w s7abi b 4 nes n7ebou na3mlou reservation flight l Marrakech",
+    "gold": "flight_booking",
+    "pred": "cancellation_modification"
+   },
+   {
+    "text": "behi barcha, 9osli tskera wahdi l Kuala Lumpur fi awwel septembre",
+    "gold": "flight_booking",
+    "pred": "flight_search"
+   },
+   {
+    "text": "nheb n5ales w n'validi el voyage mte3i l Alger l'mois prochan",
+    "gold": "flight_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "yozdom 3lina el 9eta3! n7eb n7ajez bilech rmi tanbiha l Sidi Bou Saïd",
+    "gold": "flight_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "brabi a3tini code de confirmation mte3 reservation ticket lel Montreal fi seif",
+    "gold": "flight_booking",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "ken fama blasa fel vol mte3 nhar el tnin l Sousse 9osha w a3tini el l'facture",
+    "gold": "flight_booking",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "بكم ثقلي السفرة لجنيف الشهر الجاي",
+    "gold": "flight_price",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "قداش سوم الكارطة للبدان بعيدة كيما المهدية مثلا",
+    "gold": "flight_price",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "Flyin to Rome, what's the damage?",
+    "gold": "flight_price",
+    "pred": "flight_status"
+   },
+   {
+    "text": "What do flights from Tunis to Lyon usually run?",
+    "gold": "flight_price",
+    "pred": "flight_search"
+   },
+   {
+    "text": "Any idea about Vienna airfares around 600 dinars?",
+    "gold": "flight_price",
+    "pred": "flight_search"
+   },
+   {
+    "text": "Checking rates for a trip to Amsterdam next weekend",
+    "gold": "flight_price",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "Est ce que vous avez une grille des prix pr Alger stp",
+    "gold": "flight_price",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "بربي قداش سوم التذكرة لروما في العطلة القادمة",
+    "gold": "flight_price",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "قداش سوم الكراسي في الطيارة لبوظبي",
+    "gold": "flight_price",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "بربي قداش تتطلع الحسبة متاع السفرة لدبي طيار, عندي الف ميكرون",
+    "gold": "flight_price",
+    "pred": "flight_search"
+   },
+   {
+    "text": "قداش سوم التيكيات لبرلين فيفري الجاي",
+    "gold": "flight_price",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "قداش سوم التذكرة",
+    "gold": "flight_price",
+    "pred": "greeting"
+   },
+   {
+    "text": "brabi b9adech soum tboyra l Doha ?",
+    "gold": "flight_price",
+    "pred": "flight_search"
+   },
+   {
+    "text": "chnwa el soum elli 7atotou l tayeret Bizerte?",
+    "gold": "flight_price",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "belehi lwe7ed 9adech y5alles tbisit l l'Espagne?",
+    "gold": "flight_price",
+    "pred": "destination_info"
+   },
+   {
+    "text": "chkoun y9olli 9adech soum el vol lel Medine?",
+    "gold": "flight_price",
+    "pred": "flight_status"
+   },
+   {
+    "text": "belehi tounes Berlin b9adech tbi3ou fih?",
+    "gold": "flight_price",
+    "pred": "destination_info"
+   },
+   {
+    "text": "9adech y9ef 3liya tbisit l Tozeur ?",
+    "gold": "flight_price",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "ena w s7abi el kol n7ebou na3rfou soum el vol l Sidi Bou Said",
+    "gold": "flight_price",
+    "pred": "flight_status"
+   },
+   {
+    "text": "ندور على طيارة تهزنا لأسطنبول لشخصين",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "تقدر تشوفلي طيارة لجزيرة سانوريني جمعة كاملة؟",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "باعثني لالجير في رحلة جوية في أول جوان",
+    "gold": "flight_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أبحث عن سفرة بطيارة لمدينة دوز",
+    "gold": "flight_search",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Any connections to Zanzibar?",
+    "gold": "flight_search",
+    "pred": "destination_info"
+   },
+   {
+    "text": "Got a trip to Marrakech coming up, need seats for a family of 4.",
+    "gold": "flight_search",
+    "pred": "availability"
+   },
+   {
+    "text": "bsh nsafer l tozeur mn paris",
+    "gold": "flight_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "on veut voyager a 4 pr Bangkok",
+    "gold": "flight_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "un vol pr Zanzibar stp pour 2 adultes au mois d'août",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "Hello, un trajet en avion pr Doha pour une semaine en juin",
+    "gold": "flight_search",
+    "pred": "flight_booking"
+   },
+   {
+    "text": "j'aimerais bien partir a Bali",
+    "gold": "flight_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "عاوني نحب نحجز رحلة جوية ل Tokyo مدة أسبوعين",
+    "gold": "flight_search",
+    "pred": "flight_booking"
+   },
+   {
+    "text": "باللهي نحب نشوف التيورات لي ماشين للثايلند لشهر أوت",
+    "gold": "flight_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "chkoun ya3ref flight lel Maroc ?",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "nhebb n7ajez trijet mel 3asma l Tabarka",
+    "gold": "flight_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "9oli famach avion l Zanzibar?",
+    "gold": "flight_search",
+    "pred": "flight_price"
+   },
+   {
+    "text": "yodhherli nheb nemchi l Douz",
+    "gold": "flight_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "chkoun ywasel lel Japon ghodwa",
+    "gold": "flight_search",
+    "pred": "destination_info"
+   },
+   {
+    "text": "brabi kifech nro7ou l tounes?",
+    "gold": "flight_search",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "nlawej 3la tayaara men aéroport Carthage",
+    "gold": "flight_search",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "أود معرفة مستجدات رحلة الجزائر المتوجهة غدا صباحا",
+    "gold": "flight_status",
+    "pred": "itinerary"
+   },
+   {
+    "text": "مرحبا، هل هناك أي تغيير في توقيت طائرة اليونان؟",
+    "gold": "flight_status",
+    "pred": "greeting"
+   },
+   {
+    "text": "On m'a dit que l'appareil pr le Canada est cloué au sol, vrac info stp ?",
+    "gold": "flight_status",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Je stresse un max, est ce que la liaison vers la Thaïlande est maintenue ?",
+    "gold": "flight_status",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "A quelle heure atterrit vraiment l'avion en provenance de Malaisie ?",
+    "gold": "flight_status",
+    "pred": "flight_price"
+   },
+   {
+    "text": "وقتاش يوصل فول برشلونة تعيش خويا؟",
+    "gold": "flight_status",
+    "pred": "weather_current"
+   },
+   {
+    "text": "زعمة الطائرة متاع جربة مزالت في المطار والا طلعت؟",
+    "gold": "flight_status",
+    "pred": "flight_price"
+   },
+   {
+    "text": "هل الطيارة الجاية لـ كوالالمبور مشات في وقتها؟",
+    "gold": "flight_status",
+    "pred": "flight_price"
+   },
+   {
+    "text": "عندي شكون جاي في فول مصر، وصلو والا مزالو؟",
+    "gold": "flight_status",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "وشنوا حكاية الرطار متاع رحلة زنجبار اليوم؟",
+    "gold": "flight_status",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "بربي طيارة وهران هبطت والا تعطلت؟",
+    "gold": "flight_status",
+    "pred": "flight_price"
+   },
+   {
+    "text": "نححب نعرف التيترو متاع الطيارة وصل والا فيه retard",
+    "gold": "flight_status",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "tawkiit tyara mte3 3ochia el 5ouj lel Japon chnowa bedabt?",
+    "gold": "flight_status",
+    "pred": "destination_info"
+   },
+   {
+    "text": "famchi ta5rib wala ta5ir fi re7lat Monastir el lyom?",
+    "gold": "flight_status",
+    "pred": "destination_info"
+   },
+   {
+    "text": "waktach t9la3 tyara mte3 Budapest?",
+    "gold": "flight_status",
+    "pred": "destination_info"
+   },
+   {
+    "text": "ech famm jdid 3la el vol eli mrawah min Hammamet?",
+    "gold": "flight_status",
+    "pred": "flight_price"
+   },
+   {
+    "text": "yo anyone available to chat?",
+    "gold": "greeting",
+    "pred": "human_agent"
+   },
+   {
+    "text": "Coucou ! Un petit coucou en passant.",
+    "gold": "greeting",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Yo ! Il y a quelqu'un pour m'aiguiller ?",
+    "gold": "greeting",
+    "pred": "human_agent"
+   },
+   {
+    "text": "بربي نحب نستفسر",
+    "gold": "greeting",
+    "pred": "human_agent"
+   },
+   {
+    "text": "يعطيكم الصحة، شحالكم اليوم؟",
+    "gold": "greeting",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "ألو نحب نحكي معاكم",
+    "gold": "greeting",
+    "pred": "human_agent"
+   },
+   {
+    "text": "3anna selaam ya jma3a",
+    "gold": "greeting",
+    "pred": "human_agent"
+   },
+   {
+    "text": "salam 3likom, 3aych5ouya",
+    "gold": "greeting",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "ahla w sahla bikom el kol",
+    "gold": "greeting",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "yesser mar7ba, chnawa a7welkom",
+    "gold": "greeting",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "كيف يمكنني التنقل باللواج من مطار تونس نحو مدينة أخرى؟",
+    "gold": "ground_transport",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "ماهي أفضل طريقة للركوب في اللواج الجماعي نحو الجنوب؟",
+    "gold": "ground_transport",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أريد جدول تفصيلي لمواعيد القطارات هذا اليوم",
+    "gold": "ground_transport",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "whats the cheapest coach available for a family of 4",
+    "gold": "ground_transport",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "je veux reserver un car pour voyager de Bali vers Thaïlande",
+    "gold": "ground_transport",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "بربي فammaش كرهبة لواج تهزني لدربة غدوة؟",
+    "gold": "ground_transport",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "نحب نعرف قداش سوم التران لبوخارست و إلا براغ مع صاحبي",
+    "gold": "ground_transport",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "برllahي فamma كار خارجة لميونخ قريب؟",
+    "gold": "ground_transport",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "عاوني بالله، فammaش لواج لبانكوك في أقرب وقت؟",
+    "gold": "ground_transport",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "بربي الكار متاع دبي متوفرة الأيام هذه و قداش تسقم؟",
+    "gold": "ground_transport",
+    "pred": "weather_current"
+   },
+   {
+    "text": "زعما فammaش تاكسي كولكتيف ولا لواج لدرة بـ 50 دينار؟",
+    "gold": "ground_transport",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "شكون يدبر عليا، كيفاش نمشي لبوغابست بالتران؟",
+    "gold": "ground_transport",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "kolli 3la r5is w asre3 tari9a lel Mahdia",
+    "gold": "ground_transport",
+    "pred": "package_tour"
+   },
+   {
+    "text": "chkoun ya3ref wa9t el karmiwen lel jwayej hedhouma",
+    "gold": "ground_transport",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "aandkomch fekra kifech nro7o l Djerba mel Sousse",
+    "gold": "ground_transport",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnowa a7sen wasila transport men tounes lel grib?",
+    "gold": "ground_transport",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "كيف يمكننا المشاركة في رحلة استكشافية مؤطرة في قليبية؟",
+    "gold": "guided_circuit",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أعطني تفاصيل الرحلة المؤطرة نحو الحمامات تكلف 1200 دينار",
+    "gold": "guided_circuit",
+    "pred": "flight_price"
+   },
+   {
+    "text": "Besoin d'un accompagnateur pr un circuit touristique à Tokyo, budget max 3500 €",
+    "gold": "guided_circuit",
+    "pred": "human_agent"
+   },
+   {
+    "text": "J'aimerais reserver un circuit accompagné à Malte le mois prochain stp",
+    "gold": "guided_circuit",
+    "pred": "package_tour"
+   },
+   {
+    "text": "أريد رحلة استكشافية مصحوبة بدليل سياحي في بانكوك الصيف هذا",
+    "gold": "guided_circuit",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "chkoun ya3ml tour fi Asbanya m3a guide tounsi wel transportation m5alfa",
+    "gold": "guided_circuit",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "بربي هل فطور الصباح مدرج في السعر بطبرقة؟",
+    "gold": "hotel_amenities",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "أريد معرفة إن كان الموقف محروس ومجاني للسيارات.",
+    "gold": "hotel_amenities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "ماهي التجهيزات الرياضية وقاعات التكييف المتوفرة بالغرف؟",
+    "gold": "hotel_amenities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "بنزرت، هل تحتوي الغرف على مجفف شعر وآلة قهوة؟",
+    "gold": "hotel_amenities",
+    "pred": "availability"
+   },
+   {
+    "text": "هل يوجد مأوى للسيارات في الإقامة بإيطاليا؟",
+    "gold": "hotel_amenities",
+    "pred": "availability"
+   },
+   {
+    "text": "أرغب بالاستفسار عن توفر مطعم حلال وخدمة غسيل الملابس.",
+    "gold": "hotel_amenities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "petit dej halal compris à Tataouine ?",
+    "gold": "hotel_amenities",
+    "pred": "package_tour"
+   },
+   {
+    "text": "je voudrais savoir si le p'tit dej est compris pour un sejour a Istanbul stp",
+    "gold": "hotel_amenities",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "Bjr, est-ce que les etablissements a Bali ont tous une clim qui marche bien ?",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "G besoin de connaitre les equipements pr les p'tits bouts en Egypte",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "Est ce autorise de venir avec son chien en Grece ?",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "Quels st les services inclus pour la connexion internet a Montreal ?",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "On peut garer sa voiture facilement à l'hotel en Turquie ?",
+    "gold": "hotel_amenities",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "باللهي في نيس الotrou فيها pisine couverte ولا؟",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "برشلونة البلاصة اللي باش نقعد فيها فيها petit déjeuner compris والا لازم نزيد نخلصو؟",
+    "gold": "hotel_amenities",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "زعمة النزل في مراكش فيهم صالة سبور و بيسين باهية؟",
+    "gold": "hotel_amenities",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "قولي عيش خويا، نيس النزل متاعهم فيهم بلاصة وين نحط الكرهبة في الباركينغ؟",
+    "gold": "hotel_amenities",
+    "pred": "local_food"
+   },
+   {
+    "text": "بربي فطور العشاء موجود في النزل متاع طبرقة والا كان الفطور صبح؟",
+    "gold": "hotel_amenities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "tanjamch tthabetli idha l'hotel fel Espanya fih ftour sbah mkhallas?",
+    "gold": "hotel_amenities",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "belehi l chambre fi otel Paris tnajem tkoun fiha kitchenette w wifi?",
+    "gold": "hotel_amenities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "أريد حجز مكان للإقامة في الدوحة لشخص واحد لمدة أسبوع كامل",
+    "gold": "hotel_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "أريد إتمام عملية حجز نزل في كندا لثلاثة أشخاص",
+    "gold": "hotel_booking",
+    "pred": "cancellation_modification"
+   },
+   {
+    "text": "أريد تثبيت حجزي الفندقي في تركيا لشخصين",
+    "gold": "hotel_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "finalize my stay in Malte please, max 800 euros.",
+    "gold": "hotel_booking",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "Please process the reservation for Bangkok.",
+    "gold": "hotel_booking",
+    "pred": "flight_status"
+   },
+   {
+    "text": "im ready to pay and book for 5 days in Paris.",
+    "gold": "hotel_booking",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "Confirm my hotel stay in Vienne right away.",
+    "gold": "hotel_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "On aimerait valider notre sejour d'une semaine à Bangkok pour un budget de 2500 dinars.",
+    "gold": "hotel_booking",
+    "pred": "package_tour"
+   },
+   {
+    "text": "Procedez à la resa de l'etablissement à Paris stp.",
+    "gold": "hotel_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Fait la reservation de la chambre d'hotes à Alger.",
+    "gold": "hotel_booking",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "Passe commande pour cet hotel à Athènes en urgence stp.",
+    "gold": "hotel_booking",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "Validez la reservation de l'hebergement pour un couple cet automne.",
+    "gold": "hotel_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "السلام، ناوي نمشي ل Bali العشية هاذي مع المدام و نحب نحجز اوتيل باهي",
+    "gold": "hotel_booking",
+    "pred": "cancellation_modification"
+   },
+   {
+    "text": "عايش خويا، حشتي بأسوع في أوتيل في اسبانيا للوسط متاع أوت الحrouس",
+    "gold": "hotel_booking",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "باش ناكوپريو بلاصة في ناپولي ل 3 أشخاص",
+    "gold": "hotel_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "تعمل مزية قيدلي شومبر دوبل في پراتيك الجمعية الجاية",
+    "gold": "hotel_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "نحب نعمل ريسرڤاسيون لعائلة فيها 4 عباد في زنزبار لشهر أوت",
+    "gold": "hotel_booking",
+    "pred": "restaurant_search"
+   },
+   {
+    "text": "بربي قيدلي بلاصة في مونتريال",
+    "gold": "hotel_booking",
+    "pred": "restaurant_search"
+   },
+   {
+    "text": "عاوني نحط كونفيرماسيون متاع شومبر في Praga مدة جمعتين",
+    "gold": "hotel_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "ena w marti n7ebbou npassiw 3 ayam fi Sidi Bou Saïd, kidech soum el bit?",
+    "gold": "hotel_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "kahaw n7eb na3mel reservation tawa l loun denya fi Londres",
+    "gold": "hotel_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "chkoun ynajem yzid yconfirmi lya l'hotel fi Doha l 3bad lkol",
+    "gold": "hotel_booking",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "n7eb nreserviw 7aja behia fel Lyon m3a sghar",
+    "gold": "hotel_booking",
+    "pred": "destination_info"
+   },
+   {
+    "text": "kan fama 9adwa 3id milad, n7eb n7ajez bit 5asra b 500 dinars fi Tataouine",
+    "gold": "hotel_booking",
+    "pred": "local_food"
+   },
+   {
+    "text": "belehi nheb nconfirmi l'hotel f Tokyo l 10 snin le, l 3bed el kol",
+    "gold": "hotel_booking",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "je veux booker une chambre single fel 3otla hedhi",
+    "gold": "hotel_booking",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "C'est combien la nuit la bas ?",
+    "gold": "hotel_price",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "حبيت نعرف سوم البيات في المهدية قداش يطيح",
+    "gold": "hotel_price",
+    "pred": "destination_info"
+   },
+   {
+    "text": "brabi b9adech lila f 9artaj fi saif?",
+    "gold": "hotel_price",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "n7eb na3ref soum lila wa7da fel 7otpelaat ta3 Paris.",
+    "gold": "hotel_price",
+    "pred": "destination_info"
+   },
+   {
+    "text": "9adech talbou fi lila f otel f Mahdia m3a 2 sghar?",
+    "gold": "hotel_price",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "belehi toflous lila barka f Turquia w9tech?",
+    "gold": "hotel_price",
+    "pred": "local_food"
+   },
+   {
+    "text": "chkoun ya3rf soum lila f 7otel fi London ?",
+    "gold": "hotel_price",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "belehi 9adech bch netkalfo lila f Canada",
+    "gold": "hotel_price",
+    "pred": "local_food"
+   },
+   {
+    "text": "chneya l'tarif mte3 lila f otel f Marrakech",
+    "gold": "hotel_price",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "b9adech lila f Cappadoce el weekend ejjey?",
+    "gold": "hotel_price",
+    "pred": "availability"
+   },
+   {
+    "text": "bellahi 9adech tetcalfa lila f Santorin?",
+    "gold": "hotel_price",
+    "pred": "car_rental_price"
+   },
+   {
+    "text": "hotelfi Maroc b9adech yetba3 lila wa7da?",
+    "gold": "hotel_price",
+    "pred": "hotel_search"
+   },
+   {
+    "text": "kadech soum lila fel otel",
+    "gold": "hotel_price",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "ممكن تدلني على نزل هادئ في سوسة لمدة خمسة أيام؟",
+    "gold": "hotel_search",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "هل تجد لي مكان نزل نظيف وقريب من الحرم في مكة المكرمة الأسبوع القادم",
+    "gold": "hotel_search",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "أريد مكان للإقامة في ماليزيا لمدة عشرة أيام لثلاثة بالغين",
+    "gold": "hotel_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "أبحث عن شقة مفروشة للكراء في وسط العاصمة الفرنسية",
+    "gold": "hotel_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Hey, looking for a cool spot to stay in Paris next weekend, any recommendations?",
+    "gold": "hotel_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "Need a nice place in Bali for two weeks starting mid July.",
+    "gold": "hotel_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "find me a room in Lisbon",
+    "gold": "hotel_search",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "show me some resorts in Bruxelles for 5 days",
+    "gold": "hotel_search",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "Trouve moi un coin ou crecher a Naples pour le week-end prochain",
+    "gold": "hotel_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Besoin d'un lit douillet a Kuala Lumpur",
+    "gold": "hotel_search",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "Dispo pour me denicher un hotel a Bangkok ?",
+    "gold": "hotel_search",
+    "pred": "availability"
+   },
+   {
+    "text": "Où est ce qu'on peut loger pour visiter le Japon cet automne ?",
+    "gold": "hotel_search",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Je cherche une chambre d'hotel",
+    "gold": "hotel_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "نحوس على أوتيل مزيان في المهدية",
+    "gold": "hotel_search",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "شكون يعاوني نلقى وين بايت في روما جمعة كاملة",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "عندي نهارين راحة حبيت نسافر لبرشات",
+    "gold": "hotel_search",
+    "pred": "package_tour"
+   },
+   {
+    "text": "شكون عنده فكرة على بلايص النوم في جربة مع العائلة",
+    "gold": "hotel_search",
+    "pred": "availability"
+   },
+   {
+    "text": "أنا و مرتي نحبو نحجزو بيت في شارم الشيخ",
+    "gold": "hotel_search",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "فماشي شقق مفروشة في اسبانيا تكون تهبل لشخصين",
+    "gold": "hotel_search",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "دلني على مكان باهي باش نرتاح فيه في برلين",
+    "gold": "hotel_search",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "نحتاج بيات في وهران مدة 4 أيام",
+    "gold": "hotel_search",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "زعمة نلقى وين نقعد في بلاصة هادئة للعطلة",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "حبذا لو تلوجلي على إقامة مريحة في العاصمة جويلية",
+    "gold": "hotel_search",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "brabi nlawej 3la hotel behy fi Hammamet l ayemét jeya",
+    "gold": "hotel_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chkoun ya3ref nzal mrigel fi Djerba l weekend hadha",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "nheb n7ajez lftira hathi fi Paris",
+    "gold": "hotel_search",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "ena w mra weldi nlawej 3la blasa nbatou fiha f Marrakech",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "famach 9arar ola blasa nbatou fiha fl Yunan",
+    "gold": "hotel_search",
+    "pred": "destination_info"
+   },
+   {
+    "text": "aslan n7eb nbedel جو w nemchi n3adi simana fi Londres m3a s7abi",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "brabi choufli blasa nbat fiha fi Bangkok",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "kifeh nlawej 3la blasa sfenja tji fi Munich l mois jey",
+    "gold": "hotel_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "n7eb nlawej 3la meken nbat fih fi Paris l 3 jours",
+    "gold": "hotel_search",
+    "pred": "availability"
+   },
+   {
+    "text": "أريد تقديم اعتراض رسمي على إلغاء رحلتي من طرفكم",
+    "gold": "human_agent",
+    "pred": "cancellation_modification"
+   },
+   {
+    "text": "أرجوكم عاودوا كلموني في العشية عندي مشكلة في التذكرة",
+    "gold": "human_agent",
+    "pred": "local_food"
+   },
+   {
+    "text": "transfer to advisor please. urgent help needed for our getaway starting next week.",
+    "gold": "human_agent",
+    "pred": "airport_transfer"
+   },
+   {
+    "text": "عندي مشكلة في الكونفيرماسيون ومانيش فاهم شي، حشتي بكونسيي",
+    "gold": "human_agent",
+    "pred": "availability"
+   },
+   {
+    "text": "ألو، فما شكون ينجم يعاوني ويفسرلي أكثر؟ راني تايه",
+    "gold": "human_agent",
+    "pred": "greeting"
+   },
+   {
+    "text": "بربي تجموش تكلموني على نمرة التلفون هذي؟ عندي برشا أسئلة",
+    "gold": "human_agent",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "يا خويا عندي ريكلاماسيون كبيرة ومانجمش نحكي مع مسج أوتوماتيك",
+    "gold": "human_agent",
+    "pred": "thanks_goodbye"
+   },
+   {
+    "text": "chkun najem nansa7 m3ah fi west l'agence, fammachkelt flous?",
+    "gold": "human_agent",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "bellehi a3tiwni kifech nchkiw wela nkalamou adviser fi l'agence",
+    "gold": "human_agent",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "n7eb n'annuli w nstaser l'argent mte3i, chkoun nkalem?",
+    "gold": "human_agent",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "famach wehed houny nansah yfhimni fel détails mte3 el voyage?",
+    "gold": "human_agent",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "برنامج سياحي لـ زنجبار في الصيف، اعطيني تفاصيل كل يوم.",
+    "gold": "itinerary",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "اريد مسار رحلة يومي إلى أثينا، سنقضي أسبوعا كاملا هناك مع زوجتي.",
+    "gold": "itinerary",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "نحب ننظم سياحة في ليون، اعد لي جدولا للأنشطة لمدة 4 أيام.",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "كيفاش نقسم وقتي في روما وأنا قاعد فيها سيمانتي؟",
+    "gold": "itinerary",
+    "pred": "destination_info"
+   },
+   {
+    "text": "What should I do during a weekend in Marseille?",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "family of 5 heading to Le Caire this winter, map out our daily activities.",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Planning to visit Grèce with my partner this spring. Can you draft a 7-day sightseeing route?",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "On part à deux à Douz ce week-end, est-ce que tu peux nous faire un circuit dans le désert ?",
+    "gold": "itinerary",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "Hello, on débarque à Sousse en famille de 4 pour les vacances de pâques, qlq idées de visites?",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Je cherche à organiser mon voyage à Médine, tu me fais le planning des activités ?",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "تصورلي فكرة بلانينغ لستة أيام في كابادوكع فربيع العام هذي",
+    "gold": "itinerary",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "عطينى برامج مفصلة متاع نهارات في براغ لشخصين لشهر ماي الجاي",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "تعمل مزية اعطيني تخطيط دقيق للوكاندات والخرجات في طوكيو في العطلة القادمة",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "نحوس على شكون يرتبلي السيرة الذاتية متاع الرحلة لشرم الشيخ جمعة كاملة",
+    "gold": "itinerary",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "اعملي ديسكويشن على البلان نتاع ترافل متاعنا لروما في العيد",
+    "gold": "itinerary",
+    "pred": "flight_search"
+   },
+   {
+    "text": "شكون يعاوني باش نعمل تنظيم للأيام في اسطنبول خمسة أشخاص",
+    "gold": "itinerary",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "tartebili chnawa na3mel fel weekend fi Sousse",
+    "gold": "itinerary",
+    "pred": "local_food"
+   },
+   {
+    "text": "3raft eli nheb nemchi lel Turquia ama nhebek t3awenfi f terteb el ayam kol nhar bel wagt",
+    "gold": "itinerary",
+    "pred": "local_food"
+   },
+   {
+    "text": "yawdi 3andkomch fekra kifeh n9asem wafti fi Vienne fi 3 jours",
+    "gold": "itinerary",
+    "pred": "hotel_booking"
+   },
+   {
+    "text": "n7eb na3mel 3omla fi Kairouan nedi m3aya 3 abed tnajjem t9olli chnawa nawa3dou fel barnamaj",
+    "gold": "itinerary",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnowa najm nchof fi Lyon f fatret 5 ayam brabi 3awenni f lprogram",
+    "gold": "itinerary",
+    "pred": "restaurant_search"
+   },
+   {
+    "text": "chneya na3mel fi sefrti nharin lokhrin fi el 3asma",
+    "gold": "itinerary",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "أريد ان أعرف ما هي الأكلة الشعبية الأساسية في الوطن القبلي",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "حدثني عن طقوس تحضير اللبلابي في العاصمة",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "any hidden spots for tasting horns of gazelle pastry",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "بربي شنوة الماكولات البنينة لي فما في سوسة",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "دلني عالبلاصة الي تعمل اطيب ماكلة تقليدية",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "famachi chkoun yfahamni fl koujina w el aklat el ta9lidiya eli nalkawha hnek",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnowa el aklet el cha3biya li lazem njarrboha fil blasa hedhi",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "9oli chnowa a7sen taba5 wela aklat tounsiya tnajjam tdhaw9ha lnna mel blasa",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "n7eb naaref a7sen w a9dem recipe taa makla ta9lidiya tounsiya lhem wela hout",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnia el maaslat wela el aklat el 7lowa el m3arfa biha el jiha hedhi",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "ana nlawej 3la el aklat el kolliya el ta9lidiya w el akl el baldi mte3na",
+    "gold": "local_food",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "هل يمكنني حجز جولة مرشد سياحي داخل الأهرامات في القاهرة الأسبوع القادم؟",
+    "gold": "museum_attraction",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "أود معرفة توقيت زيارة قلعة قايتباي في الإسكندرية وهل هناك رسوم إضافية للتصوير؟",
+    "gold": "museum_attraction",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "how to book a guided tour of the old fortress in Malte",
+    "gold": "museum_attraction",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "Combien coute le billet pr visiter les pyramides qd on va au Le Caire ?",
+    "gold": "museum_attraction",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "Est ce qu'on peut reserver des entrees pr le musee du vatican a Rome pr 2 adultes ?",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "Peut on acheter en avance les tickets pour le chateau a Prague ?",
+    "gold": "museum_attraction",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "Je cherche le programme des visites culturelles et musees a Rome",
+    "gold": "museum_attraction",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "نحب نعرف شوكت تفتح القلعة التاريخية في طبرقة للزوار في الصيف؟",
+    "gold": "museum_attraction",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "brabi b9adech tdhwira l tcheck l bardo, w famach tkhfizat lil 3ayla?",
+    "gold": "museum_attraction",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "n7eb na3ref el mawake3 el athriya fi Bizerte wwa9tash y7ellou el sbou3i?",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnwa el athar elli ynajjem wa7ed yzouro fi Rome?",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "wraweni l mozaika w kol chay fi Carthage, 9adech soum el tadhkra?",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "famachi visite guidée lel mat7af el watani ghadi fi Berlin wla la?",
+    "gold": "museum_attraction",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "kifeh najjem na7jez ticket mta3 d5oul lil mat7af fi Marrakech?",
+    "gold": "museum_attraction",
+    "pred": "cancellation_modification"
+   },
+   {
+    "text": "chkoun ya3ref el sitemat el tarihiya el mouhima fi Montreal?",
+    "gold": "museum_attraction",
+    "pred": "destination_info"
+   },
+   {
+    "text": "n7eb nchof el mathaf el kbir w el blayes el th9afa fi Maroc",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "9adech ykalfou les tickets mta3 el athar fi Rome l 3bad l kol?",
+    "gold": "museum_attraction",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "belehi nlawej 3la horaires el zeyara mta3 el mat7af el asari",
+    "gold": "museum_attraction",
+    "pred": "local_food"
+   },
+   {
+    "text": "شكون ربح الماتش البارح بين الترجي والنجم الساحلي؟",
+    "gold": "out_of_scope",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "بغت نرسيرّب تابل پينغ پونغ في الكلوب نهار الاحد",
+    "gold": "out_of_scope",
+    "pred": "local_food"
+   },
+   {
+    "text": "والله تعرش علي الولد ونتائج الباك شنوة أمورهم؟",
+    "gold": "out_of_scope",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "يا خويا صار عليا سرقة وترمَك الفيلو متع البيكاط متعي",
+    "gold": "out_of_scope",
+    "pred": "human_agent"
+   },
+   {
+    "text": "أوامر الكوكينغ في لينُكس شنوة هي؟",
+    "gold": "out_of_scope",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnowa rayek f rwaq el mehdia eli sar lbareh?",
+    "gold": "out_of_scope",
+    "pred": "local_food"
+   },
+   {
+    "text": "kifeh nصل7 el robinet eli fi west el kouzina",
+    "gold": "out_of_scope",
+    "pred": "local_food"
+   },
+   {
+    "text": "بكم تكلفة الرحلة المنظمة نحو روما مع الإقامة في فندق أربعة نجوم؟",
+    "gold": "package_tour",
+    "pred": "itinerary"
+   },
+   {
+    "text": "أبحث عن فورملا كل شيء مشمول إلى بالي بميزانية تقدر بـ 3500 دينار.",
+    "gold": "package_tour",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "عروض العمرة المتاحة لديكم لعائلة تتكون من أربعة أفراد كم سعرها؟",
+    "gold": "package_tour",
+    "pred": "tourist_activities"
+   },
+   {
+    "text": "ماهي تفاصيل السفرة المنظمة إلى ميونخ لمدة عشرة أيام؟",
+    "gold": "package_tour",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "أريد معرفة أسعار الباقات السياحية التي تجمع بين النزل وتذكرة الطائرة بميزانية لا تتجاوز 2000 أورو.",
+    "gold": "package_tour",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "هل تتوفر لديكم عروض عمرة اقتصادية مع الإقامة قرب الحرم؟",
+    "gold": "package_tour",
+    "pred": "availability"
+   },
+   {
+    "text": "um wanna find a cheap omra formula for december under 2500 dinars",
+    "gold": "package_tour",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "any nice stay in Geneve with everything paid? transport and hotel for solo traveler",
+    "gold": "package_tour",
+    "pred": "hotel_amenities"
+   },
+   {
+    "text": "on aimerait partir en formule tout inclus",
+    "gold": "package_tour",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "عطيني العروض متاع الطيارة والوتيل لليون بش نمشي في أوت",
+    "gold": "package_tour",
+    "pred": "flight_search"
+   },
+   {
+    "text": "نحب نشوف بارتي لتوكيو جمعة كاملة مع بعضها",
+    "gold": "package_tour",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "شكون يعاوني في فصحة تبدا vol w otel لماليزيا بـ3500 دينار",
+    "gold": "package_tour",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "نلوج على فوميل سهلية لهواة السفر لإسبانيا لفردين",
+    "gold": "package_tour",
+    "pred": "flight_search"
+   },
+   {
+    "text": "بربي فمة فورمول فلفل ول فندق في أثينا للشتاء الجاي؟",
+    "gold": "package_tour",
+    "pred": "hotel_price"
+   },
+   {
+    "text": "نحب نطلع لليابان أنا ومرتي في العيد بـتور منظم",
+    "gold": "package_tour",
+    "pred": "flight_booking"
+   },
+   {
+    "text": "قداش تسوى العرض تاع الوتيل والطيارة لسيبييا لمدة 4 أيام",
+    "gold": "package_tour",
+    "pred": "flight_price"
+   },
+   {
+    "text": "بش نعملو كرهبة ونوتيل في طوكيو سويباع باهي",
+    "gold": "package_tour",
+    "pred": "car_rental_search"
+   },
+   {
+    "text": "brabi nlawej 3la promo vol wotel fi Djerba mta3 jem3a w nhezz m3aya mra w sghir",
+    "gold": "package_tour",
+    "pred": "flight_search"
+   },
+   {
+    "text": "nhebou nsaferou l Espagne fi juillet ena w marti, chandkom 3ardh behy?",
+    "gold": "package_tour",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "haw bech nemchiw l Mahdia 4 rouh w nlawej 3la fomula a la carte",
+    "gold": "package_tour",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "intiom tbi3ou vol w hotel lel 3omra sné wela lé?",
+    "gold": "package_tour",
+    "pred": "flight_search"
+   },
+   {
+    "text": "brabi a3tini el 3ardh mta3 el 3omra eli fiha 10 jours",
+    "gold": "package_tour",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "وين نلقى مطserاكل بحرية في مالte؟",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "أبحث عن طاولة في مطعم راق بباريس لعشية الغد",
+    "gold": "restaurant_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "أريد حجز مكان لعشرة أشخاص في مطعم مشهور قرب وسط الجزائر",
+    "gold": "restaurant_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "فين ناكل كويس في تطاوين الليلة؟",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "وين ناكل أكل شعبي في وسط مدينة الجزائر",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "where can we eat some good italian food tonight in Hammamet",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "Où est ce qu'on peut bien manger à Djerba en amoureux ?",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "Besoin d'adresse pr diner sur Doha ce weekend svp",
+    "gold": "restaurant_search",
+    "pred": "destination_info"
+   },
+   {
+    "text": "des suggestions pour dejeuner en ville",
+    "gold": "restaurant_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "On cherche où se poser pour manger un bout au Caire",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "filoche moi les meilleurs plans bouffe sur Kuala Lumpur",
+    "gold": "restaurant_search",
+    "pred": "itinerary"
+   },
+   {
+    "text": "بربي فammachi بلاص باهية ناكل فيها فـ نابولي",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "نحب نعمل جو ونعرف بلاص ناكل فيها حاجة بنينة فـ برلين",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "دلني على ريستو باهي فـ الجزائر",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "تعرفش قahwa ولا بلاصة ناكل فيها فـ إيطاليا",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "عاوني نحب نلقى وين ناكل الليلة فـ بنزرت",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "فammaش بلاص باهية للماكلة فـ زنجبار",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "نفتش على ريستورون باهي ناكل فيه ماكلة بنينة",
+    "gold": "restaurant_search",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "brabi nlawej 3la blasa behya fi Rome nekol feha maكلة lila",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "chkoun ya3rfili ma7al mekla mzian fi Dubai n7eb njarab 7aja jdida",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "haw nlawej 3la blasa feha maكلة bnina w naddfa fi Maroc",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "fin nchouf blasa nkamlou fiha lwe9t w nkollo 7aja fi Malaisie",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "brabi win fama ma7alat mekla fi Kuala Lumpur nheb na3ref",
+    "gold": "restaurant_search",
+    "pred": "local_food"
+   },
+   {
+    "text": "Much obliged for your time today, goodbye.",
+    "gold": "thanks_goodbye",
+    "pred": "greeting"
+   },
+   {
+    "text": "Franchement au top, je te recontacterai plus tard. Ciao !",
+    "gold": "thanks_goodbye",
+    "pred": "human_agent"
+   },
+   {
+    "text": "ايا سلام توة و ربي معاك",
+    "gold": "thanks_goodbye",
+    "pred": "greeting"
+   },
+   {
+    "text": "يعيشك ربي يفضلك خدمت معايا الواجب",
+    "gold": "thanks_goodbye",
+    "pred": "human_agent"
+   },
+   {
+    "text": "صباحك سعيد و الا ليلتك زين هاني فهمت كل شي يعطيكم الصحة",
+    "gold": "thanks_goodbye",
+    "pred": "greeting"
+   },
+   {
+    "text": "خلاص صا فتوة ميرسي بوكو فهمت الكلمة",
+    "gold": "thanks_goodbye",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "يعطيكم الصحة كاملين تعبتكم معايا بالباهي",
+    "gold": "thanks_goodbye",
+    "pred": "local_food"
+   },
+   {
+    "text": "ايا سيدي ربي يوجهكم خير و نتقابلوا في فرصة اخرى ان شاء الله",
+    "gold": "thanks_goodbye",
+    "pred": "greeting"
+   },
+   {
+    "text": "يعطيك الف عافية يا خويا وصلتني المعلومة الكل بسلامة",
+    "gold": "thanks_goodbye",
+    "pred": "greeting"
+   },
+   {
+    "text": "aya yatik essa7a walah 3awntni barcha mlawe5",
+    "gold": "thanks_goodbye",
+    "pred": "human_agent"
+   },
+   {
+    "text": "eyy amaamr rabbi yfadlik w rabi yjazo5 5ir, bye bye",
+    "gold": "thanks_goodbye",
+    "pred": "human_agent"
+   },
+   {
+    "text": "ok c bon walah ma9ssartouch m3aya, tawa n5aliw rwa7na w nchallah marra o5ra",
+    "gold": "thanks_goodbye",
+    "pred": "human_agent"
+   },
+   {
+    "text": "أريد حجز رحلة على متن منطاد في كابادوكيا لشخصين",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "كيف يمكننا حجز تذاكر لرحلات السفاري في بالي؟",
+    "gold": "tourist_activities",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "هل هناك جولات سياحية منظمة لاستكشاف معالم برشلونة التاريخية والترفيهية؟",
+    "gold": "tourist_activities",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "we wanna book a quad tour somewhere around Kélibia next week",
+    "gold": "tourist_activities",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "can we get tickets for a cooking class in Vienna for tomorrow?",
+    "gold": "tourist_activities",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "نحب فكرة على البلايص المزيانة لي تخليني نكتشف أنطاليا بالباهي",
+    "gold": "tourist_activities",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "شكون يعاوني نعرف شنوة فما ما يتشاف في تطاوين ويكند هكا",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "عطيني برنامس دحاس ممتع نعملو وحدي في بانكوك",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "شنية أحسن بلاصة للترفيه و الخروج في تركيا",
+    "gold": "tourist_activities",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "كيفاش ننجم ننظم جو باهي و نفوج في اليابان مع صحابي الأربعة",
+    "gold": "tourist_activities",
+    "pred": "guided_circuit"
+   },
+   {
+    "text": "chkoun ya3ref 2anwa3 l anchat l ba7riya ili famma fi Mahdia",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "chnwa fama men anchat f tokyo lel 3ayla kolha",
+    "gold": "tourist_activities",
+    "pred": "flight_search"
+   },
+   {
+    "text": "netmana na3ref chnwa ysehel l wa7ed y3amlo f athènes akther men 3 jours",
+    "gold": "tourist_activities",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "brabi n7eb na3mel jaw w nkasar l romtan f alger chnwa najem nchouf",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "ena w sa7bi nlawejo 3la blayes tfolik f istanbul n3amlo fiha sorties",
+    "gold": "tourist_activities",
+    "pred": "local_food"
+   },
+   {
+    "text": "هل ج๋วاز السفر صالع لسفرتي الي دبي?",
+    "gold": "travel_documents",
+    "pred": "trip_budget"
+   },
+   {
+    "text": "شنوا الاوراق المطلوبة للبطاقة",
+    "gold": "travel_documents",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "عندي صغار معايا لازم ترخيص لولدي ماشي لوسونتورين",
+    "gold": "travel_documents",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "شنيا الاوراق الي لازم نهزهم معاي لحت تونس",
+    "gold": "travel_documents",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "Salut, on part à 3 adultes à Berlin, est ce que la CIN suffit largement ?",
+    "gold": "travel_documents",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "عندي صغار ماشين معايا للعصمة متبعين سفرة دوز، شنوا لوازم الخروج للقصّر و التراخيص؟",
+    "gold": "travel_documents",
+    "pred": "ground_transport"
+   },
+   {
+    "text": "بربي أنا ماشي لوحدي لبانكوك، شنية الاوراق اللي لازم نهزها معايا؟",
+    "gold": "travel_documents",
+    "pred": "local_food"
+   },
+   {
+    "text": "اسمعني يا خويا، ناوي نهز عيلتي الكلها للتايلاند، شنوة حكاية بطاقات التعريف و الصغار؟",
+    "gold": "travel_documents",
+    "pred": "greeting"
+   },
+   {
+    "text": "أمان فهمني في الحكاية متع التيتروات و الاوراق اللزمين باش ما نضيعش؟",
+    "gold": "travel_documents",
+    "pred": "local_food"
+   },
+   {
+    "text": "بالله نحب نعرف شنوة الحوايج اللي يطلبوهم في خصوص وثائق السفر و بطاقات الهوية؟",
+    "gold": "travel_documents",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "belehi 3andi sghar zouz, chnowa l'awra9 el 9anouniya el matlouba bch yesfrou m3aya lel Marrakech",
+    "gold": "travel_documents",
+    "pred": "local_food"
+   },
+   {
+    "text": "asma3, ena nheb na3ref e_tax wel awra9 mta3 el 5orouj ken fama tfol 9aser msafer wahdou",
+    "gold": "travel_documents",
+    "pred": "human_agent"
+   },
+   {
+    "text": "بربي قداش تطلب الحكاية متاع سياحة في الحمامات لثلاثة أشخاص",
+    "gold": "trip_budget",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "got a budget of 2000 dinars, is that enough for Amsterdam?",
+    "gold": "trip_budget",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "is 1500 € enough to cover everything for Marrakech?",
+    "gold": "trip_budget",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "on aimerait connaitre les tarifs pour aller en thailande en famille de 4",
+    "gold": "trip_budget",
+    "pred": "flight_price"
+   },
+   {
+    "text": "chiffrage pour amsterdam",
+    "gold": "trip_budget",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "j aimerais avoir une idee des depenses globales pour munich",
+    "gold": "trip_budget",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "quel prix faut il compter pour le caire avec un depart prevu le 12 octobre",
+    "gold": "trip_budget",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "تحetلي بقدّاش تقف عليا طريحة لليونان مع المدام",
+    "gold": "trip_budget",
+    "pred": "flight_price"
+   },
+   {
+    "text": "باللهي كليمة، طyyارة الملقى للماليزيا قداش تخرج عليا",
+    "gold": "trip_budget",
+    "pred": "flight_search"
+   },
+   {
+    "text": "برv فكلي قداش توقفت على كوالالمبور باليورو",
+    "gold": "trip_budget",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "تجم تخرجلي كالسيلكيلاسيون متع وجوبة للژابون شهر جاي",
+    "gold": "trip_budget",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "قداش يكلفني رحلة لأوران في مارس الجاي",
+    "gold": "trip_budget",
+    "pred": "flight_price"
+   },
+   {
+    "text": "أعطيني سوم مبدئي لرحلة كاملة لماليزيا لشخصين",
+    "gold": "trip_budget",
+    "pred": "itinerary"
+   },
+   {
+    "text": "9adech ykalfouni voyage l'Espagne fel saif hedha m3a 3 afrad min 3aylti",
+    "gold": "trip_budget",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "ena w marti n5ammo namloulou seffa l Charm el-Cheikh, t9rib 9adech tosrof 7keyet hakka?",
+    "gold": "trip_budget",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "b9adech tetcalcule el tolfa mte3 voyage l Thaïlande kol chay 5ales m3abyn el darna?",
+    "gold": "trip_budget",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "n7eb na3ml 3omra l La Mecque w Médine, 9adech tetkalef el kol fi kol b flousna?",
+    "gold": "trip_budget",
+    "pred": "local_food"
+   },
+   {
+    "text": "yodhherli bch nemchi nzor Kairouan sima jeya, 9adechylzemni flous b tadhib?",
+    "gold": "trip_budget",
+    "pred": "local_food"
+   },
+   {
+    "text": "3andi 2000 dinars, tnajem t9oli esm el blasa el ba7reya eli to5roj 3la el budget hedha?",
+    "gold": "trip_budget",
+    "pred": "human_agent"
+   },
+   {
+    "text": "netmana na3ref 9adech el mizaneya el lazma bch nsofrou l Roma ana w sahbi?",
+    "gold": "trip_budget",
+    "pred": "local_food"
+   },
+   {
+    "text": "هل نحتاج إلى تأiza الدخول لزيارة برلين، وما هي الوثائق المطلوبة؟",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "ما هي إجراءات الحصول على تأشيرة فرنسا لشخصين خلال الشهر القادم؟",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "ما هي الأوراق اللازمة لملف تأشيرة باريس؟",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Do I need a stamp in my passport to fly to Canada next month?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "can you tell me if citizens need entry authorization for Dubaï",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "im planning to visit Bali for 2 weeks, do i apply for a tourist permit beforehand?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "spain embassy appointment process",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "How long does it take to get the sticker for Munich?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "requirements for entering Bruxelles",
+    "gold": "visa_requirements",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "Traveling to Canada with my wife, what clearance papers are missing?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "embassy rules for Japan entry",
+    "gold": "visa_requirements",
+    "pred": "museum_attraction"
+   },
+   {
+    "text": "Do Tunisians require clearance for Spain?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Any border formalities for Doha in august?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "faut un passeport spécial ou un visa pour aller à Budapest en janvier ?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Je veux savoir si je dois faire des démarches consulaires pour Doha",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "Besoin d'aide svp, je pars à Séville et je galère avec les papiers du consulat",
+    "gold": "visa_requirements",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "procédure visa",
+    "gold": "visa_requirements",
+    "pred": "booking_conditions"
+   },
+   {
+    "text": "Je compte passer une semaine à Lisbonne cet automne, il me faut quoi comme autorisation de voyage ?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "comment on fait pour décrocher le sésame pour l'espace schengen depuis Tunis ?",
+    "gold": "visa_requirements",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Quels tampons il me faut sur le passeport pour visiter l'Italie ?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "شكون ينجم يعاوني في صياغة دوسي الفيزا متاع التشيك?",
+    "gold": "visa_requirements",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "هل تونسة يلزمهم ترخيص باش يدخلوا لليابان ولا وراقي أخرين؟",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "بربي شكون يعرف قداشسوم باسبور طبرقة؟",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "brabi n7eb na3ref ken lweyej s3ib lel Japon wala la, chnowa lezemni?",
+    "gold": "visa_requirements",
+    "pred": "destination_recommendation"
+   },
+   {
+    "text": "za3ma lweyej mta3 Dubaï ytheb barha wra9 wela sélél?",
+    "gold": "visa_requirements",
+    "pred": "destination_info"
+   },
+   {
+    "text": "بالله n7eb nfhem l9anon mta3 lweyej lel Geneva, na3mlouha fil safara?",
+    "gold": "visa_requirements",
+    "pred": "flight_search"
+   },
+   {
+    "text": "brabi lweyej lel Japon fi sif yotlob barcha 9baleb mte3 dossier wela sahlin?",
+    "gold": "visa_requirements",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "ماهي حالة الطقس في مصر اليوم",
+    "gold": "weather_current",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Ambiance climatique sur place à Vienne ?",
+    "gold": "weather_current",
+    "pred": "destination_info"
+   },
+   {
+    "text": "Fait beau en ce moment ou c'est la cata ?",
+    "gold": "weather_current",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "brabi kifech el jaw fi prague el yawm?",
+    "gold": "weather_current",
+    "pred": "weather_forecast"
+   },
+   {
+    "text": "tarf t9olou eli emchaw l cappadoce, tawsif el ta9s taw kifach?",
+    "gold": "weather_current",
+    "pred": "travel_documents"
+   },
+   {
+    "text": "brabi n7eb na3ref el 7arara fi gressia 7alan.",
+    "gold": "weather_current",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "chnwa 7al el denya tawa fi tabarka?",
+    "gold": "weather_current",
+    "pred": "destination_info"
+   },
+   {
+    "text": "ama zhar 3andna el ta9s fi doha el 9ila?",
+    "gold": "weather_current",
+    "pred": "destination_info"
+   },
+   {
+    "text": "ya5i fama bard fi antalya tawa wala denya s5ouna?",
+    "gold": "weather_current",
+    "pred": "availability"
+   },
+   {
+    "text": "kifech t3addi el nhar fi espanya, el ta9s mrigel?",
+    "gold": "weather_current",
+    "pred": "destination_info"
+   },
+   {
+    "text": "chnowa ahwel el ta9s fel 3asima fi sa3etna hathi?",
+    "gold": "weather_current",
+    "pred": "destination_info"
+   },
+   {
+    "text": "Any idea about climate conditions in Cappadoce for tomorrow?",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "Je veux connaitre la meteo pour nos 5 jours a Dubai.",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "Fait-il beau les prochains jours ?",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "برا بالله كيفاش باش يكون الطقس في توزر السمانة الجاية؟",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "قلي عاد، السخانة طالعة في مصر الجمعة الجاية ولاّ لا",
+    "gold": "weather_forecast",
+    "pred": "greeting"
+   },
+   {
+    "text": "نحب نعرف الميّة و الحرارة كيفاش في مرسيليا من هنا لثلاثة أيام",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "بربي فسر لي كيفاش الجو في تايلاند غدوة صباحاً",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "brabi kifach tji l'meteo ghodwa fel 3assima Londres",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "netmana ta3tini fekra 3al ta9s fi Marrakech men jem3a o5ra",
+    "gold": "weather_forecast",
+    "pred": "destination_info"
+   },
+   {
+    "text": "chkoun ya3ref 3la manzar l'jouw kifech bech ikoun fi Tabarka l'weekend ejjey",
+    "gold": "weather_forecast",
+    "pred": "local_food"
+   },
+   {
+    "text": "bellehi nheb naref l'météo chnowa ahwelha fi Hammamet nhar l'tniin",
+    "gold": "weather_forecast",
+    "pred": "weather_current"
+   },
+   {
+    "text": "chkoun yajem y9ouli chnowa l'jouw fi Médine l'chher ejjey",
+    "gold": "weather_forecast",
+    "pred": "local_food"
+   },
+   {
+    "text": "ta9s fi Alger fel ayamet l'jeya chnowa bch ykoun",
+    "gold": "weather_forecast",
+    "pred": "destination_info"
+   },
+   {
+    "text": "chnowa ahwel l'jouw bech ykoun fi Cappadoce ghodwa w ba3dou",
+    "gold": "weather_forecast",
+    "pred": "local_food"
+   }
+  ],
+  "legacy_subset_accuracy": [
+   0.71,
+   1407
+  ]
+ },
+ "test_v1": {
+  "system": "v2",
+  "n": 153,
+  "n_intent": 153,
+  "intent": {
+   "accuracy": 0.9739,
+   "precision_macro": 0.9905,
+   "recall_macro": 0.9676,
+   "f1_macro": 0.9758
+  },
+  "entities": {
+   "LOC": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "DATE": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "DURATION": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "BUDGET": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "TRAVELERS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "ALL": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   }
+  },
+  "latency_ms": {
+   "median": 28.15,
+   "mean": 31.9
+  },
+  "confusion": {
+   "labels": [
+    "airport_transfer",
+    "car_rental_price",
+    "car_rental_search",
+    "currency_conversion",
+    "destination_info",
+    "destination_recommendation",
+    "exchange_rate",
+    "flight_price",
+    "flight_search",
+    "ground_transport",
+    "hotel_amenities",
+    "hotel_price",
+    "hotel_search",
+    "itinerary",
+    "local_food",
+    "museum_attraction",
+    "out_of_scope",
+    "restaurant_search",
+    "tourist_activities",
+    "travel_documents",
+    "trip_budget",
+    "visa_requirements",
+    "weather_current",
+    "weather_forecast"
+   ],
+   "matrix": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10
+    ]
+   ]
+  },
+  "errors": [
+   {
+    "text": "Bonjour, Est-ce que l’hôtel à Tunis propose le Wi-Fi et le petit-déjeuner ?",
+    "gold": "hotel_amenities",
+    "pred": "greeting"
+   },
+   {
+    "text": "A7kili 3la جربة.",
+    "gold": "destination_info",
+    "pred": "exchange_rate"
+   },
+   {
+    "text": "احكيلي على جربة.",
+    "gold": "destination_info",
+    "pred": "out_of_scope"
+   },
+   {
+    "text": "Kifech nemchi men matar جربة lel centre-ville?",
+    "gold": "airport_transfer",
+    "pred": "out_of_scope"
+   }
+  ],
+  "legacy_subset_accuracy": [
+   0.9739,
+   153
+  ]
+ }
+}

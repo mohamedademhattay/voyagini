@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_current",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:14:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Égypte, Vienne, Prague, Alger, Lisbonne, Montréal, Kairouan, Athènes, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What's the weather like in Lisbon?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how's the temp in Cairo today",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need current weather for Prague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "weather in Sousse rn?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is it raining in Montreal now",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "hey tell me the weather in Athens",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "current conditions in alger",
+   "entities": [
+    {
+     "text": "alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's the weather like in vienna today",
+   "entities": [
+    {
+     "text": "vienna",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how hot is it in Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "weather update for Cairo",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "is it sunny in Lisbon now",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "temp in Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "current weather in Montreal",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's the weather in Sousse today",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how's it lookin in athens rn",
+   "entities": [
+    {
+     "text": "athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "weather at alger",
+   "entities": [
+    {
+     "text": "alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "is it cold in Vienna now",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's the temp in Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "weather today in Cairo",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "how's the weather in Lisbon",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's up with the sky in Prague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need the current weather for Montreal",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "is it windy in Sousse",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any rain in athens now",
+   "entities": [
+    {
+     "text": "athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "current conditions in alger?",
+   "entities": [
+    {
+     "text": "alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "what's the temp in vienna today",
+   "entities": [
+    {
+     "text": "vienna",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

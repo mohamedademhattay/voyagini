@@ -1,0 +1,170 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:44:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Djerba, Bali, Hammamet, Kuala Lumpur, Naples, Paris, Dubaï, Cappadoce, Sidi Bou Saïd, Doha (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le statut de mon vol 7G123",
+   "entities": [
+    {
+     "text": "7G123",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol Paris 12h45",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12h45",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Vol retard Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Status du vol 200 à Dubaï",
+   "entities": [
+    {
+     "text": "200",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol Doha 5h30",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5h30",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Suivi vol 9C456",
+   "entities": [
+    {
+     "text": "9C456",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vol à Naples 14h",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "14h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Retard vol 8B321",
+   "entities": [
+    {
+     "text": "8B321",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vol à Bali 10h",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "10h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Statut vol 6F789",
+   "entities": [
+    {
+     "text": "6F789",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Vol 12h00 à Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "12h00",
+     "label": "DATE"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 7R321 à 9h",
+   "entities": [
+    {
+     "text": "7R321",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Vol 3h15 à Djerba",
+   "entities": [
+    {
+     "text": "3h15",
+     "label": "DATE"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Statut vol 4G654",
+   "entities": [
+    {
+     "text": "4G654",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

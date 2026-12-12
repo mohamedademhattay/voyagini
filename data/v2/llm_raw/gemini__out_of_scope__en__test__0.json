@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:19:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you help me fix a bug in my python code for sorting a list",
+   "entities": []
+  },
+  {
+   "text": "What is the recipe for a traditional lasagna with bechamel sauce",
+   "entities": []
+  },
+  {
+   "text": "My knee hurts when I run, should I see a doctor",
+   "entities": []
+  },
+  {
+   "text": "Who won the football match between Real Madrid and Barcelona last night",
+   "entities": []
+  },
+  {
+   "text": "I need to book a table at the tennis club for tomorrow at 4pm",
+   "entities": []
+  },
+  {
+   "text": "How do I reset my online banking password after 3 failed attempts",
+   "entities": []
+  },
+  {
+   "text": "The police are investigating the theft of my bicycle stolen from my garage",
+   "entities": []
+  },
+  {
+   "text": "Can you explain quantum physics to a five year old",
+   "entities": []
+  },
+  {
+   "text": "What time does the town hall close on friday",
+   "entities": []
+  },
+  {
+   "text": "What are the symptoms of seasonal allergies in spring",
+   "entities": []
+  },
+  {
+   "text": "Can you recommend a good jazz album to listen to while working",
+   "entities": []
+  },
+  {
+   "text": "How many calories are in a medium avocado",
+   "entities": []
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_search",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:26:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Tabarka, Monastir, Berlin, Cappadoce, Espagne, Turquie, Kélibia, Rome, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى فندق في Athènes للسبت",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة ل Tabarka نحب أوطيل قريب للبحر",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادر توريلي فنادق في Monastir 2 أيام",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نقعد في Berlin 3 nights, budget 1200 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل في Cappadoce للجمعة الجاية",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Espagne مع 2 بالغين",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "تحب توريلي أوطيل في تركيا للنهار",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "النهار",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعيش في Kélibia، budget 500 دينار",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قابل فندق في Rome ل 4 nights",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل في Antalya للسبت",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق قريب ل المطار في Athènes",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في Tabarka 2 اشخاص",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب أوطيل في Monastir للجمعة",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قالي ليا نلقى فندق Berlin 7 أيام",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Cappadoce 1500 €",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل في Espagne عايلة 4",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "فندق في تركيا budget 800 دينار",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب أوطيل في Kélibia 3 nights",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "فندق Rome للنهار",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "النهار",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل Antalya للجمعة الجاية",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Athènes 2 adults",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل Tabarka budget 600 €",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "فندق Monastir للسبت",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب أوطيل Berlin 5 أيام",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على فندق Cappadoce 2 اشخاص",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب أوطيل في Espagne budget 1000 دينار",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على فندق في تركيا للنهار",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "النهار",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Kélibia 3 أيام",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على أوطيل Rome ل 2 nights",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق Antalya للسبت",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_price",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:41:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Zanzibar, Turquie, Lyon, Le Caire, Munich, Marseille, Monastir, Rome, Thaïlande, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي قداش تكلف كرهبة إيجار في روما جمعة كاملة؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نسافر للمستير و نحب نعرف سوم الكرهبة قداش لثلاثة أيام",
+   "entities": [
+    {
+     "text": "المستير",
+     "label": "LOC"
+    },
+    {
+     "text": "لثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عطيني فكرة على أسعار الكراصبي في اسطنبول قداش ليوماً",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "ليوماً",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم الكراء متاع طوبوبيل في ليون؟",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرخص كرهبة إيجار في القاهرة بقدّاش تكلف؟",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكتري كرهبة في ميونخ، قداش السوم بالنهار بربي؟",
+   "entities": [
+    {
+     "text": "ميونخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش طالع كراء السيارات في مرسيليا لشهر كامل؟",
+   "entities": [
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "لشهر كامل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نعمل طريلة لزنجبار و نحب نعرف كراء الكرهبة قداش يسوى",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باللهي قداش تسألو في نهار الكراء متاع الكرهبة في تايلاند",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في بالي نمشي لبالي و نحب نعرف قداش سوم الكرهبة",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تجمو تقولو لي قداش السوم متاع الكرهبة في تركيا مدة أسبوعين",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "مدة أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم إيجار الكرهبة في روما لشهر جوان؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر جوان",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

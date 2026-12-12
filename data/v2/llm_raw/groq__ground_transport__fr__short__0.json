@@ -1,0 +1,181 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:44:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Espagne, Mahdia, Tataouine, Égypte, Kélibia, Djerba, Charm el-Cheikh, Tokyo, Cappadoce, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Besoin train Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bus vers Kélibia demain",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Ferry Malte à 10h",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "10h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Métro Istanbul ?",
+   "entities": []
+  },
+  {
+   "text": "Louage voiture Djerba 2 jours",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Tataouine train semaine prochaine",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Euro 500 bus Espagne",
+   "entities": [
+    {
+     "text": "500",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bus vers Djerba 2 adultes",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Train Mahdia à 18h",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "18h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Ferry Tokyo 3 jours",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bus vers Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Train vers Égypte 800 dinars",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Métro Marrakech 5h",
+   "entities": []
+  },
+  {
+   "text": "Louage Djerba 7 nuits",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Train Cappadoce 2 personnes",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

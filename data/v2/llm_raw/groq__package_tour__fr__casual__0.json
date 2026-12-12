@@ -1,0 +1,421 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:07:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Dubaï, Vienne, Munich, Lisbonne, Hammamet, Charm el-Cheikh, Rome, Athènes, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, tu as un pack tout inclus pour 5 jours à Hammamet ?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un voyage tout compris vol+hotel pour 2 adultes à Rome cet été",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "cet été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pack omra avec vol, c est possible pour 3 personnes ?",
+   "entities": [
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un séjours tout compris à Lisbonne pour une semaine, budget max 1200 €",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Yo, besoin d'un package à Dubai 4 jours, 2 pers",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pack vol+hotel à Munich du 10 au 15 août",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un tout compris à Charme el-Cheikh pour 5 pers, budget 2000 €",
+   "entities": [
+    {
+     "text": "Charme el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "un package 7 jours a Vienne, solo",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "c ca possible un forfait omra pour 2 adultes en juin",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un séjour tout inclus à Berlin pour 10 jours, budget 1500 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pack vol + hôtel à Athènes, 3 pers, dates flexibles",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "un forfait tout compris pour 4 jours à Doha, budget 800 dinars",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un package omra, vol + hôtel, 1 adulte, mars",
+   "entities": [
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pack tout inclus à Lisbonne 6 jours, en famille de 4",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Voyage organisé à Rome, 5 pers, budget 1800 €",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "un package vol+hotel à Munich, 2 adultes, du 20 au 27 juillet",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 au 27 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, pack tout compris à Hammamet, 1 semaine, budget 1000 €",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un séjours tout inclus à Doha pour 3 pers, dates : 15-22 septembre",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15-22 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "un forfait omra a Vienne, 2 adultes, 8 jours, budget 2500 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pack tout compris à Berlin 5 jours, 2 personnes, budget 900 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un package à Athènes, vol+hotel, 4 pers, dates flex",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "4 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un voyage organisé à Charme el-Cheikh pour 7 jours, budget 1300 €",
+   "entities": [
+    {
+     "text": "Charme el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Yo, pack omra pour 2 pers, départ en mai, destination Doha",
+   "entities": [
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un tout inclus à Munich, 3 adultes, 9 jours, 1800 € max",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un forfait vol+hotel à Lisbonne, 1 semaine, solo, budget 1100 €",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

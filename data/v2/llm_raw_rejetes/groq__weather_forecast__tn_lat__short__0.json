@@ -1,0 +1,163 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_forecast",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:49:44+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Maroc, Djerba, Turquie, Italie, Bangkok, Berlin, Dubaï, Bali, Le Caire, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3ahna nheb el temps demain",
+   "entities": [
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnou houni 3la il temps Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif il temps 5 juillet",
+   "entities": [
+    {
+     "text": "5 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "lekhtira 7alima 9 l 11",
+   "entities": [
+    {
+     "text": "9 l 11",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom forecast 2 jours",
+   "entities": [
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chouf el temps Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ya3ni 3la il temps 8 sept",
+   "entities": [
+    {
+     "text": "8 sept",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "kif il temps 4 dima",
+   "entities": [
+    {
+     "text": "4 dima",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 5 jours à Bali",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif il temps 3 avril",
+   "entities": [
+    {
+     "text": "3 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 1500 € en famille",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "en famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "lekhtira 5 days à Dubaï",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chouf temps à Berlin",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif il temps 7-8 mai",
+   "entities": [
+    {
+     "text": "7-8 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 2 adultes à Le Caire",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

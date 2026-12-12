@@ -1,0 +1,146 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "cancellation_modification",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:53:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Tataouine, Cappadoce, Thaïlande, Bali, Alger, Istanbul, Canada, Tabarka, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Cancel my flight",
+   "entities": []
+  },
+  {
+   "text": "Change Bali dates",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Refund 1500 €",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Modify trip to Maroc",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Reschedule to June",
+   "entities": [
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need 5 days stay",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Cancel booking 2 adults",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Change dates to next week",
+   "entities": [
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Refund 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Cancel trip to Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Modify trip to Canada",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Reschedule 3 days in Tataouine",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cancel flight to Tabarka",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Change hotel in Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Refund for 1 person",
+   "entities": [
+    {
+     "text": "1 person",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

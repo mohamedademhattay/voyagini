@@ -1,0 +1,571 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_recommendation",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:12:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Berlin, Kairouan, Égypte, Budapest, Monastir, Marseille, Malte, Nice, Cappadoce, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche une destination pour un voyage de deux semaines en juillet, budget maximum 2500 € pour trois adultes et un enfant, sans vol inclut.",
+   "entities": [
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "trois adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un week-end romantique à Nice, je voudrais rester 5 jours, budget 1200 € pour deux personnes, vols inclus.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite visiter la Cappadoce en septembre, 10 jours, 1800 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Propose-moi un séjour à Malte pour un mois, budget 3000 € pour une famille de 4, vols gratuits.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "un mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un circuit à Berlin pendant deux semaines en novembre, budget 2200 € pour deux adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois une visite à Kairouan en août, 7 jours, 900 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je désire un voyage en Égypte, 15 jours en octobre, 3500 € pour trois adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "15 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une escapade à Budapest pour une semaine, budget 1100 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un séjour à Marseille pour 8 jours en novembre, 1400 € pour deux adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à visiter la Monastir en avril, 5 jours, 800 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Bali pour une semaine en septembre, budget 2000 € pour deux adultes, vols gratuits.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un tour de Berlin pour trois jours en juillet, 600 € pour un adulte, pas de vol.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche une aventure en Égypte, deux semaines en septembre, budget 2800 € pour deux adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un séjour à Nice, 4 jours en juin, 950 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Malte pour un mois en octobre, budget 2500 € pour une famille de trois, vols gratuits.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "un mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une famille de trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit à Budapest en mai, 6 jours, 1300 € pour deux adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un séjour à Bali, 10 jours en septembre, 2100 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un week-end à Marseille en octobre, 48 heures, 400 € pour un adulte, vols gratuits.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "48 heures",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "un adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un voyage à Monastir, deux semaines en juin, 1700 € pour trois adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un séjour à Kairouan en novembre, 5 jours, 750 € pour deux adultes, vols inclus.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un tour en Égypte pour une famille de quatre, 14 jours en octobre, budget 3200 € pour tout le groupe, pas de vol.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un séjour à Bali en juillet, 7 jours, 1800 € pour deux adultes, vols gratuits.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un week-end à Berlin en septembre, 48 heures, 350 € pour deux adultes, pas de vol.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "48 heures",
+     "label": "DURATION"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "local_food",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Séville, New York, Monastir, Tunis, Naples, Le Caire, Thaïlande, Japon, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "عايش نحب نكتشف أكلات طبية من تونس في سبت، شنو هي البضاعة؟",
+   "entities": [
+    {
+     "text": "سابت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطلب رز مع الكسكسي في مونستير، قداش الثمن؟",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "الكسكسي",
+     "label": "LOC"
+    },
+    {
+     "text": "قداش",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل حجز في طاجين في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "طاجين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت أكل لحوم مشوي في نيفوليه، متى نقدر نتحصل عليه؟",
+   "entities": [
+    {
+     "text": "نيفوليه",
+     "label": "LOC"
+    },
+    {
+     "text": "لحوم مشوي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في سبيلي، نحب نلقى فطور شامي، شنو ينصح؟",
+   "entities": [
+    {
+     "text": "سبيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "فطور شامي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى نجم نعمل حجز لوجبة سمك في مطعم تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سمك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عايش نحتاج أكل توابل مع الرز في رومية، كم ثمن؟",
+   "entities": [
+    {
+     "text": "رومية",
+     "label": "LOC"
+    },
+    {
+     "text": "توابل",
+     "label": "LOC"
+    },
+    {
+     "text": "الرز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأكل بريك في تونس، في أي شهر ينصح؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بريك",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز لوجبة الكفتة في سافانا، قداش؟",
+   "entities": [
+    {
+     "text": "سافانا",
+     "label": "LOC"
+    },
+    {
+     "text": "الكفتة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماذا تقترح أطعمة جزائرية في طوكيو؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أطعمة جزائرية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حابة نطلب فطور في المقلية في نيفو، بكم؟",
+   "entities": [
+    {
+     "text": "نيفو",
+     "label": "LOC"
+    },
+    {
+     "text": "فطور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في راس، نحب نعرف أكلات الكرزة في تونس، قداش؟",
+   "entities": [
+    {
+     "text": "راس",
+     "label": "LOC"
+    },
+    {
+     "text": "كرزة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طاجين في راس، كم سعره؟",
+   "entities": [
+    {
+     "text": "راس",
+     "label": "LOC"
+    },
+    {
+     "text": "طاجين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت أكل شاورما في تونس، شنو الأوقات؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "شاورما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عايش نحب نعمل حجز لتجربة الملوخية في جربة، شنو سعرها؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الملوخية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نعمل حجز فطور لبابا في سبت؟",
+   "entities": [
+    {
+     "text": "سبت",
+     "label": "DATE"
+    },
+    {
+     "text": "فطور",
+     "label": "LOC"
+    },
+    {
+     "text": "بابا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج أكل طاجين في تونس، نجم نعمل حجز؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "طاجين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف أكلات الباشا في راس، شنو الثمن؟",
+   "entities": [
+    {
+     "text": "راس",
+     "label": "LOC"
+    },
+    {
+     "text": "باشة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

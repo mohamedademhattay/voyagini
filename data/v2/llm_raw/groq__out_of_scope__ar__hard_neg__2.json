@@ -1,0 +1,314 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "hard_neg",
+ "rep": 2,
+ "created": "2026-12-11T23:00:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد شراء سيارة من معرض في سوسة بأفضل سعر possible",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز شقة للإيجار السنوي في تونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استشارة طبية في مستشفى الحمامات الأسبوع القادم",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد طلب طقم أسنان من صيدلية في دجرى",
+   "entities": [
+    {
+     "text": "دجرى",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد عروض لتجديد رخصة القيادة في سيفكس قبل نهاية الشهر؟",
+   "entities": [
+    {
+     "text": "سيفكس",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى توصيل طرد إلى عنواني في باريس بأسرع وقت",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء طاولة مكتب جديدة من متجر في سوسة بميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني التسجيل في دورة طبخ في فندق بطنجة؟",
+   "entities": [
+    {
+     "text": "طنجة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى صيانة سيارتي في مركز صيانة بدمام",
+   "entities": [
+    {
+     "text": "دمام",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز مقعد لحضور حفل موسيقي في باريس يوم 15 يوليو",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني شراء تذاكر للمتنزه الترفيهي في سوسة لعائلتي المكونة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استئجار أرض لبناء منزل في تونس لمدة سنة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سنة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد طلب توصيل طعام من مطعم في سيفكس إلى منزلي",
+   "entities": [
+    {
+     "text": "سيفكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك فرص عمل كمدير مطعم في مطار الدار البيضاء؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تجديد بطاقة الهوية في بلدية سوسة قبل 30 يونيو",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "30 يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء تذاكر لمباراة كرة قدم في دجرى للاثنين المقبل",
+   "entities": [
+    {
+     "text": "دجرى",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني استئجار شقة فاخرة في الحمامات لمدة 6 أشهر؟",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أشهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء لوازم مطبخ لمطعمي في سيفكس بميزانية 1500 دينار",
+   "entities": [
+    {
+     "text": "سيفكس",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز موعد مع طبيب أسنان في تونس العاصمة الأسبوع القادم",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد خصم على شراء سيارة مستعملة في سوسة إذا دفعت نقداً؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى توصيل مستندات إدارية إلى مكتب البريد في سيفكس اليوم",
+   "entities": [
+    {
+     "text": "سيفكس",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء تذاكر لحضور مسرحية في باريس لثلاثة أشخاص",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني استئجار شاحنة نقل في الحمامات لمدة أسبوعين لنقل أثاث؟",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز موعد لتجديد رخصة القيادة في تونس قبل نهاية السنة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية السنة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء طقم أثاث مكتب في سوسة بميزانية 2000 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد فرص عمل كموظف استقبال في فندق بطنجة للعام القادم؟",
+   "entities": [
+    {
+     "text": "طنجة",
+     "label": "LOC"
+    },
+    {
+     "text": "العام القادم",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

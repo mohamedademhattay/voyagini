@@ -1,0 +1,151 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "airport_transfer",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Nice, Monastir, Londres, Berlin, Djerba, Mahdia, Tataouine, Japon, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, can someone pick us up at the airport in Monastir when we land next Tuesday?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next Tuesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need a ride from tunis airport to hammamet for 3 adults pls",
+   "entities": [
+    {
+     "text": "hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to book a shuttle from Djerba airport straight to our resort?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We land on 14th June at midnight, looking for a private cab to take us to Mahdia.",
+   "entities": [
+    {
+     "text": "14th June",
+     "label": "DATE"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "shuttle bus service from airport to hotel in Berlin?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "book transfer for a family of 4 arriving at Nice airport this Friday",
+   "entities": [
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "this Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much for a taxi waiting at the terminal in London?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Organize our airport pickup in Tataouine please, we are 2 people.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "dropping off at New York airport, need a van for 6 travelers",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "6 travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "can you sort out the ride from the airport to downtown Hammamet on august 22?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "august 22",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for airport shuttle service",
+   "entities": []
+  },
+  {
+   "text": "we need transport from the tarmac to our hotel in Djerba for solo traveler",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

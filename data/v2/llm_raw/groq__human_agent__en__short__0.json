@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "human_agent",
+ "language": "en",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:51:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need a human agent please.",
+   "entities": []
+  },
+  {
+   "text": "Can you connect me to staff?",
+   "entities": []
+  },
+  {
+   "text": "Speak to an adviser.",
+   "entities": []
+  },
+  {
+   "text": "Contact a human rep.",
+   "entities": []
+  },
+  {
+   "text": "I want to speak to manager.",
+   "entities": []
+  },
+  {
+   "text": "Please call me tomorrow.",
+   "entities": [
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Call me back 15th August.",
+   "entities": [
+    {
+     "text": "15th August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a call back 5 days.",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Talk to human 2000 dinars.",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Speak to agent 800 €.",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Talk to human 2 adults.",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Contact human booking.",
+   "entities": []
+  },
+  {
+   "text": "Call me urgent.",
+   "entities": []
+  },
+  {
+   "text": "Human for 3 days.",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Connect staff 4 people.",
+   "entities": [
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

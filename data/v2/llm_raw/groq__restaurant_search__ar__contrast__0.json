@@ -1,0 +1,183 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "restaurant_search",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Berlin, Santorin, Espagne, Douz, Bruxelles, Égypte, Séville, Malaisie, Monastir, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز مطعم في سانتورين يناسب طعام البحر المتوسط",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر عشاء في مطعم في مراكش؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مطاعم في برلين تقدم مأكولات إيطالية؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج توصية بمطعم في مدريد يناسب أطباق البحر الأبيض المتوسط",
+   "entities": [
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طاولة في مطعم في سيتشيل، هل هو متاح؟",
+   "entities": [
+    {
+     "text": "سيتشيل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو أقرب مطعم إلى مطار مدريد لوجبة سريعة؟",
+   "entities": [
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تجربة مطعم نباتي في برلين في الليلة المقبلة",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مطعم في سانتورين يقدّم طعامًا شامليًا للغذاء؟",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى توصية بمطعم في مونستير يناسب عشاء عائلي",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز مطعم في بريسيل لتجربة الأطباق التقليدية",
+   "entities": [
+    {
+     "text": "بريسيل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مطعم في مراكش يقدم أطباق اللحوم المقلية؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى قائمة مطاعم في سانتورين تقدم أطباق البحر الأبيض المتوسط",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو أفضل مطعم في برلين يقدم أطباق شرقية؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز مطعم في مونستير لتناول العشاء مع أصدقاء",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مطعم في سانتورين يقدم أطباق حلوى تقليدية؟",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى حجز طاولة في مطعم في مراكش لمناسبة خاصة",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر العشاء في مطعم في بريسيل؟",
+   "entities": [
+    {
+     "text": "بريسيل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد توصية بمطعم في برلين يقدم أطباق بحرية",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد مطعم في مراكش يقدّم أطباق حارّة؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

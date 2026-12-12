@@ -1,0 +1,327 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Amsterdam, Canada, Kuala Lumpur, Berlin, Grèce, Kairouan, Tozeur, Lisbonne, Égypte, Hammamet (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى طيران من تونس إلى آمستردام في سبتمبر",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "وشكلي من تونس للبرتغال في ديسمبر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "البرتغال",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاود نبحث على طيارة من تونس إلى كوالالمبور",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادر تجيب لي تذكيرة من تونس لبروست في شهر هاني",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بروست",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر هاني",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى ألمانيا، شنوة أوقات الرحلات في أكتوبر؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "ألمانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى رحلة من تونس للغريك في نهاية الشهر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الغريك",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى كازابلانكا، شنوة أوقات الطيران في نهاية الأسبوع؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "كازابلانكا",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تذاكر من تونس للإنكليزية في يوم الجمعة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الإنكليزية",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف نلقاوا تذكرة طيران من تونس إلى هامّامات في يوليو؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "هامّامات",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى تذكرة من تونس إلى تونسين في فصل الصيف",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "تونسين",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج رحلة من تونس إلى جربة في الشهر المقبل",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى لوس أنجلوس، شنوة أوقات الرحلة في يناير؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "لوس أنجلوس",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى بورتو، نبحث على أوقات الطيران في أغسطس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بورتو",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى مانشستر، نحب نلقى رحلة في فبراير",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مانشستر",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى جرينلاند، شنو أوقات الطيران في أكتوبر؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جرينلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى دكار، نحب نلقى رحلة في مارس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "دكار",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى أوساكا، شنو أوقات الطيران في شهر حامس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "أوساكا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر حامس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى سنغافورة، نحب نلقى رحلة في أغسطس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سنغافورة",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من تونس إلى مراكش، شنو أوقات الطيران في نوفمبر؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

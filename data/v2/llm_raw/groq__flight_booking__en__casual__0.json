@@ -1,0 +1,398 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:12:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Istanbul, Antalya, Amsterdam, Montréal, Doha, Budapest, Marseille, Prague, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, can u book me a flight to Istanbul next Friday?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a ticket to Amsterdam for 2 adults on 12/07",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "book flight to Sousse 3 days later",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, flight to Doha for me and my sis 1 week from now",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "me and my sis",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "reserve a seat to Budapest tomorrow",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want a cheap flight to Egypt 15th Aug 2024",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "15th Aug 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "got a budget of 1200 € for a flight to Montreal",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "book a flight to Prague for 2 kids",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "2 kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a ticket to Marseille next month",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight 2 Istanbul 2 adults 5/06/2024",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5/06/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "pls book me a flight to Sousse 3 people 10 days from now",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a flight to Amsterdam 2000 eur budget",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 eur",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can u get me a ticket to Budapest next wednesday?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "next wednesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "book flight to Doha for 4 adults 2 kids 15 dec",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults 2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 dec",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight to Egypt 2 weeks later",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a flight to Montreal 1 adult 3000$",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a cheap ticket to Prague next monday",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight to Marseille for 5 people 5/09",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "5 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book me a flight to Istanbul 3 adults 2 children 20th July",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults 2 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20th July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo need a flight to Sousse next week",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need flight to Amsterdam budget 900 euros",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "900 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "flight to Budapest 2 adults 1 child 12 March",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want a ticket to Doha for solo travel 08/11/2024",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "08/11/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book flight to Egypt 2 adults 1800 dinars",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "need a flight to Montreal 1 week from now",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can u get me a flight to Prague for 3 adults 4/05?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4/05",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

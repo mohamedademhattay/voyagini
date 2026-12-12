@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_current",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:07:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Munich, Antalya, Bali, New York, Amsterdam, Hammamet, Douz, Charm el-Cheikh, Cappadoce, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel temps il fait à Munich",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il fait quoi à Antalya maintenant",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Meteo Bali ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "C’est comment le ciel a New York",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dis moi la météo à Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il pleut a Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps à Douz",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cappadoce, il fait quoi aujourd hui",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Londres quel temps il fait",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a Munich s il te plait",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "A Antalya il y a du soleil",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bali, c est chaud ou froid",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "New York aujourd'hui il fait comment",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Amsterdam il fait du vent",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Il fait beau a Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Douz, il fait quoi?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cappadoce meteo actuelle",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Londres météo maintenant",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a Munih il pleut",
+   "entities": [
+    {
+     "text": "Munih",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Antalya aujourd hui il y a du nuage",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bali il fait chaud ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "NewYork temps actuel",
+   "entities": [
+    {
+     "text": "NewYork",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Amsterdam il fait froid aujourd",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hammamet il pleut tjs",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Douz temps il fait",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Cappodace météo",
+   "entities": [
+    {
+     "text": "Cappodace",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

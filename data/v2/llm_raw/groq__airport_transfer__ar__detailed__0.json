@@ -1,0 +1,538 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "airport_transfer",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:29:45+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Séville, Istanbul, La Mecque, Thaïlande, Sidi Bou Saïd, Amsterdam, Kélibia, Hammamet, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار القصر في سيدي بوسعيد إلى فندقنا في سيدي بوسعيد في 5 يونيو 2024، لمدة 4 أيام، مع ميزانية 500 دينار، وسفرانان بالغين ومكثين في الفندق.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "5 يونيو 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سفرانان بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم ترتيب شاحنة نقل من مطار الملك فهد الدولي في الرياض إلى فندق في هولندا؟",
+   "entities": [
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "هولندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى نقل من مطار الملك عبد العزيز إلى فندق في المدينة المنورة، وسأكون هناك لمدة أسبوعين، مع ميزانية 1500 ريال سعودي.",
+   "entities": [
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "المدينة المنورة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 ريال سعودي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نظراً لرحلتي إلى طوكيو في أغسطس القادم، أريد نقلًا من المطار إلى فندق في طوكيو مع شريكتي، ونقطة التوقف في مطار ناريتا.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "ناريتا",
+     "label": "LOC"
+    },
+    {
+     "text": "شريكتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد خدمة نقل من مطار دبي الدولية إلى فندق في دبي، لمدة 3 أيام، مع 2 بالغين، وميزانية 3000 درهم.",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 درهم",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى إسطنبول في يناير المقبل وأحتاج خدمة نقل من المطار إلى فندق في إسطنبول، مع 4 أشخاص، بميزانية 2000 يورو.",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أطلب نقلًا من مطار بومبي إلى فندق في كابادوكيا خلال 5 أيام، مع 3 بالغين وميزانية 1200 يورو.",
+   "entities": [
+    {
+     "text": "مطار بومبي",
+     "label": "LOC"
+    },
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز نقل من مطار برشلونة الدولي إلى فندق في برشلونة، مع 2 بالغين، لمدة 7 أيام، وميزانية 800 يورو.",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى خدمة نقل من مطار تشيلي الدولي إلى فندق في هانغتشو، مع 1 بالغين، لمدة 10 أيام، بميزانية 9000 دولار.",
+   "entities": [
+    {
+     "text": "مطار تشيلي الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "هانغتشو",
+     "label": "LOC"
+    },
+    {
+     "text": "1 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "9000 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز خدمة نقل من مطار القاهرة الدولي إلى فندق في مراكش، مع 2 بالغين، لمدة 4 أيام، مع ميزانية 6000 جنيه مصري.",
+   "entities": [
+    {
+     "text": "مطار القاهرة الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "6000 جنيه مصري",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار مطار محمد بن راشد الدولي إلى فندق في دبي، مع 1 بالغين، لمدة 5 أيام، بميزانية 3500 درهم إماراتي.",
+   "entities": [
+    {
+     "text": "مطار محمد بن راشد الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "1 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3500 درهم إماراتي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سوف أزور إسبانيا في سبتمبر، وأحتاج خدمة نقل من مطار برشلونة إلى فندق في مدريد، مع 2 بالغين، لمدة 3 أيام، مع ميزانية 700 يورو.",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز خدمة نقل من مطار أتلانتيك الدولي إلى فندق في كابادوكيا، مع 3 بالغين، لمدة 2 أيام، بميزانية 2500 يورو.",
+   "entities": [
+    {
+     "text": "مطار أتلانتيك الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج نقلًا من مطار لوس أنجلوس الدولي إلى فندق في لوس أنجلوس، مع 2 بالغين، لمدة 6 أيام، بميزانية 1200 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "مطار لوس أنجلوس الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "لوس أنجلوس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز نقل من مطار شارجية الدولي إلى فندق في سيدي بوسعيد، مع 3 بالغين، لمدة 4 أيام، مع ميزانية 700 دينار.",
+   "entities": [
+    {
+     "text": "مطار شارجية الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج خدمة نقل من مطار مطار إسطنبول إلى فندق في إسطنبول، مع 2 بالغين، لمدة 5 أيام، بميزانية 1100 يورو.",
+   "entities": [
+    {
+     "text": "مطار إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار مطار بنما الدولي إلى فندق في هانغتشو، مع 2 بالغين، لمدة 3 أيام، مع ميزانية 10000 دولار.",
+   "entities": [
+    {
+     "text": "مطار مطار بنما الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "هانغتشو",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "10000 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز نقل من مطار طوكيو الدولي إلى فندق في طوكيو، مع 4 بالغين، لمدة أسبوع، بميزانية 20000 يورو.",
+   "entities": [
+    {
+     "text": "مطار طوكيو الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "4 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "20000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار القاهرة الدولي إلى فندق في كابادوكيا، مع 1 بالغين، لمدة 4 أيام، بميزانية 4500 يورو.",
+   "entities": [
+    {
+     "text": "مطار القاهرة الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "1 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "4500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار دبي إلى فندق في سيدي بوسعيد، مع 2 بالغين، لمدة 3 أيام، مع ميزانية 1200 دينار.",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز خدمة نقل من مطار باريس الدولي إلى فندق في باريس، مع 2 بالغين، لمدة 4 أيام، بميزانية 1500 يورو.",
+   "entities": [
+    {
+     "text": "مطار باريس الدولي",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز خدمة نقل من مطار ستوكهولم إلى فندق في ستوكهولم، مع 2 بالغين، لمدة 5 أيام، مع ميزانية 2000 كرونة سويدية.",
+   "entities": [
+    {
+     "text": "مطار ستوكهولم",
+     "label": "LOC"
+    },
+    {
+     "text": "ستوكهولم",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 كرونة سويدية",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

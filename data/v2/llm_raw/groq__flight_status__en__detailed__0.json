@@ -1,0 +1,345 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:17:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tataouine, Tozeur, Cappadoce, Amsterdam, Grèce, Sousse, Berlin, Malaisie, Japon, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you please confirm the status of my flight to Amsterdam scheduled for 12th May?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12th May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would appreciate an update on the delay of my flight to Sousse on the 5th of September, booked under the name Ahmed B.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is flight number AF1234 from Paris to Berlin on 23rd October still on time?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "23rd October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the current status of my flight to Grèce on the 18th of December?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "18th of December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know if my flight to Cappadoce on 30th November is delayed or on schedule. My ticket is under Maria Rossi.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "30th November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you provide me with the flight status for my flight to Malaisie on 14th July? I have a connecting flight there.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "14th July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please inform me if my flight to Tokyo (Japon) scheduled for 2nd March is on time. I booked it last month.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the current status of my flight to Tataouine on 22nd November? I am traveling with my family of 4.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd November",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you update me on the flight to Tozeur on 8th August? My booking reference is 987654.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "8th August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to know if my flight to Berlin on 29th January is delayed. I have a meeting early next morning.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "29th January",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you please check the status of my flight to Amsterdam on 12th May? I am traveling alone.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12th May",
+     "label": "DATE"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please confirm whether my flight to Sousse on 5th September has been postponed. I am traveling with two children.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5th September",
+     "label": "DATE"
+    },
+    {
+     "text": "two children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know if my flight to Grèce on 18th December is on schedule. We booked a 7-day tour after arrival.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "18th December",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day tour",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Is my flight to Cappadoce on 30th November delayed? I plan to stay for 5 days in the region.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "30th November",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you check the status of my flight to Tokyo on 2nd March? My travel budget is 1500 € and I'm traveling solo.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd March",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What is the current status of my flight to Malaisie on 14th July? I will be staying for a week after arrival.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "14th July",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please let me know if my flight to Tataouine on 22nd November is on time. I have a budget of 800 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd November",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need the status of my flight to Tozeur on 8th August. My group consists of 3 adults and 1 child.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "8th August",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults and 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is my flight to Berlin on 29th January delayed? I am traveling with my wife and a toddler.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "29th January",
+     "label": "DATE"
+    },
+    {
+     "text": "wife and a toddler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you confirm the status of my flight to Amsterdam on 12th May? I booked it for a 5-day holiday.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "12th May",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day holiday",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please update me on my flight to Sousse on 5th September. I am traveling alone and have a budget of 2000 €.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5th September",
+     "label": "DATE"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

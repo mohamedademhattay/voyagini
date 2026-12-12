@@ -1,0 +1,454 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:29:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Hammamet, Italie, Berlin, Budapest, Montréal, Djerba, Dubaï, Istanbul, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود أن أعرف وسيلة النقل الأفضل من تونس العاصمة إلى إيطاليا في شهر سبتمبر للرحلة لمدة أسبوعين مع عائلتي من 4 أفراد، ما هو التكلفة التقريبية؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك هل يمكن معرفة سعر ركوب القطار من باريس إلى بروكسل في يوم 12 أكتوبر؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    },
+    {
+     "text": "12 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى توصية حول أفضل وسيلة سفر من الدار البيضاء إلى دجبر في بداية نوفمبر، مع ميزانية قدرها 1200 دينار.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "دجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن أن تخبرني عن تكلفة ركوب الحافلة من سطيف إلى جربة خلال شهر يونيو؟",
+   "entities": [
+    {
+     "text": "سطيف",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في السفر من الدار البيضاء إلى موناك في رحلات يومية على مدى شهر يونيو، كم تبلغ تكلفة الأجرة؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "موناك",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أعرف أرخص وسيلة نقل من تونس إلى جربة في نهاية فصل الربيع مع طفلين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية فصل الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "طفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك أخبرني عن أرخص وسيلة نقل بين دجبر وأجراس في شهر ديسمبر مع 3 بالغين.",
+   "entities": [
+    {
+     "text": "دجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "أجراس",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو متوسط سعر رحلة القطار من تونس إلى باريس في منتصف أغسطس للزوجين؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات حول تكلفة حجز مقعد على القطار من الدار البيضاء إلى برشلونة خلال شهر سبتمبر.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد رحلات يومية بين الدار البيضاء ودجبر في يناير، ما هو سعر التذكرة؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "دجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة بحرية من تونس إلى جربة في شهر يوليو مع 2 بالغين وطفل.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أفضل وسيلة نقل من الدار البيضاء إلى إسبانيا في فصل الشتاء، مع ميزانية 2000 دينار؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الشتاء",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة سعر قطار من باريس إلى برلين في شهر يناير مع عائلة من 4 أفراد.",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلة من 4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في السفر من الدار البيضاء إلى دجبر في بداية أبريل مع طفلين، ما هو تكلفة النقل؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "دجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "طفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو متوسط سعر رحلة حافلة من تونس إلى دجبر في منتصف أكتوبر؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "دجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات حول رحلة قطار من الدار البيضاء إلى برلين في شهر ديسمبر مع 2 بالغين.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر رحلة بحرية من تونس إلى جربة في نهاية يونيو مع عائلة من 5 أفراد؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلة من 5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة تكلفة ركوب القطار من باريس إلى بروكسل في شهر نوفمبر مع 3 بالغين.",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر رحلات بحرية من الدار البيضاء إلى جربة في شهر مارس، مع ميزانية 800 دينار للطفل الواحد؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار للطفل الواحد",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أرخص وسيلة نقل من الدار البيضاء إلى إيطاليا في بداية أبريل مع زوجين، وما سعر التذكرة؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة قطار من تونس إلى برلين في شهر أكتوبر مع 2 بالغين وطفل، ما سعر التذكرة؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو متوسط سعر رحلة حافلة من الدار البيضاء إلى جربة في منتصف يونيو مع عائلة من 4 أفراد؟",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلة من 4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

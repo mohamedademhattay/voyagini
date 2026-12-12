@@ -1,0 +1,310 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "cancellation_modification",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:13:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Djerba, Bali, New York, Tunis, Maroc, Lisbonne, Kélibia, Douz, Bangkok, Séville (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can I cancel my flight to Djerba next Monday?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hey, need to change the dates for my Bali trip, maybe move it to June 12",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "June 12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I wanna get a refund for the hotel in New York i booked",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to push my Tunis reservation by 2 days?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Cancel my booking for the Maroc tour, sorry",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can I switch my seat to Lisbonne for the same price?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to cancel the trip to Kélibia, it's urgent",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want to change the date of my Douz adventure to next week",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel my Bangkok flight, I won't be able to go",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can I modify the reservation for Sevilla?",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hey, i need a refund for my Djerba trip 2 days ago",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days ago",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, change my Bali booking to 3 adults instead of 2",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to cancel my flight to New York, got a change of plan",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you move my Tunis stay to next month?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a refund for the Maroc package, paid 1200 € already",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Cancel my Lisbonne reservation, please",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I think i need to postpone my Douz trip by a week",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please change my Bangkok itinerary to 5 days later",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can I get a refund for the Sevilla tour?",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want to cancel my Djerba holiday, got 2 kids",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Switch my Bali dates to July 4th, same flight",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "July 4th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need to modify my Tunis booking for 1 adult only",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cancel the Maroc tour, i paid 800 dinars",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Change my Lisbonne reservation to next Friday",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I wanna cancel the trip to Douz, it's too pricey",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can we shift the Bangkok flight by 3 days?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

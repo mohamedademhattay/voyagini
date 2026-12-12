@@ -1,0 +1,329 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "destination_recommendation",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:47:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Lyon, Thaïlande, Antalya, Marseille, Maroc, Alger, Budapest, Genève, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb nrouh l Athènes b 1500 €",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andi 2 adultes w b7abna n7awlou l Antalya",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "fekra t9oul liya chnowa l destination bel budget 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech t7eb t3ish f Marseille 1 semaine",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ich l Maroc f l'khareef",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "khareef",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chouf liya budget 1200 € w nrouh l Budapest",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andek chi proposition l Thailand b 2000 €",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb nsafer m3a 4 nas l Geneva",
+   "entities": [
+    {
+     "text": "4 nas",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3ref a7san destination f l'été",
+   "entities": []
+  },
+  {
+   "text": "nheb nrouh l Charm el-Cheikh 5 jours",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chna7ki 3la l destination li tji m3a budget 900 dinars",
+   "entities": [
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9awem safari f Algeria 7 days",
+   "entities": [
+    {
+     "text": "Algeria",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech tkoun l prix l trip l Lyon",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nrou7 l Thailand w n7eb n3ich 10 ayyam",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ch9a3t liya l budget 600 € w n7ib nrouh l Athens",
+   "entities": [
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b7abna n3ichou b 2 adults f Budapest",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb nrouh l Maroc f ramadan",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "ramadan",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chno a7sen destination m3a 3koun 1 week",
+   "entities": [
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "n7eb nsafer l Geneva w n5arej 1500 €",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bghit 3la l beach f Antalya bel 800 €",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nrou7 l Lyon w n7eb 3 ayyam",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "budget mta3i 1200 € w n7eb n3ish f Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ch7al t9dr tkoun l prix l trip l Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9addem l trip l Bangkok 2 weeks",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b3id nrouh l Athens 5 days w 2 adults",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9ollik nrouh l Thailand bel 1000 €",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chna7ki 3la l destination f winter",
+   "entities": []
+  }
+ ]
+}

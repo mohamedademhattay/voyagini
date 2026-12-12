@@ -1,0 +1,91 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:51:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Marrakech, Bruxelles, Égypte, Maroc, Bangkok, Kélibia, Cappadoce, Thaïlande, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb nemchi l Djerba",
+   "entities": [
+    {
+     "text": "l Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chouf 3lik car rental?",
+   "entities": []
+  },
+  {
+   "text": "t9der ta3ti price?",
+   "entities": []
+  },
+  {
+   "text": "ch7al nheb t9addim?",
+   "entities": []
+  },
+  {
+   "text": "9bel 9dima 5 snin?",
+   "entities": []
+  },
+  {
+   "text": "bghit 9bel 3dach?",
+   "entities": []
+  },
+  {
+   "text": "kif n9adar n9der?",
+   "entities": []
+  },
+  {
+   "text": "kima l7a9?",
+   "entities": []
+  },
+  {
+   "text": "ch7al 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "b9adech 5dama?",
+   "entities": []
+  },
+  {
+   "text": "n9dar n9der?",
+   "entities": []
+  },
+  {
+   "text": "3andkom 5 dinars?",
+   "entities": []
+  },
+  {
+   "text": "m3ak 3andkom 5 dinars?",
+   "entities": [
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9bel 5 jours à Oran",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "mouch 9dim 3andkom?",
+   "entities": []
+  }
+ ]
+}

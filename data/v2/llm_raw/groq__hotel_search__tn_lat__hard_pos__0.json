@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_search",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Marrakech, Malte, Bangkok, Berlin, Bruxelles, Turquie, Bizerte, Kuala Lumpur, Sidi Bou Saïd (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb nemchi 3and sidi bou saïd 7 sabt t7awwel",
+   "entities": [
+    {
+     "text": "sidi bou saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "7 sabt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besah t9dar t7allou 7abite fi naples li thalatha l3asr?",
+   "entities": [
+    {
+     "text": "naples",
+     "label": "LOC"
+    },
+    {
+     "text": "3asr",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mouch 5ebar 9albi n7awwel f malte 10 jema3t",
+   "entities": [
+    {
+     "text": "malte",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jema3t",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "T7eb t9dar t9oulli 7otel 9dima 5 dinars f bizerte?",
+   "entities": [
+    {
+     "text": "7otel 9dima",
+     "label": "LOC"
+    },
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t7awwel 4 nites f bruxelles 5 shahr?",
+   "entities": [
+    {
+     "text": "bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 shahr",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "7ebbouni 9ra l2ajh l7arb l9adiya f kuala lumpur f 12 mars",
+   "entities": [
+    {
+     "text": "kuala lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Aji n9adri n7otou hna f 5 dinar 2 adultes",
+   "entities": [
+    {
+     "text": "5 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9adech 7otel 3and bizerte f t7ata 3 sabt?",
+   "entities": [
+    {
+     "text": "7otel 3and bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "t7ata 3 sabt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N9awlou n7otou appartement f berlin l3id l7adra?",
+   "entities": [
+    {
+     "text": "appartement",
+     "label": "LOC"
+    },
+    {
+     "text": "berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3id l7adra",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mouch 3andkom hotele 7al jaya f malte fi 3 sabt?",
+   "entities": [
+    {
+     "text": "hotele 7al jaya",
+     "label": "LOC"
+    },
+    {
+     "text": "malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 sabt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T7eb t7awwel 2 nites f brussels 2 sidi bou saïd?",
+   "entities": [
+    {
+     "text": "2 nites",
+     "label": "DURATION"
+    },
+    {
+     "text": "brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "sidi bou saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb t3tik 5 dinar 3and 9hotel f mars",
+   "entities": [
+    {
+     "text": "5 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "9hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t3awdou n7ottou hotelet f brussels 7 sabt?",
+   "entities": [
+    {
+     "text": "hotelet",
+     "label": "LOC"
+    },
+    {
+     "text": "brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "7 sabt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adni t9dar t7awwel 7otel 4 nites f malte 9 7 mars",
+   "entities": [
+    {
+     "text": "7otel 4 nites",
+     "label": "LOC"
+    },
+    {
+     "text": "malte",
+     "label": "LOC"
+    },
+    {
+     "text": "9 7 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb 9oulli 7otel 3and bizerte f 5 shahr f 200 dinars",
+   "entities": [
+    {
+     "text": "7otel 3and bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "5 shahr",
+     "label": "DATE"
+    },
+    {
+     "text": "200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

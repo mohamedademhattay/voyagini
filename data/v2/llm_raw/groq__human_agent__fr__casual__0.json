@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "human_agent",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je veux parler à un conseiller svp",
+   "entities": []
+  },
+  {
+   "text": "J’aimerais être rappelé rapidement",
+   "entities": []
+  },
+  {
+   "text": "c’est urgent, pouvez‑vous me mettre en contact avec un humain",
+   "entities": []
+  },
+  {
+   "text": "Je veux parler à un agent, pas au bot",
+   "entities": []
+  },
+  {
+   "text": "Pouvez‑vous me rediriger vers un conseiller ?",
+   "entities": []
+  },
+  {
+   "text": "Je ne suis pas satisfait, besoin d’un humain",
+   "entities": []
+  },
+  {
+   "text": "Un humain s’il vous plaît, j’ai un problème",
+   "entities": []
+  },
+  {
+   "text": "Contactez‑moi quand vous avez un conseiller dispo",
+   "entities": []
+  },
+  {
+   "text": "Je veux parler à un représentant de l’agence",
+   "entities": []
+  },
+  {
+   "text": "Rappelez‑moi au plus vite",
+   "entities": []
+  },
+  {
+   "text": "Je veux parler à quelqu’un au tel",
+   "entities": []
+  },
+  {
+   "text": "Besoin d’un agent pour ma réclamation",
+   "entities": []
+  },
+  {
+   "text": "Un humain pour gérer ma demande svp",
+   "entities": []
+  },
+  {
+   "text": "C’est pas bon, je veux parler à un humain",
+   "entities": []
+  },
+  {
+   "text": "Parlez à un conseiller, merci",
+   "entities": []
+  },
+  {
+   "text": "Je veux qu’on me rappelle, c’est urgent",
+   "entities": []
+  },
+  {
+   "text": "Je veux un contact humain pour mon dossier",
+   "entities": []
+  },
+  {
+   "text": "Appellez‑moi pour parler à un agent",
+   "entities": []
+  },
+  {
+   "text": "J’ai besoin d’un humain, le bot comprend rien",
+   "entities": []
+  },
+  {
+   "text": "S’il vous plaît, un conseiller maintenant",
+   "entities": []
+  },
+  {
+   "text": "J’ai un problème, parler à un humain",
+   "entities": []
+  },
+  {
+   "text": "Je veux être rappelé, laissez mon numéro",
+   "entities": []
+  },
+  {
+   "text": "Un humain svp, c’est une réclamation",
+   "entities": []
+  },
+  {
+   "text": "Faites‑moi parler à un agent, merci",
+   "entities": []
+  },
+  {
+   "text": "Pas de bot, juste un conseiller",
+   "entities": []
+  }
+ ]
+}

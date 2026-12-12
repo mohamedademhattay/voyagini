@@ -1,0 +1,120 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "currency_conversion",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:47:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi 5ouya 9adech ysawrou 500 euro b dinar tounsi",
+   "entities": [
+    {
+     "text": "500 euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "hab nbadal 1200 dt l dolar",
+   "entities": [
+    {
+     "text": "1200 dt",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ken 3andi 300 dollar 9adech ye3tiwni bel dinar",
+   "entities": [
+    {
+     "text": "300 dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3awnni بالله nheb na3raf 250 eur tji9adech floussna",
+   "entities": [
+    {
+     "text": "250 eur",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnwa el hesba mta3 700 euro l frank fransaoui",
+   "entities": [
+    {
+     "text": "700 euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": " بالله احسبلي 450 dollar bel dinar tounsi",
+   "entities": [
+    {
+     "text": "450 dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ki nebda 5allas 1500 dt 9adech yjiwhom b l'euro",
+   "entities": [
+    {
+     "text": "1500 dt",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "netsawer 9adech yjiw 80 mel pound l dt",
+   "entities": [
+    {
+     "text": "80",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "za3ma 2000 dinar tounsi ykfiw w 9adech yjyw b el euro",
+   "entities": [
+    {
+     "text": "2000 dinar tounsi",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "brabi n7eb n7awel 3000 euro lel dinar",
+   "entities": [
+    {
+     "text": "3000 euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9oli 3ad 600 usd 9adech fihom men dt",
+   "entities": [
+    {
+     "text": "600 usd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "amma 5ir n5alles b 9adech men euro men 1000 dinar",
+   "entities": [
+    {
+     "text": "1000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

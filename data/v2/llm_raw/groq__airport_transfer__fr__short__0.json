@@ -1,0 +1,149 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "airport_transfer",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:44:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Paris, Tataouine, Maroc, Italie, Prague, Lyon, Tabarka, Budapest, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "navette aéroport demain",
+   "entities": [
+    {
+     "text": "aéroport",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "téléphone taxi Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "transport hotel Paris",
+   "entities": [
+    {
+     "text": "hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "taxi 5 personnes",
+   "entities": [
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "navette en famille",
+   "entities": [
+    {
+     "text": "famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chercher taxi Paris",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "aéroport à 7h",
+   "entities": [
+    {
+     "text": "aéroport",
+     "label": "LOC"
+    },
+    {
+     "text": "7h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "navette budget 200 dinars",
+   "entities": [
+    {
+     "text": "200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "téléphone taxi Lyon",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "transfert aéroport à 18h",
+   "entities": [
+    {
+     "text": "aéroport",
+     "label": "LOC"
+    },
+    {
+     "text": "18h",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "taxi de nuit",
+   "entities": []
+  },
+  {
+   "text": "navette pour 3 adultes",
+   "entities": [
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "téléphone à Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "transport aéroport en famille",
+   "entities": [
+    {
+     "text": "famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

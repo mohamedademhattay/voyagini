@@ -1,0 +1,120 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_info",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:23:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Tunis, Maroc, Séville, Istanbul, Lyon, Prague, Vienne, Mahdia, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, what language do they speak in Istanbul and is it safe for solo tourists?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "When is the best season to visit Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me about the weather and local customs in Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is Antalya safe right now?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "im planning a trip to Maroc, need to know the official language and security situation.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Whats the weather usually like in Vienna during winter?",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Give me info on local laws and best months to go to Seville.",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mahdia general info please. language, culture, safety?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Any advice on when is the ideal period to travel to Lyon?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Im curious about the safety and climate in La Mecque.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What should I know about local currency and language before going to Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tell me the best time of year for good weather in Istanbul.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

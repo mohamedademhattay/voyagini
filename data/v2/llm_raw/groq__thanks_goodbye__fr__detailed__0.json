@@ -1,0 +1,294 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "thanks_goodbye",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:04:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Merci pour votre aide, je passe à l'agence pour finaliser les détails du voyage à Paris le 12 juillet prochain. Au revoir !",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je vous remercie, c’est parfait. Je suis content de la proposition pour l'itinéraire en Tunisie, je vais voir la confirmation par mail. À bientôt !",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    },
+    {
+     "text": "je",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bravo pour la réservation de l'hôtel à Tunis, j’ai bien reçu la confirmation. Merci infiniment et à la prochaine fois.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "je",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Super, le forfait de 7 jours en bord de mer est exact, merci pour la remise. Je vous dis à bientôt pour la prochaine aventure.",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Très bien, j’accepte la proposition de vol vers Lyon pour le 5 août, je vous remercie. Au revoir !",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci pour le devis de 1500 € pour le séjour de 5 nuits à Marseille, tout est clair. À la prochaine.",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Votre proposition de 2 adultes en famille de 4 pour l'île de Capri est parfaite, merci. Au revoir.",
+   "entities": [
+    {
+     "text": "2 adultes en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Capri",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Parfait, la date du 15 décembre est confirmée. Merci pour tout et à bientôt.",
+   "entities": [
+    {
+     "text": "15 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Le package à 800 dinars pour le séjour à Tunis est super. Merci de votre professionnalisme. Au revoir !",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Merci beaucoup pour la mise à jour de mon billet à 6 jours en Croatie. Je vous dis à la prochaine fois.",
+   "entities": [
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Croatie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Votre proposition de voyage à Dubaï pour 1 adulte est correcte. Merci et à bientôt.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis satisfait du planning pour 10 jours en Espagne, merci pour votre efficacité. Au revoir.",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Merci, la confirmation de l’hébergement à 500 € à Casablanca est bonne. À la prochaine fois !",
+   "entities": [
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Casablanca",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Super, les dates du 20-25 septembre pour l’itinéraire à Athènes sont validées. Merci, au revoir !",
+   "entities": [
+    {
+     "text": "20-25 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "La réservation de 3 nuits à Marrakech est prise, merci pour l’attention. À la prochaine.",
+   "entities": [
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Votre proposition de 4 adultes pour le safari en Kenya est parfaite, merci beaucoup. Au revoir.",
+   "entities": [
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Kenya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Merci pour la mise à jour du prix à 1200 € pour le voyage de 8 jours à Bali. À bientôt.",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je vous remercie, j’accepte la proposition pour le 1er mai. À la prochaine fois !",
+   "entities": [
+    {
+     "text": "1er mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Excellent, le séjour à 4 nuits en Suisse est confirmé. Merci et au revoir.",
+   "entities": [
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Suisse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Merci d’avoir trouvé un hôtel à 300 € à Barcelone. Tout est parfait, à la prochaine !",
+   "entities": [
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Votre plan de voyage de 14 jours en Australie est reçu, merci. Au revoir !",
+   "entities": [
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Australie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je suis content de la confirmation de l’itinéraire à 2 adultes pour 7 jours. Merci beaucoup et à bientôt.",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

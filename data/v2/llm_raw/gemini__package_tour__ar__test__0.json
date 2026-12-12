@@ -1,0 +1,143 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "package_tour",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:30:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Tabarka, Bizerte, Thaïlande, Grèce, Sousse, Bali, Rome, Tataouine, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل توجد عروض شاملة لكل شيء نحو تايلاند لشخصين انطلاقاً من شهر القادم؟",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز باقة عطلة تضم الطيران والمبيت في طبرقة مدة خمسة أيام.",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بكم تكلفة الرحلة المنظمة نحو روما مع الإقامة في فندق أربعة نجوم؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن فورملا كل شيء مشمول إلى بالي بميزانية تقدر بـ 3500 دينار.",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "3500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عروض العمرة المتاحة لديكم لعائلة تتكون من أربعة أفراد كم سعرها؟",
+   "entities": [
+    {
+     "text": "أربعة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز س séjour tout compris نحو اليونان لمدة أسبوع في الصيف.",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل من باقة سياحية جاهزة لمدينتي بنزرت وسوسة لشخص بمفرده؟",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    },
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص بمفرده",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أقترح علي باقات السفر نحو الدوحة مع تذاكر الطيران والنزل لشهر نوفمبر.",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماهي تفاصيل السفرة المنظمة إلى ميونخ لمدة عشرة أيام؟",
+   "entities": [
+    {
+     "text": "ميونخ",
+     "label": "LOC"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أهتم بحجز رحلة شاملة لولاية تطاوين مع التكفل الكامل بالتنقلات والوجبات.",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة أسعار الباقات السياحية التي تجمع بين النزل وتذكرة الطائرة بميزانية لا تتجاوز 2000 أورو.",
+   "entities": [
+    {
+     "text": "2000 أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر لديكم عروض عمرة اقتصادية مع الإقامة قرب الحرم؟",
+   "entities": []
+  }
+ ]
+}

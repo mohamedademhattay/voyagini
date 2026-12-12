@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:22:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Naples, Athènes, Barcelone, Vienne, Italie, Malaisie, Charm el-Cheikh, Berlin, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل أحتاج جواز سفر للسفر إلى بارسلونا؟",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستندات السفر المطلوبة لرحلة إلى أوران",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تأشيرة أم بطاقة هوية لفيينا",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تأمين السفر ضروري إذا سافرنا إلى ماليزيا؟",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما الأوراق المطلوبة للذهاب إلى برلين مع طفل",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سؤال سريع: جواز السفر ولا بطاقة هوية لرحلة إلى سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يلزمنا تفويض والدين للسفر مع الصغار إلى أثينا",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متطلبات وثائق السفر للذهاب إلى إيطاليا",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستندات الدخول لرحلة إلى نابولي",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل أستطيع السفر إلى شارج الشيخ بدون تأمين؟",
+   "entities": [
+    {
+     "text": "شارج الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الأوراق المطلوبة للذهاب إلى بارسلونيا مع عائلة؟",
+   "entities": [
+    {
+     "text": "بارسلونيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل نحتاج جواز سفر أو بطاقة هوية لبرلين؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستندات السفر لرحلة إلى أوران مع صديقي",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يتطلب السفر إلى فيينا وثيقة تأمين خاصة؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أعرف هل أحتاج تفويض للذهاب إلى سوسة مع طفل",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستندات السفر المطلوبة لماليزيا؟",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يلزمنا جواز سفر للذهاب إلى أتاليا؟",
+   "entities": [
+    {
+     "text": "أتاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي الوثائق اللازمة للذهاب إلى شارج الشخ",
+   "entities": [
+    {
+     "text": "شارج الشخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تأمين سفر للذهاب إلى أثينا",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل أستطيع السفر إلى نابولي ببطاقة هوية فقط",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متطلبات جواز السفر لرحلة إلى فيننا",
+   "entities": [
+    {
+     "text": "فيننا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما الأوراق المطلوبة للسفر إلى برلين مع عائلة من 4",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تأمين السفر ضروري لرحلة إلى سوسه؟",
+   "entities": [
+    {
+     "text": "سوسه",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة إذا كان التفويض ضروري لبارسلونا",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل جواز السفر كافي للسفر إلى أوريان؟",
+   "entities": [
+    {
+     "text": "أوريان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستندات السفر اللازمة للذهاب إلى مالازيا",
+   "entities": [
+    {
+     "text": "مالازيا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

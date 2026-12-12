@@ -1,0 +1,281 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "destination_recommendation",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:28:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Munich, Médine, Charm el-Cheikh, Kélibia, Tataouine, Nice, Istanbul, Le Caire, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نمشي لجربة صيف",
+   "entities": [
+    {
+     "text": "لجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة أحسن بلاصة لميزانية 1200 يورو شهر جوي",
+   "entities": [
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكتشف شي جديد في الشتاء، عندك اقتراح",
+   "entities": []
+  },
+  {
+   "text": "نقترح عليا تونس شمالية، نحب الطبيعة",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نعمل سفرة لBangkok في 2 اسابيع",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر مع 3 اصدقاء لMunich",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قادر توريلي فندق ب2000 دينار في Nice",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكون في medine في رمضان",
+   "entities": [
+    {
+     "text": "medine",
+     "label": "LOC"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي ميزانية 800 دينار نحب نروح لIstanbul شهر",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نقترح عليا بلاصة صيفية للعائلة",
+   "entities": []
+  },
+  {
+   "text": "نحب نسافر مع عايلتي 4 اشخاص لAmsterdam",
+   "entities": [
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قصدتو نعمل رحلة لKélibia في الربيع",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب برشا شمس، شي في تركيا",
+   "entities": []
+  },
+  {
+   "text": "قالي صديقي انو Le Caire رخيص",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نمشي لتاتاوين صيف 1500 يورو",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بش نحب نعمل سفرة ل5 أيام للبحر",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نقترح عليا فندق ب300 دينار في Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "300 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نهرب من الضغوط، نحب مكان هادي",
+   "entities": []
+  },
+  {
+   "text": "شنوة أرخص وقت باش نروح للCaire",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح مع صديقي وحده للبار",
+   "entities": [
+    {
+     "text": "واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عندي 1000 يورو، وين تنصحني نروح في الصيف؟",
+   "entities": [
+    {
+     "text": "1000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجرب المأكولات التركية في Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترح عليا شاطئ في تونس، ميزانية قليلة",
+   "entities": []
+  },
+  {
+   "text": "نحب نمشي لBangkok مع 2 اطفال",
+   "entities": [
+    {
+     "text": "Bangk",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "في شهر أواخر الصيف، نحب نروح للبحر",
+   "entities": [
+    {
+     "text": "أواخر الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قادر توصيلي فندق ب 500 دينار في Nice؟",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكتشف أماكن تاريخية في Le Caire",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

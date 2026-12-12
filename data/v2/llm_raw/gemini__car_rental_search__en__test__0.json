@@ -1,0 +1,155 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_search",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:24:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Égypte, Hammamet, Thaïlande, Doha, Vienne, Cappadoce, Turquie, Djerba, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "hey i need to rent an SUV for our trip to Djerba next weekend",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "wanna get a vehicle in Hammamet for 4 days",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "looking to book a ride for exploring Vienna from june 12 to june 20",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "june 12",
+     "label": "DATE"
+    },
+    {
+     "text": "june 20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "can we reserve a car rental in Antalya please",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need wheels for getting around Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "gotta find some automobile hire options for Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "can i secure an auto in Cappadoce for a week starting monday",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "im searching for a rental car while visiting Égypte with 3 friends",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any cars available for hire in Turquie this august",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    },
+    {
+     "text": "this august",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "hoping to pick up a rental automobile in Thaïlande for 10 days",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "need a vehicle for my vacation",
+   "entities": []
+  },
+  {
+   "text": "finding a ride in Djerba for tomorrow",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

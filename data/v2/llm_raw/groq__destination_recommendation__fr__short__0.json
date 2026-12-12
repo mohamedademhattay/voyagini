@@ -1,0 +1,211 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_recommendation",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:46:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Tozeur, Kélibia, Italie, Marseille, Bali, Tokyo, Nice, Doha, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "je veux 2 semaines à Bali",
+   "entities": [
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 1000 € pour Kélibia",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "soleil, 3 jours à Marseille",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "en famille, 4 jours à Cappadoce",
+   "entities": [
+    {
+     "text": "en famille",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche 2 adultes à Tokyo",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux 1500 dinars pour Tozeur",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je voudrais 5 jours à Nice",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 800 € à Doha",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche 2 jours à La Mecque",
+   "entities": [
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je suis en famille de 4 à Italie",
+   "entities": [
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux 700 € pour 3 jours",
+   "entities": [
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je veux 1 semaine à Bali",
+   "entities": [
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche 2000 € à Tozeur",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je voudrais 4 adultes à Tokyo",
+   "entities": [
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je cherche 3 jours à Marseille",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

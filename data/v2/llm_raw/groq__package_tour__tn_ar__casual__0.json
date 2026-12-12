@@ -1,0 +1,381 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:27:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Turquie, Munich, Douz, Kairouan, Amsterdam, Bruxelles, Malaisie, Hammamet, Sidi Bou Saïd, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب باقة سفر لتركيا 5 أيام ب 1500 €",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عطيني عرض شامل لامستردام للزوجين",
+   "entities": [
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "فمّس كيروان 3 أيام للـ عايلة",
+   "entities": [
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "العايلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترح باكج شاورما و طيران لبرشلونة؟",
+   "entities": []
+  },
+  {
+   "text": "قوليلي على باقة شاملة لمونخ 2 adultes",
+   "entities": [
+    {
+     "text": "مونخ",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب باكيج للسياحة في سيدي بوسعيد ل 7 أيام",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي ميزانية 800 دينار ونحب رحلة لبرسلز",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "برسلز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بكيت باكيج لدوّز صيفي للناس",
+   "entities": [
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب باقة طيران و فندق لماليزيا ل 10 أيام",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل رحلة عائلية لسوسة 4 افراد",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 افراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عطيني عرض لبرشلونة 2 nights",
+   "entities": []
+  },
+  {
+   "text": "باكيج للتركيه مع 2 اشخاص ب 1200 €",
+   "entities": [
+    {
+     "text": "التركيه",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب عرض شامل لهاممت للزوجين",
+   "entities": [
+    {
+     "text": "هاممت",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي باكيج 5 أيام لتونس في الصيف",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب باقة 1500 دينار لامستردام 1 اسبوع",
+   "entities": [
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "1 اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باكج سفاري للغابة في كيروان للناس",
+   "entities": [
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب سفر شامل لسيدي بوسعيد ل 2 اشخاص",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي على باقة لدوّز ل 4 اشهر",
+   "entities": [
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "4 اشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باكج 800 € لبرسلز للزوجين",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "برسلز",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب عرض شاملة لسوسة 3 أيام للزوجين",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "باكيج للتركيه مع فندق و طيران ل 6 أيام",
+   "entities": [
+    {
+     "text": "التركيه",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي على باقة 2000 € للامستردام لل 2 اشخاص",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "امستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب سفر كامل لهاممت لل 5 أيام",
+   "entities": [
+    {
+     "text": "هاممت",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باكيج 1000 دينار لسيدي بوسعيد للزوجين",
+   "entities": [
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب عرض 1500 € لدوّز ل 7 أيام",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باقة شاملة لبرشلونة ل 4 اشخاص ب 1800 €",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي على باقة شاملة لماليزيا للزوجين",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

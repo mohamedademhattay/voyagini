@@ -1,0 +1,373 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:13:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Canada, Lyon, Sidi Bou Saïd, Kélibia, Rome, Médine, Japon, Sousse, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je prévois un voyage à Sidi Bou Saïd du 12 au 20 juillet avec ma famille de 4, et j'aimerais savoir quels documents sont requis pour nos passeports et nos assurances voyage.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je serai en déplacement professionnel au Canada du 1er novembre au 10 novembre et je dois préparer un certificat de santé et un passeport valide. Pouvez-vous me dire comment obtenir ces documents avant mon départ ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "1er novembre au 10 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je me rends à Lyon du 5 au 12 août pour un séjour touristique, je souhaite connaître les formalités liées aux cartes d'identité et aux assurances voyage, ainsi que les délais de délivrance.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un voyage à Rome du 15 au 25 mars pour deux adultes et un enfant, je voudrais savoir si je dois fournir une autorisation parentale pour le petit et quel est le coût des passeports.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je compte partir à Médine du 10 au 15 septembre, en famille de trois, et je voudrais connaître les documents nécessaires pour nos cartes d'identité et nos assurances.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "en famille de trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois de visiter le Japon du 1er au 10 janvier. Quels sont les documents requis pour les passeports, cartes d'identité, assurances voyage, et autorisation parentale si je voyage avec mon fils de 7 ans ?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "mon fils de 7 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je vais à Barcelone du 3 au 14 juillet pour une semaine. J'ai besoin de renseignements sur les documents nécessaires, notamment la carte d'identité et l'assurance voyage, ainsi que le temps de traitement.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 14 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je me rends à Le Caire du 20 février au 2 mars pour un voyage de deux semaines, je voudrais savoir si je dois présenter une autorisation parentale pour mon enfant et quels sont les documents d'assurance requis.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "20 février au 2 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un voyage de 5 jours à Kélibia du 10 au 15 avril, en famille de deux adultes et un enfant. Pouvez-vous me dire quels documents je dois préparer ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je me rends à Sousse du 1er au 7 mars, je voudrais savoir quels sont les documents d'assurance voyage requis, ainsi que les détails pour les passeports et la carte d'identité.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je vais à Lyon du 12 au 19 octobre pour une semaine, je dois préparer la carte d'identité et l'assurance voyage. Combien de temps faut-il pour obtenir un passeport en cas d'urgence ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je prévois un séjour à Barcelone du 5 au 12 juillet avec un budget de 2000 € pour deux adultes et un enfant. Quels documents d'assurance et passeport dois-je fournir ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voyage à Médine du 2 au 9 mai pour une semaine. J'ai besoin d'une autorisation parentale pour mon fils de 6 ans. Pouvez-vous m'indiquer les démarches pour les documents d'assurance voyage et de passeport ?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "mon fils de 6 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je prévois un voyage à Le Caire du 20 au 27 avril pour une famille de deux adultes. J'aimerais connaître les formalités pour les passeports, cartes d'identité et assurances voyage.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je vais au Canada du 1er au 5 décembre en solo. Quels documents sont nécessaires pour le passeport et l'assurance voyage, et combien de temps il faut pour obtenir un passeport en urgence ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je prévois un séjour à Rome du 15 au 22 juin, je dois préparer la carte d'identité et l'assurance voyage. Mon fils a 8 ans. Dois-je fournir une autorisation parentale ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "Mon fils a 8 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je me rends à Kélibia du 5 au 12 mars pour une semaine. J'ai besoin de documents d'assurance voyage, carte d'identité et passeport. Combien de temps pour les démarches ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je planifie un voyage à Sidi Bou Saïd du 10 au 20 juillet pour deux adultes et un enfant. Je souhaite savoir quels documents d'assurance sont requis et s'il faut une autorisation parentale pour mon petit de 4 ans.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mon petit de 4 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je suis en train d'organiser un voyage à Lyon du 25 au 30 septembre pour un séjour de 6 jours. J'ai besoin d'un passeport, d'une carte d'identité et d'une assurance voyage. Pouvez-vous me dire le délai de délivrance ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 30 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je me rends à Le Caire du 5 au 15 mars pour une famille de trois. J'ai besoin de savoir si je dois fournir une autorisation parentale pour mon fils de 5 ans et quels documents d'assurance voyage sont requis.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mon fils de 5 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un séjour à Médine du 12 au 20 janvier pour une famille de deux adultes et un enfant. Je voudrais savoir quels documents d'assurance voyage, passeport et carte d'identité je dois préparer.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

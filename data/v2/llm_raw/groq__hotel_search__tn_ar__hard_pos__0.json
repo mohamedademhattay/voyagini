@@ -1,0 +1,207 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_search",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Amsterdam, Kélibia, Tunis, La Mecque, Bangkok, Zanzibar, Tataouine, Canada, Grèce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى فندق في تونس للسهلة الجاية",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "السهلة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "حاجتي نعمل حجز فندق في مونتريال من 12 حتى 20 أكتوبر",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "12 حتى 20 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نريد أقرب فندق في أمدستن بميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "أمدستن",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عايز أستأجر شقة في كليبيا للأسبوع القادم",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق فزاير على شاطئ زانزبار للترفيه",
+   "entities": [
+    {
+     "text": "زانزبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت فندق في طاتاوين مع حمام ساخن",
+   "entities": [
+    {
+     "text": "طاءوين",
+     "label": "LOC"
+    },
+    {
+     "text": "حمام ساخن",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "أحجز فندق في بونغ كا في 5 أيام",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق في ليبيا، بميزانية 1200$",
+   "entities": [
+    {
+     "text": "ليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "1200$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عايز شقة في تركيا مع حمام على الشاطئ",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "حمام على الشاطئ",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "نريد فندق في جزيرة الصفراء لمدة 2 ليالي",
+   "entities": [
+    {
+     "text": "جزيرة الصفراء",
+     "label": "LOC"
+    },
+    {
+     "text": "2 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق في تونس العاصمة مع مطعم عربي",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "مطعم عربي",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "حاب نعمل حجز فندق في مونتريال مع قهوة عربية",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "قهوة عربية",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق في كليبيا مع خدمة الواي فاي",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "خدمة الواي فاي",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "عايز فندق في طاتاوين لرحلة عائلية ل 3 أيام",
+   "entities": [
+    {
+     "text": "طاءوين",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلية",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نبحث فندق في بونغ كا بميزانية 1000 دينار",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

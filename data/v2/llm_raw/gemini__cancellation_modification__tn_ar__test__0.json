@@ -1,0 +1,114 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "cancellation_modification",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:37:33+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Égypte, Lisbonne, Hammamet, Marrakech, Istanbul, Oran, Cappadoce, Le Caire, Thaïlande (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي نحب نبدل تاريخ الرحلة متاعي لليشبونة خاطر طارئ",
+   "entities": [
+    {
+     "text": "ليشبونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عايش خويا، نجمكنسل الحجز وناخذ فلوسي فيبالي بيهم يرجعو؟",
+   "entities": []
+  },
+  {
+   "text": "صار عندي ظرف مش نمشي لمراكش في السفرة اللي حجزتها، كيفاش نعمل باش نأجلها؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باللهي حبيت نبدل التيكيت لتركيا خاطر الڤيزا تعطلت، فما حل؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربي حبست معاهم، نحب نلغي ريزرڤاسيوناسيون الأوتيل في الحمامات ونشوف غيرها",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ألو، البلاصة اللي حجزتها لأسطنبول تحب نأجلها للجمعة الجاية ممكش؟",
+   "entities": [
+    {
+     "text": "أسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "للجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نغري التذكرة متاع مصر، قداش يقصو عليا خسارة؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي ظروف ما عادش نجم نسافر لنابولي، فما امكانية نسترجع المبلغ؟",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ياخي نجم نبدل فطور الصباح وعدد الأشخاص في الحجز ولا فوت الأوان؟",
+   "entities": []
+  },
+  {
+   "text": "بربي نحب نعمل استرجاع للمصاريف خاطر ما عادش ماشي للتايلاند",
+   "entities": [
+    {
+     "text": "للقاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بدلت رأيي في الوجبة والغروب، نحب نعدل البلان متاع نهار السبت",
+   "entities": [
+    {
+     "text": "نهار السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "زعمة ينجمو يرجعولي فلوس الكارطة متاع وهران خاطر بطلت؟",
+   "entities": [
+    {
+     "text": "وهران",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

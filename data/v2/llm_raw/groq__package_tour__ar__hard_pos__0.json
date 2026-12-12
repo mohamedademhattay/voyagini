@@ -1,0 +1,255 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:12:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, New York, Douz, Lisbonne, Tabarka, Hammamet, Munich, Bruxelles, Thaïlande, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز باقة شاملة لسفر إلى إِسْرَائِيل مع طيران وفندق لمدة أسبوعين في شهر يوليو",
+   "entities": [
+    {
+     "text": "إِسْرَائِيل",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم توفير باقة سياحية إلى مَوسِكْو تشمل تذكرة طيران وفندق بأربع ليالي لثلاثة أشخاص؟",
+   "entities": [
+    {
+     "text": "مَوسِكْو",
+     "label": "LOC"
+    },
+    {
+     "text": "أربع ليالي",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى باقة شاملة للذهاب إلى برشلونة في عطلة الصيف تشمل جميع المصاريف للزوجين",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "العطلة الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد باقة سفر إلى تونس تشمل طيران وفندق في منتجع هَامَمَت لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "هَامَمَت",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر باقة شاملة إلى نيويورك تشمل طيران وفندق بميزانية 2000 دولار؟",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في باقة إجازة إلى برلين مع طيران وفندق للزوجة والطفل الصغير في شهر ديسمبر",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجة والطفل الصغير",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى باقة سفر إلى تايلاند تشمل طيران وفندق وشاملة جميع الأنشطة لمدة 10 أيام",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "من فضلكم قدموا لي باقة سياحية إلى دوز تشمل سكن فندقي لمدة أسبوع مع رحلات داخل الصحراء",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد باقة شاملة لزيارة ليكسن بوغ لثلاث ليالٍ مع طيران وحجز فندق بأسعار معقولة؟",
+   "entities": [
+    {
+     "text": "ليكسن بوغ",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث ليالٍ",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد باقة إقامتية في بْرُسِيلْس تشمل طيران وفندق لمدة 6 أيام لعائلة مكوّنة من 5 أفراد",
+   "entities": [
+    {
+     "text": "بْرُسِيلْس",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز باقة شاملة إلى برتغالية تشمل طيران وفندق لزوجين لمدة 8 أيام في الربيع؟",
+   "entities": [
+    {
+     "text": "برتغالية",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى باقة سياحية إلى تونس تشمل طيران وفندق 4 ليالي للزائرين من دول الخليج بميزانية 1500 يورو",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ليالي",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء باقة شاملة إلى جنيف تشمل طيران وفندق لمدة 5 أيام لعائلة من 3 بالغين وطفلين",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يتوفر باقة إجازة إلى برتغال في شهر أغسطس تشمل طيران وفندق ووسائل نقل داخلية بميزانية 1200 يورو؟",
+   "entities": [
+    {
+     "text": "برتغال",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى باقة سياحية تشمل طيران وفندق إلى مراكش لمدة أسبوعين للزوجين فقط",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين فقط",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

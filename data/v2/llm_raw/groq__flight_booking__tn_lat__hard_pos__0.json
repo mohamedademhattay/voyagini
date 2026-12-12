@@ -1,0 +1,239 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_booking",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:39+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Grèce, Espagne, Tozeur, Naples, Santorin, Thaïlande, Djerba, Budapest, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom ta3mlou flight booking l Marrakech 3and 5 9 2024",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 9 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9addem 7t el 7if djerba 2024",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9awwi 3and 2 adultes 7t tozeur f mars",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom booking 1 semaine à santorin 5 9",
+   "entities": [
+    {
+     "text": "santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 9",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7ot flight booking 2 adultes 2025",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom n7taj flight booking d'new york f 12 6 2024",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "12 6 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9addem flight booking 3 jours à naples l 2024",
+   "entities": [
+    {
+     "text": "naples",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flight booking 2 adultes 400 000 dinars 5 9",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 9",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N7eb 9awd flight booking 2 adults 10 12 2024",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 12 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flight booking 7 tounes 2024",
+   "entities": [
+    {
+     "text": "7 tounes",
+     "label": "LOC"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit flight booking 2 3 5 2025",
+   "entities": [
+    {
+     "text": "2 3 5 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9addem 5 jours de voyage a tozeur 2024",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom flight booking 2 adultes 1500 € 5 9 2024",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 9 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit flight booking 1 semaine à espagnole 2024",
+   "entities": [
+    {
+     "text": "espagnole",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb flight booking 2 adultes 4 nuits a santorin 2025",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

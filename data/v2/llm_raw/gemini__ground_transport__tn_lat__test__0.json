@@ -1,0 +1,130 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "ground_transport",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:44:39+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Grèce, Mahdia, La Mecque, Bali, Tataouine, Thaïlande, Genève, Malaisie, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi kifach ynajjem nemchi l Djerba mel 3asma?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "fama louajet l Kairouan wla ken train?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa l 7al bech mchaw l Tataouine ghodwa",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "ghodwa",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "kolli 3la r5is w asre3 tari9a lel Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb na3ref soum el karoussa oula train l Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3ref wa9t el karmiwen lel jwayej hedhouma",
+   "entities": []
+  },
+  {
+   "text": "aandkomch fekra kifech nro7o l Djerba mel Sousse",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi nlawej 3la bus walla louage y هز l Tataouine",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " fama train l Sfax b 20 dinars fel weekend",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "20 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "9adech yched wa9t el train fel tri9 l Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena we7ed nheb norkob fi louage wla bus l Kairouan",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "we7ed",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chnowa a7sen wasila transport men tounes lel grib?",
+   "entities": []
+  }
+ ]
+}

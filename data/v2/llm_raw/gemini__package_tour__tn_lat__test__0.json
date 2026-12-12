@@ -1,0 +1,171 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "package_tour",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:47:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Mahdia, Douz, Vienne, Djerba, Espagne, Munich, Nice, Lyon, Berlin, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi nlawej 3la promo vol wotel fi Djerba mta3 jem3a w nhezz m3aya mra w sghir",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "jem3a",
+     "label": "DURATION"
+    },
+    {
+     "text": "mra w sghir",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chnawa el soum mta3 package tout compris lel 3omra fi novembre?",
+   "entities": [
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nhebou nsaferou l Espagne fi juillet ena w marti, chandkom 3ardh behy?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "ena w marti",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "haw bech nemchiw l Mahdia 4 rouh w nlawej 3la fomula a la carte",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "4 rouh",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ken fama séjour tout compris fi Vienne b 1800 dt ab3athli les détails",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "1800 dt",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3tini fكرة 3la les packages l Lyon mel 10 lel 17 fi desembre",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "mel 10 lel 17",
+     "label": "DATE"
+    },
+    {
+     "text": "desembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "winekom, n7eb n7ajez sejour 3 jours fi Douz flight + hotel",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "intiom tbi3ou vol w hotel lel 3omra sné wela lé?",
+   "entities": []
+  },
+  {
+   "text": "chkoun yensa7ni b package fi Nice mte3 5 jours b budget mta3 2500 dinars",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3aychou nlawej 3la offret wotel + avion l Berlin l 3bad barka",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3bad barka",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chnwa fama fi sejour tout compris l Munich sife jey b 3000 €",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "sife jey",
+     "label": "DATE"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "brabi a3tini el 3ardh mta3 el 3omra eli fiha 10 jours",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "airport_transfer",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:25:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Japon, Marrakech, Barcelone, Berlin, Égypte, Sousse, Bangkok, Grèce, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل تاكسي من مطار تونس للـ سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "مطار تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك شوفلي شنية الأسعار للـنقل من المطار للـفندق في برلين",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "المطار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة للـ مراكش و نحب تنقل من المطار للـ ريزورت",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "المطار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش تاكسي من مطار قرطاج للـ فندق في توزر",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نجيب كرهبة من المطار للـ فينيسيا",
+   "entities": [
+    {
+     "text": "المطار",
+     "label": "LOC"
+    },
+    {
+     "text": "فينيسيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف وقتاش نجم نلقاهو شاتلة من مطار بنزرت للـ هوتيل",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عطيني سعر تاكسي من المطار للـ قصر في القيروان",
+   "entities": [
+    {
+     "text": "المطار",
+     "label": "LOC"
+    },
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نطلع للـ جاپان، نحتاج توصيل من مطار تونس للـ فندق",
+   "entities": [
+    {
+     "text": "جاپان",
+     "label": "LOC"
+    },
+    {
+     "text": "مطار تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلّفنا نقل من مطار تونس للـ باراتي",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بارات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقلي من مطار سوسة للـ شاطئ في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تنقلي من مطار قرطاج للـ سكن في بانكوك",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من المطار للـ فندق في برشلونة كيفاش؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "المطار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة أوقات النقل من مطار تونس للـ شقة في فينيسيا",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "فينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "توا نحب تاكسي من مطار بن عروس للـ بيت في فينيسيا",
+   "entities": [
+    {
+     "text": "بن عروس",
+     "label": "LOC"
+    },
+    {
+     "text": "فينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كلفة توصيل من مطار سوسة للـ هوتيل في قصر هلال",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "قصر هلال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى تاكسي من مطار القنطرة للـ فندق في الدار",
+   "entities": [
+    {
+     "text": "القنطرة",
+     "label": "LOC"
+    },
+    {
+     "text": "الدار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار قرطاج للـ ريزور في توزر",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كفاش تنجموا توصلو من مطار بنزرت للـ شاطئ في برلين",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    },
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقلي من مطار تونس للـ شقة في جزر اليونان",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش سعر النقل من مطار سوسة للـ فندق في Vienne",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب توصيل من مطار القيروان للـ بيت في مصر",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    },
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من المطار للـ سكن في ماراكش كيفاش؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "المطار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار تونس للـ شاطئ في برن",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "برن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى من مطار سوسة للـ فندق في بانكوك",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندك خدمة توصيل من مطار قرطاج للـ فيلا في توزر",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش توصيل من مطار سوسة للـ فندق في Vienne",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب تاكسي من مطار تونس للـ ريزورت في برشلونة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

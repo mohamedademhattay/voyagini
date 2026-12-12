@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_amenities",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:26:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Maroc, Turquie, Vienne, Égypte, New York, Paris, Prague, Tunis, Athènes (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "فمّ فندق في تونس فيه واي فاي؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق في باريس فيه برك سواقة للباركينغ",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم فندق في Antalya فيه مسبح؟",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فمّ فندق في مارك عندهم فطور شامل",
+   "entities": [
+    {
+     "text": "مارك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي فندق في Vienne فيه انترنت",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في نيويورك فيه حيوانات أليفة",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على فندق في Prague فيه واي فاي مجاني",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في تونس فندق فيه سبا ومسبح",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Athènes فيه parking",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في مصر فيه فطور الصباح",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي فندق في Antalya فيه انترنت",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في تونس مع حيوانات أليفة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في Paris فيه مسبح",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم فندق في Vienne فيه واي فاي؟",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في New York فيه parking",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي فندق في Prague فيه فطور",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في Antalya فيه انترنت سريع",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Athènes فيه مسبح",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في تونس فيه واي فاي وحيوانات",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي فندق في مصر فيه parking",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في باريس فيه فطور الصباح",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Prague فيه واي فاي",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فندق في New York فيه سبا",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي فندق في Vienne فيه حيوانات أليفة",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في Antalya فندق فيه parking",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فندق في Tunis فيه فطور وواي فاي",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

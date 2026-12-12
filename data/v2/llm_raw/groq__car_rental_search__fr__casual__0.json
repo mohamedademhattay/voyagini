@@ -1,0 +1,397 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:10:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Londres, Montréal, Nice, Sidi Bou Saïd, Alger, Istanbul, Tokyo, Monastir, Athènes, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je veux une petite voiture à louer à Nice pour 3 jours",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Cherche auto à Sidi Bou Saïd du 12/07 au 19/07",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "12/07",
+     "label": "DATE"
+    },
+    {
+     "text": "19/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Location de caisse à Tokyo 2 pers",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Une bagnole à louer à Alger pour une semaine svp",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'une petite voiture à Monaco",
+   "entities": [
+    {
+     "text": "Monaco",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Voiture à louer à Londres du 5 au 10 août",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "DATE"
+    },
+    {
+     "text": "10 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Loc auto Istanbul 3 pers 5 jours",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Loué une voiture à Monastir budget 200 dinars",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un SUV à Nice pour 2 adultes 4 jours",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Voiture pas cher à Montréal 1 semaine",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Location auto à Athènes du 15 mars au 22 mars",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "22 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un break à Naples pour 3 pers 10jours",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Auto à louer à Tokyo 2 pers 2000 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Location voiture à Sidi Bou Saïd 5j budget 300 €",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "5j",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Voiture à louer à Londres 1 jour solo",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "1 jour",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Loué auto à Nice 2 adultes 7 jours",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Cherche location voiture à Istanbul 1500 €",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux une petite caisse à Monastir du 10 au 15 juin",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "10",
+     "label": "DATE"
+    },
+    {
+     "text": "15 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Voiture pas cher à Alger 3 pers 4j",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4j",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Location auto à Athènes 2 semaines",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais louer une berline à Nice budget 500 €",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Location voiture à Montréal 2 pers du 20 au 27 mai",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    },
+    {
+     "text": "27 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'une caisse à louer à Tokyo pour 1 mois",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1 mois",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Loué auto à Sidi Bou Saïd 2 pers 3j",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3j",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une voiture à louer à Istanbul 4 personnes 6 jours",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

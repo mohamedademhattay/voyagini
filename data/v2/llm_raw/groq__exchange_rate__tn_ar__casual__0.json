@@ -1,0 +1,210 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:27:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنو سعر الدولار اليوم",
+   "entities": []
+  },
+  {
+   "text": "قّدّاش يساوي يورو بالدينار",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف قيمه الليرة التونسية قدام الجنيه",
+   "entities": []
+  },
+  {
+   "text": "سعر الريال السعودي مقابل الدولار",
+   "entities": []
+  },
+  {
+   "text": "قوليلي شحال يبدل ال 100 يورو للدرهم",
+   "entities": [
+    {
+     "text": "100 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "الـ 500 دينار يساوي كم باليورو",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش الدولار في شهر رمضان",
+   "entities": [
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنو سعر الفرانك السويسري مع 10 دينار",
+   "entities": [
+    {
+     "text": "10 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نبدل 2000 جنيه للـ  دولار",
+   "entities": [
+    {
+     "text": "2000 جنيه",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "اليوم الدولار قدّاش",
+   "entities": []
+  },
+  {
+   "text": "قـدّاش يساوي اليورو للدرهم الاماراتي",
+   "entities": []
+  },
+  {
+   "text": "سعر الجنيه الاوروبي قدام الدينار",
+   "entities": []
+  },
+  {
+   "text": "قوليلي شحال يبدل ال 50 يورو للدرهم",
+   "entities": [
+    {
+     "text": "50 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش الدولار ب 300 دينار",
+   "entities": [
+    {
+     "text": "300 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف قيمه الـ 1000 دينار باليورو",
+   "entities": [
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يساوي الدولار اليوم",
+   "entities": []
+  },
+  {
+   "text": "كم يبدل ال 250 يورو للدرهم",
+   "entities": [
+    {
+     "text": "250 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سعر الدولار مع 5 دولارات",
+   "entities": [
+    {
+     "text": "5 دولارات",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يساوي 700 دينار للدرهم",
+   "entities": [
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "شنو سعر اليورو في 2024",
+   "entities": [
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي شحال يبدل ال 30 يورو للريال",
+   "entities": [
+    {
+     "text": "30 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يساوي 400 دينار بالدولار",
+   "entities": [
+    {
+     "text": "400 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يبدل ال 200 جنيه للدرهم",
+   "entities": [
+    {
+     "text": "200 جنيه",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سعر الدولار مع 2.5 يورو",
+   "entities": [
+    {
+     "text": "2.5 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يساوي 1500 دينار للفرنك",
+   "entities": [
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "شنو سعر الجنيه الاوروبي اليوم",
+   "entities": []
+  },
+  {
+   "text": "قـدّاش يبدل 800 دينار للريال",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

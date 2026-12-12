@@ -1,0 +1,237 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "booking_conditions",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:45:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Médine, Berlin, Barcelone, Amsterdam, Égypte, Budapest, Lyon, Genève, Bizerte, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom shnoua el 3omod m3a el paiement 7atta el akhm",
+   "entities": [
+    {
+     "text": "el paiement",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech t9adar ndir deposit 5% wba3d?",
+   "entities": [
+    {
+     "text": "5%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ref el deadline 3la el reservation fi Barcelone",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el wathiqa li t7tajha bch nkamel el booking?",
+   "entities": []
+  },
+  {
+   "text": "3andkom policy 3la el akhm w el cancelation?",
+   "entities": []
+  },
+  {
+   "text": "kif n7ot 1500 dinars bel credit card?",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n7seb el paiement 3la 3 ayyam",
+   "entities": [
+    {
+     "text": "3 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "besh t3atini el details mta3 el deposit 10%?",
+   "entities": [
+    {
+     "text": "10%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "fi Lyon chnowa el wa9t li n9adar ndir fih el booking?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t9dar t3atini schedule mta3 el paiement?",
+   "entities": []
+  },
+  {
+   "text": "nheb na3ref kif n7ott el visa copy w passport?",
+   "entities": []
+  },
+  {
+   "text": "chnoa el documents li ykounou required?",
+   "entities": []
+  },
+  {
+   "text": "b9a 2 days only for payment?",
+   "entities": [
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom offer 2000 € w 3adad el people?",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bch n7eb n7ot 3 adults w 1 child, shnoua el conditions?",
+   "entities": [
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "kif n3ml deposit 500 dinars w ba3d?",
+   "entities": [
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb na3ref el deadline mta3 el booking fi Budapest",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnoa el waqt li n9adar nedd5el el payment?",
+   "entities": []
+  },
+  {
+   "text": "nheb n3rf el akhm w el conditions bch n7ott 7% now",
+   "entities": [
+    {
+     "text": "7%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "besh t9oli ch9ad el 3omod el payment?",
+   "entities": []
+  },
+  {
+   "text": "kif n7eb n7ot 3adad 2 adults?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "el policy mta3 el akhm fi Amsterdam",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom schedule mta3 el payment 5 days after booking?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb na3ref ch7al n7ajet deposit 300 €",
+   "entities": [
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech el deadline li ykoun 1 week?",
+   "entities": [
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el documents required bch n5alss?",
+   "entities": []
+  },
+  {
+   "text": "n7eb n3mel payment bel cash 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar ndir el reservation w el deposit fi Egypt?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a 3 days bch n9oullek el akhm",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

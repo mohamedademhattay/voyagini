@@ -1,0 +1,336 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Turquie, Cappadoce, Malte, Japon, Marseille, Doha, Lyon, Médine, Thaïlande, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Est-ce que mon passeport tunisien suffit pour un séjour de 10 jours en Turquie ?",
+   "entities": [
+    {
+     "text": "passeport tunisien",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aurai besoin d'une autorisation parentale pour mon fils de 8 ans qui part à la Cappadoce en août.",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon voyage au Japon, faut‑il souscrire une assurance voyage ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ma carte d'identité est expirée, puis‑je voyager à Malte avec mon passeport actuel ?",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "passeport",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel type de visa est nécessaire si j’ai déjà mon passeport et une assurance voyage pour la Thaïlande ?",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "assurance voyage",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dois‑je fournir une autorisation parentale pour mon petit‑enfant de 5 ans qui visite Doha avec moi ?",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je pars en famille de 4 à Prague, quels documents sont obligatoires ?",
+   "entities": [
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon passeport expirera en décembre, pourra‑t‑il être valable pour un séjour d’une semaine à Marseille ?",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "L’assurance voyage que j’ai achetée couvre‑t‑elle les urgences médicales à Lyon ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je suis seul et je veux savoir si ma carte d'identité suffit pour un court séjour à Médine.",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pour un circuit de 5 jours en Turquie, quel document dois‑je présenter à l’arrivée ?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon enfant de 12 ans part à la Cappadoce, faut‑il préparer une autorisation parentale en plus du passeport ?",
+   "entities": [
+    {
+     "text": "enfant de 12 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "autorisation parentale",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un voyage au Japon, mais je ne possède qu’une carte d’identité, est‑ce suffisant ?",
+   "entities": [
+    {
+     "text": "carte d’identité",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel montant d’assurance voyage est recommandé pour un séjour de deux semaines en Thaïlande ?",
+   "entities": [
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ma mère, 68 ans, voyage seule à Malte ; a‑t‑elle besoin d’un passeport ou d’une carte d’identité ?",
+   "entities": [
+    {
+     "text": "68 ans",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "seule",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "passeport",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "carte d'identité",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pour le vol vers Doha, est‑ce que mon assurance voyage actuelle sera acceptée à l’enregistrement ?",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage en groupe de 6 à Prague en septembre, quelles pièces d’identité sont exigées ?",
+   "entities": [
+    {
+     "text": "groupe de 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mon passeport a été renouvelé hier, pourra‑t‑il être utilisé pour un séjour d’une semaine à Lyon ?",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "hier",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pour un voyage à la Médine en octobre, faut‑il une autorisation parentale si je voyage avec mon petit‑fils de 4 ans ?",
+   "entities": [
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "autorisation parentale",
+     "label": "DOCUMENT"
+    },
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "petit‑fils de 4 ans",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je compte partir à la Cappadoce en été, dois‑je souscrire une nouvelle assurance voyage ou mon ancienne suffit ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,594 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "guided_circuit",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:49:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Douz, Rome, Dubaï, Sousse, Charm el-Cheikh, Kairouan, Thaïlande, Nice, Tokyo (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في حجز دورة سياحية مدتها عشرة أيام في الدّاز في مصر في شهر مارس، بميزانية لا تتجاوز 2500 دولار، وأنا مع زوجتي وطفلنا البالغ من العمر 5 سنوات.",
+   "entities": [
+    {
+     "text": "الدّاز",
+     "label": "LOC"
+    },
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 دولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي وطفلنا البالغ من العمر 5 سنوات",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن ترتيب جولة مشيّدة تشمل صحراء دّاز، وقرى الكصور، ومدينة قيروان، في خمسة أيام مع توفير وسيلة نقل خاصة؟",
+   "entities": [
+    {
+     "text": "دّاز",
+     "label": "LOC"
+    },
+    {
+     "text": "صحراء دّاز",
+     "label": "LOC"
+    },
+    {
+     "text": "قرى الكصور",
+     "label": "LOC"
+    },
+    {
+     "text": "قيروان",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى برنامج سياحي لمدة أسبوعين في تركيا، مع إقامة في فندق 4 نجوم، ويشمل زيارة روما وباريس، والميزانية لا تتعدى 4000 يورو.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "4000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في رحلة لمدة 3 أيام إلى صوّسة، مع جولة في الأسواق المحلية، وسفر لشهر يوليو، بميزانية 3500 دينار.",
+   "entities": [
+    {
+     "text": "صوّسة",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة إلى شونز في ديسمبر مع زوجتي، نريد جولة سياحية لمدة 7 أيام تتضمن زيارة شاطئ البحر الأبيض المتوسط، مع حجز فندق 3 نجوم.",
+   "entities": [
+    {
+     "text": "شونز",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في جولة سياحية لمدة 8 أيام في صحراء مصر، مع زيارة دّاز، وقرى الكصور، وقرية العُسّين، والميزانية 3000 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "صحراء مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "دّاز",
+     "label": "LOC"
+    },
+    {
+     "text": "قرى الكصور",
+     "label": "LOC"
+    },
+    {
+     "text": "قرية العُسّين",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى برنامج سياحي لمدة 12 يومًا في الإمارات العربية المتحدة، مع زيارة دبي، شارقة، وأبوظبي، مع ميزانية 6000 ريال.",
+   "entities": [
+    {
+     "text": "الإمارات العربية المتحدة",
+     "label": "LOC"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "شارقة",
+     "label": "LOC"
+    },
+    {
+     "text": "أبوظبي",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "6000 ريال",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز جولة سياحية مدتها 10 أيام في تركيا، مع زيارة إسطنبول وأنطاليا، مع ميزانية 2000 يورو، وسفر لشهر أغسطس.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة سياحية لمدة 5 أيام في سوسة، مع زيارة شاطئ البحر الأبيض المتوسط، وسفر لشهر سبتمبر، مع ميزانية 1500 دينار.",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن جولة سياحية مدتها 7 أيام في قيروان، مع زيارة جامع الكرمان، ومع ميزانية 1000 دينار.",
+   "entities": [
+    {
+     "text": "قيروان",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز جولة سياحية لمدة 9 أيام في تونس، مع زيارة قرطاج، وسفر لشهر مارس، مع ميزانية 2500 دينار.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "9 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى جولة سياحية لمدة 4 أيام في الصين، مع زيارة بكين وسينشيان، مع ميزانية 2000 يورو.",
+   "entities": [
+    {
+     "text": "الصين",
+     "label": "LOC"
+    },
+    {
+     "text": "بكين",
+     "label": "LOC"
+    },
+    {
+     "text": "سينشيان",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة سياحية مدتها 15 يومًا في اليابان، مع زيارة طوكيو ونابو، مع ميزانية 7000 يورو، وسفر لشهر أكتوبر.",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "نابو",
+     "label": "LOC"
+    },
+    {
+     "text": "15 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "7000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز جولة سياحية مدتها 6 أيام في أستراليا، مع زيارة سيدني وكوينزلاند، مع ميزانية 5000 دولار أمريكي، وسفر لشهر نوفمبر.",
+   "entities": [
+    {
+     "text": "أستراليا",
+     "label": "LOC"
+    },
+    {
+     "text": "سيدني",
+     "label": "LOC"
+    },
+    {
+     "text": "كوينزلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن برنامج سياحي لمدة أسبوعين في إندونيسيا، مع زيارة بالي وبنجلور، مع ميزانية 3000 يورو، وسفر لشهر يونيو.",
+   "entities": [
+    {
+     "text": "إندونيسيا",
+     "label": "LOC"
+    },
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "بنجلور",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في جولة سياحية مدتها 8 أيام في تركيا، مع زيارة إسطنبول وأنطاليا، مع ميزانية 1500 يورو، وسفر لشهر ديسمبر.",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة سياحية لمدة 7 أيام في تونس، مع زيارة سوسة وقرطاج، مع ميزانية 1200 دينار، وسفر لشهر أبريل.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز جولة سياحية مدتها 10 أيام في مصر، مع زيارة الأقصر وأسوان، مع ميزانية 1800 دينار، وسفر لشهر مايو.",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "الأقصر",
+     "label": "LOC"
+    },
+    {
+     "text": "أسوان",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن برنامج سياحي لمدة 6 أيام في إنجلترا، مع زيارة لندن وكيب تاون، مع ميزانية 2200 جنيه إسترليني، وسفر لشهر سبتمبر.",
+   "entities": [
+    {
+     "text": "إنجلترا",
+     "label": "LOC"
+    },
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "كيب تاون",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 جنيه إسترليني",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز جولة سياحية لمدة 5 أيام في فرنسا، مع زيارة باريس ومرسيليا، مع ميزانية 1800 يورو، وسفر لشهر أكتوبر.",
+   "entities": [
+    {
+     "text": "فرنسا",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "مرسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لرحلة سياحية مدتها 12 يومًا في كندا، مع زيارة فانكوفر ومانيتوبا، مع ميزانية 6000 دولار أمريكي، وسفر لشهر نوفمبر.",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "فانكوفر",
+     "label": "LOC"
+    },
+    {
+     "text": "مانيتوبا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "6000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز جولة سياحية لمدة 7 أيام في جنوب أفريقيا، مع زيارة كيب تاون ونيوكاسل، مع ميزانية 2500 دولار أمريكي، وسفر لشهر ديسمبر.",
+   "entities": [
+    {
+     "text": "جنوب أفريقيا",
+     "label": "LOC"
+    },
+    {
+     "text": "كيب تاون",
+     "label": "LOC"
+    },
+    {
+     "text": "نيوكاسل",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

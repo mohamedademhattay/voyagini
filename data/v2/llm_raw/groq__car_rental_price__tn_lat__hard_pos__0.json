@@ -1,0 +1,250 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_price",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Djerba, Thaïlande, Malaisie, Antalya, Kuala Lumpur, Monastir, Douz, Alger, Japon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb t7el louk 3la 7ala d7i7 fi Djerba, 5 jours, 1200 dinars",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "kifach n7is lprix 7ala louk voiture a Marseille 2 adultes 3 jours",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "mohamed 3andou 700 € 4 jours a Malaisie, y9ra f lhotel",
+   "entities": [
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech n7aslou 5 dinars 7ala louk 5 jours a Monastir",
+   "entities": [
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux louer voiture 4 jours en famille de 4 2.000 dinars",
+   "entities": [
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2.000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "khalil yheb ykoun 3andou louk 10 jours a Tunis",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux acheter 8 nuits a la plage a Antalya pour 1500 €",
+   "entities": [
+    {
+     "text": "8 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7ayti 3andou louk 1 semaine a Kuala Lumpur 3 adultes",
+   "entities": [
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "n9raw 7ala louk 3 jours a Djerba, 800 dinars",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech prix louk voiture a Tunis 4 jours 700 dinars",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9oul louk 2 nuits a Douz, 600 dinars",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "khaled 3andou louk 3 jours a Marseille 2 adultes",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9oul 7ala louk voiture 5 jours a Alger 1000 dinars",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7abib 3andou 4 jours a Monastir 4 adultes 2500 dinars",
+   "entities": [
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

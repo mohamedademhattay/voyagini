@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "local_food",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:33:53+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Amsterdam, Tataouine, Bali, Bangkok, Vienne, Douz, Budapest, Prague, Marrakech, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هي الأكلات التقليدية التي يجب أن أتجشّم تجربتها عند زيارة توزر؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة أسماء الحلويات الشعبية في مطماطة",
+   "entities": [
+    {
+     "text": "مطماطة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر معلومات حول الكسكسي التونسي الأصلي وأين يُعدّ بأفضل طريقة؟",
+   "entities": []
+  },
+  {
+   "text": "أرغب في تذوق أطباق السمك المشوي التقليدية في المهدية",
+   "entities": [
+    {
+     "text": "المهدية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أشهر الأطباق المحلية التي تشتهر بها صفاقس؟",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد ان أعرف ما هي الأكلة الشعبية الأساسية في الوطن القبلي",
+   "entities": [
+    {
+     "text": "الوطن القبلي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أين يمكنني تناول الشامية الأصلية في جربة؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماهي الأطباق الحارة المميزة للمطبخ الصحراوي في دوز؟",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حدثني عن طقوس تحضير اللبلابي في العاصمة",
+   "entities": [
+    {
+     "text": "العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن تفاصيل حول البسيسة التونسية ومكوناتها التقليدية",
+   "entities": []
+  },
+  {
+   "text": "هل يوجد طبق خاص يُقدم عادة في الأفراح بولاية نابل؟",
+   "entities": [
+    {
+     "text": "نابل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو أشهر طعام شعبي يمكنني تجربته في طبرقة؟",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

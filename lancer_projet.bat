@@ -18,11 +18,12 @@ echo [2/4] Installation des dependances (quelques minutes la premiere fois) ...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip -q
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt -q || goto fail
 
-if not exist "models\travel_filter\travel_classifier.joblib" del ".trained_windows" >nul 2>nul
+if not exist "models\v2\selection.json" del ".trained_windows" >nul 2>nul
 if not exist ".trained_windows" (
-  echo [3/4] Entrainement et evaluation des modeles (~1-2 min) ...
-  ".venv\Scripts\python.exe" scripts\train_all.py || goto fail
-  ".venv\Scripts\python.exe" evaluation\benchmark.py || goto fail
+  echo [3/4] Base documentaire, entrainement et evaluation des modeles (~30-60 min, GPU conseille) ...
+  ".venv\Scripts\python.exe" scripts\build_dataset.py || goto fail
+  ".venv\Scripts\python.exe" scripts\train_nlu.py || goto fail
+  if not exist "data\kb\index.npz" ".venv\Scripts\python.exe" scripts\build_kb.py --index || goto fail
   echo ok> ".trained_windows"
 ) else (
   echo [3/4] Modeles deja entraines - etape sautee (supprimer .trained_windows pour re-entrainer)

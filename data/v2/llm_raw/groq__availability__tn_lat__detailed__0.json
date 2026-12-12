@@ -1,0 +1,545 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:40:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Nice, Grèce, Tokyo, Kuala Lumpur, Alger, Le Caire, Sidi Bou Saïd, Maroc, Bruxelles, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "M3ana 7ebn n9awdou 3and Sidi Bou Saïd l 25/07/2024 5 jours 2 adultes 1200 dinars",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "25/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3awdou l Nice fi l 15-20 juillet, 3 adultes, 1500 €",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fi 3am 2025, chnou hna fi Sidi Bou Saïd m3a 4 taleb, 3 semaines",
+   "entities": [
+    {
+     "text": "2025",
+     "label": "DATE"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "4 taleb",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awdou 1 week fi Tokyo, 2 adults, 2000$",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Yalli 3andkom b 5 dinars 3ad n9awdou 7 f 3alaq",
+   "entities": [
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3adi",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Fi l 12-13 mars, 2 enfants 2 adultes 1 semaine fi Montreal",
+   "entities": [
+    {
+     "text": "12-13 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 enfants 2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghina n3awdou 2 adultes fi Kuala Lumpur 30/09/2024, 4 jours",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "30/09/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Tawa 3andkom 800 dinars 2 adultes 6 jours fi Alger",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3awdou l 1-5 juillet fi Le Caire 3 adultes 2500 €",
+   "entities": [
+    {
+     "text": "1-5 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fi l 22/11/2023 3 adultes 1 famille 4 en Sidi Bou Saïd, 2 semaines",
+   "entities": [
+    {
+     "text": "22/11/2023",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes 1 famille 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3awdou l 5/06/2025, 2 adultes 3 enfants 2 semaines fi Maroc",
+   "entities": [
+    {
+     "text": "5/06/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes 3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3awdou l 7/8/2024, 2 adultes, 10 jours fi Bruxelles",
+   "entities": [
+    {
+     "text": "7/8/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fi l 15-17 mars, 2 adults 1 week fi Nice, 1700 €",
+   "entities": [
+    {
+     "text": "15-17 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghina n3awdou 3 adultes 1 enfant 3 semaines fi Tokyo",
+   "entities": [
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awdou 4 adultes 4 enfants 2 weeks fi Kuala Lumpur, 3000$",
+   "entities": [
+    {
+     "text": "4 adultes 4 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "3000$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fi l 12/12/2024 2 adultes 1 week 2000 dinars l Alger",
+   "entities": [
+    {
+     "text": "12/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awdou 2 adults 3 children 4 weeks fi Le Caire",
+   "entities": [
+    {
+     "text": "2 adults 3 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghina n3awdou 5 adults 2 weeks 2500 € fi Nice",
+   "entities": [
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fi 25-27 mars, 2 adultes, 1500 dinars, 2 jours, Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "25-27 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awdou l 8-10 avril, 2 adultes 3 enfants 3 days fi Tokyo",
+   "entities": [
+    {
+     "text": "8-10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes 3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3awdou 1 semaine fi Montreal, 2 adults 800$",
+   "entities": [
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3awdou 2 adults 1 week fi Bruxelles 1200 €",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fi l 05/07/2025 4 adults 2 kids, 3 jours, 1500 dinars, Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "05/07/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults 2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awdou 3 adults 3 kids 1 week fi Nice, 2000$",
+   "entities": [
+    {
+     "text": "3 adults 3 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2000$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3awdou 2 adultes 1 week 1800 € fi Tokyo",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

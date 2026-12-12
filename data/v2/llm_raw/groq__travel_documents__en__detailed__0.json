@@ -1,0 +1,450 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:25:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Athènes, Tunis, Lisbonne, Maroc, Amsterdam, Espagne, Monastir, La Mecque, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to travel to Tozeur from 12th April to 20th April for a 9-day trip with my wife and two children, budgeting 3000 € for the entire stay.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "12th April",
+     "label": "DATE"
+    },
+    {
+     "text": "20th April",
+     "label": "DATE"
+    },
+    {
+     "text": "9-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my wife and two children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you please advise on the travel documents required for a family of five, including myself, my spouse, and our three kids, for a 10-day holiday in Lisbon?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We are planning a two-week trip to Athènes in June and would like to know the passport and insurance documents we need to bring for three adults.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "two-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "My husband and I are going to Monastir for a weekend getaway on 5th and 6th of July, and we need to ensure our passports are valid for 6 months.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5th and 6th of July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I'm booking a trip to La Mecque for the Hajj pilgrimage in September and need to confirm the required ID documents for myself and my mother.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "The children and I will be traveling to Antalya for a 5-day school trip in August, and I'd like to know which insurance papers are mandatory.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "We want to travel to Maroc in February, planning a 14-day journey with four family members, and we need to gather all the passports and parental authorisation forms.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "14-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "four family members",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will be traveling alone to Tunis for a 7-day business trip in March and would appreciate a checklist of travel documents.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Our group of eight friends plans to visit Amsterdam for a week-long tour in July and requires details on passports and health insurance.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "eight friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will be traveling to Lisbon for a 12-day trip in December with my partner and two kids, budgeted at 2000 £ for the entire holiday.",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "12-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 £",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my partner and two kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "A family of three is scheduled to visit Tozeur in May for a 6-day adventure, and we need the proper travel documents and insurance information.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "6-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We are planning a 5-week vacation in Spain from 1st to 3rd June and need to confirm the passports and visas for six travelers.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 3rd June",
+     "label": "DATE"
+    },
+    {
+     "text": "5-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "six travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "My sister will be visiting Tunis with her boyfriend for a 4-day stay in July, and she wants to check the passport validity requirements.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "4-day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 3-month stay in Athènes for my research project, and I need to ensure all travel documents and parental permissions are in order for my 3-year-old child.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "3-month",
+     "label": "DURATION"
+    },
+    {
+     "text": "3-year-old child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We will travel to Morocco for a 10-day cultural tour in September with our four-person family and need to gather passports, visas, and insurance documents.",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "four-person family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’m booking a 2-week trip to Lisbon in October with my wife and daughter, and would like to know what passport and ID documents are required.",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "2-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "my wife and daughter",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Our group of five will travel to Amsterdam in late November for a 9-day holiday; please advise on the required travel documents and insurance papers.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "late November",
+     "label": "DATE"
+    },
+    {
+     "text": "9-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning to visit La Mecque for the Hajj in 2025 and need a list of all necessary documents for my husband and me, traveling together as a couple.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    },
+    {
+     "text": "husband and me",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We will be traveling to Antalya for a 7-day beach vacation in August with our son, and would appreciate a checklist of passport, ID, and insurance papers.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "our son",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "A family of six is planning a 4-week trip to Spain in November, and we need to confirm that all passports are valid for at least 6 months after our return.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "4-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will be traveling alone to Tozeur in February for a 5-day exploration, and I need to ensure my passport is up-to-date.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "My partner and I are booking a 10-day stay in Lisbon from 15th to 25th May and require guidance on passport and insurance documentation.",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 25th May",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "My partner and I",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "museum_attraction",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:28:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Zanzibar, Monastir, Lisbonne, La Mecque, Sidi Bou Saïd, Montréal, Marseille, Doha, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نزور المتحف الوطني في سيدي بوسعيد",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية أوقات الزيارة متاع القصر في مونستير",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "البيت المتحف في مراكش مفتوح اليوم ولا لا",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي وقت الفتح متاع المتحف في روما",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم تذاكر للمعرض في مونتريال",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف السعر للزيارة المتحف في جنيف",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلّف زيارة المتحف في مارسيليا",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "المتحف في دوحة مفتوح للناس؟",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل جولة في المتاحف في ليزبن، شنوما المواعيد؟",
+   "entities": [
+    {
+     "text": "ليزبن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادر نلقى تذكرة للمتاحف في لا مكة",
+   "entities": [
+    {
+     "text": "لا مكة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "المتحف في زنجبار فيه قسائم خاصة للطلبة؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطلع على القصر والمتحف في سيدي بوسعيد اليوم",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة مواعيد الزيارة في المتحف بتاع روما في الصيف؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم معلومات على المتحف في مونستير للزوار العرب",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي كم تخلّف تذكرة المتحف في دوحة",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح للمعرض في جنيف، كم التذكرة؟",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل المتحف في ليزبن فيه دليل صوتي بالإنجليزية؟",
+   "entities": [
+    {
+     "text": "ليزبن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "المتحف في مونتريال فيه أنشطة للأطفال؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية أوقات الفتح في المتحف بتاع مارسيليا",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نزور المتحف الوطني في روما قبل العطلة",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادر تلقالي معلومات عن المتاحف في زنجبار؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الليستة متاع المتاحف في سيدي بوسعيد، عطينيها",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل زيارة للمتاحف في مونستير مع 2 بالغين",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة الدخول للمتاحف في لا مكة للغربة؟",
+   "entities": [
+    {
+     "text": "لا مكة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا المتحف في دوحة فيه خصم للطلبة",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي ساعات العمل متاع المتحف في جنيف في الربيع",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,672 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:16:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Nice, Prague, Tokyo, Cappadoce, Douz, Bali, Kélibia, Santorin, Genève, Lisbonne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to find a flight from Nice to Prague next Thursday for two adults and a child, with a budget of 1200 € total.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next Thursday",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you search me a round-trip flight between Tokyo and Bali in January, for a family of four, spending no more than 2000 USD?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "January",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for a flight from Kélibia to Genève on 15th March, for a solo traveler, with a budget of 850 dinars.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "15th March",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "850 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please find me a one-way flight from Santorin to Lisbonne during the summer, for two adults, spending around 700 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight from Douz to Prague in the next week for a family of 5, staying 7 days, with a budget of 2500 € total.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you search for a flight from Nice to Bali on 22nd and 29th December for two adults, budgeted at 1800 USD?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd and 29th December",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a trip from Tokyo to Santorin next month, want a flight for one adult, and would like to stay 10 days with a budget of 1600 €.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find me a flight from Geneva to Cappadoce in November, for a couple, with a budget not exceeding 1300 €.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you locate a flight from Lisbonne to Prague for three adults on 5th and 12th January, with a budget of 1400 €?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5th and 12th January",
+     "label": "DATE"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a flight from Douz to Tokyo next weekend for a family of 6, staying 8 days, budget around 3000 USD.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please search a flight from Kélibia to Bali in February for two adults and a child, staying 14 days, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "14 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find a flight from Nice to Santorin on 18th March for a solo traveler, with a budget of 900 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "18th March",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight from Geneva to Prague in September, for a family of 3, staying 6 days, budget 1100 €.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you locate a flight from Santorin to Tokyo next week for a couple, staying 5 days, budget 1900 USD?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1900 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a flight from Douz to Nice in March, for two adults, budget 1000 € total.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Search for a flight from Prague to Cappadoce this summer, for a family of four, staying 9 days, with a budget of 1700 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "this summer",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight from Lisbonne to Kélibia next month, for one adult, staying 3 days, budget 500 €.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Locate a flight from Tokyo to Geneva in December for a couple, staying 7 days, budget 1400 USD.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a flight from Bali to Nice in July, for a family of five, staying 10 days, budget 2500 €.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Search for a flight from Kélibia to Prague this winter for two adults, staying 5 days, budget 950 €.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "this winter",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find a flight from Santorin to Douz in November for a solo traveler, staying 4 days, with a budget of 700 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight from Nice to Cappadoce next week for a family of two adults and two children, staying 6 days, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and two children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please locate a flight from Tokyo to Lisbonne in August for a couple, staying 8 days, budget 1700 USD.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Find a flight from Geneva to Bali in September for a family of three, staying 9 days, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,550 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_search",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:07:59+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Malaisie, Athènes, Santorin, Italie, Bizerte, Canada, Sousse, Dubaï, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je cherche un hôtel à Bizerte pour une semaine, du 12 au 19 mai, pour 2 adultes et un enfant, avec un budget de 600 € total.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 19 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Serait-il possible de réserver un hébergement à Djerba, du 5 au 12 juillet, pour 3 personnes, adulte et deux enfants, dans le cadre d’un budget de 1200 dinars tunisien ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "du 5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 personnes, adulte et deux enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars tunisien",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hôtel à Santorin, du 1er au 8 septembre, pour une famille de quatre (2 adultes, 2 enfants). Mon budget est de 2500 € HT.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1er au 8 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "une famille de quatre (2 adultes, 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 € HT",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je planifie un voyage à Budapest pour le mois de juin, 5 jours, deux adultes. Je cherche un hôtel économique, budget 400 € par nuit.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois de juin",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 € par nuit",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un séjour à Dubaï du 10 au 15 octobre, 6 nuits, pour 2 adultes, budget maximum 8000 AED.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 15 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8000 AED",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Recherche un hôtel à Athènes pour le 20-23 avril, 3 nuits, 1 adulte, budget 350 € total.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "le 20-23 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hébergement à Sousse pour le week-end du 15 au 17 janvier, 2 adultes, 300 € budget total.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "le week-end du 15 au 17 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un hôtel à Canada, 2 nuits du 2 au 4 février, pour 2 adultes, budget de 500 CAD.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nuits du 2 au 4 février",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Italie, du 10 au 17 mars, 8 nuits, 3 adultes, 1200 € budget total.",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 17 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "8 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un hébergement à Bizerte, du 5 au 12 mai, pour 2 adultes, 450 € budget total.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "du 5 au 12 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "450 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Santorin, du 1er au 8 juillet, 7 nuits, 2 adultes, budget de 1800 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hébergement à Djerba, du 15 au 20 septembre, 6 nuits, 1 adulte et un enfant, budget 900 € HT.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "du 15 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 € HT",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Athènes, du 22 au 28 mars, 6 nuits, 2 adultes, budget 700 € HT.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "du 22 au 28 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 € HT",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Budapest, du 10 au 15 juin, 5 nuits, 2 adultes, budget 600 € total.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 15 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Recherche un hébergement à Sousse, du 5 au 12 octobre, 7 nuits, 3 adultes, 1000 € total.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "du 5 au 12 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Dubaï, du 1er au 7 novembre, 6 nuits, 2 adultes, 2500 AED budget.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1er au 7 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 AED",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un hébergement à Italia pour le 3-10 avril, 7 nuits, 2 adultes, 900 € budget total.",
+   "entities": [
+    {
+     "text": "Italia",
+     "label": "LOC"
+    },
+    {
+     "text": "le 3-10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Canada, du 15 au 22 février, 7 nuits, 4 adultes, budget 3500 CAD.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "du 15 au 22 février",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hébergement à Athènes, du 18 au 25 mars, 7 nuits, 2 adultes, 650 € budget total.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "du 18 au 25 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "650 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Budapest, du 1er au 4 juillet, 4 nuits, 1 adulte, 350 € budget total.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1er au 4 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Recherche un hébergement à Sousse, du 12 au 15 mai, 3 nuits, 2 adultes, 400 € budget total.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 15 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Djerba, du 20 au 25 juillet, 5 nuits, 2 adultes, 700 € budget total.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "du 20 au 25 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

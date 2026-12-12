@@ -9,21 +9,28 @@
       "problemMatcher": []
     },
     {
-      "label": "2. Entraîner et évaluer (train_all)",
+      "label": "2. Construire le dataset v2",
       "type": "shell",
-      "command": ".venv/bin/python scripts/train_all.py",
-      "windows": { "command": ".venv\\Scripts\\python scripts/train_all.py" },
+      "command": ".venv/bin/python scripts/build_challenge_v2.py && .venv/bin/python scripts/generate_responses.py && .venv/bin/python scripts/build_dataset.py",
+      "windows": { "command": ".venv\\Scripts\\python scripts/build_challenge_v2.py; .venv\\Scripts\\python scripts/generate_responses.py; .venv\\Scripts\\python scripts/build_dataset.py" },
       "problemMatcher": []
     },
     {
-      "label": "3. Benchmark",
+      "label": "3. Entraîner et comparer les modèles (train_nlu)",
       "type": "shell",
-      "command": ".venv/bin/python evaluation/benchmark.py",
-      "windows": { "command": ".venv\\Scripts\\python evaluation/benchmark.py" },
+      "command": ".venv/bin/python scripts/train_nlu.py",
+      "windows": { "command": ".venv\\Scripts\\python scripts/train_nlu.py" },
       "problemMatcher": []
     },
     {
-      "label": "4. Tests (pytest)",
+      "label": "4. Base documentaire RAG + évaluations",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/build_kb.py && .venv/bin/python -m evaluation.rag_eval && .venv/bin/python -m evaluation.compare_before_after",
+      "windows": { "command": ".venv\\Scripts\\python scripts/build_kb.py; .venv\\Scripts\\python -m evaluation.rag_eval; .venv\\Scripts\\python -m evaluation.compare_before_after" },
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Tests (pytest)",
       "type": "shell",
       "command": ".venv/bin/python -m pytest -q tests",
       "windows": { "command": ".venv\\Scripts\\python -m pytest -q tests" },
@@ -31,18 +38,11 @@
       "problemMatcher": []
     },
     {
-      "label": "5. Lancer l'interface Streamlit",
+      "label": "6. Lancer l'interface Streamlit",
       "type": "shell",
       "command": ".venv/bin/python -m streamlit run app/streamlit_app.py",
       "windows": { "command": ".venv\\Scripts\\python -m streamlit run app/streamlit_app.py" },
       "isBackground": true,
-      "problemMatcher": []
-    },
-    {
-      "label": "Optionnel : installer torch/transformers (XLM-R)",
-      "type": "shell",
-      "command": ".venv/bin/python -m pip install -r requirements-dl.txt",
-      "windows": { "command": ".venv\\Scripts\\python -m pip install -r requirements-dl.txt" },
       "problemMatcher": []
     }
   ]

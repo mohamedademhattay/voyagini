@@ -1,0 +1,255 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:11:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Djerba, Montréal, Zanzibar, Douz, Bangkok, Espagne, Berlin, Tunis, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز تذكرة طيران إلى مالطة لزوجتي ولي في 15 يوليو لمدة أسبوعين",
+   "entities": [
+    {
+     "text": "مالطة",
+     "label": "LOC"
+    },
+    {
+     "text": "15 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني شراء رحلة طيران إلى دبي ثم الانتقال إلى بانكوك للعمل في شهر أكتوبر؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تذكرة طيران إلى تونس لثلاثة أفراد في عطلة نهاية الأسبوع القادمة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع القادمة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طائرة إلى زنجبار في شهر ديسمبر للرحلة السياحية مع عائلتي المكوّنة من أربعة أشخاص",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر تذاكر طيران إلى إسبانيا للغد بميزانية 1200 يورو؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الغد",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران إلى برلين للعمل في شهر مارس لمدة ثلاثة أيام",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في شراء تذكرة طيران إلى مونيك للقاء عمل في الأسبوع الأول من مايو",
+   "entities": [
+    {
+     "text": "مونيك",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الأول من مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك احجز لي طيرانًا إلى دجربة للزيارة السياحية مع صديقي في 10 أغسطس",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طائرة إلى مونتريال في عطلة الصيف للزيارة مع عائلتي المكوّنة من 5 أفراد",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تذكرة طيران إلى دوّز للذهاب إلى صحراء الصحراء في شهر يونيو لمدة أسبوع",
+   "entities": [
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد شراء تذكرة طيران إلى بانكوك لرحلة عمل في أبريل بمبلغ 1500 دولار",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك حجز طيران إلى مالطا لزوجتي فقط في عطلة نهاية الأسبوع القادمة؟",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع القادمة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران إلى تونس للذهاب إلى السوق والعمل في شهر نوفمبر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طائرة إلى إسبانيا للتمتع بشاطئ البحر في يوليو مع صديقي",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تذكرة طيران إلى برلين لزيارة المعالم السياحية في فصل الخريف مع عائلتي المكوّنة من 6 أفراد",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "الخريف",
+     "label": "DATE"
+    },
+    {
+     "text": "6 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

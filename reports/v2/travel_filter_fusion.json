@@ -1,0 +1,131 @@
+{
+ "retenu": {
+  "w_binaire": 0.5,
+  "threshold": 0.5,
+  "val_macro_f1": 0.9809
+ },
+ "binaire_seul_val_macro_f1": 0.9776,
+ "scores": {
+  "fusion": {
+   "validation": {
+    "n": 1382,
+    "accuracy": 0.9913,
+    "rappel_voyage": 0.9983,
+    "rappel_hors_voyage": 0.9459,
+    "f1_hors_voyage": 0.9669
+   },
+   "test": {
+    "n": 2048,
+    "accuracy": 0.9658,
+    "rappel_voyage": 0.9683,
+    "rappel_hors_voyage": 0.8833,
+    "f1_hors_voyage": 0.6023
+   },
+   "test_hardneg": {
+    "n": 100,
+    "accuracy": 0.82,
+    "rappel_voyage": null,
+    "rappel_hors_voyage": 0.82,
+    "f1_hors_voyage": 0.9011
+   },
+   "challenge": {
+    "n": 180,
+    "accuracy": 0.9556,
+    "rappel_voyage": 0.965,
+    "rappel_hors_voyage": 0.9189,
+    "f1_hors_voyage": 0.8947
+   },
+   "controles": {
+    "n": 16,
+    "accuracy": 0.9375,
+    "rappel_voyage": 0.9375,
+    "rappel_hors_voyage": null,
+    "f1_hors_voyage": 0.0,
+    "rejetes": [
+     "acheter un billet d'avion Tunis Paris"
+    ]
+   }
+  },
+  "binaire_seul": {
+   "validation": {
+    "n": 1382,
+    "accuracy": 0.9899,
+    "rappel_voyage": 0.9983,
+    "rappel_hors_voyage": 0.9351,
+    "f1_hors_voyage": 0.9611
+   },
+   "test": {
+    "n": 2048,
+    "accuracy": 0.9673,
+    "rappel_voyage": 0.9718,
+    "rappel_hors_voyage": 0.8167,
+    "f1_hors_voyage": 0.5939
+   },
+   "test_hardneg": {
+    "n": 100,
+    "accuracy": 0.72,
+    "rappel_voyage": null,
+    "rappel_hors_voyage": 0.72,
+    "f1_hors_voyage": 0.8372
+   },
+   "challenge": {
+    "n": 180,
+    "accuracy": 0.9556,
+    "rappel_voyage": 0.972,
+    "rappel_hors_voyage": 0.8919,
+    "f1_hors_voyage": 0.8919
+   },
+   "controles": {
+    "n": 16,
+    "accuracy": 0.9375,
+    "rappel_voyage": 0.9375,
+    "rappel_hors_voyage": null,
+    "f1_hors_voyage": 0.0,
+    "rejetes": [
+     "acheter un billet d'avion Tunis Paris"
+    ]
+   }
+  },
+  "classifieur_intentions_seul": {
+   "validation": {
+    "n": 1382,
+    "accuracy": 0.9913,
+    "rappel_voyage": 0.9983,
+    "rappel_hors_voyage": 0.9459,
+    "f1_hors_voyage": 0.9669
+   },
+   "test": {
+    "n": 2048,
+    "accuracy": 0.9595,
+    "rappel_voyage": 0.9638,
+    "rappel_hors_voyage": 0.8167,
+    "f1_hors_voyage": 0.5414
+   },
+   "test_hardneg": {
+    "n": 100,
+    "accuracy": 0.8,
+    "rappel_voyage": null,
+    "rappel_hors_voyage": 0.8,
+    "f1_hors_voyage": 0.8889
+   },
+   "challenge": {
+    "n": 180,
+    "accuracy": 0.9611,
+    "rappel_voyage": 0.979,
+    "rappel_hors_voyage": 0.8919,
+    "f1_hors_voyage": 0.9041
+   },
+   "controles": {
+    "n": 16,
+    "accuracy": 0.875,
+    "rappel_voyage": 0.875,
+    "rappel_hors_voyage": null,
+    "f1_hors_voyage": 0.0,
+    "rejetes": [
+     "un appartement à louer à Djerba pour une semaine en août",
+     "acheter un billet d'avion Tunis Paris"
+    ]
+   }
+  }
+ }
+}

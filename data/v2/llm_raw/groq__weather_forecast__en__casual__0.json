@@ -1,0 +1,350 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_forecast",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:14:33+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Doha, Médine, Bruxelles, Douz, Italie, Djerba, Genève, Berlin, Sidi Bou Saïd (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "what's the weather like in Rome next week",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any chance of rain in Doha on 12th july",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "12th july",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "gonna need a forecast for Douz this weekend",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "this weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "how hot will it be in Djerba 5 days from now",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "looking for weather in Berlin next monday",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "will it snow in Bruxelles in december",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "december",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "sun or rain in Medine tomorrow",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need a 7 day forecast for Genève",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "7 day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "weather in italy for the next 3 days",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "next 3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "any idea about the weather in sidi bou said next month",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "will it be sunny in Rome on 5th august",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5th august",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "forecast needed for Doha next friday",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "next friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "guesstimate the weather in Brussels for the weekend",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "the weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "what's the temp in Djerba tomorrow morning",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need to know if it rains in Berlin next week",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any forecast for Medine 2 weeks from now",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "what's the weather look like in Geneva next thursday",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "next thursday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "checking if it's hot in Douz in june",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "june",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need weather for Italy on the 10th of may",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "10th of may",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "will it be chilly in Sidi bou Said next winter",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "next winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "what's the forecast for Rome this friday",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "this friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any rain in Doha next thursday",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "next thursday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "how will the weather be in Brussels 3 days ahead",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "need a weather outlook for Djerba 6 days",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "looking for forecast in Berlin for the next month",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "weather in Medine for the upcoming weekend",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "upcoming weekend",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

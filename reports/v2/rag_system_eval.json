@@ -1,0 +1,108 @@
+{
+ "all": {
+  "n_answerable": 39,
+  "hit@1": 0.769,
+  "hit@3": 0.769,
+  "unanswerable_rejected": "9/9"
+ },
+ "test": {
+  "n_answerable": 19,
+  "hit@1": 0.632,
+  "hit@3": 0.632,
+  "unanswerable_rejected": "5/5"
+ },
+ "tune": {
+  "n_answerable": 20,
+  "hit@1": 0.9,
+  "hit@3": 0.9,
+  "unanswerable_rejected": "4/4"
+ },
+ "by_language": {
+  "ar": {
+   "n_answerable": 6,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "unanswerable_rejected": "2/2"
+  },
+  "en": {
+   "n_answerable": 10,
+   "hit@1": 0.9,
+   "hit@3": 0.9,
+   "unanswerable_rejected": "2/2"
+  },
+  "fr": {
+   "n_answerable": 16,
+   "hit@1": 0.812,
+   "hit@3": 0.812,
+   "unanswerable_rejected": "4/4"
+  },
+  "tn_ar": {
+   "n_answerable": 4,
+   "hit@1": 0.5,
+   "hit@3": 0.5,
+   "unanswerable_rejected": "0/0"
+  },
+  "tn_lat": {
+   "n_answerable": 3,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "unanswerable_rejected": "1/1"
+  }
+ },
+ "errors": [
+  {
+   "question": "Comment se déplacer dans Istanbul ?",
+   "intent": "ground_transport",
+   "rank": NaN,
+   "top": "Istanbul / Comprendre"
+  },
+  {
+   "question": "Chnowa nzour fi Monastir?",
+   "intent": "weather_forecast",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "Où dormir à Douz ?",
+   "intent": "hotel_search",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "Peut-on modifier la date d'un billet ?",
+   "intent": "travel_documents",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "How do I get to Tabarka?",
+   "intent": "ground_transport",
+   "rank": NaN,
+   "top": "Tabarka / Circuler"
+  },
+  {
+   "question": "وين ناكل في تونس العاصمة؟",
+   "intent": "local_food",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "فما سيركوي في الصحراء؟",
+   "intent": "destination_info",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "Chnowa na3mel fi Prague?",
+   "intent": "weather_forecast",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  },
+  {
+   "question": "Kifech nemchi l Matmata?",
+   "intent": "out_of_scope",
+   "rank": NaN,
+   "top": "(aucun extrait)"
+  }
+ ]
+}

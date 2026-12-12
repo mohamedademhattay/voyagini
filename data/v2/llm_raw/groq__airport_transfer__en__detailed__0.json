@@ -1,0 +1,546 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "airport_transfer",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:18:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Charm el-Cheikh, Zanzibar, Budapest, Sousse, Londres, Barcelone, Antalya, Médine, Italie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you arrange a transfer from Tunis Carthage Airport to my hotel in Sousse on the 12th of October for two adults?",
+   "entities": [
+    {
+     "text": "Tunis Carthage Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "12th of October",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will arrive in Malta on March 3rd and need a shuttle from LPA to the Grand Hotel. We are a family of four, including two kids. Budget is 300 euros.",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "March 3rd",
+     "label": "DATE"
+    },
+    {
+     "text": "LPA",
+     "label": "LOC"
+    },
+    {
+     "text": "Grand Hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four, including two kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please book a taxi from Charles de Gaulle Airport to my resort in Marbella on 25th November for one person. I’d like the rate not to exceed 50 euros.",
+   "entities": [
+    {
+     "text": "Charles de Gaulle Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Marbella",
+     "label": "LOC"
+    },
+    {
+     "text": "25th November",
+     "label": "DATE"
+    },
+    {
+     "text": "one person",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "50 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I will fly into Antalya on June 15th. Could you arrange a pickup to my villa by the sea for 3 adults?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "June 15th",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a transfer from Beirut-Rafic Hariri Airport to the hotel in Zermatt on the 2nd of December. We’re a couple traveling together, budget 2000 CHF.",
+   "entities": [
+    {
+     "text": "Beirut-Rafic Hariri Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Zermatt",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd of December",
+     "label": "DATE"
+    },
+    {
+     "text": "couple traveling together",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you provide a shuttle from Ben Gurion Airport to the hotel in Tel Aviv on the 5th of September for a group of five, including two kids?",
+   "entities": [
+    {
+     "text": "Ben Gurion Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Tel Aviv",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "group of five, including two kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’ll arrive in Istanbul Sabiha Gökçen on 10th October and need a transfer to my hotel in Bodrum. It’s for a single adult and the budget is 120 euros.",
+   "entities": [
+    {
+     "text": "Istanbul Sabiha Gökçen",
+     "label": "LOC"
+    },
+    {
+     "text": "10th October",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in Bodrum",
+     "label": "LOC"
+    },
+    {
+     "text": "single adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "120 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a taxi from Heathrow Airport to our hotel in Paris on the 7th of January for 4 adults. Our budget is 400 euros.",
+   "entities": [
+    {
+     "text": "Heathrow Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "7th of January",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’m flying into LHR on the 20th of April, and I need a transfer to a hotel in Nice. We’re a family of six, including two toddlers. Our budget is 1500 €.",
+   "entities": [
+    {
+     "text": "LHR",
+     "label": "LOC"
+    },
+    {
+     "text": "20th of April",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "family of six, including two toddlers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you pick up from Dubai International Airport on May 18th for a party of 2 adults and drop us off at the resort in Ras Al Khaimah?",
+   "entities": [
+    {
+     "text": "Dubai International Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "May 18th",
+     "label": "DATE"
+    },
+    {
+     "text": "party of 2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "resort in Ras Al Khaimah",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I will arrive at JFK on the 9th of June and need a shuttle to my accommodation in Manhattan. I’m traveling alone, budget 70 dollars.",
+   "entities": [
+    {
+     "text": "JFK",
+     "label": "LOC"
+    },
+    {
+     "text": "9th of June",
+     "label": "DATE"
+    },
+    {
+     "text": "accommodation in Manhattan",
+     "label": "LOC"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "70 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a taxi from Madrid-Barajas to our hotel in Valencia on the 3rd of August for 3 people, two adults and one child. The budget is 80 euros.",
+   "entities": [
+    {
+     "text": "Madrid-Barajas",
+     "label": "LOC"
+    },
+    {
+     "text": "Valencia",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd of August",
+     "label": "DATE"
+    },
+    {
+     "text": "three people, two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "80 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I will be arriving at JFK on the 22nd of October. Could you arrange a transfer to my hotel in Brooklyn for 2 adults, with a budget of 90 dollars?",
+   "entities": [
+    {
+     "text": "JFK",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd of October",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in Brooklyn",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "90 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you organize a shuttle from Oslo Airport to the hotel in Oslo for a couple traveling together? The pickup is scheduled for 14th November, budget 150 NOK.",
+   "entities": [
+    {
+     "text": "Oslo Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "hotel in Oslo",
+     "label": "LOC"
+    },
+    {
+     "text": "14th November",
+     "label": "DATE"
+    },
+    {
+     "text": "couple traveling together",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "150 NOK",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a taxi from LAX to my hotel in Los Angeles on the 4th of July for 2 adults. The budget is 60 dollars.",
+   "entities": [
+    {
+     "text": "LAX",
+     "label": "LOC"
+    },
+    {
+     "text": "4th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in Los Angeles",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "60 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a transfer from Frankfurt Airport to the hotel in Berlin for a family of five on the 11th of September? Our budget is 200 euros.",
+   "entities": [
+    {
+     "text": "Frankfurt Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "hotel in Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "11th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’ll arrive in Rome Fiumicino on the 29th of July. Need a shuttle to the hotel in Rome for 4 adults. Budget 120 euros.",
+   "entities": [
+    {
+     "text": "Rome Fiumicino",
+     "label": "LOC"
+    },
+    {
+     "text": "29th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "120 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please pick up from Vienna International Airport on the 15th of May for a group of 6, including 3 children, and drop us at the hotel in Vienna. Budget is 250 euros.",
+   "entities": [
+    {
+     "text": "Vienna International Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of May",
+     "label": "DATE"
+    },
+    {
+     "text": "group of 6, including 3 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "hotel in Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’m flying into Heathrow on the 2nd of December. Need a transfer to a hotel in London for 2 adults, with a budget of 80 pounds.",
+   "entities": [
+    {
+     "text": "Heathrow",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd of December",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in London",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "80 pounds",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a taxi from Los Angeles International to the hotel in San Francisco on the 8th of October for a couple? Budget is 90 dollars.",
+   "entities": [
+    {
+     "text": "Los Angeles International",
+     "label": "LOC"
+    },
+    {
+     "text": "hotel in San Francisco",
+     "label": "LOC"
+    },
+    {
+     "text": "8th of October",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "90 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’ll be arriving at JFK on the 1st of March and need a shuttle to a hotel in New York City. We’re a group of 4 adults, budget 80 dollars.",
+   "entities": [
+    {
+     "text": "JFK",
+     "label": "LOC"
+    },
+    {
+     "text": "1st of March",
+     "label": "DATE"
+    },
+    {
+     "text": "hotel in New York City",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "80 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a transfer from Sydney Kingsford Smith Airport to the resort in Bondi on the 12th of February for 2 adults. Budget is 100 AUD.",
+   "entities": [
+    {
+     "text": "Sydney Kingsford Smith Airport",
+     "label": "LOC"
+    },
+    {
+     "text": "Bondi",
+     "label": "LOC"
+    },
+    {
+     "text": "12th of February",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "100 AUD",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

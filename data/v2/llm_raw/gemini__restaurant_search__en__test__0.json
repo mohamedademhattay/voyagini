@@ -1,0 +1,152 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "restaurant_search",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:24:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Maroc, Kairouan, Marseille, Monastir, Sidi Bou Saïd, Tokyo, Bangkok, Istanbul, Nice, Hammamet (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "can u hook me up with a nice spot to eat dinner in Sidi Bou Saïd tonight",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "tonight",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "looking for somewhere decent to grab lunch near Hammamet for 3 people",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "where should we go for seafood in Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "recommendations for a quiet dinner place in Tokyo",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need a good table for two in Istanbul tomorrow evening",
+   "entities": [
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow evening",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any trendy restaurants around Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "im starving, find me a burger joint in Nice quick",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "whats a good romantic restaurant in Monastir with a budget around 100 dinars",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "100 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "find a nice pizzeria in Bangkok for my family of 4 next Friday",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "got any addresses for high end dining in Maroc",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "hungry rn, suggest a sushi place open right now",
+   "entities": [
+    {
+     "text": "right now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "where can we eat some good italian food tonight in Hammamet",
+   "entities": [
+    {
+     "text": "tonight",
+     "label": "DATE"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

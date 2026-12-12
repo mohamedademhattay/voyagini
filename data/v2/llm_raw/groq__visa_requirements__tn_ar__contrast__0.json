@@ -1,0 +1,172 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:33+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Bangkok, Grèce, Charm el-Cheikh, Égypte, Nice, Marseille, Douz, Kélibia, Médine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعرف شنيش يلزم لفلان من تونس للزيارة لمدينة باريس و هل يلزم فيزا؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس وبارح نسافر للندن، هل لازم نعمل فيزا؟",
+   "entities": [
+    {
+     "text": "التونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالنسبة للزيارة لشيشة في إيطاليا، هل لازم فيزا؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نعمل فيزا لزيارة البحر الأبيض المتوسط في جزر القنص؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نسافر لشيشة في شمال فرنسا، هل فيزا؟",
+   "entities": [
+    {
+     "text": "شمال فرنسا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يلزم فيزا لزيارة جزر اليونان؟",
+   "entities": [
+    {
+     "text": "جزر اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "من وين نعمل فيزا للذهاب للـ Bangkok؟",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نسافر للـ Nice، هل لازم فيزا؟",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجزائر، نحب نسافر للـ Marseille، لازم فيزا؟",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس وبارح نمشي للـ Douz، هل فيزا؟",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر للـ Kélibia، لازم فيزا؟",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل لازم فيزا للزيارة في Médine؟",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس وبارح نمشي للـ Charm el-Cheikh، هل فيزا؟",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يلزم فيزا للزيارة في مصر؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل نعمل فيزا لزيارة جزر البحر الأبيض المتوسط؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو الحد الأدنى للتكاليف لطلب فيزا للـ Italy؟",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد نعمل فيزا لزيارة شاطئ البحر في إيطاليا، كم يتطلب من الوقت؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد حد زمني للفيزا للزيارة لبلاد أوروبا؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج فيزا للزيارة لمدينة بوسطن، كيف نعمل ذلك؟",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

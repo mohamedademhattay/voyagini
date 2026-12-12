@@ -1,0 +1,258 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:16:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would love to cook a traditional Tunisian couscous for my family next Sunday, but I’m not sure how much sugar to add.",
+   "entities": []
+  },
+  {
+   "text": "Could you give me a recipe for homemade chocolate mousse? I only have 200g of dark chocolate and 100ml of heavy cream.",
+   "entities": [
+    {
+     "text": "200g",
+     "label": "BUDGET"
+    },
+    {
+     "text": "100ml",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need help with my algebra homework: solve for x in 5x + 3 = 23, but I also want to understand the concept of linear equations.",
+   "entities": [
+    {
+     "text": "5x + 3 = 23",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "My laptop battery drains in 2 hours when I play games. What could be the issue?",
+   "entities": [
+    {
+     "text": "2 hours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can someone explain how to build a wooden birdhouse? I have 3 boards of 1.5m each.",
+   "entities": [
+    {
+     "text": "3 boards",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1.5m",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to book a table for 4 at the local Italian restaurant next Wednesday evening.",
+   "entities": [
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Wednesday evening",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "My phone was stolen last night. How can I report this to the police?",
+   "entities": [
+    {
+     "text": "last night",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the best way to train for a marathon? I plan to run 5km every day for the next month.",
+   "entities": [
+    {
+     "text": "5km",
+     "label": "BUDGET"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to learn guitar, but I’m not sure which beginner course is the most affordable.",
+   "entities": []
+  },
+  {
+   "text": "Please advise me on investing in mutual funds, I have 3000 euros to start with.",
+   "entities": [
+    {
+     "text": "3000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How can I improve my Spanish pronunciation? I practice daily but still make many mistakes.",
+   "entities": [
+    {
+     "text": "daily",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m trying to figure out how to repair my bicycle’s chain. I have a 2021 mountain bike and the chain is slipping.",
+   "entities": [
+    {
+     "text": "2021",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to schedule a dentist appointment for my daughter on June 15th, but I want to know if she can be seen in the morning or afternoon.",
+   "entities": [
+    {
+     "text": "June 15th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "My sister’s birthday is coming up in a month. I want to bake her a cake, but I’m worried I’ll burn it.",
+   "entities": [
+    {
+     "text": "a month",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I want to set up a wireless network in my apartment. My router is from 2018 and I need to change the password.",
+   "entities": [
+    {
+     "text": "2018",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest some good documentaries about space exploration? I prefer ones that are less than 90 minutes.",
+   "entities": [
+    {
+     "text": "90 minutes",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I need to find a reliable plumber. My sink is leaking, and I can’t afford to pay more than 150 dinars for the repair.",
+   "entities": [
+    {
+     "text": "150 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How do I calculate the total cost of a loan with an interest rate of 5% over 3 years?",
+   "entities": [
+    {
+     "text": "5%",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 years",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m looking for a recipe that includes 2 eggs, 1 cup of flour, and 200 ml of milk. It should be suitable for a dinner party of 6 people.",
+   "entities": [
+    {
+     "text": "2 eggs",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 cup of flour",
+     "label": "BUDGET"
+    },
+    {
+     "text": "200 ml of milk",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I have a 4x4 car and I want to plan a road trip across the Sahara. I need to know how many days it will take to cover 500 km.",
+   "entities": [
+    {
+     "text": "4x4 car",
+     "label": "LOC"
+    },
+    {
+     "text": "500 km",
+     "label": "BUDGET"
+    },
+    {
+     "text": "days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m interested in a reservation for a table tennis court at the local sports club next Saturday afternoon.",
+   "entities": [
+    {
+     "text": "Saturday afternoon",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need help with my French essay: write about the economic impact of tourism in Tunisia.",
+   "entities": [
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "My dog was bitten by another dog last week. What should I do to ensure I’m not infected?",
+   "entities": [
+    {
+     "text": "last week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to learn about the history of the city hall in my hometown, but I can’t find any reliable sources online.",
+   "entities": [
+    {
+     "text": "city hall",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

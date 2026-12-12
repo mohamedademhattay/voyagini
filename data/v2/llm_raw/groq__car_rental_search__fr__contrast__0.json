@@ -1,0 +1,340 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Grèce, Prague, Malaisie, Marseille, Monastir, Berlin, Genève, Kélibia, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite louer une voiture à Bruxelles du 10 au 15 juillet pour deux personnes.",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me réserver un véhicule à Monastir du 5 au 12 août ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'une petite voiture à Marseille du 20 juin pendant 3 jours.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel type de voiture puis-je louer à Prague pour une semaine en septembre ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi une berline à Kuala Lumpur du 1er au 10 octobre pour 4 adultes.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer un SUV à Genève du 15 au 22 mars pour un couple.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous bloquer une voiture économique à Berlin du 3 au 7 novembre ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 7 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un véhicule à Kélibia du 12 au 18 décembre pour ma famille de 5.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "ma famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Réservation d'une décapotable à la Grèce du 20 au 27 juillet, deux personnes.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais louer une voiture à Malaisie du 8 au 15 janvier pour trois voyageurs.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "8 au 15 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "trois voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Merci de réserver un van à Bruxelles du 2 au 9 avril pour 6 personnes.",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "6 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite louer un compact à Marseille du 14 au 18 mai pour une semaine.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 18 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous préparer une location de voiture à Prague du 22 au 28 février pour 2 adultes ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 28 février",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un 4x4 à Kuala Lumpur du 5 au 12 septembre, voyage en famille de 4.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Réserver une petite citadine à Genève du 30 juin au 7 juillet pour un seul voyageur.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin au 7 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un seul voyageur",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer une voiture à Berlin du 10 au 17 mars pour deux couples.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux couples",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un véhicule à Kélibia du 1er au 5 novembre, budget limité mais pas besoin de prix.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservez une voiture de tourisme à la Grèce du 3 au 10 avril pour 3 personnes.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer une petite voiture à Malaisie du 15 au 22 juin pour un couple.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Merci de bloquer une berline à Monastir du 25 décembre au 2 janvier pour 5 adultes.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "25 décembre au 2 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

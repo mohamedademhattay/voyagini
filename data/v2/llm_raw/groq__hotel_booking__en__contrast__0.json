@@ -1,0 +1,404 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:39:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Bizerte, Montréal, Turquie, Italie, Oran, La Mecque, Istanbul, Zanzibar, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to book a room in Istanbul for 3 nights starting on 15 July.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "15 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you confirm a reservation for a double suite in Lyon from 10th to 14th September?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 14th September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please secure a single room in Zanzibar for a family of four for one week in August.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "one week",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to book two rooms in Tozeur for 5 days starting next Monday.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "two rooms",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a deluxe hotel in Montréal for 2 adults from 20 Dec to 25 Dec.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 Dec to 25 Dec",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you book a sea‑view suite in Turkey for a honeymoon stay in June?",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "honeymoon",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to confirm a reservation for a king‑size bed in Bizerte for 3 nights in early May.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "early May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a budget hotel in Italy for 2 adults for 4 days starting 2 March.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a room for a group of 6 in Oran from 1 to 5 November.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 to 5 November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to reserve a quiet double room in La Mecque for the pilgrimage period, 10 days in July.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "double room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you lock in a reservation for a single room in Istanbul for 2 adults on 22 September?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "single room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22 September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a family suite in Lyon for a stay of 7 nights starting 5 May.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "family suite",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a reservation for a twin room in Tozeur for 3 adults for the weekend of 12‑14 April.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "twin room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12‑14 April",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a beachfront hotel in Zanzibar for 2 weeks in September for a couple.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please confirm a booking for a king room in Montréal for 1 night on 30 October.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "king room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 night",
+     "label": "DURATION"
+    },
+    {
+     "text": "30 October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to secure a hotel in Italy for 5 adults for 3 days, from 18 to 20 June.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "18 to 20 June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a standard room in Bizerte for a business trip, 2 nights, 15‑16 March.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "standard room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "15‑16 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a reservation for a luxury suite in Oran for a family of five for 10 days in December?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a single accommodation in Turkey for a solo traveler for 4 nights starting 7 November.",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "7 November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to confirm a hotel reservation in La Mecque for 2 adults for 5 days during Ramadan.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Ramadan",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

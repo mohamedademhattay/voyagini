@@ -1,0 +1,2181 @@
+{
+  "note": "Scores réels calculés par ce script. Le jeu 'test' vient du CSV fourni (dédoublonné, sans fuite) ; le jeu 'challenge' est écrit à la main, jamais vu à l'entraînement.",
+  "language_detection": {
+    "Char n-grammes + LogReg (type fastText)": {
+      "validation": {
+        "n": 128,
+        "accuracy": 0.9922,
+        "precision_macro": 0.9909,
+        "recall_macro": 0.992,
+        "f1_macro": 0.9913
+      },
+      "test": {
+        "n": 153,
+        "accuracy": 0.9739,
+        "precision_macro": 0.9766,
+        "recall_macro": 0.9763,
+        "f1_macro": 0.9761
+      },
+      "challenge": {
+        "n": 94,
+        "accuracy": 0.9894,
+        "precision_macro": 0.9895,
+        "recall_macro": 0.9895,
+        "f1_macro": 0.9892
+      },
+      "challenge_errors": [
+        {
+          "query": "فما طيارة من تونس لباريس نهار السبت؟",
+          "gold": "tn_ar",
+          "pred": "ar"
+        }
+      ]
+    },
+    "Char n-grammes + Naive Bayes": {
+      "validation": {
+        "n": 128,
+        "accuracy": 0.9922,
+        "precision_macro": 0.9909,
+        "recall_macro": 0.992,
+        "f1_macro": 0.9913
+      },
+      "test": {
+        "n": 153,
+        "accuracy": 0.9804,
+        "precision_macro": 0.9822,
+        "recall_macro": 0.9822,
+        "f1_macro": 0.9821
+      },
+      "challenge": {
+        "n": 94,
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0
+      }
+    }
+  },
+  "travel_filter": {
+    "model": "One-Class SVM (TF-IDF → SVD)",
+    "threshold": 0.0,
+    "training": {
+      "travel_rows": 550,
+      "tuning_rows": 295,
+      "tuning_non_travel": 171,
+      "augmentation_rows": 145,
+      "augmentation_rows_removed_leak": 0
+    },
+    "one_class_svm": {
+      "model": "One-Class SVM (TF-IDF → SVD)",
+      "selected": {
+        "dim": 50,
+        "nu": 0.2,
+        "gamma": "scale"
+      },
+      "search": [
+        {
+          "dim": 20,
+          "nu": 0.02,
+          "gamma": "scale",
+          "f1_macro": 0.7654
+        },
+        {
+          "dim": 20,
+          "nu": 0.02,
+          "gamma": 0.5,
+          "f1_macro": 0.6661
+        },
+        {
+          "dim": 20,
+          "nu": 0.02,
+          "gamma": 1.0,
+          "f1_macro": 0.7619
+        },
+        {
+          "dim": 20,
+          "nu": 0.02,
+          "gamma": 2.0,
+          "f1_macro": 0.7524
+        },
+        {
+          "dim": 20,
+          "nu": 0.05,
+          "gamma": "scale",
+          "f1_macro": 0.7758
+        },
+        {
+          "dim": 20,
+          "nu": 0.05,
+          "gamma": 0.5,
+          "f1_macro": 0.6932
+        },
+        {
+          "dim": 20,
+          "nu": 0.05,
+          "gamma": 1.0,
+          "f1_macro": 0.7758
+        },
+        {
+          "dim": 20,
+          "nu": 0.05,
+          "gamma": 2.0,
+          "f1_macro": 0.7524
+        },
+        {
+          "dim": 20,
+          "nu": 0.1,
+          "gamma": "scale",
+          "f1_macro": 0.7794
+        },
+        {
+          "dim": 20,
+          "nu": 0.1,
+          "gamma": 0.5,
+          "f1_macro": 0.7092
+        },
+        {
+          "dim": 20,
+          "nu": 0.1,
+          "gamma": 1.0,
+          "f1_macro": 0.7794
+        },
+        {
+          "dim": 20,
+          "nu": 0.1,
+          "gamma": 2.0,
+          "f1_macro": 0.769
+        },
+        {
+          "dim": 20,
+          "nu": 0.2,
+          "gamma": "scale",
+          "f1_macro": 0.7932
+        },
+        {
+          "dim": 20,
+          "nu": 0.2,
+          "gamma": 0.5,
+          "f1_macro": 0.7246
+        },
+        {
+          "dim": 20,
+          "nu": 0.2,
+          "gamma": 1.0,
+          "f1_macro": 0.7932
+        },
+        {
+          "dim": 20,
+          "nu": 0.2,
+          "gamma": 2.0,
+          "f1_macro": 0.7758
+        },
+        {
+          "dim": 50,
+          "nu": 0.02,
+          "gamma": "scale",
+          "f1_macro": 0.7998
+        },
+        {
+          "dim": 50,
+          "nu": 0.02,
+          "gamma": 0.5,
+          "f1_macro": 0.7624
+        },
+        {
+          "dim": 50,
+          "nu": 0.02,
+          "gamma": 1.0,
+          "f1_macro": 0.7964
+        },
+        {
+          "dim": 50,
+          "nu": 0.02,
+          "gamma": 2.0,
+          "f1_macro": 0.7073
+        },
+        {
+          "dim": 50,
+          "nu": 0.05,
+          "gamma": "scale",
+          "f1_macro": 0.7998
+        },
+        {
+          "dim": 50,
+          "nu": 0.05,
+          "gamma": 0.5,
+          "f1_macro": 0.7658
+        },
+        {
+          "dim": 50,
+          "nu": 0.05,
+          "gamma": 1.0,
+          "f1_macro": 0.7998
+        },
+        {
+          "dim": 50,
+          "nu": 0.05,
+          "gamma": 2.0,
+          "f1_macro": 0.6999
+        },
+        {
+          "dim": 50,
+          "nu": 0.1,
+          "gamma": "scale",
+          "f1_macro": 0.793
+        },
+        {
+          "dim": 50,
+          "nu": 0.1,
+          "gamma": 0.5,
+          "f1_macro": 0.7658
+        },
+        {
+          "dim": 50,
+          "nu": 0.1,
+          "gamma": 1.0,
+          "f1_macro": 0.7964
+        },
+        {
+          "dim": 50,
+          "nu": 0.1,
+          "gamma": 2.0,
+          "f1_macro": 0.703
+        },
+        {
+          "dim": 50,
+          "nu": 0.2,
+          "gamma": "scale",
+          "f1_macro": 0.8027
+        },
+        {
+          "dim": 50,
+          "nu": 0.2,
+          "gamma": 0.5,
+          "f1_macro": 0.7966
+        },
+        {
+          "dim": 50,
+          "nu": 0.2,
+          "gamma": 1.0,
+          "f1_macro": 0.8027
+        },
+        {
+          "dim": 50,
+          "nu": 0.2,
+          "gamma": 2.0,
+          "f1_macro": 0.6999
+        }
+      ]
+    },
+    "isolation_forest": {
+      "model": "Isolation Forest (XLM-RoBERTa (moyenne des tokens))",
+      "embedding_backend": "xlmr",
+      "threshold": -0.4452,
+      "threshold_quantile": 0.3,
+      "threshold_search": [
+        {
+          "quantile": 0.01,
+          "threshold": -0.5088,
+          "f1_macro": 0.3323
+        },
+        {
+          "quantile": 0.02,
+          "threshold": -0.4928,
+          "f1_macro": 0.3682
+        },
+        {
+          "quantile": 0.05,
+          "threshold": -0.481,
+          "f1_macro": 0.448
+        },
+        {
+          "quantile": 0.1,
+          "threshold": -0.4673,
+          "f1_macro": 0.5637
+        },
+        {
+          "quantile": 0.15,
+          "threshold": -0.458,
+          "f1_macro": 0.6571
+        },
+        {
+          "quantile": 0.2,
+          "threshold": -0.4533,
+          "f1_macro": 0.6712
+        },
+        {
+          "quantile": 0.3,
+          "threshold": -0.4452,
+          "f1_macro": 0.7128
+        }
+      ]
+    },
+    "OneClassSVM": {
+      "validation": {
+        "n": 128,
+        "accuracy": 0.8828,
+        "precision_macro": 0.5837,
+        "recall_macro": 0.8185,
+        "f1_macro": 0.6109,
+        "TP": 110,
+        "TN": 3,
+        "FP_hors_voyage_accepte": 1,
+        "FN_voyage_rejete": 14,
+        "taux_FP": 0.25,
+        "taux_FN": 0.1129
+      },
+      "test": {
+        "n": 153,
+        "accuracy": 0.8235,
+        "precision_macro": 0.6706,
+        "recall_macro": 0.8725,
+        "f1_macro": 0.7008,
+        "TP": 112,
+        "TN": 14,
+        "FP_hors_voyage_accepte": 1,
+        "FN_voyage_rejete": 26,
+        "taux_FP": 0.0667,
+        "taux_FN": 0.1884
+      },
+      "challenge": {
+        "n": 94,
+        "accuracy": 0.8723,
+        "precision_macro": 0.8532,
+        "recall_macro": 0.8974,
+        "f1_macro": 0.8634,
+        "TP": 53,
+        "TN": 29,
+        "FP_hors_voyage_accepte": 1,
+        "FN_voyage_rejete": 11,
+        "taux_FP": 0.0333,
+        "taux_FN": 0.1719
+      },
+      "challenge_errors": [
+        {
+          "query": "Do Tunisians need a visa for Canada?",
+          "is_travel": 1,
+          "score": -0.034
+        },
+        {
+          "query": "Help me plan a 4-day trip around Douz and Tozeur.",
+          "is_travel": 1,
+          "score": -0.011
+        },
+        {
+          "query": "Write a poem about the sea.",
+          "is_travel": 0,
+          "score": 0.337
+        },
+        {
+          "query": "أريد حجز تذكرة طيران من تونس إلى الدار البيضاء يوم 15 مارس.",
+          "is_travel": 1,
+          "score": -0.014
+        },
+        {
+          "query": "أين أقضي عطلة الربيع مع العائلة؟",
+          "is_travel": 1,
+          "score": -0.57
+        },
+        {
+          "query": "ما هي شروط الحصول على تأشيرة شنغن؟",
+          "is_travel": 1,
+          "score": -0.137
+        },
+        {
+          "query": "قداش تكلف التران من تونس لسوسة؟",
+          "is_travel": 1,
+          "score": -0.126
+        },
+        {
+          "query": "قداش يسوى الدولار بالدينار؟",
+          "is_travel": 1,
+          "score": -0.248
+        },
+        {
+          "query": "شنية أحسن بلاصة نعدي فيها الصيف؟",
+          "is_travel": 1,
+          "score": -1.0
+        },
+        {
+          "query": "لازمني فيزا باش نمشي لفرنسا؟",
+          "is_travel": 1,
+          "score": -0.167
+        },
+        {
+          "query": "نحب نكري كرهبة في مطار قرطاج.",
+          "is_travel": 1,
+          "score": -0.095
+        },
+        {
+          "query": "قداش يلزمني فلوس لسفرة لإسطنبول؟",
+          "is_travel": 1,
+          "score": -0.282
+        }
+      ]
+    },
+    "IsolationForest": {
+      "validation": {
+        "n": 128,
+        "accuracy": 0.6953,
+        "precision_macro": 0.5465,
+        "recall_macro": 0.8427,
+        "f1_macro": 0.4918,
+        "TP": 85,
+        "TN": 4,
+        "FP_hors_voyage_accepte": 0,
+        "FN_voyage_rejete": 39,
+        "taux_FP": 0.0,
+        "taux_FN": 0.3145
+      },
+      "test": {
+        "n": 153,
+        "accuracy": 0.6863,
+        "precision_macro": 0.5693,
+        "recall_macro": 0.6775,
+        "f1_macro": 0.5462,
+        "TP": 95,
+        "TN": 10,
+        "FP_hors_voyage_accepte": 5,
+        "FN_voyage_rejete": 43,
+        "taux_FP": 0.3333,
+        "taux_FN": 0.3116
+      },
+      "challenge": {
+        "n": 94,
+        "accuracy": 0.6277,
+        "precision_macro": 0.6356,
+        "recall_macro": 0.6557,
+        "f1_macro": 0.6179,
+        "TP": 37,
+        "TN": 22,
+        "FP_hors_voyage_accepte": 8,
+        "FN_voyage_rejete": 27,
+        "taux_FP": 0.2667,
+        "taux_FN": 0.4219
+      }
+    }
+  },
+  "classification": {
+    "MLP from scratch (NumPy)": {
+      "validation": {
+        "category": {
+          "n": 124,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        },
+        "subcategory": {
+          "n": 124,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        }
+      },
+      "test": {
+        "category": {
+          "n": 138,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        },
+        "subcategory": {
+          "n": 138,
+          "accuracy": 0.9855,
+          "precision_macro": 0.9891,
+          "recall_macro": 0.9891,
+          "f1_macro": 0.9876
+        }
+      },
+      "challenge": {
+        "category": {
+          "n": 60,
+          "accuracy": 0.8667,
+          "precision_macro": 0.8951,
+          "recall_macro": 0.85,
+          "f1_macro": 0.8529
+        },
+        "subcategory": {
+          "n": 60,
+          "accuracy": 0.7333,
+          "precision_macro": 0.7137,
+          "recall_macro": 0.6897,
+          "f1_macro": 0.6715
+        }
+      },
+      "challenge_category_accuracy_by_language": {
+        "fr": 0.833,
+        "en": 1.0,
+        "ar": 0.917,
+        "tn_ar": 0.667,
+        "tn_lat": 0.917
+      },
+      "training": {
+        "epochs_run": 76,
+        "best_epoch": 66,
+        "train_time_s": 155.0,
+        "n_parameters": 1823777,
+        "entity_masking": true,
+        "architecture": "<LOC>/<DATE> + TF-IDF(7090) -> Dense(256, ReLU) -> Dropout(0.3) -> [softmax 10 catégories | softmax 23 sous-catégories]"
+      }
+    },
+    "Régression logistique hiérarchique": {
+      "validation": {
+        "category": {
+          "n": 124,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        },
+        "subcategory": {
+          "n": 124,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        }
+      },
+      "test": {
+        "category": {
+          "n": 138,
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0
+        },
+        "subcategory": {
+          "n": 138,
+          "accuracy": 0.9855,
+          "precision_macro": 0.9891,
+          "recall_macro": 0.9891,
+          "f1_macro": 0.9876
+        }
+      },
+      "challenge": {
+        "category": {
+          "n": 60,
+          "accuracy": 0.8667,
+          "precision_macro": 0.8951,
+          "recall_macro": 0.85,
+          "f1_macro": 0.8596
+        },
+        "subcategory": {
+          "n": 60,
+          "accuracy": 0.7333,
+          "precision_macro": 0.6542,
+          "recall_macro": 0.6437,
+          "f1_macro": 0.6193
+        }
+      },
+      "challenge_category_accuracy_by_language": {
+        "fr": 0.917,
+        "en": 0.917,
+        "ar": 0.917,
+        "tn_ar": 0.667,
+        "tn_lat": 0.917
+      }
+    }
+  },
+  "ner": {
+    "training": {
+      "tokens": 4399,
+      "misaligned_entities": 0
+    },
+    "Règles + gazetteer": {
+      "test (silver: entités construites par règles)": {
+        "LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 123
+        },
+        "DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 44
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 167
+        }
+      },
+      "challenge (gold: annoté à la main)": {
+        "LOC": {
+          "precision": 1.0,
+          "recall": 0.8906,
+          "f1": 0.9421,
+          "support": 64
+        },
+        "DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 0.9255,
+          "f1": 0.9613,
+          "support": 94
+        }
+      }
+    },
+    "Classifieur de tokens (LogReg BIO)": {
+      "test (silver: entités construites par règles)": {
+        "LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 123
+        },
+        "DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 44
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 167
+        }
+      },
+      "challenge (gold: annoté à la main)": {
+        "LOC": {
+          "precision": 0.9538,
+          "recall": 0.9688,
+          "f1": 0.9612,
+          "support": 64
+        },
+        "DATE": {
+          "precision": 0.6364,
+          "recall": 0.4667,
+          "f1": 0.5385,
+          "support": 30
+        },
+        "micro": {
+          "precision": 0.8736,
+          "recall": 0.8085,
+          "f1": 0.8398,
+          "support": 94
+        }
+      }
+    },
+    "Hybride (règles ∪ modèle)": {
+      "test (silver: entités construites par règles)": {
+        "LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 123
+        },
+        "DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 44
+        },
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 167
+        }
+      },
+      "challenge (gold: annoté à la main)": {
+        "LOC": {
+          "precision": 0.9692,
+          "recall": 0.9844,
+          "f1": 0.9767,
+          "support": 64
+        },
+        "DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "micro": {
+          "precision": 0.9789,
+          "recall": 0.9894,
+          "f1": 0.9841,
+          "support": 94
+        }
+      }
+    },
+    "challenge_examples_hybrid": [
+      {
+        "query": "Y a-t-il un vol direct entre Tunis et Lisbonne la semaine prochaine ?",
+        "gold": [
+          [
+            "Tunis",
+            "LOC"
+          ],
+          [
+            "Lisbonne",
+            "LOC"
+          ],
+          [
+            "la semaine prochaine",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Tunis",
+            "LOC",
+            "rules"
+          ],
+          [
+            "Lisbonne",
+            "LOC",
+            "rules"
+          ],
+          [
+            "la semaine prochaine",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "C'est combien un aller-retour Paris Monastir en juillet ?",
+        "gold": [
+          [
+            "Paris",
+            "LOC"
+          ],
+          [
+            "Monastir",
+            "LOC"
+          ],
+          [
+            "juillet",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Paris",
+            "LOC",
+            "rules"
+          ],
+          [
+            "Monastir",
+            "LOC",
+            "rules"
+          ],
+          [
+            "juillet",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Je dois réserver une chambre pour deux nuits à Tabarka.",
+        "gold": [
+          [
+            "deux nuits",
+            "DATE"
+          ],
+          [
+            "Tabarka",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "deux nuits",
+            "DATE",
+            "rules"
+          ],
+          [
+            "Tabarka",
+            "LOC",
+            "model"
+          ]
+        ]
+      },
+      {
+        "query": "L'hôtel à Sousse a-t-il une piscine ?",
+        "gold": [
+          [
+            "Sousse",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Sousse",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Il va pleuvoir à Bizerte demain ?",
+        "gold": [
+          [
+            "Bizerte",
+            "LOC"
+          ],
+          [
+            "demain",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Bizerte",
+            "LOC",
+            "rules"
+          ],
+          [
+            "demain",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Combien de dinars pour 50 dollars ?",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "Qu'est-ce qu'on peut faire le soir à Hammamet ?",
+        "gold": [
+          [
+            "Hammamet",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Hammamet",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Tu me conseilles quelle ville pour des vacances au soleil en avril ?",
+        "gold": [
+          [
+            "avril",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "avril",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Mon passeport est-il suffisant pour voyager en Turquie ?",
+        "gold": [
+          [
+            "Turquie",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Turquie",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Un bon couscous au poisson à Kélibia, tu connais ?",
+        "gold": [
+          [
+            "Kélibia",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Kélibia",
+            "LOC",
+            "model"
+          ]
+        ]
+      },
+      {
+        "query": "Je cherche une agence pour louer une voiture à l'aéroport de Monastir.",
+        "gold": [
+          [
+            "Monastir",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Monastir",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Prépare-moi un programme de trois jours à Kairouan.",
+        "gold": [
+          [
+            "trois jours",
+            "DATE"
+          ],
+          [
+            "Kairouan",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "trois jours",
+            "DATE",
+            "rules"
+          ],
+          [
+            "Kairouan",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Je veux aller à Djerba en décembre.",
+        "gold": [
+          [
+            "Djerba",
+            "LOC"
+          ],
+          [
+            "décembre",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Djerba",
+            "LOC",
+            "rules"
+          ],
+          [
+            "décembre",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Any cheap flights from London to Tunis in May?",
+        "gold": [
+          [
+            "London",
+            "LOC"
+          ],
+          [
+            "Tunis",
+            "LOC"
+          ],
+          [
+            "May",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "London",
+            "LOC",
+            "rules"
+          ],
+          [
+            "Tunis",
+            "LOC",
+            "rules"
+          ],
+          [
+            "May",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Is there a shuttle from Enfidha airport to Sousse?",
+        "gold": [
+          [
+            "Enfidha",
+            "LOC"
+          ],
+          [
+            "Sousse",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Enfidha",
+            "LOC",
+            "model"
+          ],
+          [
+            "Sousse",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Book me a room in Tozeur for the weekend.",
+        "gold": [
+          [
+            "Tozeur",
+            "LOC"
+          ],
+          [
+            "the weekend",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Tozeur",
+            "LOC",
+            "rules"
+          ],
+          [
+            "the weekend",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Does your hotel in Djerba have a pool and free parking?",
+        "gold": [
+          [
+            "Djerba",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Djerba",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "How hot is it in Tozeur in July?",
+        "gold": [
+          [
+            "Tozeur",
+            "LOC"
+          ],
+          [
+            "July",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Tozeur",
+            "LOC",
+            "rules"
+          ],
+          [
+            "July",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "How many dinars will I get for 100 pounds?",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "What are fun things to do in Sidi Bou Said?",
+        "gold": [
+          [
+            "Sidi Bou Said",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Sidi",
+            "LOC",
+            "model"
+          ],
+          [
+            "Said",
+            "LOC",
+            "model"
+          ]
+        ]
+      },
+      {
+        "query": "Where should I go for a beach holiday this summer?",
+        "gold": [
+          [
+            "this summer",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "this summer",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Do Tunisians need a visa for Canada?",
+        "gold": [
+          [
+            "Canada",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Canada",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "What traditional food should I eat in Sfax?",
+        "gold": [
+          [
+            "Sfax",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Sfax",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "How much to rent an SUV in Monastir for a week?",
+        "gold": [
+          [
+            "Monastir",
+            "LOC"
+          ],
+          [
+            "a week",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Monastir",
+            "LOC",
+            "rules"
+          ],
+          [
+            "a week",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Help me plan a 4-day trip around Douz and Tozeur.",
+        "gold": [
+          [
+            "4-day",
+            "DATE"
+          ],
+          [
+            "Douz",
+            "LOC"
+          ],
+          [
+            "Tozeur",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "4-day",
+            "DATE",
+            "rules"
+          ],
+          [
+            "Douz",
+            "LOC",
+            "model"
+          ],
+          [
+            "Tozeur",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Find me a hotel in Paris next week.",
+        "gold": [
+          [
+            "Paris",
+            "LOC"
+          ],
+          [
+            "next week",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Paris",
+            "LOC",
+            "rules"
+          ],
+          [
+            "next week",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "أريد حجز تذكرة طيران من تونس إلى الدار البيضاء يوم 15 مارس.",
+        "gold": [
+          [
+            "تونس",
+            "LOC"
+          ],
+          [
+            "الدار البيضاء",
+            "LOC"
+          ],
+          [
+            "15 مارس",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "تونس",
+            "LOC",
+            "rules"
+          ],
+          [
+            "الدار البيضاء",
+            "LOC",
+            "rules"
+          ],
+          [
+            "15 مارس",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "كم ثمن القطار من تونس إلى سوسة؟",
+        "gold": [
+          [
+            "تونس",
+            "LOC"
+          ],
+          [
+            "سوسة",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "تونس",
+            "LOC",
+            "rules"
+          ],
+          [
+            "سوسة",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "هل يوجد مسبح في فندق المنستير؟",
+        "gold": [
+          [
+            "المنستير",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "المنستير",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "كم تكلفة الليلة في فندق بالحمامات؟",
+        "gold": [
+          [
+            "الحمامات",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "الحمامات",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "هل ستمطر في بنزرت غدا؟",
+        "gold": [
+          [
+            "بنزرت",
+            "LOC"
+          ],
+          [
+            "غدا",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "بنزرت",
+            "LOC",
+            "rules"
+          ],
+          [
+            "غدا",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "ما سعر الدولار مقابل الدينار التونسي اليوم؟",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "ما هي أفضل الأنشطة في طبرقة؟",
+        "gold": [
+          [
+            "طبرقة",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "طبرقة",
+            "LOC",
+            "model"
+          ]
+        ]
+      },
+      {
+        "query": "أين أقضي عطلة الربيع مع العائلة؟",
+        "gold": [
+          [
+            "الربيع",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "الربيع",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "ما هي شروط الحصول على تأشيرة شنغن؟",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "ما هي الأطباق التقليدية في صفاقس؟",
+        "gold": [
+          [
+            "صفاقس",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "صفاقس",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "أبحث عن سيارة للإيجار في جربة لمدة أسبوع.",
+        "gold": [
+          [
+            "جربة",
+            "LOC"
+          ],
+          [
+            "أسبوع",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "جربة",
+            "LOC",
+            "rules"
+          ],
+          [
+            "أسبوع",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "كم أحتاج من المال لرحلة إلى مراكش؟",
+        "gold": [
+          [
+            "مراكش",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "مراكش",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "فما طيارة من تونس لباريس نهار السبت؟",
+        "gold": [
+          [
+            "تونس",
+            "LOC"
+          ],
+          [
+            "باريس",
+            "LOC"
+          ],
+          [
+            "نهار السبت",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "تونس",
+            "LOC",
+            "rules"
+          ],
+          [
+            "باريس",
+            "LOC",
+            "rules"
+          ],
+          [
+            "نهار السبت",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "قداش تكلف التران من تونس لسوسة؟",
+        "gold": [
+          [
+            "تونس",
+            "LOC"
+          ],
+          [
+            "سوسة",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "تونس",
+            "LOC",
+            "rules"
+          ],
+          [
+            "سوسة",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "نلوج على أوتيل رخيص في المنستير الجمعة الجاية.",
+        "gold": [
+          [
+            "المنستير",
+            "LOC"
+          ],
+          [
+            "الجمعة الجاية",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "المنستير",
+            "LOC",
+            "rules"
+          ],
+          [
+            "الجمعة الجاية",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "الأوتيل اللي في الحمامات فيه بيسين؟",
+        "gold": [
+          [
+            "الحمامات",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "الحمامات",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "باش تصب المطر غدوة في بنزرت؟",
+        "gold": [
+          [
+            "غدوة",
+            "DATE"
+          ],
+          [
+            "بنزرت",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "غدوة",
+            "DATE",
+            "rules"
+          ],
+          [
+            "بنزرت",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "قداش يسوى الدولار بالدينار؟",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "وين نخرج نتفسح في الليل في سوسة؟",
+        "gold": [
+          [
+            "سوسة",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "سوسة",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "شنية أحسن بلاصة نعدي فيها الصيف؟",
+        "gold": [
+          [
+            "الصيف",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "الصيف",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "لازمني فيزا باش نمشي لفرنسا؟",
+        "gold": [
+          [
+            "فرنسا",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "فرنسا",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "وين ناكل كسكسي بالحوت باهي في المهدية؟",
+        "gold": [
+          [
+            "المهدية",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "المهدية",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "نحب نكري كرهبة في مطار قرطاج.",
+        "gold": [
+          [
+            "قرطاج",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "قرطاج",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "قداش يلزمني فلوس لسفرة لإسطنبول؟",
+        "gold": [
+          [
+            "إسطنبول",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "إسطنبول",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "نحب نمشي لجربة في ديسمبر.",
+        "gold": [
+          [
+            "جربة",
+            "LOC"
+          ],
+          [
+            "ديسمبر",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "جربة",
+            "LOC",
+            "rules"
+          ],
+          [
+            "ديسمبر",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Famma vol men Tunis l Paris nhar sebt?",
+        "gold": [
+          [
+            "Tunis",
+            "LOC"
+          ],
+          [
+            "Paris",
+            "LOC"
+          ],
+          [
+            "nhar sebt",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Tunis",
+            "LOC",
+            "rules"
+          ],
+          [
+            "Paris",
+            "LOC",
+            "rules"
+          ],
+          [
+            "nhar sebt",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "B9adech el train men Tunis l Sousse?",
+        "gold": [
+          [
+            "Tunis",
+            "LOC"
+          ],
+          [
+            "Sousse",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Tunis",
+            "LOC",
+            "rules"
+          ],
+          [
+            "Sousse",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Lawajli 3la hotel rkhis fi Monastir el weekend hedha.",
+        "gold": [
+          [
+            "Monastir",
+            "LOC"
+          ],
+          [
+            "el weekend hedha",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Monastir",
+            "LOC",
+            "rules"
+          ],
+          [
+            "el weekend hedha",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "El hotel fi Hammamet fih piscine?",
+        "gold": [
+          [
+            "Hammamet",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Hammamet",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Bech tsob ghodwa fi Bizerte?",
+        "gold": [
+          [
+            "ghodwa",
+            "DATE"
+          ],
+          [
+            "Bizerte",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "ghodwa",
+            "DATE",
+            "rules"
+          ],
+          [
+            "Bizerte",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "9adech yeswa el dollar bel dinar?",
+        "gold": [],
+        "pred": []
+      },
+      {
+        "query": "Chnowa najem na3mel fi Tabarka?",
+        "gold": [
+          [
+            "Tabarka",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Tabarka",
+            "LOC",
+            "model"
+          ]
+        ]
+      },
+      {
+        "query": "Win nemchi fi sif m3a l3ayla?",
+        "gold": [
+          [
+            "sif",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "sif",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Lezmni visa bech nemchi l Italie?",
+        "gold": [
+          [
+            "Italie",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Italie",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Win nlawej 3la restaurant hout behi fi Mahdia?",
+        "gold": [
+          [
+            "Mahdia",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "Mahdia",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "B9adech tekri karhba fi Djerba jem3a?",
+        "gold": [
+          [
+            "Djerba",
+            "LOC"
+          ],
+          [
+            "jem3a",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Djerba",
+            "LOC",
+            "rules"
+          ],
+          [
+            "jem3a",
+            "DATE",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "A3melli programme 3 iyem fi Kairouan.",
+        "gold": [
+          [
+            "3 iyem",
+            "DATE"
+          ],
+          [
+            "Kairouan",
+            "LOC"
+          ]
+        ],
+        "pred": [
+          [
+            "3 iyem",
+            "DATE",
+            "rules"
+          ],
+          [
+            "Kairouan",
+            "LOC",
+            "rules"
+          ]
+        ]
+      },
+      {
+        "query": "Nheb nemchi l Djerba fi décembre.",
+        "gold": [
+          [
+            "Djerba",
+            "LOC"
+          ],
+          [
+            "décembre",
+            "DATE"
+          ]
+        ],
+        "pred": [
+          [
+            "Djerba",
+            "LOC",
+            "rules"
+          ],
+          [
+            "décembre",
+            "DATE",
+            "rules"
+          ]
+        ]
+      }
+    ]
+  },
+  "data": {
+    "raw_audit": {
+      "n_rows": 1000,
+      "n_unique_queries": 632,
+      "n_exact_duplicate_rows": 368,
+      "missing_values": {
+        "query_id": 0,
+        "query": 0,
+        "language": 0,
+        "script": 0,
+        "is_travel": 0,
+        "category": 0,
+        "subcategory": 0,
+        "intent": 0,
+        "locations": 150,
+        "dates": 150,
+        "source_type": 0,
+        "split": 0
+      },
+      "missing_explained": "locations/dates vides = les 150 requêtes hors voyage (normal)",
+      "texts_in_several_splits": 91,
+      "rows_affected_by_cross_split_leak": 340,
+      "texts_with_conflicting_subcategory": 99,
+      "texts_with_conflicting_category": 0,
+      "texts_with_conflicting_language": 0,
+      "weak_location_found_in_text_pct": 84.6,
+      "weak_date_found_in_text_pct": 21.2,
+      "distribution_language": {
+        "tn_ar": 200,
+        "tn_lat": 200,
+        "en": 200,
+        "fr": 200,
+        "ar": 200
+      },
+      "distribution_is_travel": {
+        "1": 850,
+        "0": 150
+      },
+      "distribution_category": {
+        "out_of_scope": 150,
+        "destination": 85,
+        "accommodation": 85,
+        "documents": 85,
+        "travel_planning": 85,
+        "currency": 85,
+        "activities": 85,
+        "transport": 85,
+        "weather": 85,
+        "car_rental": 85,
+        "food": 85
+      },
+      "distribution_subcategory": {
+        "general_non_travel": 150,
+        "currency_conversion": 55,
+        "weather_current": 51,
+        "local_food": 51,
+        "car_rental_search": 46,
+        "destination_info": 46,
+        "travel_documents": 45,
+        "museum_attraction": 45,
+        "itinerary": 43,
+        "trip_budget": 42,
+        "visa_requirements": 40,
+        "tourist_activities": 40,
+        "destination_recommendation": 39,
+        "car_rental_price": 39,
+        "weather_forecast": 34,
+        "restaurant_search": 34,
+        "hotel_price": 31,
+        "hotel_search": 30,
+        "exchange_rate": 30,
+        "flight_price": 25,
+        "flight_search": 25,
+        "hotel_amenities": 24,
+        "train_bus": 19,
+        "airport_transfer": 16
+      },
+      "distribution_split": {
+        "train": 700,
+        "validation": 155,
+        "test": 145
+      }
+    },
+    "cleaning": {
+      "subcategory_relabel_changed_rows": 351,
+      "rows_after_exact_dedup": 632,
+      "rows_removed_as_exact_duplicates": 368,
+      "rows_moved_to_other_split": 97
+    },
+    "weak_annotation_check": {
+      "rows": 608,
+      "weak_loc_present_in_text": 566,
+      "weak_loc_recovered": 566,
+      "weak_loc_absent_from_text": 42,
+      "weak_date_present_in_text": 147,
+      "weak_date_recovered": 147,
+      "weak_date_absent_from_text": 461,
+      "rows_with_2plus_locations": 39,
+      "rows_with_date_entity": 175
+    },
+    "augmentation": {
+      "manual_rows": 155,
+      "translit_rows": 66,
+      "dropped_for_leakage_or_duplicate": 0,
+      "gold_surfaces_not_found": []
+    },
+    "leakage_check": {
+      "train∩validation": 0,
+      "train∩test": 0,
+      "validation∩test": 0
+    },
+    "template_overlap_test_in_train_pct": 77.1,
+    "final_distribution": {
+      "split": {
+        "train": 572,
+        "test": 153,
+        "validation": 128
+      },
+      "split_x_is_travel": {
+        "test|0": 15,
+        "test|1": 138,
+        "train|0": 45,
+        "train|1": 527,
+        "validation|0": 4,
+        "validation|1": 124
+      },
+      "source_type": {
+        "synthetic_template": 632,
+        "augmented_manual": 155,
+        "augmented_translit": 66
+      },
+      "category_train": {
+        "transport": 73,
+        "weather": 66,
+        "travel_planning": 60,
+        "accommodation": 59,
+        "activities": 57,
+        "documents": 56,
+        "car_rental": 53,
+        "food": 47,
+        "out_of_scope": 45,
+        "destination": 44,
+        "currency": 12
+      },
+      "subcategory_all": {
+        "general_non_travel": 64,
+        "weather_forecast": 55,
+        "trip_budget": 48,
+        "car_rental_price": 44,
+        "local_food": 44,
+        "weather_current": 43,
+        "museum_attraction": 43,
+        "visa_requirements": 39,
+        "tourist_activities": 38,
+        "car_rental_search": 38,
+        "hotel_amenities": 37,
+        "destination_info": 36,
+        "itinerary": 36,
+        "travel_documents": 33,
+        "restaurant_search": 33,
+        "hotel_search": 30,
+        "train_bus": 29,
+        "destination_recommendation": 29,
+        "airport_transfer": 28,
+        "hotel_price": 27,
+        "flight_price": 26,
+        "flight_search": 25,
+        "currency_conversion": 15,
+        "exchange_rate": 13
+      }
+    },
+    "challenge": {
+      "rows": 94,
+      "travel": 64,
+      "with_category_label": 90,
+      "gold_surfaces_not_found": []
+    }
+  }
+}

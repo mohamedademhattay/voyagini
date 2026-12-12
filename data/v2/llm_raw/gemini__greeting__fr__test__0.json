@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "greeting",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:11:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "salut, j'espère que tu vas bien",
+   "entities": []
+  },
+  {
+   "text": "Coucou l'équipe, y a du monde par ici ?",
+   "entities": []
+  },
+  {
+   "text": "Bonjour, je viens aux nouvelles.",
+   "entities": []
+  },
+  {
+   "text": "salam alaikoum, possible de discuter un peu ?",
+   "entities": []
+  },
+  {
+   "text": "Hello ! Prêt à m'aider pour mes projets ?",
+   "entities": []
+  },
+  {
+   "text": "Bien le bonjour à tout le monde.",
+   "entities": []
+  },
+  {
+   "text": "Wesh la compagnie, ca va ou quoi ?",
+   "entities": []
+  },
+  {
+   "text": "Bonsoir, j'aimerais qu'on fasse connaissance.",
+   "entities": []
+  },
+  {
+   "text": "Hey ! Dites-moi si vous êtes dispo.",
+   "entities": []
+  },
+  {
+   "text": "Salut la famille, comment ça roule ?",
+   "entities": []
+  },
+  {
+   "text": "Bonjour à vous, j'ai besoin de vos services.",
+   "entities": []
+  },
+  {
+   "text": "Yo ! Il y a quelqu'un pour m'aiguiller ?",
+   "entities": []
+  }
+ ]
+}

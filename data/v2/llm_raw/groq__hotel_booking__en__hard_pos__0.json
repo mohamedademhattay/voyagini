@@ -1,0 +1,287 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:09:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Marseille, Genève, Santorin, Tunis, Malaisie, Montréal, Kairouan, Kélibia, Sidi Bou Saïd (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to book a hotel room in Marrakech for a weekend getaway next Friday.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you reserve a double suite in Santorin for 5 nights starting June 12?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "June 12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please secure a single room in Tunis for two adults from 3rd to 7th July.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "single room",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3rd to 7th July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a family-friendly hotel in Kélibia for a week in August, budget around 1200 €.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book me a boutique hotel in Sidi Bou Saïd for a romantic stay for 3 nights in September.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to reserve a sea‑view room in Marseille for a business trip next Monday to Wednesday.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "next Monday to Wednesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a hotel in Geneva for 2 adults and 1 child for 4 days at the end of October?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "end of October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking to book a cheap hostel in Montreal for a solo backpacking trip in June.",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a luxury hotel in Kairouan for a family of 4 for 5 nights in December, budget 2000 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a hotel near the souk in Marrakech for 2 nights from 15th May.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "15th May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a beachfront resort in Santorin for a honeymoon stay, 7 days in early May.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "early May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you secure a business hotel in Geneva for 3 adults for a conference from 20 to 23 November?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 to 23 November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like a budget hotel in Tunis for a solo trip, 4 nights in the summer.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a family suite in Marseille for 2 adults and 2 kids for a week in July, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults and 2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a quiet hotel in Kélibia for a weekend (Saturday and Sunday) in September.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Saturday and Sunday",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

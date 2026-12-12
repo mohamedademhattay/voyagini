@@ -1,0 +1,561 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_booking",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:18:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Le Caire, Cappadoce, Malte, Tokyo, Sousse, Kairouan, Rome, Sidi Bou Saïd, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to book a flight to Rome for my sister and me next month, departing on the 5th of September and returning on the 12th, with a total budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my sister and me",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you please reserve a round-trip ticket from Tunis to Tokyo for 4 adults, departing on 20th October and arriving on 30th October, budget 2500 USD?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "20th October",
+     "label": "DATE"
+    },
+    {
+     "text": "30th October",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to book a flight to Sousse with my son for a 10-day holiday from 15th to 25th November. We would like to stay within 800 dinars per night, but the total budget is 2000 dinars.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "15th",
+     "label": "DATE"
+    },
+    {
+     "text": "25th November",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day holiday",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars per night",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my son",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book a flight for my family of 4 from Tunis to Cappadoce, departing on 1st December and returning on 8th December. We have a budget of 1800 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1st December",
+     "label": "DATE"
+    },
+    {
+     "text": "8th December",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to reserve a round-trip flight to Malte for two adults, leaving on 10th January and coming back on 17th January, with a maximum spend of 1400 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "10th January",
+     "label": "DATE"
+    },
+    {
+     "text": "17th January",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please book a ticket for me and my colleague to Prague, leaving next Wednesday and returning the following Friday. We aim for a budget of 600 € per person.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next Wednesday",
+     "label": "DATE"
+    },
+    {
+     "text": "following Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "me and my colleague",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 € per person",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to reserve a flight from Tunis to Le Caire for a solo trip in February, with a total budget of 900 dinars.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "solo trip",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a ticket for 3 adults to Sidi Bou Saïd, departing on the 22nd of March and returning on the 27th, with a budget of 700 €.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd of March",
+     "label": "DATE"
+    },
+    {
+     "text": "27th",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book a flight for my family of five (2 adults, 3 children) to Kairouan on 5th July and back on 12th July, staying within 2000 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "5th July",
+     "label": "DATE"
+    },
+    {
+     "text": "12th July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five (2 adults, 3 children)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I wish to reserve a round-trip to Tokyo for 2 adults, departing on 18th November and arriving on 25th November, with a maximum of 3000 USD.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "18th November",
+     "label": "DATE"
+    },
+    {
+     "text": "25th November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book me a flight to Italy for a 5-day stay from 10th to 15th August, for myself and my friend, with a budget of 1200 € in total.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 15th August",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "myself and my friend",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a ticket to Le Caire for 3 adults, departing 2nd October, returning 9th October, with a budget of 1100 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd October",
+     "label": "DATE"
+    },
+    {
+     "text": "9th October",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book a flight for my son and me to Cappadoce on 1st November, returning 6th November, with a budget of 1500 €.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1st November",
+     "label": "DATE"
+    },
+    {
+     "text": "6th November",
+     "label": "DATE"
+    },
+    {
+     "text": "my son and me",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a round-trip ticket from Tunis to Tokyo for two adults, departing on 30th September and arriving on 7th October, with a budget of 2500 USD.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "30th September",
+     "label": "DATE"
+    },
+    {
+     "text": "7th October",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book a flight to Malte for a solo traveler, leaving on 15th December and returning on 22nd December, staying within 1300 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "15th December",
+     "label": "DATE"
+    },
+    {
+     "text": "22nd December",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a ticket for me and my wife to Sousse, departing 20th April and returning 27th April, with a total budget of 900 dinars.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "20th April",
+     "label": "DATE"
+    },
+    {
+     "text": "27th April",
+     "label": "DATE"
+    },
+    {
+     "text": "me and my wife",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a flight to Rome for a group of six (4 adults, 2 children), leaving on 5th June and returning on 12th June, with a budget of 2500 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5th June",
+     "label": "DATE"
+    },
+    {
+     "text": "12th June",
+     "label": "DATE"
+    },
+    {
+     "text": "group of six (4 adults, 2 children)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a round-trip flight from Tunis to Prague for 3 adults, departing on 1st November, returning on 8th November, with a budget of 950 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "1st November",
+     "label": "DATE"
+    },
+    {
+     "text": "8th November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to book a flight for my family (2 adults, 2 children) to Le Caire on 12th May and back on 19th May, with a maximum spend of 1200 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "12th May",
+     "label": "DATE"
+    },
+    {
+     "text": "19th May",
+     "label": "DATE"
+    },
+    {
+     "text": "family (2 adults, 2 children)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Book me a ticket to Cappadoce for a solo trip, leaving on 8th June and returning on 13th June, with a budget of 1100 €.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "8th June",
+     "label": "DATE"
+    },
+    {
+     "text": "13th June",
+     "label": "DATE"
+    },
+    {
+     "text": "solo trip",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a flight for 2 adults and 1 child to Sidi Bou Saïd, departing on 22nd July and returning on 29th July, staying within 1400 €.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "29th July",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

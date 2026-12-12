@@ -1,0 +1,548 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "restaurant_search",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:25:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Kuala Lumpur, Nice, Londres, Douz, Marrakech, Espagne, Istanbul, Tataouine, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you recommend a good restaurant for two adults in Nice on the 15th of June for a dinner around 150 €?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of June",
+     "label": "DATE"
+    },
+    {
+     "text": "150 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling to Istanbul next month with my sister and would like to find a place for dinner on Sunday evening with a budget of 200 liras.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "Sunday evening",
+     "label": "DATE"
+    },
+    {
+     "text": "200 liras",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my sister",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a cozy restaurant for a family of four in Marrakech during the first week of September, with a budget of 80 € per person.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of September",
+     "label": "DATE"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "80 € per person",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Le Caire in December and would love to find a restaurant for a couple on the 5th and 6th of the month, spending around 1200 dinars.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "5th and 6th of the month",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you suggest a place for a dinner for two adults in Kuala Lumpur on the 20th of August?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "20th of August",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling solo to Nice in late July and want to dine at a restaurant on the 22nd with a budget of 90 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "late July",
+     "label": "DATE"
+    },
+    {
+     "text": "22nd",
+     "label": "DATE"
+    },
+    {
+     "text": "90 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We are a family of six visiting Douz in the spring and need a restaurant recommendation for the 12th, spending no more than 600 dinars total.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you find a nice restaurant for a group of three adults in Madrid on the 18th of November, budget about 200 €?",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "18th of November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I will be in Tataouine in early October with my partner and would like a dinner place on the 3rd, budget 250 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "early October",
+     "label": "DATE"
+    },
+    {
+     "text": "3rd",
+     "label": "DATE"
+    },
+    {
+     "text": "my partner",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Seeking a restaurant in London for a group of five during the week of 5th December, with a per-person budget of 70 £.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "week of 5th December",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "70 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to find a dining spot for a family of two adults and one child in Istanbul on the 14th of September, budget 350 liras.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "14th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "350 liras",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a restaurant for two adults in Nice on the 29th of February, budget around 130 €.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "29th of February",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "130 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling to Le Caire with a friend on the 10th of December and would like a dinner recommendation with a budget of 1000 dinars.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "10th of December",
+     "label": "DATE"
+    },
+    {
+     "text": "a friend",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a place for a dinner for two adults in Marrakech on the 1st of November, with a budget of 75 € per person.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "1st of November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "75 € per person",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a restaurant in Kuala Lumpur for a party of four in late September, budget about 800 ringgit.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "late September",
+     "label": "DATE"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 ringgit",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Nice for a week in August and need a restaurant recommendation for a dinner on the 6th, with a budget of 140 € for two.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "6th",
+     "label": "DATE"
+    },
+    {
+     "text": "140 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you recommend a good restaurant for a family of five in Istanbul on the 22nd of October with a budget of 1200 liras?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd of October",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 liras",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling solo to Madrid on the 15th of September and would like a dinner place with a budget of 60 €.",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "60 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a restaurant for two adults in Douz on the 4th of November, budget 500 dinars.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "4th of November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I will be in Tataouine next week with my wife and need a place to dine on the 9th, budget around 300 dinars for both.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "9th",
+     "label": "DATE"
+    },
+    {
+     "text": "my wife",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a restaurant for a group of three adults in London on the 20th of November, with a total budget of 210 £?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "20th of November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "210 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a dining recommendation for two adults in Marrakech on the 17th of June, spending no more than 85 € per person.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "17th of June",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "85 € per person",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a restaurant for a family of four in Istanbul on the 23rd of December with a budget of 1400 liras.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "23rd of December",
+     "label": "DATE"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 liras",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Le Caire in September with a friend, looking for a restaurant on the 12th, budget 950 dinars for both.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "friend",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "950 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

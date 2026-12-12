@@ -1,0 +1,276 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:41:45+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Nice, Zanzibar, Kairouan, Tokyo, Italie, Prague, Maroc, Lyon, Tunis, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Do I need a passport to travel from Tunis to Nice?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "My child is going on a school trip to Prague, will a parental authorization be required?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can I use my Tunisian identity card for a short stay in Italy?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is travel insurance mandatory for a week in Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Do I need a passport or can I travel with a national ID when flying from Lyon to Tokyo?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What documents are required for a family of 4 traveling to Morocco in July?",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is a parental consent form needed for my 10‑year‑old to visit Santorin?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do I have to present a passport for a business trip to Kairouan next month?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I travel to Tokyo with just my Tunisian ID card, no passport?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do I need travel insurance for a solo trip to Nice this summer?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "this summer",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is a passport required for a 5‑day stay in Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Will my Tunisian passport be accepted for a short vacation in Italy?",
+   "entities": [
+    {
+     "text": "Tunisian passport",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do I need a parental authorization for my teen to travel alone to Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "my teen",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is a travel insurance policy required for a business conference in Tokyo in March?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I travel with my national ID from Tunis to Lyon without a passport?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do I need a passport for a 2‑person trip to Nice in September?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2‑person",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is a parental consent form mandatory for a school group visiting Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "school group",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Do I have to buy travel insurance for a 10‑day adventure in Morocco?",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Will my ID card be enough for a solo flight from Tunis to Tokyo?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Do I need a passport for a family of 3 visiting Santorin in August?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

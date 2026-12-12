@@ -1,0 +1,742 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "guided_circuit",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:21:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : New York, Santorin, Djerba, Barcelone, Tabarka, Mahdia, Amsterdam, Kairouan, Marrakech, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you recommend a guided circuit in Djerba from July 10th to 20th for a family of four, staying on a budget of 1800 €?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "July 10th to 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am interested in a 7‑day guided tour of Marrakech and the surrounding ksour, departing 15th September, for two adults within a budget of 1200 dinars.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour",
+     "label": "LOC"
+    },
+    {
+     "text": "15th September",
+     "label": "DATE"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a guided excursion through the Sahara desert and the ksour of Kairouan, from October 1st to 10th, for a group of six, with a budget of 2000 € per person.",
+   "entities": [
+    {
+     "text": "Sahara desert",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour of Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "October 1st to 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 € per person",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a guided circuit covering Djerba, Mahdia, and Tabarka, lasting 9 days, starting in mid‑November, for a couple and a child, with a maximum budget of 2200 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "mid‑November",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like a 10‑day guided tour of the historic city of Kairouan and its surrounding villages, from 5th to 15th January, for three adults and a toddler, under 2500 dinars total.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "historic city of Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 15th January",
+     "label": "DATE"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "three adults and a toddler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars total",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a guided circuit to Santorin, covering the islands and nearby villages, from March 20th to 30th, for a solo traveler, with a budget of 900 €?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "March 20th to 30th",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a 6‑day guided tour of Barcelona, including visits to Montjuïc and the Gothic Quarter, from May 5th to 11th, for a family of five, keeping it under 2000 €.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "Montjuïc",
+     "label": "LOC"
+    },
+    {
+     "text": "Gothic Quarter",
+     "label": "LOC"
+    },
+    {
+     "text": "May 5th to 11th",
+     "label": "DATE"
+    },
+    {
+     "text": "6‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided excursion through the Sahara, visiting the ksour of Tataouine and the Grand Erg, from 12th to 22nd December, for two adults and one child, with a total budget of 3500 dinars.",
+   "entities": [
+    {
+     "text": "Sahara",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour of Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "Grand Erg",
+     "label": "LOC"
+    },
+    {
+     "text": "12th to 22nd December",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a guided circuit of Djerba and Tabarka, 8 days long, starting on 18th April, for a couple, keeping it below 1800 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "8 days long",
+     "label": "DURATION"
+    },
+    {
+     "text": "18th April",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a guided tour covering Mahdia and Kairouan, 7‑day journey from 25th June to 2nd July, for two adults and a baby, with a budget of 1900 dinars.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "25th June to 2nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults and a baby",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a guided circuit of Santorin and nearby islands, lasting 5 days, from 10th to 15th February, for a family of three, with a budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "10th to 15th February",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided excursion through Djerba and the Sahara, 9 days from 1st to 10th September, for a couple, budget 2300 € total.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Sahara",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 10th September",
+     "label": "DATE"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2300 € total",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like a guided circuit to Marrakech, including the Jardin Majorelle, for 5 days between 20th and 25th November, for one adult, budget 1000 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Jardin Majorelle",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "20th to 25th November",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a 12‑day guided tour of the Sahara desert and the ksour of Kairouan, from 10th to 22nd October, for a family of five, staying within 4000 dinars.",
+   "entities": [
+    {
+     "text": "Sahara desert",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour of Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 22nd October",
+     "label": "DATE"
+    },
+    {
+     "text": "12‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided excursion to Djerba and Mahdia, 7 days from 15th to 22nd July, for two adults, budget 1700 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "15th to 22nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am seeking a 4‑day guided circuit of Tabarka, from 5th to 9th August, for a solo traveler, with a budget of 600 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th to 9th August",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please book a guided tour of Kairouan, covering the Great Mosque and the ksour, from 20th to 27th September, for three adults, with a maximum budget of 2500 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Great Mosque",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th September",
+     "label": "DATE"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a guided circuit to Santorin and Naxos, 6 days long, from 12th to 18th March, for a couple and a child, keeping it under 2200 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "Naxos",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days long",
+     "label": "DURATION"
+    },
+    {
+     "text": "12th to 18th March",
+     "label": "DATE"
+    },
+    {
+     "text": "couple and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided excursion of the Sahara and the ksour of Tataouine, from 5th to 15th January, for two adults and a toddler, within a budget of 3000 dinars.",
+   "entities": [
+    {
+     "text": "Sahara",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour of Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 15th January",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and a toddler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a 8‑day guided tour of Djerba, Mahdia, and Tabarka, starting 22nd June, for a family of four, with a budget of 2400 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "8‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "22nd June",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a guided circuit of Marrakech and the ksour, 7 days from 1st to 8th October, for a couple, staying below 2000 dinars.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st to 8th October",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a guided excursion through Djerba and the Sahara desert, 10 days from 10th to 20th August, for two adults and a child, within 3000 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Sahara desert",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "10th to 20th August",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided circuit of Kairouan and its ksour, 5 days from 15th to 20th September, for a family of three, with a budget of 1800 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "ksour",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "15th to 20th September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like a guided tour of Santorin, visiting the cliffs and the villages, 6 days from 2nd to 8th February, for one adult, keeping under 1400 €.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2nd to 8th February",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Plan a guided excursion of the Sahara desert, 9 days from 20th to 29th October, for a couple and a child, with a maximum budget of 2600 dinars.",
+   "entities": [
+    {
+     "text": "Sahara desert",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "20th to 29th October",
+     "label": "DATE"
+    },
+    {
+     "text": "couple and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a guided circuit to Djerba, Mahdia, and Tabarka, lasting 7 days, from 1st to 8th July, for two adults, under 2000 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st to 8th July",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

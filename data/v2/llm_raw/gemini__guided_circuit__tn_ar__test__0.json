@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "guided_circuit",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:39:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Turquie, Prague, Espagne, Amsterdam, Djerba, Athènes, Bangkok, Nice, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي نحب نعمل circuit guidé في الصحراء و القصور مع دليل سياحي لشهر جاي",
+   "entities": [
+    {
+     "text": "الصحراء",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر جاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شكون ينجم ينظم لي tour guidé في براغ لمدة خمسة أيام للعائلة",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاونوني في حجز رحلة منظمة مع دليل في اسبانيا و برشلونة",
+   "entities": [
+    {
+     "text": "اسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نلوج على circuit touristique مع guide باهي في اسطنبول بمليونين",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "بمليونين",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "مهتم بـ circuit guidé في الجنوب التونسي لثلاثة أشخاص",
+   "entities": [
+    {
+     "text": "الجنوب التونسي",
+     "label": "LOC"
+    },
+    {
+     "text": "لثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد رحلة استكشافية مصحوبة بدليل سياحي في بانكوك الصيف هذا",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف هذا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنوا البرامج متاع des circuits guidés في أثينا و الجزر متاعها؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب فكرة على tour guidé في أمستردام لشخصين بأسعار معقولة",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "تنجموش توفرولنا circuit guidé في نيس و الجنوب الفرنسي جمعة كاملة؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الجنوب الفرنسي",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "تعملو في des circuits guidés في وهران و إلا لا؟",
+   "entities": [
+    {
+     "text": "وهران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحوس على circuit touristique guidé في تركيا لعروسين",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "عروسين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بربي نحب نحجز circuit guidé في جربة و الصحراء نهار الاثنين الجاي",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الصحراء",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الاثنين الجاي",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

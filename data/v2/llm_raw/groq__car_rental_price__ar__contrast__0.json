@@ -1,0 +1,268 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_price",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:30:38+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Oran, Barcelone, Douz, Égypte, Cappadoce, Genève, Paris, Espagne, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "كم سعر تأجير سيارة إلى سَنَطْرِي؟",
+   "entities": [
+    {
+     "text": "سَنَطْرِي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة تكلفة سيارة في أوران لشهر يناير",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر سيارة في برشلونة لمدة يومين؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم سيكلف استئجار سيارة في دوز طوال أسبوع؟",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة سعر سيارة في مصر للثلاثة أيام القادمة",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة أيام القادمة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سعر سيارة في كابادوكيا لشهر يونيو؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلف سيارة في جنيف يومين؟",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد تسعيرة سيارة في باريس لشهر ديسمبر",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر سيارة في إسبانيا لشهر يوليو؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر سيارة في تباركا لمدة أربعة أيام؟",
+   "entities": [
+    {
+     "text": "تباركا",
+     "label": "LOC"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة تكلفة سيارة في سَنَطْرِي لشهر سبتمبر",
+   "entities": [
+    {
+     "text": "سَنَطْرِي",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر سيارة في أوران لمدة خمسة أيام؟",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر سيارة في برشلونة لشهر أغسطس؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تسعيرة سيارة في دوز لشهر نوفمبر",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة سيارة في مصر لمدة شهر كامل؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر كامل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سعر سيارة في كابادوكيا لشهر ربيع 2025",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "ربيع 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما سعر سيارة في جنيف لشهر يناير؟",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة سيارة في باريس لسبعة أيام؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تسعيرة سيارة في إسبانيا لشهر فبراير",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر سيارة في تباركا لشهر أكتوبر؟",
+   "entities": [
+    {
+     "text": "تباركا",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

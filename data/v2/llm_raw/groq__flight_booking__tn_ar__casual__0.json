@@ -1,0 +1,405 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:25:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Londres, Grèce, Tunis, Athènes, Bizerte, Paris, Alger, Tataouine, La Mecque, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نحجز طيارة من تونس لباريس نهار 15 جويلية",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 جويلية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ساعه تحجزلي طيارة للندن لثلاث اشخاص",
+   "entities": [
+    {
+     "text": "الندن",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "يا سيدي، حجز طيارة لنيابول 2 اسبوع",
+   "entities": [
+    {
+     "text": "نيابول",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نطير للجزاير نهار 10 اوت مع عائلة من 5",
+   "entities": [
+    {
+     "text": "الجزاير",
+     "label": "LOC"
+    },
+    {
+     "text": "10 اوت",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قعدت و حبيت نعمل حجز طيارة لتونس 12 شهر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "12 شهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بغيت طيارة للغريز 3000 دولار للاثنين",
+   "entities": [
+    {
+     "text": "الغريز",
+     "label": "LOC"
+    },
+    {
+     "text": "3000 دولار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الاثنين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيارة من بڨرة لباريس غدوة",
+   "entities": [
+    {
+     "text": "بڨرة",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي عائلة ونحب نطيرو للرياضة بسعر 1200 €",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "عائلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز طيارة للأنطاليت 5 أيام",
+   "entities": [
+    {
+     "text": "الأنطاليت",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "يا ربي، طيارة لباريس 2 بالغين",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطلع لتونس 1/12/2024 مع صديق",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "1/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "صديق",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نبدل طيارة من لندن لتونس 3 اشخاص",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز طيارة للغريز 07/06 800 دينار",
+   "entities": [
+    {
+     "text": "الغريز",
+     "label": "LOC"
+    },
+    {
+     "text": "07/06",
+     "label": "DATE"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيارة لباريس 2 اسبوع مع ميزانية 1500 €",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بغيت طيارة لتيونيس 12/09/2025",
+   "entities": [
+    {
+     "text": "تيونيس",
+     "label": "LOC"
+    },
+    {
+     "text": "12/09/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحجز طيارة للندن للثلاثة",
+   "entities": [
+    {
+     "text": "الندن",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نطير للغريز غدوا مع صديقتين",
+   "entities": [
+    {
+     "text": "الغريز",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوا",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقتين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "طيارة من تونس لباريس 2000 يورو",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز طيارة للانقليز 5 اشخاص نهار 20 مارس",
+   "entities": [
+    {
+     "text": "الانقليز",
+     "label": "LOC"
+    },
+    {
+     "text": "5 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "حجز طيارة لتونس مع 2 بالغين 1/5",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1/5",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج طيارة لباريس 10 أيام وميزانية 1000 €",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بغيت طيارة للغريز لنهار 30 افريل مع عائلة",
+   "entities": [
+    {
+     "text": "الغريز",
+     "label": "LOC"
+    },
+    {
+     "text": "30 افريل",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطير لتونس غدوة مع صديقة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز طيارة من باريس لتونس 3 اسابيع",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "3 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "طيارة لباريس مع 2 افراد ب2000 دينار",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "2 افراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

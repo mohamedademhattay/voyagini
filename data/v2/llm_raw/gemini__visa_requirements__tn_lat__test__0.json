@@ -1,0 +1,120 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "visa_requirements",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:49:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kélibia, New York, Marrakech, Genève, Japon, Espagne, Dubaï, Italie, Rome, Séville (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi n7eb na3ref ken lweyej s3ib lel Japon wala la, chnowa lezemni?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi tounsi ki yheb yemchi lel Espanya yezmo visa wela yosbor?",
+   "entities": [
+    {
+     "text": "Espanya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "za3ma lweyej mta3 Dubaï ytheb barha wra9 wela sélél?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3ref el procedures mta3 visa Italie f tounis?",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "sahbi ena n5emmem nsafer l New York, famma visa wela kifah l7keya?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa 2wra9 eli yetolobouhom fel visa mta3 marrakech?",
+   "entities": [
+    {
+     "text": "marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله n7eb nfhem l9anon mta3 lweyej lel Geneva, na3mlouha fil safara?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bellehi ena w marti nhebbu na3rfu el visa mta3 Espagne tched waqt wala fisa3?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "9oli eza nجم nsafer l Rome blech visa wala lazm dossier?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ynajem yfahamni kifach n2adam 3al visa mta3 Séville mel lwezer?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi lweyej lel Japon fi sif yotlob barcha 9baleb mte3 dossier wela sahlin?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "netsawer el marrakech ma ttalabch barcha wra9 lel visa, sa7i7 wela?",
+   "entities": [
+    {
+     "text": "marrakech",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

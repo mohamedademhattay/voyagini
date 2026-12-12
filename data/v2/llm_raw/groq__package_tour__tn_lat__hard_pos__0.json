@@ -1,0 +1,263 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Thaïlande, Lyon, Kuala Lumpur, Naples, Hammamet, Médine, Marrakech, Londres, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit na9raw 3andna hani fi 7iwar, w ne9raw 5 yawm f Vienne 9adri 4 7ar?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 yawm",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 7ar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chouf, 3andkom package f Thaïlande li ykhdem 3la l'itinéraire w l'hôtel?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "package",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9ra 3andna l'hôtel f Marrakech w ne9ra 7 sbu3 f la fin marhba?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "7 sbu3",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "T9dr t3tini prix 1500 € package all inclusive f Naples?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7ajbet 3la tawa9i3 f Cappadoce, chnouwa les dates 30-05-2024?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "30-05-2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N9dar ndir booking 3la 10 jours f Londres w nsib l'auto?",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "auto",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Kifach na9raw f Kuala Lumpur? 2 adults 3 nights 12 juillet?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom un package pour la semaine à Hammamet 2 7ar?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 7ar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9ra 3andna l'hotel f Lyon w nsib l'auto? 800 dinars",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "auto",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Kima t9dr tkhdem package all inclusive f Médine, 1 semaine 3 7ar?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 7ar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un séjour tout compris à Vienne, 4 nuits, 2 adultes, 1000 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Achi t9dr t7otna package tour f Thaïlande 5 jours 3 7ar?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 7ar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais réserver un hôtel à Londres et louer un van pour la tournée?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "van",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit un package voyage d'affaires à Naples, 2 jours, 1 personne, 2000 dinars?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom un package à Cappadoce pour 2 7ar, 2 adultes, 1500 €?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 7ar",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

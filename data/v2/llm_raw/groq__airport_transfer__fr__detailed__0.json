@@ -1,0 +1,571 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "airport_transfer",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:06:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Prague, Le Caire, Turquie, Lisbonne, Athènes, Kélibia, Sidi Bou Saïd, Mahdia, Bangkok (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite réserver un transfert depuis l'aéroport d'El Biar jusqu'au Hôtel La Marsa pour 5 adultes le 12 juillet 2024, budget 600 € par personne.",
+   "entities": [
+    {
+     "text": "l'aéroport d'El Biar",
+     "label": "LOC"
+    },
+    {
+     "text": "Hôtel La Marsa",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me proposer un taxi entre l'aéroport international de Tunis et mon hôtel à Kélibia le 3 août 2024 pour deux personnes, s'il vous plaît ?",
+   "entities": [
+    {
+     "text": "l'aéroport international de Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour d'une semaine à Athènes et j’ai besoin d'un transfert aéroport-hôtel pour deux adultes, 15 septembre 2024. Quel est le coût ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 septembre 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S'il vous plaît, organiser un transfert depuis l'aéroport de Cotonou jusqu'à l'hôtel Le Grand Palais à Sidi Bou Saïd, le 22 septembre 2024, pour 3 voyageurs.",
+   "entities": [
+    {
+     "text": "l'aéroport de Cotonou",
+     "label": "LOC"
+    },
+    {
+     "text": "Le Grand Palais",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "22 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un taxi depuis l'aéroport international de Lomé jusqu'au Village Sidi Bou Saïd pour 4 personnes, le 5 octobre 2024, budget total 700 €.",
+   "entities": [
+    {
+     "text": "l'aéroport international de Lomé",
+     "label": "LOC"
+    },
+    {
+     "text": "Village Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "5 octobre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un service de navette entre l'aéroport de Monastir et l'hôtel Le Paradis à Mahdia le 30 juin 2024 pour 2 adultes.",
+   "entities": [
+    {
+     "text": "l'aéroport de Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Le Paradis",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me proposer un transfert aéroport‑hôtel pour 4 adultes en famille, de 1 juillet à 10 juillet 2024, destination Praga ?",
+   "entities": [
+    {
+     "text": "4 adultes en famille",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 juillet à 10 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Praga",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour de trois jours à Bangkok et j’ai besoin d’un transfert aéroport‑hôtel pour 2 voyageurs, le 8 avril 2025, budget 250 € par personne.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 voyageurs",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je vous contacte pour réserver un transfert depuis l'aéroport de Casablanca vers l'hôtel le Royal à Mahdia le 12 juillet 2024, pour deux adultes, s’il vous plaît.",
+   "entities": [
+    {
+     "text": "l'aéroport de Casablanca",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel le Royal",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d’un service de navette aéroport‑hôtel à Lisbonne pour 3 voyageurs, le 20 juin 2024, budget total de 800 €.",
+   "entities": [
+    {
+     "text": "navette aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 voyageurs",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 juin 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaiterais un taxi depuis l'aéroport de Tashkent jusqu'au Palais des Congrès à Sidi Bou Saïd le 2 novembre 2024, pour 2 adultes.",
+   "entities": [
+    {
+     "text": "l'aéroport de Tashkent",
+     "label": "LOC"
+    },
+    {
+     "text": "Palais des Congrès",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "2 novembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un transfert aéroport‑hôtel pour 5 personnes, le 7 août 2024, destination Kélibia, budget 1200 € pour tout le groupe.",
+   "entities": [
+    {
+     "text": "transfert aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Prague d'une semaine et j’ai besoin d’un service de navette entre l'aéroport et mon hôtel le 18 septembre 2024 pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "service de navette entre l'aéroport et mon hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "18 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous m’indiquer le prix d’un transfert aéroport‑hôtel à Kélibia pour 3 voyageurs le 30 juin 2025, budget maximum 500 € par personne ?",
+   "entities": [
+    {
+     "text": "transfert aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 voyageurs",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un taxi entre l'aéroport de Bizerte et l'hôtel Royal à Sidi Bou Saïd le 12 juillet 2024 pour 4 adultes.",
+   "entities": [
+    {
+     "text": "l'aéroport de Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Royal",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je prévois un séjour de 8 jours à Bangkok et j’ai besoin d’un transfert aéroport‑hôtel pour 2 adultes le 15 mai 2025, budget 300 €.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "transfert aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mai 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un transfert depuis l'aéroport de Tunis vers l'hôtel Sidi Bou Saïd le 3 septembre 2024 pour 2 personnes, s’il vous plaît.",
+   "entities": [
+    {
+     "text": "l'aéroport de Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "3 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour d'une semaine à Athènes et j’ai besoin d’un service de navette entre l'aéroport et mon hôtel le 10 octobre 2024 pour 2 voyageurs.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "service de navette entre l'aéroport et mon hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "10 octobre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d’un taxi entre l'aéroport de Monastir et l'hôtel Le Paradis à Mahdia le 4 août 2024, budget 350 € pour deux adultes.",
+   "entities": [
+    {
+     "text": "l'aéroport de Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Le Paradis",
+     "label": "LOC"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "4 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "350 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais réserver un transfert aéroport‑hôtel à Lisbonne pour 3 adultes le 22 juin 2024, budget total 900 €.",
+   "entities": [
+    {
+     "text": "transfert aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22 juin 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un service de navette entre l'aéroport de Rabat et l'hôtel Royal à Sidi Bou Saïd le 1er juillet 2024 pour 4 voyageurs.",
+   "entities": [
+    {
+     "text": "l'aéroport de Rabat",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Royal",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "1er juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 voyageurs",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un transfert aéroport‑hôtel vers l'hôtel Sidi Bou Saïd pour deux adultes le 12 juillet 2024, budget 400 € par personne.",
+   "entities": [
+    {
+     "text": "transfert aéroport‑hôtel",
+     "label": "LOC"
+    },
+    {
+     "text": "l'hôtel Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai besoin d’un taxi entre l'aéroport international de Tunis et mon hôtel à Kélibia le 9 août 2024 pour 2 adultes, s’il vous plaît.",
+   "entities": [
+    {
+     "text": "l'aéroport international de Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "mon hôtel à Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "9 août 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

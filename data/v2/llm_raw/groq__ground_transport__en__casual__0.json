@@ -1,0 +1,353 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "ground_transport",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:12:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Marrakech, Kuala Lumpur, Kélibia, Tunis, Alger, Oran, Paris, Séville, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How do i get from Tunis to Paris by train?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Best bus route between Oran and Algiers?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Algiers",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a ferry from Naples to Marrakech next week",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the cheapest way to go from Kuala Lumpur to Singapore?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Train or metro from Seville to Madrid?",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any ideas for bus from Kelibia to Tunis",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a train ticket for 2 adults from Paris to Marseille",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a ferry 2 days later from Naples to Alger",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cheapest bus from Oran to Casablanca?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How long does the train take from Tunis to Kélibia?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any train from Paris to Lyon 3 days from now",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a metro route in Kuala Lumpur for 1 day",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1 day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What's the best way to get from Marrakech to Seville by bus?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a train from Alger to Oran for 3 weeks later",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 weeks later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can i take a ferry from Canada to USA?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Train schedule from Paris to Nice 2 weeks from now",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much is the bus from Seville to Madrid for 4 people?",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a metro ticket in Tunis for 5 days",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "any train from Oran to Algiers for 2 adults?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Algiers",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the best ferry route from Naples to Canada?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bus from Marrakech to Kélibia next month",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How long is the train from Paris to London?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "cheapest metro from Kuala Lumpur to airport",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a bus from Tunis to Oran for 1500 €",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Any train from Seville to Madrid tomorrow?",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

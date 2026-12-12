@@ -1,0 +1,122 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "visa_requirements",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:17:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Kairouan, Amsterdam, Budapest, Doha, Munich, Italie, Lyon, Lisbonne, Douz (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "faut un passeport spécial ou un visa pour aller à Budapest en janvier ?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, est ce que les tunisiens ont besoin d'un visa pour l'Italie svp ?",
+   "entities": [
+    {
+     "text": "l'Italie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si je dois faire des démarches consulaires pour Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quelles sont les conditions d'obtention du visa pour un séjour à Amsterdam ?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'aide svp, je pars à Séville et je galère avec les papiers du consulat",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "procédure visa",
+   "entities": []
+  },
+  {
+   "text": "Dis-moi stp, c'est obligatoire d'avoir un visa pour un voyage à Lyon ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je compte passer une semaine à Lisbonne cet automne, il me faut quoi comme autorisation de voyage ?",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "cet automne",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "comment on fait pour décrocher le sésame pour l'espace schengen depuis Tunis ?",
+   "entities": []
+  },
+  {
+   "text": "Est-ce que l'ambassade délivre facilement les visas pour Munich en ce moment ?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Y a-t-il des formalités de visa particulières pour un vol vers Doha ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quels tampons il me faut sur le passeport pour visiter l'Italie ?",
+   "entities": [
+    {
+     "text": "l'Italie",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

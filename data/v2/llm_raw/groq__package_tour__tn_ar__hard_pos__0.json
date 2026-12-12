@@ -1,0 +1,323 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Alger, Rome, Santorin, Tunis, Japon, Monastir, Séville, Douz, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل package tour لساونتور لمدة 7 أيام، مع الفل وسكن فندق 5 نجوم",
+   "entities": [
+    {
+     "text": "ساونتور",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الفل",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق 5 نجوم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اش نجم نرتّب باكج سفرة للجزائر، 2 أسرة، 10 أيام، مع الرحلة الجوية",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسرة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الرحلة الجوية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حاب نروح روم، مع package tour يشمل طيران وفندق، 5 أيام، 1500 €",
+   "entities": [
+    {
+     "text": "روم",
+     "label": "LOC"
+    },
+    {
+     "text": "طيران",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعمل package للساوث إنديا مع بيت فندق 3 نجوم، 8 أيام",
+   "entities": [
+    {
+     "text": "الساوث إنديا",
+     "label": "LOC"
+    },
+    {
+     "text": "بيت فندق 3 نجوم",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عايد نشتري package tour للمغرب، 6 أيام، مع مطار، فين نجم نلقى؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مطار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأجر سيارة في تونس، مع package tour 4 أيام، 300 دينار",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سيارة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حسنا، نريد باكج سبتور للفرنسا مع رحلة طيران، 2 أسرة، أسبوع",
+   "entities": [
+    {
+     "text": "الفرنسا",
+     "label": "LOC"
+    },
+    {
+     "text": "رحلة طيران",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسرة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شوف نسويله package tour للجزائر العاصمة، 3 أيام، مع فندق، 600 €",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "فندق",
+     "label": "LOC"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حاب نجيب package tour للمانستير، 5 أيام، مع مطار، 1200 دينار",
+   "entities": [
+    {
+     "text": "المانستير",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مطار",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل package tour للسبتور، 2 أسرة، 7 أيام، 1500 €",
+   "entities": [
+    {
+     "text": "السبتور",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسرة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل package tour للمغرب مع فندق 4 نجوم، 4 أيام، 800 دينار",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق 4 نجوم",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نشتري package tour لسبتور مع سيارة، 5 أيام، 1200 €",
+   "entities": [
+    {
+     "text": "سبتور",
+     "label": "LOC"
+    },
+    {
+     "text": "سيارة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عايد نعمل package tour للجزائر مع فندق، 8 أيام، 2000 دينار",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل package tour للمانستير، 3 أيام، مع رحلة طيران، 900 €",
+   "entities": [
+    {
+     "text": "المانستير",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "رحلة طيران",
+     "label": "LOC"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حاب نعمل package tour للجزائر مع فندق 3 نجوم، 5 أيام، 1200 €",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "فندق 3 نجوم",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

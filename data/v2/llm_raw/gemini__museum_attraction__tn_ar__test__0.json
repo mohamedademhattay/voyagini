@@ -1,0 +1,130 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "museum_attraction",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:39:59+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, La Mecque, Tabarka, Sousse, Tataouine, Athènes, Japon, Prague, Santorin, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي متحف باردو في تونس شوكتفتح باب العرض متاعو نهار السبت؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عطيني فكرة على أوقات زيارة قصر إيملي في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نزور الآثار الرومانية في طبرقة قداش تخلص تذكرة الدخول للعباد الكل؟",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل متحف سيدي قاسم بجربة محلول نهار الأحد الجاي؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الأحد الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم تيكي دخول متحف القصبة في تطاوين؟",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو هي المعالم الأثرية اللي لازم نشوفها كي نمشي لالحمامات؟",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربي وقتيش يفتح جامع الزيتونة بالعاصمة للعباد تحب تزورو؟",
+   "entities": []
+  },
+  {
+   "text": "عندكمشي فكرة على توقيت فتح متحف الفنون والثقافة في قصر الهلال؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف شوكت تفتح القلعة التاريخية في طبرقة للزوار في الصيف؟",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "متحف سوسة الأثري يقبل الزوار و إلا مسكر غدوة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي ندخلو خلصين ولا بلاش لمتحف الفنون الجميلة في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم تذكرة الدخول لموقع قرطاج الأثري لشخصين في شهر أوت؟",
+   "entities": [
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "شهر أوت",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

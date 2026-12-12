@@ -1,0 +1,311 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:43:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Turquie, Égypte, Sidi Bou Saïd, Monastir, Bruxelles, Séville, Kuala Lumpur, Santorin, Italie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Is there still availability for a hotel room in Tunis on 12 June?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12 June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any rooms left in Sidi Bou Saïd for the weekend of July 4th?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "July 4th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I still book a suite in Istanbul, Turkey for the first week of September?",
+   "entities": [
+    {
+     "text": "Istanbul, Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there any vacancies in a beachfront hotel in Santorin for a 5‑day stay starting 20 August?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there space for 2 adults in a boutique hotel in Monastir on the 15th of May?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15th of May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you still have rooms available in Brussels for a family of four during the Christmas holidays?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Christmas holidays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you check if any seats are left on the cruise departing from Kuala Lumpur on 2 November?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there any stock left for a desert tour in Egypt for a group of 3 on 10‑12 December?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10‑12 December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any rooms open in Sevilla for a solo traveler next weekend?",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there still spots for a 7‑day cultural package in Italy starting 5 March?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there any availability for a double room in Tunis for 2 nights beginning 22 September?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "22 September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any vacancy for a family suite in Sidi Bou Saïd on the 1st of July?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1st of July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I still get a room in Istanbul, Turkey for a business trip from 3‑5 October?",
+   "entities": [
+    {
+     "text": "Istanbul, Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑5 October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there any rooms left in a seaside hotel in Santorin for 2 adults from 14 to 18 June?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "14 to 18 June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any remaining spots for a 10‑day Nile cruise in Egypt starting 20 January?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 January",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there still space for a family of five in a resort in Monastir for the Easter weekend?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Easter weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I still book a room in Brussels for a conference from 8 to 11 November?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "8 to 11 November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there any available cabins on the cruise leaving Kuala Lumpur on 25 December for 2 travelers?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "25 December",
+     "label": "DATE"
+    },
+    {
+     "text": "2 travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any rooms left in Sevilla for a couple on 30 September?",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 September",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

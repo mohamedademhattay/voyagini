@@ -1,0 +1,204 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_search",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:33:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tataouine, Santorin, Canada, Espagne, Kairouan, Sidi Bou Saïd, Bangkok, Marrakech, Barcelone, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى فندق في كايرو",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شوفلي شقة فندق في سيدي بوسعيد",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تحب تروح للسانتوريني وتبقى فندق",
+   "entities": [
+    {
+     "text": "السانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فين أتوفر فندق في مراكش؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عاوني نلقى بيت فندق في طاتاونين",
+   "entities": [
+    {
+     "text": "طاتاونين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت فندق قريب من مطار بونير في البرازيل",
+   "entities": [
+    {
+     "text": "مطار بونير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحدّد مكان إقامت في برشلونة",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج فندق في كندا للغداء",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نلقاه فندق في إسبانيا",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو الخيارات لفندق في بانكوك",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد فندق في كايرو مع مطعم",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نلقى فندق في سيدي بوسعيد مع شاطئ",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث على فندق في تونس العاصمة",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نلقى فندق في طاتاونين مع إطلالة على الصحراء",
+   "entities": [
+    {
+     "text": "طاتاونين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فين أتوفر فندق في برشلونة لثلاثة أيام",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نريد فندق في مراكش لمدة أسبوع",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حاب نلقى فندق في كايرو مع إقامة مجانية",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نلقى فندق في سانتوريني بسعر معقول",
+   "entities": [
+    {
+     "text": "السانتوريني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد فندق في كندا مع خدمة الواي فاي",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نلقى فندق في إسبانيا للثلاثة أيام",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:09:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Djerba, Bruxelles, Malte, Kélibia, Maroc, Alger, New York, Cappadoce, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaiterais réserver un package tout compris pour deux adultes à Djerba du 15 juillet au 22 juillet, durée 7 jours, budget 1800 €",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je suis intéressé par un voyage organisé en famille de 4, 3 adultes et 1 enfant, à Kairouan, du 1er septembre à 10 septembre, 10 jours, budget de 2500 dinars",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "1er septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un forfait all-inclusive à Malte, du 5 au 15 août, 11 jours, 2 adultes, budget de 2200 €",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un package voyage tout compris à Kélibia, de 20 à 27 novembre, 8 jours, en famille de 3, budget 1200 €",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "20 à 27 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je veux réserver un voyage en famille de 5 à Marrakech pour le mois de mars, 10 jours, budget 3000 dinars",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un package Omra pour 2 adultes en novembre, durée 10 jours, budget 1700 dinars",
+   "entities": [
+    {
+     "text": "Omra",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite un séjour tout compris à New York du 12 au 25 décembre, 14 jours, 2 adultes, budget 2500 $",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 25 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais un package all inclusive à Cappadoce du 1er au 8 juin, 8 jours, en couple, budget 1300 €",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un voyage organisé à Malaisie, du 10 à 20 octobre, 11 jours, 3 adultes, budget 2000 $",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "10 à 20 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je veux un forfait tout compris à Kairouan, du 5 au 12 juillet, 7 jours, en famille de 4, budget 1400 €",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un voyage Omra pour 5 adultes du 1er au 10 février, 10 jours, budget 2500 dinars",
+   "entities": [
+    {
+     "text": "Omra",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 février",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je souhaite un package tout compris à Bruxelles du 20 au 27 janvier, 8 jours, 2 adultes, budget 1600 €",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je cherche un voyage organisé à Kélibia du 3 au 10 mars, 8 jours, en famille de 3, budget 1200 dinars",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je souhaite un package Omra pour 2 adultes en mars, 9 jours, budget 1400 dinars",
+   "entities": [
+    {
+     "text": "Omra",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je cherche un voyage tout compris à Malte du 15 au 25 février, 11 jours, 2 adultes, budget 1900 €",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 février",
+     "label": "DATE"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite réserver un package tout compris à Djerba du 1er au 8 mai, 8 jours, en couple, budget 1700 €",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un voyage organisé à Marrakech du 5 au 12 juillet, 8 jours, 2 adultes, budget 2100 dinars",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je voudrais un package Omra pour 4 adultes du 10 au 20 avril, 11 jours, budget 2600 dinars",
+   "entities": [
+    {
+     "text": "Omra",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite un voyage tout compris à Cappadoce du 25 novembre au 4 décembre, 10 jours, en famille de 5, budget 2400 €",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre au 4 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille de 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je cherche un package tout compris à Kairouan du 12 au 20 février, 9 jours, 3 adultes, budget 1800 dinars",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 février",
+     "label": "DATE"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je souhaite réserver un voyage organisé à Malaisie du 2 au 9 juin, 8 jours, 2 adultes, budget 2200 $",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite un package Omra pour 3 adultes et 1 enfant du 5 au 15 mars, 11 jours, budget 2700 dinars",
+   "entities": [
+    {
+     "text": "Omra",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "11 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

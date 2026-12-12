@@ -1,0 +1,266 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "hard_neg",
+ "rep": 3,
+ "created": "2026-12-11T23:02:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نشري سيارة في سوسة من سوق مستعمل",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري شقة في سوسة للعام الجاي",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على سعر بطاقة طيران إلى باريس لكن في الحقيقة نحب نعرف كيفاش نعمل حسابات رياضية",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي موعد مع طبيب في تونس و نحب نعرف إذا الفندق قريب من المستشفى",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري طاولة لمطعمي في دجرى",
+   "entities": [
+    {
+     "text": "دجرى",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقلب على خدمة في مطعم بالحمامات",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري دار في سوسة للعام كامل بميزانية 2000 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري تذاكر لمباراة كرة قدم في سفاقس",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا نجم نبيع سيارتي المستعملة في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على إمكانية شراء منتجات من مطعم في جربة لتوصيلهم للدار",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري مكتب في تونس للعام الجديد",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف كيفاش نحجز دورة طبخ في فندق في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذاكر للكونسرت في باريس لكن ما عنديش ميزانية محددة",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري محل تجاري في سوسة للعام 2025",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نبيع سيارتي القديمة في سوسة ونستفسر على إجراءات التسجيل",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على طريقة تجديد بطاقة الهوية في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري طاولة وكرسي لمطعم في حمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري شقة في دجرى للستة شهور الجاية",
+   "entities": [
+    {
+     "text": "دجرى",
+     "label": "LOC"
+    },
+    {
+     "text": "ستة شهور",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري بطاقة طيران إلى نيويورك لكن الهدف هو استثمار في سوق الأسهم",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري مكتب في سوسة ونحب نعرف التكلفة ب 1500 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر عن كيفية تصليح سيارتي في سفاقس",
+   "entities": [
+    {
+     "text": "سفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز دورة سكي في الألب لكن نحتاج معلومات عن التأشيرة",
+   "entities": [
+    {
+     "text": "الألب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري لاب توب من متجر في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري شقة في جربة للستة أفراد",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "ستة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نبيع سيارتي في سوسة ونسأل عن أفضل سعر",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على طريقة توصيل طلبية من مطعم في الحمامات للدار",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

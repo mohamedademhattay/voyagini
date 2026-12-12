@@ -1,0 +1,667 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:17:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sidi Bou Saïd, Vienne, Kélibia, Tokyo, Japon, Oran, Monastir, Prague, Berlin, Hammamet (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you please give me the best train route from Sidi Bou Saïd to Monastir for a 3-day trip in July with two adults, and I’d prefer not to exceed 1200 €?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "3-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for a bus from Kélibia to Vienne that leaves early in the morning and I have a budget of 900 € for the trip. The trip would involve 2 adults and 1 child.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What would be the cheapest ferry to get from Sidi Bou Saïd to Hammamet next month for a family of four, staying for a week?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’d like a metro ticket from Berlin to Prague on the 15th of September for two adults, and I’m hoping the total price won’t exceed 400 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there a bus that runs from Oran to Monastir during the summer, for two adults and a child, with a maximum budget of 700 dinars?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to find the best train from Vienne to Tokyo, leaving in late October, for one adult. I’d like to keep the cost below 2000 €.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "late October",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a ferry from Hammamet to Sidi Bou Saïd during winter, for a couple, staying two days, and I’m willing to spend up to 300 dinars?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two days",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to arrange a bus from Prague to Berlin for 5 travelers, including 2 adults and 3 children, departing next weekend, with a budget of 800 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    },
+    {
+     "text": "5 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for the cheapest metro route from Sidi Bou Saïd to Kélibia in early July for a single traveler, with a price limit of 100 €.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "early July",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide a bus itinerary from Oran to Tokyo during autumn, for two adults, staying 10 days, with a maximum spend of 2500 €?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "autumn",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to travel by train from Vienne to Monastir in March, with 1 adult and 1 child, and I prefer not to pay more than 1300 dinars.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there a ferry from Tokyo to Sidi Bou Saïd that runs in the middle of the year, for a family of four, staying 8 days, and I would like to keep the cost below 3500 €?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "middle of the year",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to book a bus from Prague to Kélibia for two adults, leaving on the first of November, for a stay of 6 nights, with a budget of 900 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "first of November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you help me find the most economical train from Hammamet to Berlin during the spring, for 3 travelers, staying a week, with a cost limit of 1100 dinars?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "3 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a ferry journey from Vienne to Tokyo next year, departing in December, for a couple, staying 4 days, and I’d like to spend no more than 1800 €.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "next year",
+     "label": "DATE"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please recommend a bus from Oran to Sidi Bou Saïd for a family of five, traveling in June, with a maximum budget of 750 dinars, for a trip lasting 5 days.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What is the best metro route from Monastir to Hammamet during winter, for 2 adults and 2 children, with a total cost not exceeding 400 €?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to travel by train from Tokyo to Vienne in late October for 1 adult, staying 7 days, and I hope the price stays below 2000 dinars.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "late October",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there a ferry that can take me from Kélibia to Oran in springtime, for a couple, staying a week, with a budget of 850 €?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "springtime",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a bus from Prague to Tokyo in September for 3 adults, staying 10 days, with a price limit of 2400 dinars.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you find a metro from Berlin to Sidi Bou Saïd in early March, for two adults, staying 2 days, with a maximum budget of 1200 €?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "early March",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a ferry route from Monastir to Kélibia during the summer, for 4 travelers, 5 nights, with a budget cap of 950 dinars.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "4 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "950 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to book a train from Oran to Berlin in mid-July, for a family of three, staying 3 days, and I would like to spend no more than 1100 €.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

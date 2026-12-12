@@ -1,0 +1,350 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "restaurant_search",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:09:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Canada, Douz, Sousse, Marrakech, Alger, Italie, Londres, Japon, Malte, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, un resto sympa à Sousse ce soir ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un bon resto à Marrakech pour 2 adultes",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Des restos pas chers à Douz, budget 30 dinars max",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "30 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Un resto italien à Barcelone la semaine prochaine",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tu connais un bon sushi à Tokyo ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un resto à Londres pour 5 personnes",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Restos halal à Alger, besoin d'un truc vite fait",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un resto cosy à Malte pour un dîner romantique",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Où manger à Canada pendant mon voyage de 10 jours",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Un resto pas trop cher à Rome, budget 20 euros",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "20 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Tu peux me filer un resto à Sousse pour ce weekend",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "ce weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un resto chinois à Marrakech pour 3 adultes",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Restos vegans à Barcelone, j'ai 2 personnes",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un resto à Douz, budget 15 dinars, on part demain",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "15 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un resto à Londres, pas trop cher, pour 4 pers",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "4 pers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel resto à Japan pour 2 personnes le 12/08 ?",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un resto à Sousse pour 1 soir",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un resto à Barcelone pour 3 amis, budget 50 euros",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "3 amis",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "50 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Restos bons à Alger pendant l'été",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "l'été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Où manger à Douz ce soir, j'suis seul",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Un resto à Marrakech pour 2 adultes, budget 40 €",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "40 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un resto à Canada, pas cher, pour 5 personnes",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Restos à Tokyo pour le weekend prochain",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un resto italien à Londres pour 2 personnes le 5 mai",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un bon resto à Sousse, budget 25 dinars, on part en famille de 4",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "25 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Des bons restos à Barcelone, je suis seul, budget 30 euros",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "30 euros",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

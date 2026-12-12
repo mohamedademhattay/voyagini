@@ -16,10 +16,22 @@ class FakeLLM(BaseHTTPRequestHandler):
     fail = False
 
     def do_POST(self):
-        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        if self.path.endswith("/audio/transcriptions"):  # Whisper : formulaire multipart
+            FakeLLM.last_request = {"path": self.path, "raw": raw, "headers": dict(self.headers)}
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+            self.wfile.write(json.dumps({"text": " Bonjour, un hôtel à Djerba. "}).encode())
+            return
+        body = json.loads(raw)
         FakeLLM.last_request = {"path": self.path, "body": body, "headers": dict(self.headers)}
         if FakeLLM.fail:
             self.send_response(401); self.end_headers(); self.wfile.write(b'{"error":"invalid key"}'); return
+        if body.get("stream"):  # réponse en flux (SSE), format OpenAI
+            self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.end_headers()
+            for piece in ["Réponse ", "en ", "flux."]:
+                self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': piece}}]})}\n\n".encode())
+            self.wfile.write(b"data: [DONE]\n\n")
+            return
         if self.path.endswith("/messages"):
             out = {"content": [{"type": "text", "text": "Réponse Claude simulée"}]}
         else:
@@ -71,13 +83,22 @@ def test_not_configured():
 
 @pytest.fixture(scope="module")
 def pipe():
-    if not (MODELS_DIR / "classifier" / "mlp_numpy.joblib").exists():
-        pytest.skip("modèles non entraînés")
+    if not (MODELS_DIR / "v2" / "selection.json").exists():
+        pytest.skip("modèles v2 non entraînés (python scripts/train_nlu.py)")
     from src.pipeline import TravelAgentPipeline
     return TravelAgentPipeline.load()
 
 
-def test_voyagini_uses_llm_with_nlp_context(server, pipe):
+@pytest.fixture
+def offline_apis(monkeypatch, tmp_path):
+    """Aucun appel réseau : toutes les API renvoient une erreur, les transferts vont dans un dossier temporaire."""
+    from src import dialogue
+    from src.integrations.base import BaseConnector, ConnectorResult
+    monkeypatch.setattr(BaseConnector, "call", lambda self, **kw: ConnectorResult("error", self.name, message="hors ligne"))
+    monkeypatch.setattr(dialogue, "FEEDBACK_DIR", tmp_path)
+
+
+def test_voyagini_uses_llm_with_nlp_context(server, pipe, offline_apis):
     from src.responder import Voyagini
     FakeLLM.fail = False
     bot = Voyagini(pipe, LLMClient("groq", api_key="k", base_url=server))
@@ -87,11 +108,11 @@ def test_voyagini_uses_llm_with_nlp_context(server, pipe):
     msgs = FakeLLM.last_request["body"]["messages"]
     assert [m["role"] for m in msgs] == ["system", "user", "assistant", "user"]
     system = msgs[0]["content"]
-    assert "arabizi" in system and "Djerba (LOC)" in system and "décembre (DATE)" in system
+    assert "arabizi" in system and "destination : Djerba" in system and "décembre" in system
     assert "N'invente JAMAIS" in system
 
 
-def test_voyagini_falls_back_when_llm_fails(server, pipe):
+def test_voyagini_falls_back_when_llm_fails(server, pipe, offline_apis):
     from src.responder import Voyagini
     FakeLLM.fail = True
     r = Voyagini(pipe, LLMClient("groq", api_key="bad", base_url=server)).respond("Find me a hotel in Paris next week.")
@@ -99,7 +120,7 @@ def test_voyagini_falls_back_when_llm_fails(server, pipe):
     assert r["mode"] == "hors-ligne (erreur LLM)" and "HTTP 401" in r["error"] and "Paris" in r["text"]
 
 
-def test_voyagini_offline_languages(pipe):
+def test_voyagini_offline_languages(pipe, offline_apis):
     from src.responder import Voyagini
     bot = Voyagini(pipe)
     assert "Fhemt talbek" in bot.respond("Nheb nemchi l Djerba fi décembre.")["text"]
@@ -107,13 +128,13 @@ def test_voyagini_offline_languages(pipe):
     assert "Voyagini, spécialisé" in bot.respond("Explique-moi la photosynthèse.")["text"]
 
 
-def test_live_weather_data_injected(monkeypatch, pipe):
-    """Avec une clé météo, la réponse API (simulée ici) est injectée dans la réponse."""
+def test_live_weather_data_injected(monkeypatch, pipe, offline_apis):
+    """La réponse de l'API météo (simulée ici) est injectée dans la réponse."""
     from src.integrations.base import ConnectorResult
     from src.responder import Voyagini
-    fake = ConnectorResult("ok", "OpenWeatherMap", {"city": "Sousse", "temperature_c": 21.4,
-                                                    "description": "ciel dégagé", "humidity": 60})
-    monkeypatch.setattr(pipe.router, "execute", lambda plan: fake)
+    fake = ConnectorResult("ok", "Open-Meteo", {"city": "Sousse", "temperature_c": 21.4, "description": "ciel dégagé",
+                                                "humidity": 60, "source": "Open-Meteo"})
+    monkeypatch.setattr(pipe.router.weather, "call", lambda **kw: fake)
     r = Voyagini(pipe).respond("Kifech el meteo taw fi Sousse?")
     assert "21 °C" in r["text"] and "Sousse" in r["live"]
 
@@ -148,49 +169,49 @@ def test_load_env_strips_inline_comments(monkeypatch, tmp_path):
     assert "GEMINI_API_KEY" not in os.environ
 
 
-def test_conversation_memory_reuses_previous_city(pipe):
-    """« Et un hôtel là-bas ? » : le lieu cité dans un message précédent est repris (sans LLM, sans réseau)."""
+def test_conversation_memory_reuses_previous_city(pipe, offline_apis):
+    """« Et un hôtel là-bas ? » : la destination mémorisée est reprise (sans LLM, sans réseau)."""
     import pandas as pd
+    from src.dialogue import DialogueState
     from src.responder import Voyagini
     hotels = pd.DataFrame([{"name": "Hôtel Test Djerba", "lat": 33.87, "lon": 10.86, "stars": 4, "city": "Djerba",
                             "address": "", "website": "", "phone": "", "osm_id": "node/1"}])
-    history = [{"role": "user", "content": "Nheb nemchi l Djerba fi décembre."},
-               {"role": "assistant", "content": "D'accord !"}]
-    r = Voyagini(pipe, hotels=hotels).respond("Et quel hôtel tu me conseilles là-bas ?", history)
-    assert r["analysis"]["context_entities"][0]["text"] == "Djerba"
-    assert r["analysis"]["routing"]["params"]["city"] == "Djerba"
-    assert "Hôtel Test Djerba" in r["text"]
-    # sans historique : aucun lieu inventé
-    r = Voyagini(pipe, hotels=hotels).respond("Et quel hôtel tu me conseilles là-bas ?")
-    assert r["analysis"]["context_entities"] == []
+    bot, state = Voyagini(pipe, hotels=hotels), DialogueState()
+    bot.respond("Nheb nemchi l Djerba fi décembre.", state=state)
+    r = bot.respond("Je cherche un hôtel là-bas", state=state)
+    assert state.slots["destination"] == "Djerba" and "Hôtel Test Djerba" in r["text"]
+    r = Voyagini(pipe, hotels=hotels).respond("Je cherche un hôtel là-bas")  # nouvelle conversation : rien d'inventé
+    assert "Hôtel Test Djerba" not in r["text"]
 
 
-def test_off_topic_never_reaches_the_llm(server, pipe):
-    """Hors voyage : refus prédéfini dans la langue de l'utilisateur, le LLM n'est jamais appelé."""
+def test_off_topic_never_reaches_the_llm(server, pipe, offline_apis):
+    """Hors sujet : refus prédéfini dans la langue de l'utilisateur, le LLM n'est jamais appelé."""
     from src.responder import Voyagini
     bot = Voyagini(pipe, LLMClient("groq", api_key="cle-de-test", base_url=server))
     FakeLLM.last_request = {}
     r = bot.respond("Explique-moi la photosynthèse.")
-    assert FakeLLM.last_request == {}                      # aucun appel au (faux) serveur LLM
-    assert r["mode"] == "filtre : hors voyage" and "Voyagini, spécialisé" in r["text"]
+    assert FakeLLM.last_request == {}
+    assert r["mode"].startswith("hors sujet") and "Voyagini, spécialisé" in r["text"]
     r = bot.respond("Write me a poem about love.")
     assert FakeLLM.last_request == {} and "travel assistant" in r["text"]
-    bot.respond("Find me a hotel in Paris next week.")     # une vraie demande de voyage, elle, va au LLM
+    bot.respond("Find me a hotel in Paris next week.")
     assert FakeLLM.last_request["path"].endswith("/chat/completions")
 
 
-def test_conversation_memory_ignored_for_currency(monkeypatch, pipe):
-    """Un taux de change ne dépend pas d'une ville : la mémoire ne reprend pas le lieu précédent."""
+def test_currency_does_not_reuse_previous_city(monkeypatch, pipe, offline_apis):
+    from src.dialogue import DialogueState
     from src.integrations.base import ConnectorResult
     from src.responder import Voyagini
-    monkeypatch.setattr(pipe.router, "execute", lambda plan: ConnectorResult(
-        "ok", "ExchangeRate-API", {"base": "EUR", "target": "TND", "rate": 3.35}))
-    history = [{"role": "user", "content": "Kifech el meteo taw fi Sousse?"}, {"role": "assistant", "content": "…"}]
-    r = Voyagini(pipe).respond("Convertis 100 euros en dinars tunisiens.", history)
-    assert r["analysis"]["context_entities"] == [] and "Sousse" not in r["text"]
+    monkeypatch.setattr(pipe.router.currency, "call", lambda **kw: ConnectorResult(
+        "ok", "Frankfurter", {"base": "EUR", "target": "TND", "rate": 3.34, "updated": "2026-12-10",
+                              "converted": 334.0, "source": "Frankfurter"}))
+    bot, state = Voyagini(pipe), DialogueState()
+    bot.respond("Kifech el meteo taw fi Sousse?", state=state)
+    r = bot.respond("Convertis 100 euros en dinars tunisiens.", state=state)
+    assert "3.34" in r["text"] and r["question"] is None
 
 
-def test_backup_llm_used_when_primary_fails(server, pipe):
+def test_backup_llm_used_when_primary_fails(server, pipe, offline_apis):
     """Groq + Gemini : si le principal échoue (ici une adresse injoignable), le secours répond."""
     from src.responder import Voyagini
     primary = LLMClient("gemini", api_key="k", base_url="http://127.0.0.1:9/v1", timeout=2)
@@ -214,3 +235,30 @@ def test_model_for_each_provider(monkeypatch):
     monkeypatch.setenv("GROQ_MODEL", "groq-y")
     assert model_for("groq") == "groq-y"
     assert backup_providers("gemini") == ["groq"] and backup_providers("groq") == ["gemini"]
+
+
+def test_streaming_client(server):
+    FakeLLM.fail = False
+    c = LLMClient("groq", api_key="k", base_url=server)
+    assert list(c.chat_stream([{"role": "user", "content": "x"}])) == ["Réponse ", "en ", "flux."]
+    assert FakeLLM.last_request["body"]["stream"] is True
+
+
+def test_voyagini_streaming_then_finalize(server, pipe, offline_apis):
+    """Flux : les morceaux arrivent un par un, puis finalize() vérifie et complète la réponse."""
+    from src.responder import Voyagini
+    bot = Voyagini(pipe, LLMClient("groq", api_key="k", base_url=server))
+    ctx = bot.prepare("Find me a hotel in Paris next week.")
+    assert ctx["messages"]
+    pieces = list(bot.stream(ctx))
+    r = bot.finalize(ctx, ctx["stream_body"], ctx["stream_errors"])
+    assert pieces == ["Réponse ", "en ", "flux."] and r["text"].startswith("Réponse en flux.")
+
+
+def test_voice_transcription_multipart(server):
+    c = LLMClient("groq", api_key="k", base_url=server)
+    assert c.can_transcribe and not LLMClient("gemini", api_key="k").can_transcribe
+    assert c.transcribe(b"RIFFfakeWAV", "voix.wav") == "Bonjour, un hôtel à Djerba."
+    req = FakeLLM.last_request
+    assert req["headers"]["Content-Type"].startswith("multipart/form-data") and b"whisper-large-v3-turbo" in req["raw"]
+    assert b"RIFFfakeWAV" in req["raw"] and req["headers"]["Authorization"] == "Bearer k"

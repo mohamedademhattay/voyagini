@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Turquie, Égypte, Cappadoce, La Mecque, Malte, Bruxelles, Paris, Zanzibar, Oran, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n9awwa 5 yawm fe Capadocce",
+   "entities": [
+    {
+     "text": "Capadocce",
+     "label": "LOC"
+    },
+    {
+     "text": "5 yawm",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom t9addam 800 dinar li b9a fi malta",
+   "entities": [
+    {
+     "text": "malta",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "kifach n9adar n9awwa l Paris 2 semer 25-30 mars",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semer",
+     "label": "DURATION"
+    },
+    {
+     "text": "25-30 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "t7eb n9awwa l Djerba fi Ramadan 2025",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Ramadan 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 7omlina 2 adults li yjiw men l Oran",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ni7taj t9addam 1000 € li fih 3 nights 5th april",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th april",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9awwa l Vienne 3 yawm w 2 adults",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 yawm",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t9dar t9addam 4 week-end fi Zanzibar 2026",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "4 week-end",
+     "label": "DURATION"
+    },
+    {
+     "text": "2026",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "kifech n9adar n9awwa l La Mecque 15-20 avril 2024",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 avril 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 800 dinar li n9awwa l Brussels 1 semaine",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9awwa 5 yawm fe Cairo 2025",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "5 yawm",
+     "label": "DURATION"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chi tawa7ed 2000 € li yjiw men l Tunis",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kifach n9dar n9awwa l Paris w n9awd l hotel",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "hotel",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n9adar n9awwa l Malte w n9awd l appartement 3 nights",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech 6 dinar li n9awwa 4 yawm li l Egypt",
+   "entities": [
+    {
+     "text": "6 dinar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 yawm",
+     "label": "DURATION"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

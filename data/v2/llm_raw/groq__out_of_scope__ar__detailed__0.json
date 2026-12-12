@@ -1,0 +1,195 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:28:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد معرفة سعر طاولة طاولة لعب البينغ بونغ في النادي المحلي، هل يمكنني حجزها؟",
+   "entities": []
+  },
+  {
+   "text": "كم يحتاج مني دفعه لإصلاح قنبلة مطاطية في حديقة البيت؟",
+   "entities": []
+  },
+  {
+   "text": "كيف يمكنني تحضير طبق الكسكسي المغربي في المنزل؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج مساعدة في حل مسألة في الرياضيات، هل يمكنكم توضيح؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو آخر تحديث للبرمجيات Windows 11؟",
+   "entities": []
+  },
+  {
+   "text": "أريد استشارة طبية حول ألم في الظهر بعد العمل اليوم",
+   "entities": []
+  },
+  {
+   "text": "أريد معرفة كيفية إعداد جهاز التدفئة في شقتي الجديدة",
+   "entities": []
+  },
+  {
+   "text": "كيف أتابع حسابي المصرفي عبر الهاتف؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو موقف الحكومة تجاه التغيير المناخي؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى توصيات لأغاني حماسية لممارسة الرياضة",
+   "entities": []
+  },
+  {
+   "text": "أريد حجز موعد مع الطبيب لتفتيش الأسنان في الشهر المقبل",
+   "entities": [
+    {
+     "text": "الشهر المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الجنيه المصري مقابل الدولار الآن؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى طاولة منزلية لتخزين الكتب في غرفة المعيشة",
+   "entities": []
+  },
+  {
+   "text": "هل يمكن حجز فندق في مدينة الدار البيضاء لأسبوع من 10 إلى 17 يناير؟",
+   "entities": [
+    {
+     "text": "مدينة الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 إلى 17 يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز طاولة في مطعم في هانغتشو لتناول العشاء في 5 نوفمبر، مع 2 أشخاص",
+   "entities": [
+    {
+     "text": "هانغتشو",
+     "label": "LOC"
+    },
+    {
+     "text": "5 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج مساعدة في إلغاء اشتراكي في خدمة البث الموسيقي",
+   "entities": []
+  },
+  {
+   "text": "ما هو الحد الأقصى لعدد الطرود التي يمكن إرسالها عبر البريد الإلكتروني؟",
+   "entities": []
+  },
+  {
+   "text": "أريد معرفة سعر إقلاع الطائرة من تونس إلى باريس في 12 سبتمبر، مع 2 بالغين",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "12 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات حول صيانة سيارتي، لا يوجد لدي موعد محدد",
+   "entities": []
+  },
+  {
+   "text": "أريد حجز مقعد في صالة الألعاب الرياضية لتدريبات الأوزان في الفترة ما بين 6 و 8 مارس",
+   "entities": [
+    {
+     "text": "6 و 8 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "الفترة ما بين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو معدل الفائدة في البنك الوطني للتنمية؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى تعليمات لإعداد حديقة منزلية صغيرة على شرفة المنزل",
+   "entities": []
+  },
+  {
+   "text": "أريد حجز مطعم في الرياض لتناول العشاء مع 4 أفراد، هل توفره الخدمة؟",
+   "entities": [
+    {
+     "text": "الرياض",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن أسعار الوقود في تونس في يوليو",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هي متطلبات التسجيل في نادي الطيران المحلي؟",
+   "entities": []
+  },
+  {
+   "text": "أريد معرفة تكلفة شراء طائرة صغيرة للترفيه",
+   "entities": []
+  },
+  {
+   "text": "كيف أقوم بتعديل إعدادات الطابعة في منزلي؟",
+   "entities": []
+  }
+ ]
+}

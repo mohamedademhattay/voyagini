@@ -1,0 +1,352 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_search",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Djerba, Bangkok, Istanbul, Prague, Amsterdam, Doha, Hammamet, Londres, Athènes, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche un hôtel à Djerba pour deux adultes du 10 au 15 juillet.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me proposer un hébergement à Istanbul pendant une semaine en septembre ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel hôtel disponible à Prague du 5 au 12 août pour une famille de 4 personnes ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de 4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver un logement à Amsterdam du 20 au 25 décembre pour 3 personnes.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un hôtel à Hammamet pour un séjour de 5 jours en octobre.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Londres du 1er au 4 janvier pour 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 4 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me suggérer un hébergement à Athènes pour une nuitée le 14 février ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "14 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un hôtel à Marseille du 22 au 28 juin pour 1 personne.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 28 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel hôtel est disponible à Doha du 3 au 10 mars pour deux couples ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux couples",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un logement à Bangkok pour 4 nuits du 18 au 22 novembre.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "18 au 22 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel hôtel à Djerba peut accueillir une famille de 5 du 12 au 18 juillet ?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 au 18 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un hébergement à Istanbul du 15 au 20 avril pour un couple.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me trouver un hôtel à Prague pour un séjour de 3 jours fin mai ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "fin mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un logement à Amsterdam du 7 au 14 septembre pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "7 au 14 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un hôtel à Hammamet du 30 juin au 5 juillet pour 3 personnes.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin au 5 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel hôtel à Londres serait disponible pour une nuit du 25 décembre pour 1 adulte ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "25 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hébergement à Athènes du 10 au 15 août pour 2 couples.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 couples",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel hôtel à Marseille propose une chambre pour 4 personnes du 2 au 9 octobre ?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un logement à Doha du 5 au 12 novembre pour une famille de 3.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un hôtel à Bangkok pour un séjour de 6 nuits du 20 au 26 janvier pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 au 26 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

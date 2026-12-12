@@ -1,0 +1,287 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:08:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Bruxelles, Berlin, Lyon, Naples, New York, Mahdia, Vienne, La Mecque, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to rent a compact car in Montreal for a weekend trip from Friday to Sunday.",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "Sunday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a sedan for two adults travelling to Berlin next month?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a budget-friendly SUV rental in Naples for a 5‑day family vacation, budget around 300 €.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a car hire in Vienne for my business trip, arriving on 12 June and staying three nights.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "12 June",
+     "label": "DATE"
+    },
+    {
+     "text": "three nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I want to rent a convertible in New York for a solo weekend getaway, 2 days max.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you secure a family van for our visit to Mahdia from 1‑7 July?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "1‑7 July",
+     "label": "DATE"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a small car in Brussels for a 4‑day business trip, budget 250 euros.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a rental car in Lyon for a week-long holiday with my partner, departing 15 August.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "partner",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to rent an electric car in Oran for a 3‑day city tour, price not to exceed 180 DZD.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "180 DZD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please find a midsize vehicle for two adults in La Mecque for the pilgrimage period in September.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking to rent a pickup in Montreal for a 10‑day road trip with 4 friends, budget 1200 CAD.",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 friends",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can I get a cheap hatchback in Berlin for a solo 3‑night stay during the winter festival?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "winter festival",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a luxury sedan in New York for a business meeting on 22 May, just for the day.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "22 May",
+     "label": "DATE"
+    },
+    {
+     "text": "business meeting",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book a family SUV in Naples for 7 days in July, we are 5 people total.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "5 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to rent a small economy car in Brussels for a weekend getaway, departing 3rd March.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd March",
+     "label": "DATE"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

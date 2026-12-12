@@ -1,0 +1,296 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:41:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Munich, Prague, Montréal, Malte, Tabarka, Kélibia, Nice, Budapest, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much does it cost to rent a car in Cappadocia for 5 days?",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What is the price for a one‑week car rental in Munich?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "one‑week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the daily rate for a vehicle in Prague during the summer?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the total cost to rent a car in Montréal from 12 Oct to 19 Oct.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "12 Oct",
+     "label": "DATE"
+    },
+    {
+     "text": "19 Oct",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the price for a compact car in Malta for 3 days?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "How much would a 7‑day SUV rental in Tabarka cost?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can you give me the cost of renting a car in Kélibia for a weekend?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the rate for a family car in Nice for 2 weeks?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Tell me the price of a daily car hire in Budapest for a solo traveler.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How much does a car rental cost in Egypt for 10 days?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I want to know the price of renting a sedan in Cappadocia for 4 days with a budget of 600 €.",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What's the total amount for a 5‑day car hire in Munich for 2 adults?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the cost for a 3‑day rental in Prague for a family of 4?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How much is it to rent a car in Montréal from 1 Nov to 5 Nov?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 Nov",
+     "label": "DATE"
+    },
+    {
+     "text": "5 Nov",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the price per day for a compact car in Malta for a solo trip?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Give me the cost of a 6‑day car rental in Tabarka for 2 adults.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "6‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How much would a 4‑day SUV rental cost in Kélibia?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What's the rate for a weekly car hire in Nice for a family of 5?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "weekly",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Tell me the total price for a 8‑day rental in Budapest for two people.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "8‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What is the cost of renting a car in Egypt for a month?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "month",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:24:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة طريقة نعمل كُسكُس باللحم؟",
+   "entities": []
+  },
+  {
+   "text": "عندي امتحان في الرياضيات غدوة",
+   "entities": [
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر صيانة الماكينة",
+   "entities": []
+  },
+  {
+   "text": "حجزت طاولة بينغ بونغ في النادي",
+   "entities": []
+  },
+  {
+   "text": "القهوة متاع الصباح ما تجينيش",
+   "entities": []
+  },
+  {
+   "text": "قوليلي كيفاش نبرمج تطبيق بلغة بايثون",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نتحصل على قرض من البنك؟",
+   "entities": []
+  },
+  {
+   "text": "الفلوس اللي عندي ما تكفيش للغداء",
+   "entities": []
+  },
+  {
+   "text": "المساج الأخير ما وصلنيش",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف وقت الصبح في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى الفول في الكوجينة",
+   "entities": []
+  },
+  {
+   "text": "الساعة 7:30 ص صباح اليوم",
+   "entities": [
+    {
+     "text": "7:30 ص",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نعمل تمارين للظهر",
+   "entities": []
+  },
+  {
+   "text": "الطريق للـ 'قهوة القنطار' بعيد شوية",
+   "entities": []
+  },
+  {
+   "text": "الطيران متاع دراجتي تسرّب",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نحجز تذاكر حفل موسيقى؟",
+   "entities": []
+  },
+  {
+   "text": "الساعة 12:00 نهار",
+   "entities": [
+    {
+     "text": "12:00",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نعرف واش نعمل بالبرتقال المتبقي",
+   "entities": []
+  },
+  {
+   "text": "المباراة الجاية متى؟",
+   "entities": []
+  },
+  {
+   "text": "قوليلي شنوّة نعمل في الصيانة المنزلية",
+   "entities": []
+  },
+  {
+   "text": "الـ 1500 دينار ما تكفي للكمبلي",
+   "entities": [
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز طاولة في مطعم جديد",
+   "entities": []
+  },
+  {
+   "text": "الساعة 5 عالليل نحب نطلع للرياضة",
+   "entities": [
+    {
+     "text": "5 عالليل",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "المعلمة طلبت منّا نكتب مقال على السياسة",
+   "entities": []
+  },
+  {
+   "text": "نحب نعمل شواية في الحديقة",
+   "entities": []
+  },
+  {
+   "text": "الـ 2 بالغين وطفل واحد في العيد",
+   "entities": [
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "طفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

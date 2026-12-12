@@ -1,0 +1,206 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "trip_budget",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:47:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kuala Lumpur, Tabarka, Genève, Djerba, Naples, Thaïlande, Kélibia, Berlin, Istanbul, Sousse (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "combien coût total 5 jours",
+   "entities": []
+  },
+  {
+   "text": "je voudrais 1500 € pour Sousse",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 800 dinars pour 2 adultes",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un vol 10 juillet",
+   "entities": [
+    {
+     "text": "10 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "combien 3 nuits à Genève",
+   "entities": [
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux 1200 € pour Djerba",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "budget 2000 € 2 adultes 7 jours",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un hôtel à Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien 4 nuits en famille",
+   "entities": [
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "en famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je veux 600 € pour 2 jours",
+   "entities": [
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "budget 900 dinars 1 week",
+   "entities": [
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un vol pour Thaïlande 12-15",
+   "entities": [
+    {
+     "text": "12-15",
+     "label": "DATE"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien 2500 € 5 nuits Sousse",
+   "entities": [
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux 3000 € pour 3 adultes 10 jours",
+   "entities": [
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "budget 700 dinars pour 2 nuits à Kélibia",
+   "entities": [
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

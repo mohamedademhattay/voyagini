@@ -1,0 +1,403 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:08:16+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Monastir, Marseille, Maroc, Vienne, Genève, Antalya, Lyon, Séville, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite connaître le prix d’une nuit à l’hôtel de la vieille ville à Monaco pour le mois d’août, en famille de 4 (2 adultes et 2 enfants).",
+   "entities": [
+    {
+     "text": "Monaco",
+     "label": "LOC"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire le tarif d’une nuit d’hôtel à Lyon pour le 12 décembre, avec un budget maximum de 120 € par nuit ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "120 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche le prix d'une chambre standard à l’hôtel de la côte d’azur à Marseille, du 1er au 5 juillet.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une nuit à l’hôtel de la gare à Genève, pour un séjour de deux jours, à partir du 22 septembre, budget de 200 CHF ?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "22 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "200 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le coût d’une nuit à l’hôtel de la plage à Vienne, du 15 au 17 mars, en solo.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 17 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une nuit à l’hôtel de la médina à Tunis pour le week‑end du 9 au 10 avril, budget 80 € maximum ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "9 au 10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "80 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d'une nuit d’hôtel à Monastir pour la période du 3 au 7 juin, famille de trois personnes. ",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 7 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous m’indiquer le tarif d’une nuit à l’hôtel de la ville à Antalie, pour une réservation du 20 au 25 mai, budget de 300 €.",
+   "entities": [
+    {
+     "text": "Antalie",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaiterais savoir le prix d’une nuit à l’hôtel du centre à Séville, du 10 au 12 septembre, avec un budget de 90 €.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 12 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "90 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une chambre double à l’hôtel de la plage à Alger pour le 5 au 8 novembre, famille de deux adultes ?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 8 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le prix d'une nuit à l'hôtel de la gare à Marseille, pour le 22 au 24 août, budget 110 €. ",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 24 août",
+     "label": "DATE"
+    },
+    {
+     "text": "110 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une nuit à l’hôtel de la ville à Lyon pour le week‑end du 1er au 3 juillet, en famille de 5 ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 3 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d’une nuit à l’hôtel de la côte à Genève, du 10 au 12 décembre, budget 250 CHF. ",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "250 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d'une chambre économique à l’hôtel de la plage à Monastir pour le 5 au 7 mai, en solo. ",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 7 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le coût d'une nuit à l'hôtel de la ville à Vienne pour la période du 15 au 18 juin, budget 120 €. ",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 18 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "120 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit à l’hôtel de la médina à Tunis pour le 12 au 15 janvier, en famille de deux adultes et un enfant. ",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 15 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de deux adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le tarif d'une nuit à l'hôtel de la plage à Antalya, du 20 au 25 août, budget 250 €. ",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 25 août",
+     "label": "DATE"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une nuit à l’hôtel de la gare à Marseille, pour le week‑end du 29 à 31 octobre, en famille de trois. ",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "29 à 31 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche le coût d'une chambre standard à l'hôtel de la ville à Lyon pour le 5 au 10 juin, budget 140 € par nuit. ",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "140 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une nuit à l’hôtel de la médina à Tunis, pour le 30 novembre au 2 décembre, budget 75 €. ",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "30 novembre au 2 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "75 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le prix d’une nuit à l’hôtel de la plage à Antalie, pour le 1er au 3 juillet, en solo. ",
+   "entities": [
+    {
+     "text": "Antalie",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 3 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une chambre double à l’hôtel de la ville à Genève pour le 15 au 20 septembre, budget de 180 CHF. ",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "180 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le prix d'une nuit à l'hôtel de la gare à Lyon, du 22 au 24 août, en famille de deux adultes. ",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 24 août",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_booking",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kélibia, Bangkok, Tataouine, Tokyo, Santorin, Vienne, Paris, Malte, Séville, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to book a room in Paris for next weekend.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "reserve 2 double rooms in Tozeur please from July 10th to July 15th",
+   "entities": [
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "July 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "July 15th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Wanna secure a nice suite in Santorin, budget is around 1200 dt for 4 nights.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 dt",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Let's lock in the hotel reservation for Tokyo, solo traveler.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "i want to book a hotel in Kélibia for a week starting august 1st",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "august 1st",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book me accommodation in Vienna, 3 adults.",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you make a booking at that resort in Tataouine for tomorrow night?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow night",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "finalize my stay in Malte please, max 800 euros.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I'd like to confirm my room booking in Séville for two people.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please process the reservation for Bangkok.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "im ready to pay and book for 5 days in Paris.",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Confirm my hotel stay in Vienne right away.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

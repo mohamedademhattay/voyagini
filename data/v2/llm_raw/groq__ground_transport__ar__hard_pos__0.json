@@ -1,0 +1,239 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "ground_transport",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:12:39+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Genève, New York, Montréal, Malaisie, Lyon, Lisbonne, Hammamet, Rome, Istanbul (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد معرفة مواعيد القطار من تونس إلى توزر في شهر يوليو للذهاب في عطلة أسبوعية مع عائلتي من 2 بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد حافلات مباشرة من تونس إلى ليون في نهاية الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج شراء تذكرة قطار من تونس إلى إيسطنبول لتاريخ 15 أغسطس لأربعة مسافرين.",
+   "entities": [
+    {
+     "text": "إيسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة مسافرين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو أفضل وسيلة للذهاب بالمترو من مركز المدينة إلى المطار في تونس للرحلة التي ستبدأ غداً؟",
+   "entities": [
+    {
+     "text": "المطار في تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "غداً",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز تذكرة باص إلى هاماميت لمدة ثلاثة أيام للرحلة العائلية؟",
+   "entities": [
+    {
+     "text": "هاماميت",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر تذكرة القطار إلى روما إذا كان الميزانية 2000 يورو لرحلة شهرية.",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شهرية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد عبارات من تونس إلى مالطا في موسم الصيف للذهاب مع صديق واحد؟",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    },
+    {
+     "text": "صديق واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج جدول القطارات من تونس إلى جنيف للذهاب في أول أسبوع من سبتمبر.",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "أول أسبوع من سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو وقت مغادرة القطار من تونس إلى مونتريال في نهاية شهر مارس؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز تذكرة باص إلى ليون للذهاب في عطلة نهاية الأسبوع مع زميلي في العمل.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    },
+    {
+     "text": "زميلي في العمل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد قطار سريع من تونس إلى اسطنبول في شهر نوفمبر لمدة 5 أيام؟",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معرفة مواعيد الفيري من تونس إلى إيطاليا للرحلة التي ستستغرق أسبوعين.",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هي تكلفة التذكرة للمترو من تونس إلى مطار قرطاج في شهر أبريل لرحلة عمل؟",
+   "entities": [
+    {
+     "text": "مطار قرطاج",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز باص إلى توزر في موسم الربيع للذهاب مع عائلتي المكونة من 5 أفراد؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "موسم الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة مواعيد القطار إلى ليون في ديسمبر لرحلة شهرية بموازنة 1500 يورو.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

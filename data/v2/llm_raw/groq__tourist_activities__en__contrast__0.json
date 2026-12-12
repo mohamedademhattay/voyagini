@@ -1,0 +1,323 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "tourist_activities",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:40:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Canada, Santorin, Cappadoce, Bizerte, Nice, Kélibia, Sousse, Berlin, Sidi Bou Saïd, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I want to book a camel ride in Tataouine for next weekend",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a snorkeling tour in Nice for two adults?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a hot air balloon adventure over Cappadocia during the spring",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please schedule a guided hike in Bizerte for a family of four this July",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to reserve a sunset sailing trip in Sidi Bou Saïd for 3 days in August",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you set up a biking excursion in Berlin for a solo traveler next month?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a scuba diving session in Sousse for 2 adults in September",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a cultural walking tour in Santorin for a week in June",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a kayaking trip on the lakes of Canada for 5 days in early May",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "early May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you organize a desert safari in Tataouine for 2 adults next Friday?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to join a wine tasting tour in Nice for a group of 6 this autumn",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "autumn",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a paragliding experience over Cappadocia for a solo traveler in December",
+   "entities": [
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Schedule a dolphin watching cruise in Sidi Bou Saïd for 4 people next holiday",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next holiday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to reserve a mountain biking day in Bizerte for two adults tomorrow",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a traditional cooking class in Sousse for a family of 5 in March",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you set up a sailing lesson in Santorin for a couple next Saturday?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Saturday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a guided wildlife safari in Canada for 3 days in July",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to join a photography workshop in Berlin for 5 days during the fall",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "fall",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a sunset horseback ride in Tataouine for 2 adults in early June",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "early June",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

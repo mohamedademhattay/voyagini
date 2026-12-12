@@ -1,0 +1,464 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "exchange_rate",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:11:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaiterais connaître le taux de change entre l'euro et le dinar tunisien pour un budget de 1500 € prévu pour un voyage de deux semaines en septembre, pour un couple de 2 adultes.",
+   "entities": [
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour de 5 jours en août, combien vaut 2000 dinars en dollars américains ?",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage en famille de 4, du 5 au 12 novembre, et je voudrais savoir le taux d’échange entre le dollar américain et le dinar tunisien.",
+   "entities": [
+    {
+     "text": "5 au 12 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du euro vers le dinar pour 3000 € que j’ai en poche pour une semaine à Paris en mars ?",
+   "entities": [
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un budget de 2500 dinars pour un voyage de 10 jours en juillet, quel est le taux d’échange vers le yen japonais ?",
+   "entities": [
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour d’une semaine à Rome en juin, je souhaite connaître le taux euro-dinar, avec un budget de 1800 € pour 2 adultes et un enfant.",
+   "entities": [
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage à l'étranger de 15 à 22 octobre, et j’ai 5000 dinars. Quel est le taux contre le franc suisse ?",
+   "entities": [
+    {
+     "text": "15 à 22 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "5000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je m’appelle pour demander le taux du dinar tunisien vers le dollar, pour un budget de 1000 € à dépenser sur 4 jours en mai.",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon budget est de 7500 dinars, je prévois un séjour de deux semaines en septembre. Quel est le taux d’échange euro-dinar ?",
+   "entities": [
+    {
+     "text": "7500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux convertir 2000 € en dinars pour un voyage d'une semaine à New York en juin, avec deux adultes.",
+   "entities": [
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux d’échange entre le dinar et le livre sterling pour 4000 dinars que je dispose pour un séjour de 3 jours en octobre ?",
+   "entities": [
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage de 8 jours en décembre avec un budget de 2000 € pour un couple. Quel est le taux euro-dinar actuel ?",
+   "entities": [
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je dispose de 3500 dinars et je prévois un séjour de 5 jours en mai. Quel est le taux d’échange contre le yen ?",
+   "entities": [
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux euro contre le dinar pour un budget de 1800 € que je vais dépenser sur 10 jours en juin, en famille de 3 ?",
+   "entities": [
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le taux du dinar tunisien vers le dollar pour 5000 dinars, pour un séjour de 7 jours en juillet, pour 2 adultes et un enfant.",
+   "entities": [
+    {
+     "text": "5000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Mon budget est de 2500 € pour un voyage de 4 jours en novembre. Quel est le taux d’échange entre l'euro et le dinar tunisien ?",
+   "entities": [
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite convertir 3000 dinars en euros pour un séjour d’une semaine en août, avec deux adultes.",
+   "entities": [
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du dinar tunisien contre le franc suisse pour 4500 dinars que j’ai à dépenser sur 6 jours en mars, pour un couple ?",
+   "entities": [
+    {
+     "text": "4500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage de 9 jours en avril, avec un budget de 2000 € à convertir en dinars pour 3 adultes et un enfant.",
+   "entities": [
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes et un enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux euro-dinar pour 1200 € que je souhaite convertir pour un séjour d'une semaine en mai, avec deux adultes ?",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je dispose de 4000 dinars pour un voyage de 10 jours en septembre. Quel est le taux d’échange vers le dollar américain ?",
+   "entities": [
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître le taux d’échange entre le dinar tunisien et le yen japonais pour 3500 dinars, pour un séjour de 3 jours en novembre, en famille de 4.",
+   "entities": [
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux d’échange euro-dinar pour 1500 € à dépenser sur 8 jours en juin, pour 2 adultes ?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite convertir 2500 dinars en euros pour un séjour de 5 jours en juillet, pour un couple. Quel est le taux actuel ?",
+   "entities": [
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

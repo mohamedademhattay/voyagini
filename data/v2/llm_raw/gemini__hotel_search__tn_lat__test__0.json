@@ -1,0 +1,156 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_search",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:46:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Djerba, Munich, Marrakech, Grèce, Bangkok, Zanzibar, Naples, Londres, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi nlawej 3la hotel behy fi Hammamet l ayemét jeya",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "ayemét jeya",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3ref nzal mrigel fi Djerba l weekend hadha",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend hadha",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb n7ajez lftira hathi fi Paris",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena w mra weldi nlawej 3la blasa nbatou fiha f Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "mra weldi",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": " famach 9arar ola blasa nbatou fiha fl Yunan",
+   "entities": [
+    {
+     "text": "Yunan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "aslan n7eb nbedel جو w nemchi n3adi simana fi Londres m3a s7abi",
+   "entities": [
+    {
+     "text": "simana",
+     "label": "DURATION"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "s7abi",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "brabi choufli blasa nbat fiha fi Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yensaoufny fi hotel fi Zanzibar m3a l3ayla",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "l3ayla",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ena w sa7bi nlawej 3la otil f Naples",
+   "entities": [
+    {
+     "text": "sa7bi",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kifeh nlawej 3la blasa sfenja tji fi Munich l mois jey",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "mois jey",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "taswira ta3 hotel bahi f Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb nlawej 3la meken nbat fih fi Paris l 3 jours",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

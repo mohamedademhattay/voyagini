@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "human_agent",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:11:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to talk to a real person asap",
+   "entities": []
+  },
+  {
+   "text": "Can you connect me with an agent?",
+   "entities": []
+  },
+  {
+   "text": "I want to speak with a human advisor",
+   "entities": []
+  },
+  {
+   "text": "Please call me back about my booking",
+   "entities": []
+  },
+  {
+   "text": "I have a complaint, need a manager",
+   "entities": []
+  },
+  {
+   "text": "Is there anyone I can chat with live?",
+   "entities": []
+  },
+  {
+   "text": "Need a human help now",
+   "entities": []
+  },
+  {
+   "text": "Give me a human, not a bot",
+   "entities": []
+  },
+  {
+   "text": "I want my issue escalated to a staff member",
+   "entities": []
+  },
+  {
+   "text": "Can someone from the agency call me?",
+   "entities": []
+  },
+  {
+   "text": "I have a problem, want to speak to a real rep",
+   "entities": []
+  },
+  {
+   "text": "Talk to a live agent please",
+   "entities": []
+  },
+  {
+   "text": "I need a human to sort this out",
+   "entities": []
+  },
+  {
+   "text": "Please put me through to a human",
+   "entities": []
+  },
+  {
+   "text": "Need to talk to a counselor about my trip",
+   "entities": []
+  },
+  {
+   "text": "Can i get a call back from a manager",
+   "entities": []
+  },
+  {
+   "text": "I want to file a complaint with a person",
+   "entities": []
+  },
+  {
+   "text": "I prefer speaking to a real agent not a bot",
+   "entities": []
+  },
+  {
+   "text": "Need a human to help with my reservation",
+   "entities": []
+  },
+  {
+   "text": "Can you route me to a live representative?",
+   "entities": []
+  },
+  {
+   "text": "I want to be contacted by an agent",
+   "entities": []
+  },
+  {
+   "text": "Need to speak to an actual person",
+   "entities": []
+  },
+  {
+   "text": "Please have someone call me about my issue",
+   "entities": []
+  },
+  {
+   "text": "I want a human to handle my request",
+   "entities": []
+  },
+  {
+   "text": "Give me a real person to talk to",
+   "entities": []
+  }
+ ]
+}

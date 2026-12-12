@@ -1,0 +1,237 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "visa_requirements",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:08:53+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Montréal, Doha, Malte, Mahdia, Médine, Thaïlande, Prague, Istanbul, Canada (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "visa pour la Thaïlande, c'est obligatoire ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Faut-il un visa pour aller à Mahdia cet été ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Doha visa, c'est quoi les steps ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux partir à Prague, besoin d'un visa ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa malte, c’est rapide ?",
+   "entities": [
+    {
+     "text": "malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa besoin pour le Canada, c’est long ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je voyage à Tabarka, est ce que j'ai besoin d'un visa ?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa nécessaire pour Istanbul ou pas ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa pour medine, c'est obligatoire?",
+   "entities": [
+    {
+     "text": "medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le process de visa pour Montréal ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa pour la Thaïlande, combien ça coûte ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je pars en famille de 4 à Doha, visa nécessaire ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa pour Prague, c'est quoi les documents à fournir",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un visa pour Malte si on reste 5 jours ?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa Canada, est ce que c'est gratuit ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa obligatoire pour Istanbul en 2024 ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel visa pour medine en saison d'été ?",
+   "entities": [
+    {
+     "text": "medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Doha visa, besoin d'un rendez vous ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa pour Tabarka, c’est compliqué ?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un visa pour la Thaïlande, c'est quoi le délai ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa pour Montréal, faut quoi ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un visa pour Mahdia ou pas ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "visa pour Prague, combien de temps ça prend ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pour le Canada, visa obligatoire même si je reste une semaine ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa Istanbul, quelles formalités ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

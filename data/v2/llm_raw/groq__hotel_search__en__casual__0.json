@@ -1,0 +1,351 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_search",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:13:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Genève, Djerba, Médine, Lisbonne, Munich, Douz, Amsterdam, Grèce, Séville, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Looking for a cheap hotel in Lisbon for next week",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a place to stay in Geneva 2 nights",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Any good hotels in Djerba?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Want a beachfront hotel in Barcelona for 5 days",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Cheap rooms in Munich for a family of 4",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a boutique hotel in Seville",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a hotel in Amsterdam for 3 adults",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Any deals on hotels in Greece for July",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a place to stay in Douz for a weekend",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a nice hotel in Medina for 2 nights",
+   "entities": [
+    {
+     "text": "Medina",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Budget hotel in Lisbon around 200 €",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Any hotels in Geneva for a solo trip?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a 4-star hotel in Barcelona 1 week",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a cheap place in Djerba 3 nights",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Best hotels in Munich for a business trip",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Want a family-friendly hotel in Seville for 5 adults",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Any suggestions for a hotel in Amsterdam next month",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a cheap hotel in Greece 2 people",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a hotel near the beach in Douz",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Want a boutique place in Medina for a couple",
+   "entities": [
+    {
+     "text": "Medina",
+     "label": "LOC"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Any budget hotels in Lisbon for 1500 €?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a place in Geneva 3 days for 2 adults",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a nice hotel in Djerba next summer",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Any cheap hotels in Barcelona for 1 night",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "1 night",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Want a place to stay in Munich for a weekend",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a hotel in Amsterdam 2 weeks from now",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks from now",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a budget hotel in Greece for 800 €",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

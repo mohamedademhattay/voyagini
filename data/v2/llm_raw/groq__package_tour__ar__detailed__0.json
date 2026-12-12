@@ -1,0 +1,497 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:49:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Séville, Athènes, Bangkok, Budapest, Naples, Marrakech, Japon, Bruxelles, Thaïlande, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود حجز باقة سياحية إلى بُركين من 10 إلى 20 مايو مع إقامة لمدة عشرة أيام، وميزانية تقارب 3000 يورو لسبعة أفراد بالغين.",
+   "entities": [
+    {
+     "text": "بُركين",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 20 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سبعة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن ترتيب رحلة شاملة مع طيران وفندق إلى سيبوي في نوفمبر؟ أحتاج لحجز لشخصين بالغين وطفل واحد.",
+   "entities": [
+    {
+     "text": "سيبوي",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين وطفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن باقة سياحية إلى بانكوك تشمل الرحلات الجوية والإقامة لمدة أسبوعين، بحدود 4500 دولار أمريكي لثلاثة أشخاص.",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "4500 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى مراكش، مع طيران، فندق، وجولة سياحية لمدة 12 يومًا، وميزانية أقارب 2000 دينار تونسي للزوجين.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى باقة سياحية شاملة للذهاب إلى أستفان في مارس مع إقامتنا لمدة خمسة أيام، مع تغطية للوجبات، والميزانية 1200 يورو لخمسة أفراد.",
+   "entities": [
+    {
+     "text": "أستفان",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "خمسة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد حزم سياحية إلى برلين في فصل الصيف؟ أبحث عن رحلة لمدة ستة أيام مع كل شيء شمل، للزوجين مع طفل صغير.",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "ستة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين مع طفل صغير",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة شاملة إلى سيغن في يونيو مع إقامتنا لمدة 9 أيام، وميزانية 2500 يورو لثلاثة أفراد بالغين.",
+   "entities": [
+    {
+     "text": "سيغن",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "9 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن باقة سياحية إلى بانكوك مع طيران، فندق، وجولة سياحية في 15 أيام، بميزانية 5000 دولار أمريكي لزوجين.",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى طوكيو لمدة أسبوعين، مع تغطية للطيران والفنادق والوجبات، وميزانية 20000 ين ياباني لثلاثة أفراد.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "20000 ين ياباني",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد حزم شاملة للذهاب إلى أستفان في نوفمبر؟ أحتاج إلى رحلة لمدة 10 أيام مع طيران وفندق للزوجين.",
+   "entities": [
+    {
+     "text": "أستفان",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن باقة سياحية شاملة إلى أنقرة، مع طيران وفندق لمدة 7 أيام، بميزانية 1800 يورو لخمسة أفراد.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "خمسة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة إلى سيغن في يناير، مع طيران، فندق، وجولة سياحية لمدة 8 أيام، وميزانية 1500 يورو لثلاثة أفراد.",
+   "entities": [
+    {
+     "text": "سيغن",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حزمة سياحية شاملة للذهاب إلى سيبوي في أغسطس مع إقامتنا لمدة 11 يومًا، مع تغطية للطيران والفنادق، بميزانية 4000 دينار تونسي لزوجين.",
+   "entities": [
+    {
+     "text": "سيبوي",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "11 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "4000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد حزم شاملة للذهاب إلى أستفان في يونيو؟ أبحث عن رحلة لمدة أسبوعين مع طيران وفندق للزوجين.",
+   "entities": [
+    {
+     "text": "أستفان",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز باقة سياحية شاملة إلى أنقرة في فبراير، مع إقامتنا لمدة 8 أيام، وميزانية 2500 يورو لثلاثة أفراد.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن رحلة شاملة إلى سيبوي مع طيران وفندق لمدة 9 أيام في يوليو، وميزانية 3500 دولار أمريكي لزوجين.",
+   "entities": [
+    {
+     "text": "سيبوي",
+     "label": "LOC"
+    },
+    {
+     "text": "9 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز باقة سياحية شاملة إلى بانكوك في مارس، مع طيران وفندق لمدة عشرة أيام، بميزانية 5500 يورو لثلاثة أفراد.",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حزمة سياحية شاملة للذهاب إلى أنقرة في أكتوبر مع إقامتنا لمدة 10 أيام، مع تغطية للطيران والفنادق، بميزانية 2800 دينار تونسي لزوجين.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2800 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن حزمة سياحية شاملة للذهاب إلى سيغن في يناير مع طيران وفندق لمدة 7 أيام، وميزانية 1200 يورو لزوجين.",
+   "entities": [
+    {
+     "text": "سيغن",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة شاملة إلى سيبوي في نوفمبر، مع طيران وفندق لمدة 6 أيام، مع تغطية للوجبات، وميزانية 4000 دولار أمريكي لزوجين.",
+   "entities": [
+    {
+     "text": "سيبوي",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "4000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن حزمة سياحية شاملة للذهاب إلى سيغن في يوليو مع طيران وفندق لمدة 11 يومًا، مع تغطية للوجبات، بميزانية 2700 يورو لثلاثة أفراد.",
+   "entities": [
+    {
+     "text": "سيغن",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "11 يومًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "2700 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

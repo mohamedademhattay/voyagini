@@ -1,0 +1,95 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "travel_documents",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:33:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Dubaï, Bizerte, Alger, Monastir, Santorin, Thaïlande, Sidi Bou Saïd, Sousse, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل ج๋วاز السفر صالع لسفرتي الي دبي?",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوا الاوراق المطلوبة للبطاقة",
+   "entities": []
+  },
+  {
+   "text": "عندي صغار معايا لازم ترخيص لولدي ماشي لوسونتورين",
+   "entities": [
+    {
+     "text": "لوسونتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل التأمين الصحي اجباري في رحلتي نحو فينا",
+   "entities": [
+    {
+     "text": "فينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش يبقى وقت باش يجهزو جوازات السفر متاعنا",
+   "entities": []
+  },
+  {
+   "text": "بخصوص وثائق السفر الي طايوان هل كافية بطاقة التعريف",
+   "entities": [
+    {
+     "text": "طايوان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل السفر لتركيا يتطلب شهادة تأمين سياحي",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نححب نعرف اذا صابيغة الباسبور تقلق في المطار",
+   "entities": []
+  },
+  {
+   "text": "بنتي متمشيش معايا لازمها تصريح بالخرج للجزائر",
+   "entities": [
+    {
+     "text": "للجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنيا الاوراق الي لازم نهزهم معاي لحت تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل عقد الاستغناء او التزكية الاسرية ضروري للاطفال",
+   "entities": []
+  },
+  {
+   "text": "ماهي شروط صلاحية الباسبور لرحلتنا القادمة",
+   "entities": []
+  }
+ ]
+}

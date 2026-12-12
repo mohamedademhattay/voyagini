@@ -1,0 +1,483 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:48:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Hammamet, Tozeur, Malte, Budapest, Grèce, Djerba, Charm el-Cheikh, Maroc, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في معرفة سعر إقامة ليلة واحدة في فندق بمدينة بாங்கوك خلال شهر أكتوبر، لرحلة قصيرة مع زوجتي، نبحث عن سعر يتراوح حول 200 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "بாங்கوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تزويدي بتكلفة فندقة لمدة ثلاثة أيام في هامامات خلال شهر نوفمبر؟ سنكون في عائلة مكونة من أربعة أشخاص، نحتاج إلى ميزانية لا تتجاوز 1200 دينار تونسي.",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة السعر الليلي لفندق في توزر في شهر يناير، للرحلة التي ستستغرق أسبوعًا، نحن زوجان فقط ونفضل ألا يزيد السعر عن 1500 يورو.",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعًا",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر فندقة ليلة واحدة في مالطا خلال نهاية شهر رمضان، للرحلة التي ستستمر خمسة أيام، نحن عائلة تتألف من ثلاث أفراد مع طفل رضيع؟",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر رمضان",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرجو تزويدي بتكلفة إقامة ليلة واحدة في بودابست في شهر مارس، مع طلب أن تكون الخدمة شاملة للغذاء، وميزانيتي لا تتجاوز 250 يورو، مع شخصين بالغين.",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "250 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة سعر إقامة ليلة واحدة في جزر الجبر في شهر يونيو، للرحلة التي ستستغرق أربعة أيام، مع زوجتي، والميزانية أقصى 1800 دينار تونسي.",
+   "entities": [
+    {
+     "text": "جزر الجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر فندقة ليلة واحدة في شارب الشيك خلال فصل الصيف، مع ثلاثة أيام إقامة، ونحن نخطط للسفر كزوجين، مع ميزانية لا تتجاوز 200 يورو؟",
+   "entities": [
+    {
+     "text": "شارب الشيك",
+     "label": "LOC"
+    },
+    {
+     "text": "فصل الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة تكلفة فندقة ليلة واحدة في المغرب في شهر أكتوبر، لمدة يومين، مع عائلتنا المكونة من 2 بالغين وطفلين، والميزانية لا تتجاوز 1000 دينار تونسي.",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل تعرف متوسط سعر فندقة ليلة واحدة في نابولي خلال شهر يوليو، لرحلة تستمر أسبوعًا، ونحن في عائلة تتألف من خمسة أفراد؟",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعًا",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة السعر الليلي لفندق في إيطاليا (نابولي) في بداية شهر ديسمبر، مع طلب أن يتضمن الإفطار، لرحلة قصيرة لمدة يومين، مع زوجتي، لا تتجاوز 300 يورو.",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن تكلفة إقامة ليلة واحدة في فندق في بودابست خلال شهر مارس، مع تفاصيل أن الإقامة تستمر لمدة 4 أيام، ونحن في عائلة مكونة من 3 أفراد مع طفل، والميزانية 1200 يورو.",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر ليلة واحدة في فندق بمدينة بَانْكوك خلال شهر سبتمبر، مع إقامة تستغرق 3 أيام، مع عائلة مكونة من 2 بالغين و2 طفل، وتحديدًا أن الميزانية لا تتجاوز 900 دولار أمريكي؟",
+   "entities": [
+    {
+     "text": "بَانْكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة تكلفة إقامة ليلة واحدة في فندق بمدينة هامامات في شهر ديسمبر، مع إقامة لمدة أسبوع، مع زوجتي، والميزانية لا تتجاوز 1100 دينار تونسي.",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر فندق ليلة واحدة في مدينة توزر خلال شهر يناير، مع إقامة لمدة 2 أيام، مع عائلة مكونة من 2 بالغين وطفلين، والميزانية 1400 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة السعر الليلي لفندق في مالطا في شهر أكتوبر، مع إقامة لمدة 5 أيام، مع زوجتي، والميزانية لا تتجاوز 2000 يورو.",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر إقامة ليلة واحدة في فندق بمدينة بودابست خلال شهر فبراير، مع إقامة لمدة يومين، مع عائلتي المكونة من 3 بالغين وطفل، والميزانية 400 يورو؟",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة تكلفة فندق ليلة واحدة في جزر الجبر خلال شهر يونيو، مع إقامة لمدة ثلاثة أيام، مع زوجتي، وتحديدًا ألا تتجاوز 1300 دينار تونسي.",
+   "entities": [
+    {
+     "text": "جزر الجبر",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة سعر فندقة ليلة واحدة في شارب الشيك خلال شهر أغسطس، مع إقامة لمدة 4 أيام، مع عائلتنا المكونة من 2 بالغين وطفلين، والميزانية لا تتجاوز 600 يورو.",
+   "entities": [
+    {
+     "text": "شارب الشيك",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر إقامة ليلة واحدة في فندق بمدينة المغرب خلال شهر سبتمبر، مع إقامة لمدة 2 أيام، مع زوجتي، والميزانية لا تتجاوز 950 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "950 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة تكلفة فندق ليلة واحدة في نابولي خلال شهر أكتوبر، مع إقامة لمدة يومين، مع عائلة مكونة من 2 بالغين وطفلين، والميزانية 1500 يورو.",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو السعر الليلي لفندق في بودابست في شهر مارس، مع إقامة لمدة خمسة أيام، مع زوجتي، والميزانية لا تتجاوز 700 يورو؟",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة تكلفة فندق ليلة واحدة في بَانْكوك خلال شهر سبتمبر، مع إقامة لمدة يومين، مع عائلتنا المكونة من 3 بالغين وطفل، والميزانية لا تتجاوز 1200 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "بَانْكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر فندقة ليلة واحدة في هامامات خلال شهر نوفمبر، مع إقامة لمدة 4 أيام، مع عائلتنا المكونة من 2 بالغين وطفلين، والميزانية 1400 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

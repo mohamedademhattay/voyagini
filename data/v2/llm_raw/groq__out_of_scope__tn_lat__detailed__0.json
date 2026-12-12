@@ -1,0 +1,184 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "out_of_scope",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:38:06+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Le vol de mon vélo a disparu hier.",
+   "entities": [
+    {
+     "text": "hier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech 3andkom 5 dinars pour la réparation de mon ordinateur?",
+   "entities": [
+    {
+     "text": "5 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais réserver une table de ping-pong au club le 12 mars.",
+   "entities": [
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n'khal l'khobza f'9ahwa bch'9ou men 5,5 dinars.",
+   "entities": []
+  },
+  {
+   "text": "Chnoua 3andkom pour faire du jogging à la plage demain?",
+   "entities": [
+    {
+     "text": "plage",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Le vol de mon vélo est parti sans me prévenir.",
+   "entities": []
+  },
+  {
+   "text": "B9adech 7aja t9addar t7awwer 3la t7arrouf?",
+   "entities": []
+  },
+  {
+   "text": "B9adech 5 enfants vont venir à la soirée ce soir.",
+   "entities": [
+    {
+     "text": "5 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ce soir",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un cours de piano pour mon fils le 20 juillet.",
+   "entities": [
+    {
+     "text": "20 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien ça coûte de faire un circuit de 10 km en vélo?",
+   "entities": []
+  },
+  {
+   "text": "Je cherche un bon restaurant à Tunis pour deux adultes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "A quel prix le bureau de poste facture un colis de 3kg?",
+   "entities": []
+  },
+  {
+   "text": "Nheb t7arir 3la l'hotel de ville pour la conférence.",
+   "entities": [
+    {
+     "text": "hotel de ville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur moment pour aller au marché?",
+   "entities": []
+  },
+  {
+   "text": "Je veux apprendre à coder en Python, où puis-je commencer?",
+   "entities": []
+  },
+  {
+   "text": "B9adech 10,000 dinars pour la réparation d'une voiture?",
+   "entities": [
+    {
+     "text": "10,000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un kit de soudure pour mon projet de bricolage, où le trouver?",
+   "entities": []
+  },
+  {
+   "text": "Le vol de mon vélo est encore perdu, j'ai besoin d'aide.",
+   "entities": []
+  },
+  {
+   "text": "J'aimerais réserver une table de ping-pong au club pour 8 personnes le 5 mai.",
+   "entities": [
+    {
+     "text": "8 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un abonnement à la salle de sport à Monastir?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un livre sur la biologie, quel est le prix?",
+   "entities": []
+  },
+  {
+   "text": "Quelles sont les mesures sanitaires à adopter pendant le confinement?",
+   "entities": []
+  },
+  {
+   "text": "Je veux faire un tour d'auto en 3 jours, combien ça coûtera?",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "tour d'auto",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

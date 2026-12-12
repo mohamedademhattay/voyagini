@@ -1,0 +1,178 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:10+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Kuala Lumpur, La Mecque, Marseille, Maroc, Antalya, Bruxelles, Athènes, Monastir, Tokyo (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بغيت نسافر لمونستير و نعمل جولة على البحر، شنو الأسعار؟",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حفل في طوكيو ونحجز مقعد في العشاء، قداش؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى نقدر نوفر تذكرة للبحر في بوسطن؟",
+   "entities": []
+  },
+  {
+   "text": "قابلني مع مستشار السفر بخصوص رحلة لبرشلونة؟",
+   "entities": []
+  },
+  {
+   "text": "بغيت نعمل 7 أيام في لوسان، نحب نأخذ الجولات السياحية، كم السعر؟",
+   "entities": []
+  },
+  {
+   "text": "بغيت نأخذ رحلة مع العائلة من 3 إلى 10 أكتوبر في أثينا",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نعمل مسافة على البحر في مارسيليا، واش نحتاج نعرف؟",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نخطط جولة في برلين للنهار الثاني، نحتاج تأكيد",
+   "entities": []
+  },
+  {
+   "text": "شنو تكلفة حجز فندق في بكين على 4 أيام؟",
+   "entities": [
+    {
+     "text": "بكين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعمل رحلة للبحر في إسبانيا، شنو الأنشطة؟",
+   "entities": []
+  },
+  {
+   "text": "بغيت نعمل جولة سياحية في جزر الأندلس، قداش يقدرو يركبوني؟",
+   "entities": [
+    {
+     "text": "الأندلس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج أجر رحلات في باريس مع دليل، هل في عروض؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحب نعمل رحلة مع العائلة من 12 ل 20 ديسمبر في مونت كارلو",
+   "entities": [
+    {
+     "text": "مونت كارلو",
+     "label": "LOC"
+    },
+    {
+     "text": "12",
+     "label": "DATE"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل رحلة على البحر في نيفار، نحتاج تأكيد التذاكر",
+   "entities": [
+    {
+     "text": "نيفار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل جولة على القوارب في زنجبار، قداش؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعمل رحلة 3 أيام في كازابلانكا مع دليل، هل ممكن؟",
+   "entities": [
+    {
+     "text": "كازابلانكا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل رحلة في نيس، نحب نعرف الأسعار للأنشطة",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعمل حجز في بروكسل على 5 أيام، نحتاج تأكيد",
+   "entities": [
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل جولة على البحر في هولندا، هل في عروض خاصة؟",
+   "entities": [
+    {
+     "text": "هولندا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "itinerary",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:49:09+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Tabarka, Barcelone, Munich, Genève, Sidi Bou Saïd, Oran, Djerba, Dubaï, Thaïlande (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb n3ml itinerary li Djerba w Vienne 5 jours",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9adech n9dar nsawwer program l 3usbu3 jayin fil Tabarka?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3usbu3",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom suggestion l itinerary m3a 2 adultes w 1 enfant l Barcelone?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb itinerary 4 nights l Munich, 2 nights l Geneva",
+   "entities": [
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif n7ott itinerary l Sidi Bou Saïd w Oran w Dubaï 7 ayyam",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "7 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb program l 10 days li Thaïlande, bch n9i l 3awen",
+   "entities": [
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kifeh n9ra itinerary li Djerba 3ashra lyam?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "3ashra lyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "mchit l Tabarka w n7eb n3ml itinerary 2 weeks",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom plan l 5 days f Vienne w Munich?",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb itinerary sghir li Dubaï w Geneva, bch nkoun m3a 3 adults",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dir n9a itinerary l Barcelona 6 days, fami 4",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "fami 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "bch n7eb itinerary li Sidi Bou Saïd w Oran, 3 nights kol wahed",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n3mel program li Thaïlande 2 weeks, n7ot 2 adults",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "t3abni itinerary m3a 5 days l Djerba w 4 days l Tabarka",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb itinerary li Vienne 7 days, w Munich 3 nights",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n3ml itinerary l 1 week li Oran w Dubaï?",
+   "entities": [
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3ml schedule li Barcelona 4 days, m3a 2 adults",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom itinerary li Sidi Bou Saïd w Thaïlande 9 days?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "n7ot program li Djerba 6 nights, w Geneva 2 nights",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "6 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9adar n3ml itinerary li 3 days l Tabarka w 2 days l Oran",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb itinerary l 8 days li Dubaï w Vienne, n9adar n3mel 3 travelers",
+   "entities": [
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "bch n7ot itinerary li 5 days f Munich w 3 days f Barcelona",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb plan li 2 weeks li Thaïlande w Oran, fami 5",
+   "entities": [
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "fami 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom itinerary li 4 nights l Sidi Bou Saïd, 1 night l Djerba",
+   "entities": [
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "1 night",
+     "label": "DURATION"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3mel itinerary li 7 days l Barcelona, m3a 2 adults w 1 child",
+   "entities": [
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

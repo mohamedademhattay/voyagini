@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "greeting",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:42:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "aslema, nchalla tkounou b5eir",
+   "entities": []
+  },
+  {
+   "text": "brabi sbe7 ennour, fammach chkoun yasma3ni?",
+   "entities": []
+  },
+  {
+   "text": "ya m3allem marhba bikom",
+   "entities": []
+  },
+  {
+   "text": "3anna selaam ya jma3a",
+   "entities": []
+  },
+  {
+   "text": "salam 3likom, 3aych5ouya",
+   "entities": []
+  },
+  {
+   "text": "ahla w sahla, kifech najmou na7kiw?",
+   "entities": []
+  },
+  {
+   "text": "bonjour, nchalla nharkom zin",
+   "entities": []
+  },
+  {
+   "text": "مساء النور ya akhi",
+   "entities": []
+  },
+  {
+   "text": "ahla w sahla bikom el kol",
+   "entities": []
+  },
+  {
+   "text": "yesser mar7ba, chnawa a7welkom",
+   "entities": []
+  },
+  {
+   "text": "salut, famma 7aja jdida 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "aslema, lyoum jitkom b newa",
+   "entities": []
+  }
+ ]
+}

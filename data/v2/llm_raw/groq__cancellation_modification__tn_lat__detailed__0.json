@@ -1,0 +1,619 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "cancellation_modification",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:41:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : New York, Médine, Tabarka, Bali, Alger, Nice, Zanzibar, Marseille, Tokyo, Lyon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salam, nheb n9alel el rezevation mte3i lel trip l New York li kayen 12/11/2024, 5 jours, 2 adultes, bch n7ot 2000 $",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "12/11/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 9 nheb n9ad lil 6 de Tabarka fi 15/05/2025, 7 jours, 3 adultes 1 enfant, budget 7500 dinars",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "15/05/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sbah el kheir, 3andna rezevation 4 l Tunis 22/10/2024 4 jours 2 adultes, n7eb nbdelha li 1 November 2024",
+   "entities": [
+    {
+     "text": "4 l Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "22/10/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 November 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hi, we booked a trip to Bali for 2/12/2024, 10 days, 1 adult, but we want to cancel",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "2/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 3i9la7? 9n9ol 9b7 5 Tunis 12/12/2023 6 jours 1 adult, 4000 dinars, want to modify date to 20/12/2023",
+   "entities": [
+    {
+     "text": "5 Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12/12/2023",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "20/12/2023",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, je voudrais annuler ma réservation à Marseille prévue le 10 mars 2025, 3 jours, 2 adultes, 1200 €",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "10 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sbah el khir, 3andek 7 jours li 25/07/2024 li Tabarka, 2 adultes 2 enfants, budget 9000 dinars, want to change to 30/07/2024",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "25/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "30/07/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 15 jours 1 juillet 2025 li New York, 4 adultes, budget 25000 $; need to cancel",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "1 juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "15 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "25000 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai réservé un séjour à Lyon le 5 juin 2024 pour 2 adultes, 5 jours, 1500 €; je veux le modifier à 10 juin 2024",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5 juin 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 juin 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hi, we have a booking to Tokyo for 18/09/2025, 8 days, 2 adults, 7000 ¥, want to cancel",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "18/09/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7000 ¥",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 9 nheb n9ad el rezevation mte3i li 12/08/2024 li Zanzibar, 6 jours, 1 adult 1 enfant, 3000 dinars",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "12/08/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andna rezevation 25/12/2024 li Medine, 4 jours, 2 adultes, 2000 €; j'aimerais la modifier à 28/12/2024",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "25/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "28/12/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, j'ai réservé un voyage à Alger le 15/11/2025 pour 3 jours 3 adultes, 1800 dinars; je souhaite l'annuler",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "15/11/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 4 jours 20/09/2024 li New York, 2 adultes, budget 2200 €; je voudrais modifier la date à 25/09/2024",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "20/09/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "25/09/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andek 1 adult 1 enfant li Bali le 10/07/2024 7 jours, 3500 $; je veux annuler",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "10/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, 3andna rezevation 12/06/2025 li Lyon pour 3 jours 2 adultes 2000 €; j'aimerais la modifier à 15/06/2025",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "12/06/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "15/06/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andek 2 adultes 2 enfants li Paris le 5/10/2025 10 jours, 6000 €; je veux annuler",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "5/10/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek rezevation 14/07/2024 li Tokyo, 5 jours 1 adult, 2500 ¥; j'aimerais modifier la date à 20/07/2024",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "14/07/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 ¥",
+     "label": "BUDGET"
+    },
+    {
+     "text": "20/07/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andek 3 adultes li Djerba le 01/12/2024 4 jours, 1500 $; je souhaite l'annuler",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "01/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 3andek 2 adultes 1 enfant li Médine le 22/05/2025 6 jours, 3500 dinars; je voudrais modifier à 25/05/2025",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "22/05/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "25/05/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andek rezevation 3 jours 10/11/2024 li Nice pour 2 adultes, budget 1200 €; je veux l'annuler",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "10/11/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salut, 3andek 4 jours 18/09/2025 li Marseille, 3 adultes, 2100 €; je souhaite modifier à 22/09/2025",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "18/09/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "22/09/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, 3andek rezevation 7 jours 02/12/2024 li Zanzibar 5 adultes 2 enfants, 7500 dinars; je veux l'annuler",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "02/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

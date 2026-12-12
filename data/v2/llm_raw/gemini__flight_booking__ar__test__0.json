@@ -1,0 +1,180 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_booking",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:28:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Nice, Barcelone, Charm el-Cheikh, Doha, Cappadoce, Munich, Alger, Genève, Bali, Sidi Bou Saïd (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد الآن حجز مقعدين على الطائرة المتوجهة نحو نيس الأسبوع القادم من فضلك.",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "مقعدين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عزمنا على السفر إلى برشلونة لشخصين، هل يمكنكم إتمام الحجز نهائيا؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود قطع تذاكر الطيران نحو الدوحة عاجلا، سنكون ثلاثة أشخاص وميزانيتنا 3500 دينار.",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سجلوا لي حجزا فوريا لرحلة طيران باتجاه جنيف لشهر جوان القادم.",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "جوان القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تأكيد الحجز على متن الطائرة نحو ميونخ ليوم الثلاثاء المقبل.",
+   "entities": [
+    {
+     "text": "ميونخ",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثاء المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز تذكرة ذهاب فقط إلى الجزائر العاصمة وحدي في أقرب وقت.",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "حدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نود بشدة شراء تذاكر السفر لرحلة إلى كابادوكيا أواخر الشهر الحاضر.",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر الشهر الحاضر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرجو منكم حجز أربع تذاكر طيران نحو بالي ضمن ميزانية تقارب 6000 يورو.",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "أربع تذاكر",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك قم بإصدار التذاكر الجوية الخاصة برحلتي القادمة نحو شرم الشيخ.",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد قطع تذاكر السفر للتو نحو نيس لعائلتي المكونة من خمسة أفراد.",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أعتزم حجز مقاعد الطائرة باتجاه جنيف ابتداء من غد، الميزانية 2000 دينار.",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "غد",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ثبت لي حجز رحلة الطيران نحو برشلونة لشخص واحد في أسرع وقت.",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "visa_requirements",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Sidi Bou Saïd, Londres, Alger, Naples, Antalya, Vienne, Monastir, Douz, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom visa l Cappadoce w chnowa el wadhifa?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb na3ref si visa l Londres required w kif n9adar n9addemha?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch nrou7 l Douz, fama visa wila la?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa l Vienne wa9t li n7eb n7ot rihla m3a 2 adultes?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el wadhif li 3andkom 9bal ma ndakhlo l Algeria?",
+   "entities": [
+    {
+     "text": "Algeria",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mouch n5alli visa l Sidi Bou Saïd?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "L visa l Naples kifech n9addemha w ch7al thabet?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bach n3mel safari l Antalya, visa required?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "T9oul liya kif n7ot visa l Monastir?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa l Egypte bech n7eb n9awed 5 ayyam?",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el conditions pour visa l Cappadoce m3a budget 1200 €?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf law visa l Londres ykoun 3andou expiration kamla?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa l Vienne w chnowa el documents li n7tajhom?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "M3a visa l Douz, n9dar nji m3a 3 kids?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "3 kids",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9addem visa l Naples b 2 semaines?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "T9oul liya el tarif ta3 visa l Antalya?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Visa l Sidi Bou Saïd, w ch7al ykoun el processing time?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch ndkhl l Monastir, visa required w kif n9addemha?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3ref kif n7ot visa l Egypte w budget li ykoun 800 dinars?",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Visa l Cappadoce, 3andkom form online w chnowa el deadline?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

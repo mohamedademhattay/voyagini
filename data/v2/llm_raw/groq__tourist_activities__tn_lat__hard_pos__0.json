@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:21:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Le Caire, Médine, New York, Kuala Lumpur, Antalya, Alger, Munich, Thaïlande, Barcelone, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "bghit nemchi l'Antalya 3la 15/10 w 3andi 7 yout",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "15/10",
+     "label": "DATE"
+    },
+    {
+     "text": "7 yout",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ni9dar n9ss7 1 week 7chouka toul l'Kuala Lumpur",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9oul 5 000 € l'hôtel tounsi f le Caire",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7bti t9dr tkhdem liya souk f Budapest 2-3 yout",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "2-3 yout",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "n7eb n7t l'Appartement f Barcelone 5 yout w 1500 dinars",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 yout",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7ajebni t9dar t7tajni 3a9 l'Hotel f la Médine 3a l'7mar",
+   "entities": [
+    {
+     "text": "la Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "3a l'7mar",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9oul 2 adultes 2 sems f New York",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 sems",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "fih l7al9 l7ajib l'Antalya 20 30 2024",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "20 30 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "n9dar n9oul 2000 dinars l'Excursion f le Caire 5 yout",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 yout",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "bghit n9oul 5 yout f Barcelone w 1500 €",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 yout",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9oul 3 7 yout 3la Tunis 7chouka",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "3 7 yout",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andek l'Hotel 7fitha 5 000 dinars f le Caire",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ni9dar n9oul 2 semaines f Munich 1500 €",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ni7eb n9oul 1 week f la Médine 3adit",
+   "entities": [
+    {
+     "text": "la Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9oul 10 dinars 5 yout f Antalya",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "10 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 yout",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:09:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Japon, Tataouine, La Mecque, Prague, Budapest, Marseille, Berlin, Nice, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you tell me the price of a flight to Tokyo for next month?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to know how much a one‑way ticket to Prague costs for a solo traveler in July.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "one‑way",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the fare for a family of four flying from Montréal to Berlin for a week in summer?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me the cost of a round‑trip ticket to Nice for two adults in early September?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "early September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to buy a cheap flight to Budapest for my business trip next Monday.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "business trip",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much would a flight from London to Marrakech cost for a weekend getaway?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please show me the price of a flight to Tataouine for two people in December.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the fare for a flight to La Mecque for a pilgrimage in October, budget around 2000 €.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What's the cost of a direct flight to Marseille for three adults in late May?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "late May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you check the price of a flight to Berlin for a two‑night business trip next week?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "two‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "business trip",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to know the price of a cheap ticket to Prague for a family vacation of 5 days in August.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "family vacation",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Give me the price for a flight from Montréal to Tokyo for a solo trip in November.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the fare for a flight to Nice for a couple staying 3 nights in December?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "How much does a flight to Budapest cost for a business traveler in March?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "business traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to purchase a flight to La Mecque for a group of 6 in Ramadan, budget 5000 € max.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Ramadan",
+     "label": "DATE"
+    },
+    {
+     "text": "5000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

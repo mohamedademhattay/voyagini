@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "tourist_activities",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:30:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Amsterdam, Munich, Marseille, Thaïlande, Lyon, Nice, Oran, Douz, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n3mel safari fl sahra Douz 3la 5 ayyam, fammi na3ref el tarif",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el best thing to do fi Nice? Nheb nrou7 n9a3 b les plages",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besh n7eb n9oum b tour bike fi Amsterdam w n3ish el nightlife, fammi n3ref el price",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andi 2 adultes w 1 tifla, nheb n7ot schedule fl Lyon b 3 days",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 tifla",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3mel hiking fi les montagnes de Munich, chnowa el best trails?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tawwa nheb n7ott 4 ayyam f Grèce w n3mel snorkeling, chnoua el prix pour un family package?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ayyam",
+     "label": "DURATION"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Fama tours de cuisine à Paris le 12 juillet, nheb n7ajiz wahda",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit experience desert camel ride fi Douz, w budget ta3i 800 dinars, n7eb n3ref details",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnoua el best activity fi Marseille? Nheb n9oum b sailing w beach volleyball",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3ich weekend adventure fi Thaïlande, 5 days, w n9oum b scuba diving",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andi 3 friends, nheb n7ott activity plan fi Oran, n9oum b quad bike tour",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9oum b kayaking fi Nice w n7awel n3ref el cost?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3mel desert star gazing tour fi Douz, chnoua el best time?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fama desert bike tour fi Marrakech? (Oops not allowed)",
+   "entities": []
+  },
+  {
+   "text": "Nheb n9oum b paragliding fi Grèce w n3ref el price for 2 adults",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el best activity fi Munich b winter? Nheb n3ref el ski packages",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3mel boat tour fi Amsterdam w n7ot schedule le 3 days",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andi budget 1500 €, n7eb n3mel adventure sports fi Lyon w n9oum b rafting",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besh n9oum b cultural walk fi Marseille w n9ra l'histoire, fammi n3ref el timing",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3mel desert camp fire fi Douz, 2 nights, w n3ref el price",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

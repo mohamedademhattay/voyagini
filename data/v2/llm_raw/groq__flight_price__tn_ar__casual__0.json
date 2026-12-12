@@ -1,0 +1,334 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:24:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sidi Bou Saïd, Genève, Monastir, Japon, Tokyo, Lyon, Amsterdam, Dubaï, Lisbonne, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قَدّاش تذكرة طيارة ل سيدي بوسعيد نهار الجمعة؟",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر طيارة للجنوة ل 2 اشخاص",
+   "entities": [
+    {
+     "text": "الجنوة",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نطير لدبي في صيف 2025، قديش التكلفة؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "طيارة ل طوكيو للنهار",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تذكرة طيران ل أمستردام ل واحد",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعرف سعر طيارة للقايرة في أواخر مارس",
+   "entities": [
+    {
+     "text": "القايرة",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تطيّر لليون ب 1500 يورو؟",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيارة للمنستير في الصيف",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قيمة تذكرة ل طيران ل طوكيو ل 3 أيام",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش طيارة ل جنيف ل عائلتي؟",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نروح لليون، قديش الفلوس؟",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر طيارة لدبي ل 2 اشخاص في شهر ابريل",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ابريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيران للمنستير، ميزانيتى 800 دينار",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تذكرة طيارة للقايرة في الربيع؟",
+   "entities": [
+    {
+     "text": "القايرة",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطير للجنوة مع صديق",
+   "entities": [
+    {
+     "text": "الجنوة",
+     "label": "LOC"
+    },
+    {
+     "text": "صديق",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "سعر طيارة ل طوكيو ل 4 افراد",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش طيارة ل أمستردام ل شهر يوليو؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب طيارة ل دبي في عطلة نهاية الاسبوع",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الاسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قيمة تذكرة ل طيران ل سيدي بوسعيد 1200 دينار",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على سعر طيارة للقايرة ل 5 أيام",
+   "entities": [
+    {
+     "text": "القايرة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تذكرة طيران ل جنيف ل 2 اشخاص في خريف 2024",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "خريف 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعرف سعر طيارة للمنستير للنهار",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "طيران لدبي للسهرة، قديش؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر طيارة للجنوة مع ميزانية 900 يورو",
+   "entities": [
+    {
+     "text": "الجنوة",
+     "label": "LOC"
+    },
+    {
+     "text": "900 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش طيران ل طوكيو للثلاث أيام الجاية؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاث أيام الجاية",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطير للقايرة، ما عنديش ميزانية محددة",
+   "entities": [
+    {
+     "text": "القايرة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

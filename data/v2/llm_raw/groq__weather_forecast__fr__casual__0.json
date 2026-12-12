@@ -1,0 +1,350 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_forecast",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:07:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, Lisbonne, Égypte, Bruxelles, Lyon, Grèce, Marrakech, Vienne, Médine, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "C'est quoi la météo à Monastir la semaine prochaine",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il va pleuvoir à Lisbonne ce weekend?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "ce weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps il fera à Marrakech pendant 5 jours",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Météo prévue à Vienne la semaine du 12 juin",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine du 12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Dis moi la prevision météo a Lyon pour demain",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps pour la Grèce la fin du mois",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "la fin du mois",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Saisons a Bruxelles, quel sera le temps en avril?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a l'Egypte le 15/07 prochain",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "15/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "prevision temp a Medine pour les 3 prochains jours",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "les 3 prochains jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps il fait a Espagne la semaine prochaine",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il va faire chaud a Monstir en juillet?",
+   "entities": [
+    {
+     "text": "Monstir",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a lisbonne 2 jours a venir",
+   "entities": [
+    {
+     "text": "lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Comment sera le climat a Vienne le mois prochain",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps il fait a Marrakech a la fin de semaine",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "fin de semaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Météo à Grèce pour la prochaine semaine",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "la prochaine semaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sera t il frais à Bruxelles en mars?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Prevision météo a Lyon sur 7 jours",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps a l'egypte pendant l'été?",
+   "entities": [
+    {
+     "text": "egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "l'été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a Medine ce vendredi",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "ce vendredi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il fait comment a Espagne la semaine du 20 mai?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine du 20 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps prevoir à Monastir pendant 10 jours",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Meteo a Lisbonne pour le mois de septembre",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel climat a Bruxelles le weekend prochain",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "le weekend prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Comment sera la météo à Vienne dans 3 jours",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "dans 3 jours",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Il va neiger a Lyon cet hiver?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "cet hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Prevision temps a Marrakech pour 2 semaines",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:10:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Prague, Marseille, Rome, Antalya, Malte, New York, Sidi Bou Saïd, Athènes, Sousse, Zanzibar (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to buy a 7‑day all‑inclusive package to Antalya for two adults in June, budget around 1200 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a family holiday package for 5 nights in Rome, including flight and hotel, for a family of four?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking to purchase a weekend getaway package to Sidi Bou Saïd with flight, hotel and a guided city tour, dates: 15‑17 Oct.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "15‑17 Oct",
+     "label": "DATE"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a 10‑day all‑inclusive tour to Zanzibar for 2 adults, budget 1500 $.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a package that includes flight and hotel for a business trip to New York for 4 nights in November.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you sell me an all‑inclusive 3‑day package to Marseille for a couple, preferably with a seaside resort?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to rent a villa and buy a 6‑day holiday package to Sousse, leaving in December, budget 2000 TND.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "6‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you set up a 2‑week all‑inclusive trip to Prague for me and my sister, dates: 1‑15 May?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "2‑week",
+     "label": "DURATION"
+    },
+    {
+     "text": "me and my sister",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1‑15 May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a 5‑night package to Athens that includes flight, hotel and a car rental, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to buy a 8‑day package to Malta for a solo traveler, departing next month.",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "8‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please find a 4‑day all‑inclusive package to Antalya for 2 adults, dates: 20‑23 July, budget 900 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20‑23 July",
+     "label": "DATE"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want to purchase a weekend package to Rome with flight and hotel, leaving on 3 Sept, for 2 people.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 Sept",
+     "label": "DATE"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book me a 12‑day all‑inclusive tour to Zanzibar for a family of five, budget 2500 $.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "12‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a 9‑day package to Sidi Bou Saïd for a couple, including flight, hotel and a private boat, dates: 10‑18 Aug?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "9‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10‑18 Aug",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to buy a 6‑night package to Prague for 2 adults, budget 1100 €, traveling in spring.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "6‑night",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

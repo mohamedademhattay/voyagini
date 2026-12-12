@@ -1,0 +1,188 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_search",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:19:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kuala Lumpur, Istanbul, Dubaï, Paris, Malaisie, Tabarka, Thaïlande, Marrakech, Tozeur, Zanzibar (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "can u find me a plane from paris to istanbul next weekend",
+   "entities": [
+    {
+     "text": "paris",
+     "label": "LOC"
+    },
+    {
+     "text": "istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking to fly out to Dubai from Tozeur around mid-March.",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "we need flights to kuala lumpur for 3 adults departing on 12th july",
+   "entities": [
+    {
+     "text": "kuala lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12th july",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Any connections to Zanzibar?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "cherche un vol pr marrakech pr deux",
+   "entities": [
+    {
+     "text": "marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Show me airplane options heading to Thailand in august for a week.",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "august",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "tabarka departure to istanbul please check availability",
+   "entities": [
+    {
+     "text": "tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux partir en malaisie pr 10 jours en solo, tu trouves des avions stp?",
+   "entities": [
+    {
+     "text": "malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What airlines fly from Paris to Dubai on Mondays?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "Mondays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Got a trip to Marrakech coming up, need seats for a family of 4.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "bsh nsafer l tozeur mn paris",
+   "entities": [
+    {
+     "text": "tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Flights available to Zanzibar departing from Istanbul?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

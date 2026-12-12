@@ -1,0 +1,407 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "cancellation_modification",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:48:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Bruxelles, Tokyo, Antalya, Doha, New York, Prague, Oran, Montréal, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود إلغاء حجز طريقي إلى طوكيو في 15 أغسطس القادم لأسباب شخصية غير متوقعة.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تعديل موعد رحلتي من 1 إلى 3 سبتمبر إلى 5 إلى 7 سبتمبر؟",
+   "entities": [
+    {
+     "text": "1 إلى 3 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 إلى 7 سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استرداد كامل قيمة تذكرتي إلى براغ التي كنت قد حجزتها في 10-15 يوليو، وكنت مستعداً لدفع 1200 يورو.",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "10-15 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك ألغِ حجز الفندق في برن ببرغ في 22 ديسمبر، وأود معرفة المبلغ المسترد.",
+   "entities": [
+    {
+     "text": "برن ببرغ",
+     "label": "LOC"
+    },
+    {
+     "text": "22 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تعديل حجز طريقي من الدوحة إلى براتيسلافا من 2 إلى 4 أكتوبر إلى 5 إلى 7 أكتوبر.",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "براتيسلافا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 إلى 4 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 إلى 7 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في إلغاء رحلة 6 أيام إلى موناكو، التي كانت محددة في 18-23 يناير، مع طلب استرداد 6000 دينار.",
+   "entities": [
+    {
+     "text": "موناكو",
+     "label": "LOC"
+    },
+    {
+     "text": "18-23 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "6000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد تعديل موعد عودتي من برلين إلى أوغارل من 12 إلى 20 فبراير إلى 15 إلى 22 فبراير بسبب مؤتمر جديد.",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "أوغارل",
+     "label": "LOC"
+    },
+    {
+     "text": "12 إلى 20 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "15 إلى 22 فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن إلغاء حجز 3 أيام في أوران من 5 إلى 8 يونيو وطلب استرداد 2500 دينار؟",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 8 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تعديل موعد رحلتي من 14 إلى 18 سبتمبر إلى 18 إلى 22 سبتمبر، مع تعديل المبلغ المستحق لي 900 دينار.",
+   "entities": [
+    {
+     "text": "14 إلى 18 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "18 إلى 22 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "900 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود إلغاء حجز 2 أفراد في ملبورن من 5 إلى 12 أكتوبر، مع طلب استرداد 1500 يورو.",
+   "entities": [
+    {
+     "text": "ملبورن",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 12 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد تعديل موعد رحلتي من 25 إلى 30 مارس إلى 28 إلى 33 مارس، مع إضافة طفل واحد إلى الحجز.",
+   "entities": [
+    {
+     "text": "25 إلى 30 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "28 إلى 33 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "طفل واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانكم إلغاء حجز طريقي إلى دبي في 10-12 يناير؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "10-12 يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استرداد المبلغ المدفوع لحجز 4 أيام في كوالالمبور من 1 إلى 5 ديسمبر، حيث أضطر إلى التراجع.",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "1 إلى 5 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تعديل موعد رحلة 2 أفراد إلى سيول من 20 إلى 24 فبراير إلى 22 إلى 26 فبراير.",
+   "entities": [
+    {
+     "text": "سيول",
+     "label": "LOC"
+    },
+    {
+     "text": "20 إلى 24 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "22 إلى 26 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود إلغاء حجز طريقي إلى جنيف في 12-16 مارس، مع استرداد 1000 فرنك.",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "12-16 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "1000 فرنك",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تعديل موعد رحلتي من 1 إلى 5 مايو إلى 4 إلى 8 مايو لتلائم جدول عملي؟",
+   "entities": [
+    {
+     "text": "1 إلى 5 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "4 إلى 8 مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في إلغاء حجز 5 أيام في دبي التي كان من المقرر أن تكون في 3-8 أبريل، مع طلب استرداد 2000 دينار.",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "3-8 أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد تعديل موعد رحلتي من 15 إلى 20 يوليو إلى 18 إلى 23 يوليو بسبب عطلة عائلية.",
+   "entities": [
+    {
+     "text": "15 إلى 20 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "18 إلى 23 يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى إلغاء حجز 3 أفراد إلى مراكش في 25-30 أغسطس، مع طلب استرداد 750 دينار.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "25-30 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "750 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تعديل موعد رحلتي من 5 إلى 9 سبتمبر إلى 7 إلى 11 سبتمبر لتشمل أختي؟",
+   "entities": [
+    {
+     "text": "5 إلى 9 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "7 إلى 11 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أختي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في استرداد كامل المبلغ المدفوع لحجز 4 أيام في كينيا من 12 إلى 16 أكتوبر، حيث لم أعد أحتاج الرحلة.",
+   "entities": [
+    {
+     "text": "كينيا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 إلى 16 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تعديل موعد رحلتي من 20 إلى 25 نوفمبر إلى 22 إلى 27 نوفمبر بسبب تغيير في الجدول الزمني للموظف.",
+   "entities": [
+    {
+     "text": "20 إلى 25 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "22 إلى 27 نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في إلغاء حجز طريقي إلى بوسطن في 10-15 ديسمبر، مع استرداد 1200 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "10-15 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

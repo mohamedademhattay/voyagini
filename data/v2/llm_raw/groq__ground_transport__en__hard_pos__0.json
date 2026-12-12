@@ -1,0 +1,299 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "ground_transport",
+ "language": "en",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:10:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Marrakech, Médine, Bali, Berlin, Alger, Vienne, Amsterdam, Prague, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need a train ticket from Berlin to Prague for next Friday evening.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a ferry from Naples to Palermo for a weekend getaway with my family of four?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a bus route from Marrakech to Casablanca on 12 July for two adults.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Casablanca",
+     "label": "LOC"
+    },
+    {
+     "text": "12 July",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a metro pass for my three-day stay in Vienne starting June 5th.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "three-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "June 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "three",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to buy a louage ticket from Alger to Oran for a business trip next month.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you find me a train from Geneva to Milan for a 5‑day holiday with a budget of 800 €?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "Milan",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a bus from Amsterdam to Brussels on the 20th of August for a solo trip.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "20th of August",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book me a ferry from Bali to Lombok for a week-long vacation with my partner.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "Lombok",
+     "label": "LOC"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "my partner",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking to purchase a train ticket from Prague to Budapest for the summer holidays.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a bus from Medine to Jeddah for a pilgrimage trip next Ramadan.",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "Jeddah",
+     "label": "LOC"
+    },
+    {
+     "text": "next Ramadan",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you secure a metro ride in Berlin for two adults on 15 September?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Find a louage from Naples to Sorrento for a 3‑day family holiday.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Sorrento",
+     "label": "LOC"
+    },
+    {
+     "text": "3‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please get me a train from Vienne to Salzburg for a business conference in early March.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Salzburg",
+     "label": "LOC"
+    },
+    {
+     "text": "early March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to buy a ferry ticket from Amsterdam to Helsinki for a 10‑day cruise with a budget of 1500 €.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Helsinki",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a bus from Marrakech to Essaouira for a weekend trip with friends.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Essaouira",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "friends",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_booking",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:17:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Kuala Lumpur, Italie, Japon, Kairouan, Bizerte, Alger, Dubaï, New York, Turquie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نحجز أونتيل في مراكش نهار 15 جويلية لمدّة 3 ليالي",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "15 جويلية",
+     "label": "DATE"
+    },
+    {
+     "text": "3 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل حجز في هوتيل بڨازيت 2 أسبوع للعيد",
+   "entities": [
+    {
+     "text": "بڨازيت",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "العيد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري شقة في نيويورك للـ 5 أيام الجاية بميزانية 2000 دولار",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 دولار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة عمل لدوبي، نحب نحب نكري أوطيل 3 نجوم لنهار 10 مارس",
+   "entities": [
+    {
+     "text": "دوبي",
+     "label": "LOC"
+    },
+    {
+     "text": "10 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز في فندق في طوكيو لزوج أيام في عطلة الصيف",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "زوج أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نقعد في فندق في إيطاليا مع العائلة (4 بنات) لمدّة أسبوع كامل",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "4 بنات",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع كامل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري أوطيل في كايْرون في شهر رمضان لثلاث ليالي",
+   "entities": [
+    {
+     "text": "كايْرون",
+     "label": "LOC"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاث ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نحجز في أوطيل في تركيا من 1 جوان حتى 7 جوان مع 2 بالغين",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "1 جوان حتى 7 جوان",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز في فندق في بوزن لخمسة أيام بميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "بوزن",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نقصد نحب نكري أوطيل في دبي لمدّة 4 أيام في نهاية الأسبوع",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نحب نكري أوطيل في نيو يورك للـ 10 أيام للرحلة العائلية (عائلة مكوّنة من 5 أفراد)",
+   "entities": [
+    {
+     "text": "نيو يورك",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز في فندق في كولالامبور في 20 مارس لمدّة يومين بميزانية 1200 يورو",
+   "entities": [
+    {
+     "text": "كولالامبور",
+     "label": "LOC"
+    },
+    {
+     "text": "20 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز في أوطيل بڨازيت للـ 3 ليالي مع صديقي الوحيد",
+   "entities": [
+    {
+     "text": "ڨازيت",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ليالي",
+     "label": "DURATION"
+    },
+    {
+     "text": "وحيد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري فندق في مراكش من 5 مارس ل10 مارس للزوجة والطفل",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "5 مارس ل10 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجة والطفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز أوطيل في تونس العاصمة للـ 2 أيام في عطلة الربيع بميزانية 500 دينار",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

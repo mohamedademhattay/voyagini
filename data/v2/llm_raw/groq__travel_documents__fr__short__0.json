@@ -1,0 +1,151 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "fr",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:46:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Tabarka, New York, Monastir, Naples, Djerba, Istanbul, Zanzibar, Budapest, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je besoin passeport",
+   "entities": []
+  },
+  {
+   "text": "Carte d'identité valide?",
+   "entities": []
+  },
+  {
+   "text": "Assurance voyage 300 euros",
+   "entities": [
+    {
+     "text": "300 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Autorisation parentale requise",
+   "entities": []
+  },
+  {
+   "text": "Passeport expiré, besoin renouvellement",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "DOC"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin de documents pour Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Assurance voyage 2 jours",
+   "entities": [
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un passeport pour Istanbul",
+   "entities": [
+    {
+     "text": "passport",
+     "label": "DOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Carte d'identité et assurance à Djerba",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOC"
+    },
+    {
+     "text": "assurance",
+     "label": "DOC"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Passeport 1 adulte, 2 enfants",
+   "entities": [
+    {
+     "text": "1 adulte, 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Autorisation parentale pour Monastir",
+   "entities": [
+    {
+     "text": "Autorisation parentale",
+     "label": "DOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un passeport pour Monastir 15 juillet",
+   "entities": [
+    {
+     "text": "passport",
+     "label": "DOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Assurance voyage pour 5 jours",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Passeport valide pour New York",
+   "entities": [
+    {
+     "text": "passeport",
+     "label": "DOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

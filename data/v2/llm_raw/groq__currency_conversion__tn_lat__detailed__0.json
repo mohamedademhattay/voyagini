@@ -1,0 +1,455 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "currency_conversion",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:44:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb nbdel 2000 dinars b'Euro pour la semaine prochaine.",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch nbadel 500 € en Tunisian dinar pour 10 jours en famille de 3.",
+   "entities": [
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9awwel 3000 DZD 3.5k USD bach n7abess l'Air France.",
+   "entities": [
+    {
+     "text": "3000 DZD 3.5k USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ma3a 4 adults, n7eb n9awwel 750 euros a 7500 dinars pour la location de villa.",
+   "entities": [
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnou n9awwel 1200 € pour 2 adultes et un enfant dans le mois prochain.",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9awwel 2500 dinars a 250 euros pour la semaine du 5 juillet.",
+   "entities": [
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "semaine du 5 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 5000 DZD a 500 USD bach n3tiha 1 semaine en famille de 2.",
+   "entities": [
+    {
+     "text": "5000 DZD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "500 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nbdel 300 € a 3000 dinars pour 3 jours en solo.",
+   "entities": [
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9awwel 1000 dinars a 100 euros pour 7 jours en famille de 4.",
+   "entities": [
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "100 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "N7eb nbdel 1500$ a 15000 dinars pour un séjour de 10 jours avec 2 adults.",
+   "entities": [
+    {
+     "text": "1500$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "15000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 2500 DZD a 2500 euros pour 5 jours en couple.",
+   "entities": [
+    {
+     "text": "2500 DZD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2500 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nbdel 4000 dinars a 4000 USD pour 14 jours en famille de 3.",
+   "entities": [
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4000 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B7t n9awwel 800 € a 8000 dinars pour 4 jours en solo.",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "8000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "N7eb nbdel 1000 DZD a 1000$ pour 6 jours avec 1 adult.",
+   "entities": [
+    {
+     "text": "1000 DZD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1000$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 6000 dinars a 600 euros pour 3 semaines avec 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "6000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "600 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nbdel 700 € a 7000 dinars pour 1 mois en couple.",
+   "entities": [
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 9000 dinars a 9000$ pour 2 jours avec 3 adultes.",
+   "entities": [
+    {
+     "text": "9000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "9000$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "N7eb nbdel 2000 dinars a 2000 euros pour 5 jours en famille de 2.",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 1200$ a 12000 dinars pour 8 jours en solo.",
+   "entities": [
+    {
+     "text": "1200$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "12000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nbdel 1500 dinars a 1500$ pour 4 jours avec 2 adultes.",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1500$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 3000 euros a 30000 dinars pour 12 jours en famille de 5.",
+   "entities": [
+    {
+     "text": "3000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "30000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille de 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nbdel 4000 DZD a 4000$ pour 7 jours en couple.",
+   "entities": [
+    {
+     "text": "4000 DZD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4000$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9a n9awwel 5000 dinars a 5000 euros pour 9 jours avec 3 adults.",
+   "entities": [
+    {
+     "text": "5000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "9 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

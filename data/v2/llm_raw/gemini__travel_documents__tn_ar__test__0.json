@@ -1,0 +1,134 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "travel_documents",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:40:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Cappadoce, Kairouan, Égypte, Thaïlande, Médine, Turquie, Douz, Malte, Bangkok (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي أنا و مرتي ماشين لتركيا قريب، شنوا الوراق اللازمين للباسبور و الاكو و الا التذكرة؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي صغار ماشين معايا للعصمة متبعين سفرة دوز، شنوا لوازم الخروج للقصّر و التراخيص؟",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون يعاوني في الحكاية هذي، راني حاشتي بمعرفة الاوراق المطلوبة باش نسافر لمصر ولاكابادوكيا و ناس الكل تحكي على التأمين؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "لاكابادوكيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالله نحب نسأل على الكارطة الوطنية و الباسبور وقتاش يوفاو، خاطرني باش نهبط لمالطا?",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة للمهدية الشهر الجاي، شنوا الوثائق اللي يهزوهم في الثنية؟",
+   "entities": [
+    {
+     "text": "المهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي أنا ماشي لوحدي لبانكوك، شنية الاوراق اللي لازم نهزها معايا؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "لوحدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "اسمعني يا خويا، ناوي نهز عيلتي الكلها للتايلاند، شنوة حكاية بطاقات التعريف و الصغار؟",
+   "entities": [
+    {
+     "text": "للتايلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "عيلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عايش خويا، وثائق السفر متع العمرة للمكي ومدينة لازمني نعرفهم لتوة ولازالني نستنى؟",
+   "entities": [
+    {
+     "text": "المكي",
+     "label": "LOC"
+    },
+    {
+     "text": "مدينة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوا الأوراق المطلوبة باش نقضي جمعة في القيروان؟",
+   "entities": [
+    {
+     "text": "جمعة",
+     "label": "DURATION"
+    },
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أمان فهمني في الحكاية متع التيتروات و الاوراق اللزمين باش ما نضيعش؟",
+   "entities": []
+  },
+  {
+   "text": "راني شريت تبديلة لتركيا و حاشتي نعرف شنوة يطلبوا وثائق في البابور و الطيارة؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بالله نحب نعرف شنوة الحوايج اللي يطلبوهم في خصوص وثائق السفر و بطاقات الهوية؟",
+   "entities": []
+  }
+ ]
+}

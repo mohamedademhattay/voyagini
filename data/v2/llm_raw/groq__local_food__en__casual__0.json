@@ -1,0 +1,234 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "local_food",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:16:16+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Égypte, Lisbonne, Malte, Italie, Montréal, Tokyo, Paris, Charm el-Cheikh, Doha (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "What local dishes should i try in Hammamet",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Any traditional food in Tokyo worth tasting?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for tunisian couscous recommendations",
+   "entities": []
+  },
+  {
+   "text": "What’s the must‑try street food in Paris",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tell me about local seafood in Malta",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any idea of a good brik spot in tunis",
+   "entities": []
+  },
+  {
+   "text": "Do they serve tagine in Doha?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Want to know about traditional pizza in Italy",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What local sweets can i get in Montréal",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any local food in Lisbon i should not miss",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Which dish is famous in Char el‑Cheikh",
+   "entities": [
+    {
+     "text": "Char el‑Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need recs for local breakfast in Egypt",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is there a special stew in Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What are the typical snacks in Tokyo metro",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a local cheese platter in Paris",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "any local seafood dish i can try in Malta?",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What’s the best street food in Doha tonight",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do they have any special pasta in Italy’s south?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can u suggest a local dessert in Montréal",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What traditional dish is a must in Lisbon during summer",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any good brik place in hammamet?",
+   "entities": [
+    {
+     "text": "hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for local food markets in Tokyo next week",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What’s a typical Tunisian soup I should try",
+   "entities": []
+  },
+  {
+   "text": "Any famous pastry in Paris for a quick snack?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Tell me about local fish dishes in Malta for 2 adults",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

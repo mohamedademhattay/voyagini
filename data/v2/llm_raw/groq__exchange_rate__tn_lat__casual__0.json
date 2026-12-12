@@ -1,0 +1,310 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:47:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chnowa taux de change lil dollar w euro?",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9addesh 1 USD ywalli bel dinar?",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t3ref el rate taa l euro w l livre?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "livre",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3aref cours du dollar",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al el cours taa l euro 3la l dinar",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3raf chnowa taux d'USD",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "taux de change lil yen w dinar?",
+   "entities": [
+    {
+     "text": "yen",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al ykoun 1 GBP fel dinar?",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom el rate taa l dirham?",
+   "entities": [
+    {
+     "text": "dirham",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech ywalli 100 euro bel dinar",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t9oul liya cours du dollar w euro?",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el taux taa l franc suiss?",
+   "entities": [
+    {
+     "text": "franc suiss",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3aref cours taa l CAD",
+   "entities": [
+    {
+     "text": "CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t7eb n3raf ch7al ywalli 50 USD fel dinar",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al el rate taa l euro w dollar?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3raf cours taa l yen",
+   "entities": [
+    {
+     "text": "yen",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9addesh ykoun 200 euro bel dinar?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al el taux taa l GBP w USD?",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "BUDGET"
+    },
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t3aref cours du franc francais?",
+   "entities": [
+    {
+     "text": "franc francais",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb n3aref le taux d'euro",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adech ywalli 1 lira bel dinar",
+   "entities": [
+    {
+     "text": "lira",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al el cours taa l dolar?",
+   "entities": [
+    {
+     "text": "dolar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "taux de change lil rupee w dinar",
+   "entities": [
+    {
+     "text": "rupee",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnowa el rate taa l euro 3la dinar",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9addesh ywalli 500 USD fel dinar",
+   "entities": [
+    {
+     "text": "USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t3ref el taux de change lil dollar",
+   "entities": [
+    {
+     "text": "dollar",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

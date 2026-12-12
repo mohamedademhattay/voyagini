@@ -1,0 +1,290 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_status",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:25:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Maroc, Prague, Douz, Séville, Malaisie, Canada, Marrakech, Cappadoce, Marseille, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة حالة الطيارة متاعنا لتونس اليوم",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الفلان علق على الرحلة لتونس، تأخر 30 دقيقة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "30 دقيقة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قعدت نستنّى الطيارة لMarseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي حجز لطيارة توصل للماراك غدوة، قداش وقتها",
+   "entities": [
+    {
+     "text": "الماراك",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة لCappadoce تأخرت امتى؟",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف اذا الطيارة لPrague مازال ماشية",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الرحلة لDouz كان فيها تأخير ولا لا",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قاليوا الطيارة لCanada اليوم طارت",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بش نروح لSeville، الطيارة توصل وقتاش؟",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيران لMalaisie اليوم متأخر 2 ساعة",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "2 ساعة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "طيران لMarseille مازال ما وصل",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة لتونس اتأخرت 15 دقيقة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 دقيقة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي حالة الطيارة لTozeur",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الرحلة لMarrakech اليوم وقتها شنو؟",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "تونس توصل متأخرة امتى؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيران لMarseille مازال ما طلع",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة لتونس تأخر 45 دقيقة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "45 دقيقة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قعدت نستنى لطيارة لPrague",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة لCappadoce اتأخرت 10 دقايق",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "10 دقايق",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "متى توصل الطيارة لDouz؟",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة للماراك مازال ما وصل",
+   "entities": [
+    {
+     "text": "الماراك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيران لSeville اليوم متأخر",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى في المطار طيارة لMalaisie",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي وقت وصول الطيارة لCanada",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطيارة لTozeur تأخر ساعة ونص",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "ساعة ونص",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنو وضعية الطيارة لتونس اليوم",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

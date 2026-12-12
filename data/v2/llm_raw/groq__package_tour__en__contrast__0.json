@@ -1,0 +1,368 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:39:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Lyon, Sousse, Zanzibar, Marrakech, Tokyo, Tabarka, Monastir, Doha, Maroc (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to book an all‑inclusive package to Zanzibar for two adults in July, please.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you confirm a flight + hotel package to Marrakech for a family of four in December?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please reserve a 7‑day Italy tour package with everything included, budget around 2000 €.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a complete package to Tokyo for 3 adults, departing next month.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you send me the price of an all‑inclusive trip to Sousse for a couple in March?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a 5‑day Doha vacation package for me and my wife, please.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "me and my wife",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want a complete travel package to Monastir for a single traveler in September.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a family package to Lyon with flights and hotel for 4 people in the summer?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a 10‑day all‑inclusive tour to Tabarka for two adults in October.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "10‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a package deal to Morocco for three people, departing on 15 August.",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "three people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a complete package to Italy for my family of five in November, please.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me the cost of an all‑inclusive Zanzibar package for two adults in February?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to confirm a 6‑day Marrakech package with flights and hotel for a couple in April.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "6‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "April",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please arrange a budget‑friendly package to Tokyo for a solo traveler in May.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m interested in a 9‑day all‑inclusive package to Sousse for three adults in June.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "9‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a family package to Doha for four people for the winter holidays?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "family",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "winter holidays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like a complete travel package to Tabarka for a couple, departing on 10 September.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please provide a quote for an all‑inclusive Monastir package for two adults in the spring.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a 4‑day Lyon city break package with flights for me and my friend in August.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "4‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "me and my friend",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a full package to Italy for a group of six, leaving on 1 October.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "group of six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 October",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

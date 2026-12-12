@@ -1,0 +1,171 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_recommendation",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:48:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Tataouine, Budapest, Sousse, Bali, Italie, Turquie, Berlin, Sidi Bou Saïd, Kairouan (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi n7eb voyage b budget mta3 1200 dt mel 10 f oktobour l 20 f oktobour, trah chnowa tnas7ni ?",
+   "entities": [
+    {
+     "text": "1200 dt",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10 f oktobour",
+     "label": "DATE"
+    },
+    {
+     "text": "20 f oktobour",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yensa baddel جو w nchouf blasa tunsnasib m3a mrakeb el 3ayla fi sif.",
+   "entities": [
+    {
+     "text": "sif",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ena w sahebty n7ebou nemchiw l Thailand b 2500 dinars kol wahed f rabi 5 jours.",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "ena w sahebty",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chnowa t9oul ken n5ammam n3addi el vacances fi Tataouine wela Sousse ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andekchi fekra 3la blasa romansiya f Italy wela f Turkey nro7ou beha l ba3d el 3ers?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "lobtou a3tini destination fi wost el 3am tkoun r5isa w tji m3a 3bed waldihom 5amsa w rbe3.",
+   "entities": []
+  },
+  {
+   "text": "par example n7eb nemchi l Berlin wela Budapest ama b soum mezyan, chnowa t9tara7 3liya?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena wa7di n7eb nsafer fi février w ma3andi hata fekra win, a3tini a7sen blasa l wa7dou.",
+   "entities": [
+    {
+     "text": "février",
+     "label": "DATE"
+    },
+    {
+     "text": "wa7di",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "brabi 3awenni nlawej 3la blasa b 9adech haka men 800 dinars tji mta3 weekend fi Sidi Bou Saïd.",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chft sa7bi mcha l Bali, trah chnowa tnas7ni n2ejri m3ahom ena w marti w sgharha b 4000 €.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "ena w marti w sgharha",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n7eb na3mel week end fi Kairouan ama n7eb naraf aken blasa t5asni w tkon fi 3awmtna.",
+   "entities": [
+    {
+     "text": "week end",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi a3tini conseil, win tnas7ni nemchi f mars men ghir ma ndafer barcha flous?",
+   "entities": [
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

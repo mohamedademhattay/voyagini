@@ -1,0 +1,110 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_amenities",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Grèce, Istanbul, Égypte, Bali, Turquie, Athènes, Naples, Montréal, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Est ce qu'il y a le wifi gratuit et une piscine dans les hotels en Thailande ?",
+   "entities": [
+    {
+     "text": "Thailande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je voudrais savoir si le p'tit dej est compris pour un sejour a Istanbul stp",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Les animaux sont acceptés dans les chambres à Athènes ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Parking dispo sur place ou pas du tout ?",
+   "entities": []
+  },
+  {
+   "text": "Bjr, est-ce que les etablissements a Bali ont tous une clim qui marche bien ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "G besoin de connaitre les equipements pr les p'tits bouts en Egypte",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Y a t il un spa ou un hammam dans votre sélection à Naples ?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Le ptit dejeuner est il servi en mode buffet?",
+   "entities": []
+  },
+  {
+   "text": "Est ce autorise de venir avec son chien en Grece ?",
+   "entities": [
+    {
+     "text": "Grece",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quels st les services inclus pour la connexion internet a Montreal ?",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "piscine chauffee dispo en Cappadoce ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On peut garer sa voiture facilement à l'hotel en Turquie ?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

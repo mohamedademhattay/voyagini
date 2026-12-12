@@ -1,0 +1,70 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:12:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Comment on fait pour debarrasser une tache de vin rouge sur un tapis blanc ?",
+   "entities": []
+  },
+  {
+   "text": "Tu peux me reserver une table de ping-pong au club pour vendredi stp ?",
+   "entities": [
+    {
+     "text": "vendredi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un bon patissier a Lyon pour faire un fraisier d'anniversaire.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quelqu'un sait comment reparer une fuite sur un chauffe-eau electrique ?",
+   "entities": []
+  },
+  {
+   "text": "Le vol de mon velo a ete signale au commissariat ce matin.",
+   "entities": []
+  },
+  {
+   "text": "Est-ce que le maire recoit les citoyens a l'hotel de ville de ma commune ?",
+   "entities": []
+  },
+  {
+   "text": "Mon medecin m'a prescrit du paracetamol pour ma fievre.",
+   "entities": []
+  },
+  {
+   "text": "Peux-tu m'aider a corriger ce bug en python dans mon code stp ?",
+   "entities": []
+  },
+  {
+   "text": "Il faut prevoir combien de budget pour refaire toute la peinture du salon ?",
+   "entities": []
+  },
+  {
+   "text": "Quels sont les symptomes de la grippe aviaire chez l'humain ?",
+   "entities": []
+  },
+  {
+   "text": "Donne-moi une recette de couscous royal facile a faire a la maison.",
+   "entities": []
+  },
+  {
+   "text": "Quel est le resultat du match de foot hier soir entre le Real et le Barca ?",
+   "entities": []
+  }
+ ]
+}

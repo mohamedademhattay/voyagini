@@ -1,0 +1,223 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:45+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kuala Lumpur, Montréal, Égypte, Médine, Marrakech, Nice, Malte, Maroc, Marseille, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "b9a 3andkom 7dira f Marrakech 7ajemni n3tihom 5 jours 1 avril 2025",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 avril 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "niheb n7ot souk f Malte 2024 3ab 500 dinars",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "2024 3ab",
+     "label": "DATE"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "n9al 3lik 3andkom t9addem 3id el belad f Montreal 1 semaine",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar n7awel 3andkom 7amlet f Marseilles 2 adultes 20-25 dec 2025",
+   "entities": [
+    {
+     "text": "Marseilles",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20-25 dec 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "7tina taw 3andkom l7amlat 3la 7oukoum 7awla 2026",
+   "entities": [
+    {
+     "text": "2026",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 3andkom 4 jmarat f Londres 12-15 janvier",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "12-15 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ni9der nsal7 9albou f Djerba 4 nissba 1500 €",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nissba",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9a 3andkom 3a 3tira 7mar f Nice 1 semaine 3youn",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3youn",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 4nsa7 f l5am f Medine 2025 3awt",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    },
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar n7ot 7amlet f Klu a l 1er juin 2025",
+   "entities": [
+    {
+     "text": "Klu a l 1er juin 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "7tina taw 3andkom 3adya 3la 7amlat f Marseille 7ayt",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "7ayt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "nheb n9dar n9adar l7amla f Monarque 2 adultes 2 week",
+   "entities": [
+    {
+     "text": "Monarque",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar n7ot l7amla f 5hira f Egypt 2024 3awt",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "2024 3awt",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9a 3andkom l7amla f 7ad 3a 7oukoum 2025 2 adultes",
+   "entities": [
+    {
+     "text": "7ad 3a 7oukoum 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ni9dar n7ot l7amla f 3dara 7oukoum 2025 4j",
+   "entities": [
+    {
+     "text": "3dara 7oukoum 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4j",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

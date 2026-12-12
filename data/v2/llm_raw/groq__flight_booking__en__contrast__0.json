@@ -1,0 +1,319 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:38:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Bangkok, Naples, Sidi Bou Saïd, La Mecque, Athènes, Prague, Tabarka, Kélibia, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to book a flight to Rome for next Friday.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you reserve a ticket for me and my partner to Bangkok on 12 June?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "12 June",
+     "label": "DATE"
+    },
+    {
+     "text": "my partner",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please book two seats on a flight to New York leaving the 3rd of July.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd of July",
+     "label": "DATE"
+    },
+    {
+     "text": "two",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need to confirm a reservation for a flight to Athens for a family of four in August.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book me a one‑way ticket to Prague for tomorrow morning.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow morning",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a round‑trip flight to Sidi Bou Saïd for 5 days starting 15 September.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "15 September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I would like to secure a seat for a flight to Naples for 2 adults on 22 November.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "22 November",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please confirm my booking for a flight to La Mecque next month.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a ticket for me to Tabarka on the 10th of October?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "10th of October",
+     "label": "DATE"
+    },
+    {
+     "text": "me",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need to reserve a flight for 3 travelers to Kélibia for the weekend of 1‑3 December.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1‑3 December",
+     "label": "DATE"
+    },
+    {
+     "text": "3 travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book a direct flight to Rome for a solo trip next Tuesday.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "next Tuesday",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to confirm a business class reservation to Bangkok for 2 adults on 5 May.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "5 May",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please book a flight to New York for the whole family (4 people) in early June.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "early June",
+     "label": "DATE"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Reserve a cheap ticket to Athens for me on 20 March.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "20 March",
+     "label": "DATE"
+    },
+    {
+     "text": "me",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I want to book a flight to Prague for a couple of days, departing 2 July and returning 7 July.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "2 July",
+     "label": "DATE"
+    },
+    {
+     "text": "7 July",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple of days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can you secure my seat on a flight to Sidi Bou Saïd for next weekend?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please book a flight for 2 adults and 1 child to Naples on 14 February.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "14 February",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to reserve a ticket to La Mecque for a pilgrimage trip in September.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book a flight to Tabarka for a solo traveler on 30 April.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "30 April",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

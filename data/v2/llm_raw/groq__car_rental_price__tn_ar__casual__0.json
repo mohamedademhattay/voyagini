@@ -1,0 +1,320 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_price",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:40:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Mahdia, Montréal, Istanbul, Douz, Athènes, Le Caire, Dubaï, Bali, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قَدّاش كَرهبة في دُباى لثلاث أيام",
+   "entities": [
+    {
+     "text": "دُباى",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نكري كرهبة في إِسطنبول، بميزانية 2000 ليرة",
+   "entities": [
+    {
+     "text": "إِسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 ليرة",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش الكرهبة في مَهدية للجمعة الجاية",
+   "entities": [
+    {
+     "text": "مَهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر كرهبة في دُبي ليوم واحد",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة كرهبة في برلين لمدة أسبوع",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرّيه في القايرة للزوج",
+   "entities": [
+    {
+     "text": "القايرة",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوج",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "سعر كرهبة في مالطا؟",
+   "entities": []
+  },
+  {
+   "text": "نستأجر كرهبة في أثلن، بحدود 1500 يورو",
+   "entities": [
+    {
+     "text": "أثلن",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش في كرهبة في bali للنهار",
+   "entities": [
+    {
+     "text": "bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نعرف كرهبة في douz لخمسة أيام",
+   "entities": [
+    {
+     "text": "douz",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم تتكلف كرهبة في مونيك؟",
+   "entities": []
+  },
+  {
+   "text": "بغيت سعر كرهبة في le caire للاثنين",
+   "entities": [
+    {
+     "text": "le caire",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرهبة في أستراليا ل3 أيام",
+   "entities": [
+    {
+     "text": "أستراليا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سعر كرهبة في mahdia للناس الكل",
+   "entities": [
+    {
+     "text": "mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرهبة في مونيال للزوجين",
+   "entities": [
+    {
+     "text": "مونيال",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نكري كرهبة في إِسطنبول بحدود 1800 درهم",
+   "entities": [
+    {
+     "text": "إِسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "1800 درهم",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرهبة في dubaï لل 2 أسبوع",
+   "entities": [
+    {
+     "text": "dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف تكلفة كرهبة في أثلن",
+   "entities": [
+    {
+     "text": "أثلن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر كرهبة في Athènes للنهار الواحد",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قَدم كرهبة في القاهرة لثلاث أيام",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم الكرهبة في برلين ب 1200 يورو",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بش نكري كرهبة في ديارنا ل5 أيام بحدود 500 دينار",
+   "entities": [
+    {
+     "text": "ديارنا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرّيه في douz للثلاث اشخاص",
+   "entities": [
+    {
+     "text": "douz",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاث اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرّيه في le caire للخمسة",
+   "entities": [
+    {
+     "text": "le caire",
+     "label": "LOC"
+    },
+    {
+     "text": "الخمسة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش كرهبة في إِسطنبول للستة أيام",
+   "entities": [
+    {
+     "text": "إِسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "الستة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعرف ثمن كرّيه في bali للزوج",
+   "entities": [
+    {
+     "text": "bali",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوج",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

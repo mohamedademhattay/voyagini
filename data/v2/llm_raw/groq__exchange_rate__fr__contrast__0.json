@@ -1,0 +1,272 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le taux de change actuel entre le dinar tunisien et l'euro ?",
+   "entities": [
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    },
+    {
+     "text": "euro",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire le cours du dollar US contre le franc CFA ?",
+   "entities": [
+    {
+     "text": "dollar US",
+     "label": "LOC"
+    },
+    {
+     "text": "franc CFA",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais connaître le taux de conversion du yen vers le dinar tunisien aujourd'hui.",
+   "entities": [
+    {
+     "text": "yen",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du euro par rapport au dirham marocain ?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "LOC"
+    },
+    {
+     "text": "dirham marocain",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le cours du GBP en dinars tunisiens ?",
+   "entities": [
+    {
+     "text": "GBP",
+     "label": "LOC"
+    },
+    {
+     "text": "dinars tunisiens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Donnez‑moi le taux de change du franc suisse contre le dinar tunisien.",
+   "entities": [
+    {
+     "text": "franc suisse",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir combien vaut le dollar canadien en dinar tunisien.",
+   "entities": [
+    {
+     "text": "dollar canadien",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du riyal saoudien par rapport à l'euro ?",
+   "entities": [
+    {
+     "text": "riyal saoudien",
+     "label": "LOC"
+    },
+    {
+     "text": "euro",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me communiquer le cours du yuan chinois contre le dinar tunisien ?",
+   "entities": [
+    {
+     "text": "yuan chinois",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux actuel du dirham émirati en euros ?",
+   "entities": [
+    {
+     "text": "dirham émirati",
+     "label": "LOC"
+    },
+    {
+     "text": "euros",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin du taux de change du peso argentin vers le dinar tunisien.",
+   "entities": [
+    {
+     "text": "peso argentin",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le cours du real brésilien par rapport au dollar US ?",
+   "entities": [
+    {
+     "text": "real brésilien",
+     "label": "LOC"
+    },
+    {
+     "text": "dollar US",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du franc CFA BCEAO contre le dinar tunisien aujourd'hui ?",
+   "entities": [
+    {
+     "text": "franc CFA BCEAO",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux de change du euro en livres sterling ?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "LOC"
+    },
+    {
+     "text": "livres sterling",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Donnez‑moi le cours du dinar tunisien face au yen japonais.",
+   "entities": [
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    },
+    {
+     "text": "yen japonais",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du dollar australien par rapport au dinar tunisien ?",
+   "entities": [
+    {
+     "text": "dollar australien",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le taux du dinar tunisien contre le franc suisse aujourd'hui.",
+   "entities": [
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    },
+    {
+     "text": "franc suisse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le cours du dirham marocain en euros ?",
+   "entities": [
+    {
+     "text": "dirham marocain",
+     "label": "LOC"
+    },
+    {
+     "text": "euros",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux du dinar tunisien contre le dollar de Hong Kong ?",
+   "entities": [
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    },
+    {
+     "text": "dollar de Hong Kong",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire le taux de change actuel entre le euro et le dinar tunisien ?",
+   "entities": [
+    {
+     "text": "euro",
+     "label": "LOC"
+    },
+    {
+     "text": "dinar tunisien",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

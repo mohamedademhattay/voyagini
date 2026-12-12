@@ -1,0 +1,416 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:38:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Espagne, Amsterdam, Londres, Marrakech, Le Caire, Sousse, Santorin, Malaisie, New York, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to find a flight from London to Marrakech next month.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for cheap flights between Amsterdam and Santorini for two adults in June.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you search for a direct flight from New York to Cappadocia in early September?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "early September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the best route from Sousse to Madrid for a family of four in July?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to see all available flights from Cairo to Barcelona for a solo traveler next week.",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Find me flights from Spain to Amsterdam departing on the 15th of August.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for flights from Marrakech to New York for 3 people in the winter season.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "3 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "winter season",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please show me flights from London to the Maldives for a couple in May.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Maldives",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a flight from Amsterdam to Cappadocia for a business trip in October.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Search flights from Sousse to Santorini for 2 adults in the first week of June.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "first week of June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Find a cheap flight from New York to Barcelona for a family of five in December.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to see all flight options from London to Marrakech for a solo traveler next Friday.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Show me flights from Spain to Cappadocia for 2 adults leaving in mid‑July.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "mid‑July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a flight from Amsterdam to the Maldives for a couple in early November.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Maldives",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "early November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please find flights from Cairo to New York for a family of three in the spring.",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Search for a flight from London to Santorini for 1 adult in late August.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "late August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need to see flights from Sousse to Barcelona for a group of 6 in September.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Find flights from Amsterdam to Marrakech for a solo traveler next Monday.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for all flight options from New York to Cappadocia for 4 adults in the fall.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "Cappadocia",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "fall",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Show me flights from London to the Maldives for a family of four in early December.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "Maldives",
+     "label": "LOC"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "early December",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

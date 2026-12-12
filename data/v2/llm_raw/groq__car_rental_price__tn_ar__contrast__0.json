@@ -1,0 +1,239 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_price",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Canada, Malaisie, Djerba, Tokyo, Égypte, Turquie, Bizerte, Cappadoce, Paris (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بش نعرف قداش باش تنجم تنزل بيه السيارة في تونس",
+   "entities": []
+  },
+  {
+   "text": "قديش سعر سيارة إيطالية 1.5L للثلاثة أيام؟",
+   "entities": [
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1.5L",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز عربية للرحلة على 12 يوليو",
+   "entities": [
+    {
+     "text": "12 يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سعر سيارة كيتاف في لندن يكم؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نعرف كم نحتاج باش نأجر سيارة في القاهرة",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد تفاصيل أسعار سيارة للإيجار في باريس",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قديش نحتاج لدفع لسيارة شاحنة في تركيا للـ 5 أيام؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنوة سعر سيارة سيلفر في اليابان لثلاثة أيام؟",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نعرف كم تكلف سيارة تويوتا في كندا للـ أسبوع؟",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نجم نأجر سيارة في دجربة مع شحال من دينار؟",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سعر سيارة سوبرو 1.8L في المانيا يكم؟",
+   "entities": [
+    {
+     "text": "المانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قديش أحتاج لتكلفة سيارة لخمسة أيام في بیزرت؟",
+   "entities": [
+    {
+     "text": "بیزرت",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد تفاصيل سعر سيارة لليوم الأول في كابادوسك",
+   "entities": [
+    {
+     "text": "كابادوسك",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم الأول",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بش نعرف شحال نخرج مع سيارة لثلاثة أيام في سافانا",
+   "entities": [
+    {
+     "text": "سافانا",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قديش نحتاج باش نأجر سيارة فئة لوكس في بروكسل؟",
+   "entities": [
+    {
+     "text": "بروكسل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نجم نأجر سيارة 4x4 في صربيا بالـ 700 دينار؟",
+   "entities": [
+    {
+     "text": "صربيا",
+     "label": "LOC"
+    },
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سعر سيارة شاحنة في نيويورك للـ 2 يوم؟",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "2 يوم",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بش نعرف تكلفة سيارة سكوتر في إسبانيا للـ أسبوع؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قديش أحتاج لدفع لسيارة في تونس للثلاثة أيام مع كليهما؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سعر سيارة كيتاف في كندا للـ شهر؟",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

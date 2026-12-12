@@ -1,0 +1,544 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:38:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Maroc, Paris, Grèce, Naples, Djerba, La Mecque, Tabarka, Genève, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n7awwel l Paris w n9ra l 20 w 22 juillet 2024, 2 adultes, budget 1500 €",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "20 w 22 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit t7eb el vol 3la 15 sept 2025, djem3a 3la 20 sept, 3 adultes, 5 jours, 2000 dinars",
+   "entities": [
+    {
+     "text": "15 sept 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "20 sept",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t9addm liya vol l Djerba men 10 ta3 mars 2024, 1 adulte, 3 nuits",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ta3 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "A7na 3andna 4 s7ab, m7tajna vol l Oran 22 w 27 nov 2024, 4 adultes, 5 jours, budget 1200 dinars",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "22 w 27 nov 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un vol vers Hammamet l 5 mars 2025, 2 adultes et 1 enfant, 4 nuits, budget 850 €",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nhebb n7awwel l Grèce l 12-18 mai, 3 adultes, 6 jours, budget 2200 dinars",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "12-18 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "S7abna 7abbo n9awdou l 10-15 juin, 5 adultes, 5 nuits, budget 3000 €",
+   "entities": [
+    {
+     "text": "10-15 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7awwel l 2nd July 2024 2 adultes 2 enfants 3 jours 2000 dinars",
+   "entities": [
+    {
+     "text": "2nd July 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n5awwel vol l 15-20 mars 2025, 4 adultes, 5 nuits, budget 2500 €",
+   "entities": [
+    {
+     "text": "15-20 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "A7na 7abbo n5awwel l 22-28 feb, 3 adultes 1 enfant, 6 nuits, 1800 dinars",
+   "entities": [
+    {
+     "text": "22-28 feb",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t7eb l vol 10 avril 2025 l Tabarka, 2 adultes, 4 jours, budget 1000 €",
+   "entities": [
+    {
+     "text": "10 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Jbark f l 25-30 mars 2025 l 1 adulte, 5 nuits, 800 dinars",
+   "entities": [
+    {
+     "text": "25-30 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n5awwel l vol l 5-10 avril 2024, 3 adultes, 5 jours, budget 1500 dinars",
+   "entities": [
+    {
+     "text": "5-10 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n5awwel l 10-15 maj 2025, 2 adultes 2 enfants, 5 jours, 2000 €",
+   "entities": [
+    {
+     "text": "10-15 maj 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "A7na 3andna 4 s7ab, 3 adultes 1 enfant, 8 jours, 2500 dinars, vol l 12-20 juin 2024",
+   "entities": [
+    {
+     "text": "4 s7ab",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "12-20 juin 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S7abna 5 l 3-8 avril 2025, 2 adultes, 5 nuits, budget 1100 €",
+   "entities": [
+    {
+     "text": "3-8 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t9addm liya vol l 15-20 may 2025 l 1 adulte, 5 jours, 900 dinars",
+   "entities": [
+    {
+     "text": "15-20 may 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n5awwel l vol l 1-7 juillet 2024, 2 adultes, 6 nuits, budget 1800 €",
+   "entities": [
+    {
+     "text": "1-7 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "A7na 3andna 3 adultes 1 enfant, 4 jours, 700 dinars, vol l 15-19 sept 2024",
+   "entities": [
+    {
+     "text": "3 adultes 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "15-19 sept 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un vol vers Genève 20-27 mars 2025, 2 adultes, 7 nuits, 2200 €",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "20-27 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n5awwel vol l 25-30 avril 2024, 3 adultes, 6 jours, 1400 dinars",
+   "entities": [
+    {
+     "text": "25-30 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "S7abna 4 adultes, 2 enfants, 5 jours, 1800 € vol l 10-15 juin 2025",
+   "entities": [
+    {
+     "text": "4 adultes, 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10-15 juin 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T9dar t9addm liya vol l 5-12 avril 2025, 2 adultes, 7 nuits, 1600 dinars",
+   "entities": [
+    {
+     "text": "5-12 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "1600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n5awwel l 1-8 mai 2024, 1 adulte, 7 jours, 1000 €",
+   "entities": [
+    {
+     "text": "1-8 mai 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

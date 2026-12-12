@@ -1,0 +1,300 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:33:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Turquie, Paris, Rome, Lyon, New York, Mahdia, Bangkok, Hammamet, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "حبيت نعمل حجز في هوتيل في سوسة من ١٥ لت ٢٠ سبتمبر",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "١٥",
+     "label": "DATE"
+    },
+    {
+     "text": "٢٠ سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاود نأكد حجز ليلة في مطار هامايمت الجمعة الجاي؟",
+   "entities": [
+    {
+     "text": "همايمت",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنوة السعر لتقسيط ٣ اقسام على ٣ أشهر في برلين؟",
+   "entities": [
+    {
+     "text": "٣ أشهر",
+     "label": "DURATION"
+    },
+    {
+     "text": "٣ اقسام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاوز حجز لبيت فندق في باريس مع حمام سونا",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز في رومانيا على ٧ أيام، ١٠٠٠ دينار",
+   "entities": [
+    {
+     "text": "رومانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "٧ أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "١٠٠٠ دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قداش ثمن غرفة في هوتيل ٥ نجوم في نيروبي؟",
+   "entities": [
+    {
+     "text": "هوتيل ٥ نجوم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز فندق في ليون للثلاثة الليالي القادمة",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة الليالي القادمة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حجز ٢ غرفة في هوتيل بوسطن من ٣ إلى ٧ أكتوبر",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    },
+    {
+     "text": "٣",
+     "label": "DATE"
+    },
+    {
+     "text": "٧ أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد حجز لشهر رمضان في كفر الشيخ",
+   "entities": [
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    },
+    {
+     "text": "كفر الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز في هوتيل في مهدية، ١٠٠ دينار للـ ٤ أيام",
+   "entities": [
+    {
+     "text": "مهدية",
+     "label": "LOC"
+    },
+    {
+     "text": "١٠٠ دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "٤ أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل نجم نعمل حجز فندق في صقلية مع إقلاع في ٢٢ نوفمبر؟",
+   "entities": [
+    {
+     "text": "صقلية",
+     "label": "LOC"
+    },
+    {
+     "text": "٢٢ نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز في هوتيل في طنجة لخمسة ليالي، مع سائق خاص",
+   "entities": [
+    {
+     "text": "طنجة",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "تقدير سعر غرفة مزدوجة في هوتيل هافانا للـ ٣ أيام؟",
+   "entities": [
+    {
+     "text": "هافانا",
+     "label": "LOC"
+    },
+    {
+     "text": "٣ أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاود نعمل حجز فندق في طوكيو، مع وجبة الإفطار",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز فندق في دكار للثلاثة أيام، ٤٠٠ دينار",
+   "entities": [
+    {
+     "text": "دكار",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "٤٠٠ دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز في هوتيل في كينيا على ٦ أيام، مع قسيمة 200 دينار",
+   "entities": [
+    {
+     "text": "كينيا",
+     "label": "LOC"
+    },
+    {
+     "text": "٦ أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "حجز غرفتين لشخصين في هوتيل في مراكش ٥ نجوم من ١٠ إلى ١٨ يناير",
+   "entities": [
+    {
+     "text": "مراكش ٥ نجوم",
+     "label": "LOC"
+    },
+    {
+     "text": "١٠",
+     "label": "DATE"
+    },
+    {
+     "text": "١٨ يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عاود نعمل حجز فندق في هامبورغ لمدة أسبوعين",
+   "entities": [
+    {
+     "text": "هامبورغ",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز غرفة مفردة في فندق في القاهرة من ٢٥ إلى ٣٠ ديسمبر",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "٢٥",
+     "label": "DATE"
+    },
+    {
+     "text": "٣٠ ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز في هوتيل في سمرقند، ٣٠٠ دينار للـ ٥ أيام",
+   "entities": [
+    {
+     "text": "سمرقند",
+     "label": "LOC"
+    },
+    {
+     "text": "٣٠٠ دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "٥ أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

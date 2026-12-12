@@ -1,0 +1,324 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:33:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Vienne, Espagne, Tozeur, Prague, Marrakech, Maroc, Budapest, Amsterdam, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom still places for a 5 days trip to Rome starting 15/07?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "15/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb na3ref kifesh n9adar n7azz chambre fi Tozeur le 12 mars?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech el stock li 3andkom pour le weekend f Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sahha, famma chambres libres le 20 février à Budapest?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "20 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom disponibilité pour un circuit de 7 jours en Espagne du 5 au 12 août?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 au 12 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ot 2 adultes fi Marrakech pour le 10/09, fama chambre?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kif n3araf el places li ba9iya fi Amsterdam le 25 décembre?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "25 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Fama places pour une famille de 4 à Le Caire le 1er avril?",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "1er avril",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9adech l7ajet li ba9iya f Vienne pour le 30 juin?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref kifash n7azz chambre wa7da fi Rome pour 3 nights starting 22/11?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "22/11",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sahha, famma stock li 5 days tour to Marrakech men 14 juillet?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "14 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom places li ba9iya fi Tozeur pour 2 adults le 3 mars?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3raf kif n9adar n7azz un hôtel à Prague le 18/09?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "18/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3arf kifesh n7ot 1 adult fi Amsterdam le 2 février, fama chambre?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech el stock li ba9iya f Budapest pour 4 nights men 10/10?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "10/10",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Fama chambres disponibles le 25 novembre à Vienne pour 3 personnes?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Sahha, famma places li ba9iya f Le Caire pour 7 days tour men 1 au 8 mars?",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 au 8 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom stock li ba9iya pour un circuit de 6 jours en Espagne le 12 juin?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf kif n7azz 2 adults fi Marrakech men 20/07 le 27/07?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20/07 le 27/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech el stock li ba9iya f Rome le 5 mai pour 1 week?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_recommendation",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:32:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Prague, Bangkok, Espagne, Italie, Kélibia, Tabarka, Sidi Bou Saïd, Amsterdam, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد قضاء عطلة لمدة 5 أيام في توزر ولكن بميزانية لا تتجاوز 600 دينار.",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "600 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "بماذا تكصحني لزيارته في إسبانيا خلال شهر أوت القادم؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نبحث أنا وزوجتي عن مكان هادئ في سيدي بوسعيد لنقضي نهاية أسبوع.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية أسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أين يمكنني السفر بمبلغ ألف أورو لشخصين في الربيع؟",
+   "entities": [
+    {
+     "text": "ألف أورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "اقترح علي وجهة سياحية في طبرقة تناسب عائلة مكونة من أربعة أفراد لمدة أسبوع.",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    },
+    {
+     "text": "أربعة أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أفضل المدن في إيطاليا لعشاق التاريخ والثقافة؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في السفر وحدي إلى براغ الصيف القادم، فهل هذا مناسب؟",
+   "entities": [
+    {
+     "text": "وحدي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ميزانيتي محدودة بـ 800 دينار، أين يمكنني قضاء عطلة نهاية السنة في الهواة؟",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "نهاية السنة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "دلني على وجهة دافئة في شرم الشيخ لشهر ديسمبر لمن هم في شهور العسل.",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد رحلة إلى أمستردام تكلف حوالي 1200 يورو لمدة ثلاثة أيام.",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن شاطئ جميل في قليبية للاستجمام هذا الصيف مع أصدقائي الثلاثة.",
+   "entities": [
+    {
+     "text": "قليبية",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "أصدقائي الثلاثة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ماهي أفضل الأماكن في بانكوك التي تلائم ميزانية متوسطة؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "ميزانية متوسطة",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

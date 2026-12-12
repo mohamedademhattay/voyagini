@@ -1,0 +1,152 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "cancellation_modification",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:20:59+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Prague, Marrakech, Genève, Monastir, Le Caire, Kuala Lumpur, Tataouine, Zanzibar, Mahdia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, I need to shift my trip to Marrakech by 3 days, can we do that?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to cancel everything and get a full refund for my booking to Prague?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Emergency came up, gotta push our departure to Zanzibar for next month.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "We booked for 2 adults last week but now my cousin wants to join us, how do we update the reservation?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "last week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can I swap my flight ticket to Geneva for another date? Plans changed.",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hey pls help me cancel my trip to Bangkok, I won't be able to make it.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We paid 1200 dt for the Monastir getaway but we need to postpone it to autumn.",
+   "entities": [
+    {
+     "text": "1200 dt",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "autumn",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Wanna switch our dates for Kuala Lumpur, is there a fee for modifying the itinerary?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dropping the Tataouine excursion. How do I claim my money back?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can we reduce our stay in Mahdia from one week to 4 days? Let me know the procedure.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "one week",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Awful news, our group of 5 has to cancel the Le Caire tour completely. Refund details please?",
+   "entities": [
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to reschedule my booking because of work. Can I move it to next weekend?",
+   "entities": [
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

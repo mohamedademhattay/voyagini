@@ -1,0 +1,502 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "trip_budget",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:15:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Dubaï, Charm el-Cheikh, Prague, Djerba, Tunis, Le Caire, Tabarka, Antalya, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaite estimer le budget d'un voyage à Kairouan du 15 au 22 septembre pour deux adultes et un enfant, en incluant hébergement, repas et visites, dans une fourchette de 1500 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour de 10 jours à Dubaï en septembre et j'aimerais connaître le coût total pour trois adultes, hébergement, vols et visites, avec un budget maximum de 3500 USD.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un voyage à Charm el-Cheikh du 1er au 8 juillet, en famille de quatre personnes (2 adultes et 2 enfants), je voudrais connaître le budget total, incluant vol, hôtel et activités, sous 2000 €.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite estimer le coût total d'un séjour à Prague de 5 jours en octobre, pour deux adultes, en incluant vol, hôtel et visites, avec un budget maximum de 1200 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Djerba du 12 au 20 décembre, en famille de cinq (3 adultes et 2 enfants), et j'aimerais connaître le budget total, incluant vol, hébergement et repas, sous 2500 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "familie de cinq (3 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Tunis de deux semaines en novembre, je voudrais estimer le budget total pour deux adultes, vol, hôtel et visites, avec un plafond de 1800 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Le Caire du 5 au 15 février, pour une famille de quatre (2 adultes et 2 enfants), et j'aimerais connaître le coût total, incluant vol, hôtel et activités, sous 2200 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 15 février",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie une excursion à Tabarka du 3 au 10 mars, en groupe de six personnes (4 adultes et 2 enfants), et j'aimerais estimer le budget total, incluant vol, hôtel et visites, avec un maximum de 3000 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "groupe de six personnes (4 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un devis pour un séjour à Antalya du 1er au 7 avril, en couple de deux adultes, vol, hôtel et activités incluses, avec un budget plafonné à 1400 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Budapest de 8 jours en juin, en famille de trois (2 adultes et 1 enfant), et j'aimerais connaître le budget total, incluant vol, hôtel et repas, sous 1700 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois (2 adultes et 1 enfant)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais estimer le coût total d'un séjour à Kairouan du 10 au 15 novembre, pour deux adultes, incluant vol, hébergement et visites, avec un plafond de 1000 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 15 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie une escapade à Dubaï de 7 jours en mai, pour un couple, et j'aimerais connaître le budget total, vol, hôtel et activités, sous 2500 USD.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "mai",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Charm el-Cheikh du 20 au 28 juin, en famille de quatre (2 adultes et 2 enfants), et j'aimerais connaître le coût total, incluant vol, hébergement et repas, sous 1900 €.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 28 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite estimer le budget d'un voyage à Prague de 12 à 20 septembre, pour deux adultes, vol, hôtel et visites, avec un plafond de 1600 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "12 à 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour de 14 jours à Djerba en juillet, en famille de cinq (3 adultes, 2 enfants), et j'aimerais connaître le budget total, incluant vol, hébergement et repas, sous 2700 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "14 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de cinq (3 adultes, 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Tunis du 5 au 12 octobre, en famille de quatre (2 adultes et 2 enfants), et j'aimerais estimer le coût total, vol, hôtel et visites, sous 1900 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un devis pour un séjour à Le Caire du 15 au 25 novembre, pour un couple, vol, hôtel et activités incluses, avec un plafond de 2100 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Tabarka du 1er au 8 avril, pour trois adultes, et j'aimerais connaître le budget total, incluant vol, hébergement et repas, sous 2800 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "trois adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Antalya de 6 jours en septembre, en famille de deux (2 adultes), et j'aimerais estimer le coût total, vol, hôtel et visites, sous 1500 €.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "familie de deux (2 adultes)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le budget total d'un voyage à Budapest de 9 à 16 août, pour deux adultes, vol, hôtel et activités, avec un plafond de 1800 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "9 à 16 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Kairouan du 3 au 9 octobre, en famille de trois (2 adultes et 1 enfant), et j'aimerais estimer le coût total, vol, hébergement et repas, sous 1300 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 9 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de trois (2 adultes et 1 enfant)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite estimer le budget total d'un voyage à Dubaï du 20 au 27 janvier, pour un couple, vol, hôtel et visites, avec un plafond de 2600 USD.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 USD",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

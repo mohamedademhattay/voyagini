@@ -1,7 +1,0 @@
-# Recommandé (lourd, ~2 Go) : XLM-RoBERTa — embeddings du filtre Isolation Forest + fine-tuning langue/catégorie.
-# fastText et spaCy : comparaisons optionnelles. Non exécutés dans l'environnement de développement.
-torch>=2.1
-transformers>=4.40,<5          # 5.x exige torch >= 2.6
-sentencepiece>=0.1.99
-fasttext-wheel>=0.9.2
-spacy>=3.7

@@ -1,0 +1,245 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "travel_documents",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:29:00+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Naples, Marrakech, Rome, Maroc, Kairouan, Antalya, Nice, Douz, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة الوثائق اللازمة لسفر لمالطا في أوت؟",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا نحتاج بطاقة هوية ولا باسبور للرحلة للروما",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر مع بنتي، شنوّا تأمين سفر يلزم؟",
+   "entities": []
+  },
+  {
+   "text": "عندي موعد في مارس، يلزمني وثيقة سفر",
+   "entities": [
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجيب باسبور جديد قبل ما نروح لنيص",
+   "entities": [
+    {
+     "text": "نيص",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "توا نحب نعمل طلب للوثائق للأنطاليا",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم يلزم وقت باش يتحصل على تأشيرة للمارس",
+   "entities": []
+  },
+  {
+   "text": "نستحق ورقة موافقة أولياء للطفل الصغير للرحلة للدارجة",
+   "entities": []
+  },
+  {
+   "text": "باسبور معاه صالحة 6 شهور، نحب نتأكد",
+   "entities": []
+  },
+  {
+   "text": "نحتاج بطاقة هوية للناس اللي معايا في عائلة 4",
+   "entities": [
+    {
+     "text": "عائلة 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنية الوثائق المطلوبة للسفر للماراكيش في الصيف؟",
+   "entities": [
+    {
+     "text": "الماراكيش",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا نحتاج تأمين سفر للرحلة لنيص في 2 أسبوع",
+   "entities": [
+    {
+     "text": "نيص",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باسبور و بطاقة هوية، أي واحد أفضَل؟",
+   "entities": []
+  },
+  {
+   "text": "نقّصت على الوثائق للرحلة لدوز",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل طلب وثائق للرحلة مع 2 بالغين",
+   "entities": [
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يلزم ورقة تأمين صحي للرحلة لمارس؟",
+   "entities": [
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى في الباسبور متاعي يجي في 15 يوم",
+   "entities": [
+    {
+     "text": "15 يوم",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باسبور للرحلة للروما، شنوّا الأوراق؟",
+   "entities": [
+    {
+     "text": "الروما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي موعد في 10/12، يلزمني وثيقة سفر",
+   "entities": [
+    {
+     "text": "10/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج بطاقة هوية للرحلة للأنطاليا مع 3 ناس",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ناس",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف الوثائق المطلوبة للرحلة للماراكيش",
+   "entities": [
+    {
+     "text": "الماراكيش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر للنيص، شنوّا الوثائق؟",
+   "entities": [
+    {
+     "text": "النيص",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى في الباسبور يخرج في 20 يوم",
+   "entities": [
+    {
+     "text": "20 يوم",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل طلب تأمين سفر للرحلة لمالطا في ديسمبر",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على الوثائق للرحلة لروما في 3 أيام",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا يلزم وثيقة خاصة للطفل الصغير للأنطاليا",
+   "entities": [
+    {
+     "text": "الأنطاليا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

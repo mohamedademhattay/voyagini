@@ -1,0 +1,221 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "booking_conditions",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:13:09+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bizerte, Antalya, Grèce, Paris, Tataouine, Genève, Lisbonne, Égypte, Tabarka, Londres (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, what's the deposit required for a 7 day trip to Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do i need to pay everything up front for my Antalya vacation?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How long do i have to send my passport copies before the flight?",
+   "entities": []
+  },
+  {
+   "text": "Yo, can I split the payment for the Greece package?",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What docs are needed for a family of 4 heading to Paris?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need to know the deadline for the deposit for Lisbon trip",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is there a 10% discount if i pay half now?",
+   "entities": []
+  },
+  {
+   "text": "cany i pay the rest when we arrive in Tunis?",
+   "entities": []
+  },
+  {
+   "text": "How many days before departure must i send the visa scan for Egypt?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do i have to pay a deposit for a solo trip to London?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What is the payment schedule for a 2 adult stay in Geneva?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo i need the booking terms for Tabarka beach resort",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do i need to pay a deposit for a 5 days Tataouine adventure?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How soon before the trip do i have to send the insurance proof?",
+   "entities": []
+  },
+  {
+   "text": "Can i pay in dinars or euros for the Paris trip?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What are the cancellation fees if i miss the deposit deadline?",
+   "entities": []
+  },
+  {
+   "text": "Tell me the payment methods accepted for a Greece holiday",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do i need to bring any docs for the Antalya resort?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is the deposit refundable if i change dates for Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How much i pay now and later for Lisbon trip?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need the booking conditions for a 3 nights stay in Geneva",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What is the deadline to send my passport for the Egypt tour?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do i have to pay everything upfront for a 1 week London stay?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Yo can i send my ID later for the Tabarka cruise?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How many days before travel i must provide the travel insurance for Tataouine?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Any deposit needed for a solo trip to Paris?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

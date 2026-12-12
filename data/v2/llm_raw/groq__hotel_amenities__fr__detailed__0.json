@@ -1,0 +1,743 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_amenities",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:08:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Alger, Naples, Charm el-Cheikh, Égypte, Kairouan, Séville, Berlin, Athènes, Espagne, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pour un séjour à Charm el‑Cheikh du 12 au 18 juillet, j’aimerais un hôtel avec piscine, Wi‑Fi et petit‑déjeuner inclus. 1500 € pour deux adultes s’il vous plaît.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 18 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche un hôtel à Berlin du 5 au 10 août, avec parking et wifi gratuit, pour une semaine, budget maximum 1200 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 août",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nous partons à Séville du 22 au 30 septembre pour deux adultes et un enfant, budget 1800 € ; l’hôtel doit disposer de piscine et de parking.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 30 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hôtel à Athènes pour une semaine, 3 adultes, budget 2200 €, avec wifi et petit‑déjeuner.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Vienne, du 10 au 17 octobre, deux adultes et un enfant, nous aimerions un hôtel avec piscine et parking, budget 2500 €.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Pour une escapade à l'Algérie, à Alger, du 3 à 10 novembre, 4 personnes, budget 3000 € ; l'hôtel doit avoir wifi, petit‑déjeuner, parking et piscine.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "3 à 10 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Naples du 12 au 19 mars, 2 adultes, 2000 € ; wifi gratuit, petit‑déjeuner inclus et parking.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Un séjour à l'Espagne, à Barcelone, du 5 au 12 juillet, 3 adultes, budget 2800 € ; je voudrais un hôtel avec piscine et wifi.",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite séjourner à Kairouan du 15 au 22 juillet, 2 adultes, 1200 € ; l'hôtel doit proposer wifi, petit‑déjeuner et parking.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Berlin, du 1er au 7 avril, 2 adultes et 1 enfant, budget 1700 € ; l'hôtel doit avoir piscine et wifi.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 7 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche un hôtel à Séville pour une semaine, 4 adultes, 3000 € ; wifi, parking et petit‑déjeuner sont indispensables.",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "En famille de trois, nous partons à Vienne du 12 au 19 juin, budget 2600 € ; l’hôtel doit offrir wifi, piscine et parking.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "en famille de trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Kairouan, du 20 au 27 juillet, 2 adultes, 1800 € ; je cherche un hôtel avec wifi, petit‑déjeuner et parking.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hôtel à Charm el‑Cheikh du 10 au 17 août, 2 adultes, budget 1400 € ; wifi gratuit, piscine et parking indispensables.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Naples, du 5 au 12 juin, 3 adultes et 1 enfant, 2100 € ; l’hôtel doit proposer wifi, petit‑déjeuner et parking.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche un hôtel à Barcelone du 15 au 22 septembre, 2 adultes, 1900 € ; piscine, wifi et petit‑déjeuner souhaités.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Athènes, du 20 au 27 octobre, 2 adultes et 2 enfants, 2200 € ; l’hôtel doit offrir wifi, parking et petit‑déjeuner.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais un hôtel à Berlin du 1er au 8 juillet, 3 adultes, 2800 € ; wifi, piscine et parking requis.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "En famille de quatre, nous partons à Charm el‑Cheikh du 5 au 12 novembre, budget 3500 € ; l’hôtel doit proposer wifi, petit‑déjeuner, piscine et parking.",
+   "entities": [
+    {
+     "text": "Charm el‑Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de quatre",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un hôtel à Vienne du 2 au 9 août, 2 adultes, 2400 € ; wifi gratuit, piscine et parking indispensables.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 août",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Kairouan, du 15 au 22 juillet, 4 adultes, 1900 € ; l’hôtel doit fournir wifi, petit‑déjeuner et parking.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "petit‑déjeuner",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un hôtel à Alger du 10 au 17 septembre, 2 adultes et 1 enfant, 1600 € ; wifi, piscine et parking sont requis.",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  },
+  {
+   "text": "À Naples, du 25 au 31 octobre, 3 adultes, 2300 € ; je recherche un hôtel avec wifi, piscine et parking.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 31 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "wifi",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "piscine",
+     "label": "hotel_amenities"
+    },
+    {
+     "text": "parking",
+     "label": "hotel_amenities"
+    }
+   ]
+  }
+ ]
+}

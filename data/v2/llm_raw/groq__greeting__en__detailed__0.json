@@ -1,0 +1,425 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "greeting",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:15:38+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hello, I hope you're doing well!",
+   "entities": []
+  },
+  {
+   "text": "Good morning! I'd like to start a conversation about a holiday to Spain this upcoming summer.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Hi there, I'm looking to explore Italy next month and would love your advice.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Greetings, I am planning a trip to Greece for a week in October and would appreciate details.",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Good day, I need to find a suitable itinerary for a family of five traveling to France in July.",
+   "entities": [
+    {
+     "text": "France",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hi! Could you help me arrange a 10-day tour in the UK during the first half of November?",
+   "entities": [
+    {
+     "text": "UK",
+     "label": "LOC"
+    },
+    {
+     "text": "the first half of November",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Hello, I'd like to book a holiday to Morocco, spending about 1200 euros for the entire trip.",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Good evening, I am looking for a 5-night stay in Japan with a budget of 1500 USD for two adults.",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "5-night",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hi, I want to plan a 3-day adventure in Canada, and I'd like to know the best dates for that season.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "that season",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Greetings, I'm considering a trip to New Zealand in the spring, and I have a budget of 2000 NZD.",
+   "entities": [
+    {
+     "text": "New Zealand",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 NZD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hello, could you help me find a suitable holiday in Bali for a week? I have 800 euros for the trip.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Good morning! I'm looking to plan a 2-week journey to Switzerland for a family of three, with a total budget of 3000 CHF.",
+   "entities": [
+    {
+     "text": "Switzerland",
+     "label": "LOC"
+    },
+    {
+     "text": "2-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hi, I need to book a 7-day vacation to Portugal in late September, and I'm traveling with my spouse.",
+   "entities": [
+    {
+     "text": "Portugal",
+     "label": "LOC"
+    },
+    {
+     "text": "late September",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "my spouse",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hello, I'm interested in a short trip to the Dominican Republic in early December, budget around 1800 USD for two adults.",
+   "entities": [
+    {
+     "text": "Dominican Republic",
+     "label": "LOC"
+    },
+    {
+     "text": "early December",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Good afternoon, I would like to discuss options for a 4-day getaway to Iceland, traveling solo, with a budget of 1000 euros.",
+   "entities": [
+    {
+     "text": "Iceland",
+     "label": "LOC"
+    },
+    {
+     "text": "4-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hi, can we talk about a holiday to Turkey next winter? I'd like to stay for two weeks and have 1200 EUR to spend.",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "next winter",
+     "label": "DATE"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 EUR",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Greetings, I'm planning a trip to the Philippines for a month in August, with a budget of 2500 dollars for a family of four.",
+   "entities": [
+    {
+     "text": "Philippines",
+     "label": "LOC"
+    },
+    {
+     "text": "a month in August",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dollars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hello, I need help arranging a 5-day journey to Thailand during the monsoon season, traveling with my partner, and my budget is 1500 USD.",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    },
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "monsoon season",
+     "label": "DATE"
+    },
+    {
+     "text": "my partner",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Good evening, I'm looking for a vacation to Peru, traveling solo, from 20th to 27th of September, with a budget of 1100 euros.",
+   "entities": [
+    {
+     "text": "Peru",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "1100 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hi there, I would love to plan a 6-night stay in Kenya during the dry season, for a family of six, budget 3500 USD.",
+   "entities": [
+    {
+     "text": "Kenya",
+     "label": "LOC"
+    },
+    {
+     "text": "dry season",
+     "label": "DATE"
+    },
+    {
+     "text": "6-night",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Hello, I am looking to schedule a 3-day excursion to Egypt in mid-October, with a budget of 900 euros, and I'm traveling with my wife.",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-October",
+     "label": "DATE"
+    },
+    {
+     "text": "3-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "my wife",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Good morning, I'd like to arrange a 2-week trip to Chile next year, budget 2000 USD for a couple.",
+   "entities": [
+    {
+     "text": "Chile",
+     "label": "LOC"
+    },
+    {
+     "text": "next year",
+     "label": "DATE"
+    },
+    {
+     "text": "2-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 USD",
+     "label": "BUDGET"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

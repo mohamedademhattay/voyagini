@@ -1,0 +1,668 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:25:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Tataouine, Kairouan, Barcelone, Tokyo, Kuala Lumpur, Rome, Budapest, Maroc, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to rent a car for a trip to Marrakech from March 15th to March 20th for two adults. Do you have any options within a budget of 300 euros?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "March 15th",
+     "label": "DATE"
+    },
+    {
+     "text": "March 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a vehicle for a 7-day journey in Tataouine, from June 5th to June 12th, for a family of four, and keep the cost under 1200 dinars?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "June 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "June 12th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a compact car for a week in Kairouan, leaving on August 1st, for a single traveler, and the price should not exceed 250 euros.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "August 1st",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to rent a SUV for a 10-day trip to Barcelone between October 10th and 20th for a party of three adults?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "October 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "October 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car to drive in Tokyo from September 2nd to 9th, with a budget of 2000 ¥ for a single traveler.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "September 2nd",
+     "label": "DATE"
+    },
+    {
+     "text": "September 9th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 ¥",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a luxury vehicle for a family of five from July 15th to July 22nd in Kuala Lumpur, staying within 5000 MYR?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "July 15th",
+     "label": "DATE"
+    },
+    {
+     "text": "July 22nd",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "5000 MYR",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a car for a 3-day excursion in Rome, starting on November 20th, for two adults and want the price below 300 euros.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "November 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking to rent a vehicle for a week in Budapest, from December 5th to December 12th, for a couple, and keeping the cost under 400 euros.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "December 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "December 12th",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a car for a 5-day trip in Maroc, departing on May 10th, for a single traveler, and I prefer to pay in 1500 dinars.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "May 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "single",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide a rental option for a family of six from September 1st to September 8th in Antalya, with a budget cap of 2000 euros?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "September 1st",
+     "label": "DATE"
+    },
+    {
+     "text": "September 8th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a car for a 12-hour drive from Tunis to Marrakech on April 3rd for a duo, and the cost should not exceed 250 dinars.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "April 3rd",
+     "label": "DATE"
+    },
+    {
+     "text": "12 hours",
+     "label": "DURATION"
+    },
+    {
+     "text": "250 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "duo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking to rent a vehicle for a trip to Kairouan from the 2nd to the 9th of July, with 4 adults, and a budget of 1800 dinars.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "9th July",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a car for a solo traveler to go to Tokyo from September 14th to September 21st, staying within 2200 ¥?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "September 14th",
+     "label": "DATE"
+    },
+    {
+     "text": "September 21st",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 ¥",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a family car for a 4-day trip to Barcelone, leaving on November 3rd for two adults and one child, budget 350 euros.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "November 3rd",
+     "label": "DATE"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "350 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults and one child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Would you have a vehicle available for a week in Marrakech from the 10th to the 17th of December for a group of five?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "10th December",
+     "label": "DATE"
+    },
+    {
+     "text": "17th December",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 9-day journey in Antalya, starting on June 20th, with a family of four, and would like to keep the cost under 2500 euros.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "June 20th",
+     "label": "DATE"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a rental for a couple traveling to Rome from the 5th to the 12th of September, budget 600 euros?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5th September",
+     "label": "DATE"
+    },
+    {
+     "text": "12th September",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car for a solo adventure in Budapest, from October 22nd to 27th, with a budget limit of 350 euros.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "October 22nd",
+     "label": "DATE"
+    },
+    {
+     "text": "October 27th",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "350 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a vehicle for a 6-day holiday in Kairouan, departing on January 10th, for two adults, under 500 euros.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "January 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a rental for a group of three, traveling to Marrakech from the 12th to the 18th of March, within 800 dinars?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12th March",
+     "label": "DATE"
+    },
+    {
+     "text": "18th March",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "group of three",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car rental for a solo trip to Tokyo from July 1st to 6th, staying within 1800 ¥.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "July 1st",
+     "label": "DATE"
+    },
+    {
+     "text": "July 6th",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 ¥",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to book a vehicle for a 3-day stay in Antalya from the 4th to the 7th of November, for a couple, with a budget of 400 euros.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "4th November",
+     "label": "DATE"
+    },
+    {
+     "text": "7th November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you offer a rental car for a family of five in Marrakech from the 20th to the 27th of August, with a budget of 2500 dinars?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "20th August",
+     "label": "DATE"
+    },
+    {
+     "text": "27th August",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car for a 2-week trip in Kairouan, departing on June 30th, for two adults, with a maximum price of 1000 euros.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "June 30th",
+     "label": "DATE"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

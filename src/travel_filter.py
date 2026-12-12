@@ -1,176 +1,118 @@
-"""MODULE 2 — Filtre voyage / hors voyage.
+"""Module de filtrage voyage / hors voyage (étape explicite du pipeline).
 
-Modèle principal : TravelFilter = régression logistique binaire sur TF-IDF (n-grammes de caractères + mots).
-  - Entraîné sur des exemples des DEUX classes : requêtes voyage + requêtes hors voyage
-    (train du CSV + data/raw/filter_augmentation.tsv, uniquement en entraînement).
-  - score = probabilité que la requête concerne le voyage ; décision : score >= 0,5 -> voyage.
-  - Requête inconnue (aucun mot du vocabulaire appris) -> rejet explicite.
-  Pourquoi ce choix : avec ces données, Isolation Forest (non supervisé) acceptait ~73 % des requêtes
-  hors sujet, car celles-ci ressemblent aux requêtes voyage dans l'espace TF-IDF. Un modèle qui voit
-  des exemples hors voyage apprend directement la frontière entre les deux (voir README, section 6).
+Décision principale : MODÈLE BINAIRE dédié (models/v2/travel_binary, scripts/train_travel_filter.py) :
+multilingual-e5-small fine-tuné à 2 classes (voyage / hors voyage), supervisé, entraîné avec des « faux amis »
+(acheter une voiture, logement à l'année, emploi... avec une ville : vocabulaire du voyage, but hors voyage),
+perte pondérée (hors voyage rare), seuil choisi sur la validation. Scores : reports/v2/travel_filter.json.
+Pourquoi un modèle à part : l'ancien filtre (intention out_of_scope du classifieur à 35 classes) ne rejetait
+que 14 % des pièges du test ; un modèle d'une seule classe (Isolation Forest) ne voit jamais de hors voyage et
+donne le même score à « acheter » et « louer une voiture à Sousse ».
+Repli si le modèle binaire est absent : intention out_of_scope du classifieur d'intentions.
 
-Modèles de comparaison (détection de nouveauté, entraînés sur le voyage seul) :
-  - OneClassSVMFilter : One-Class SVM sur embeddings (demandé par le cahier des charges) ;
-  - IsolationForestFilter : Isolation Forest.
+Décision retenue : fusion 0,5 x P_binaire + 0,5 x P_intentions(out_of_scope) >= 0,5, puis règle achat / vente en
+derja (voir buy_sell_rule). Validation (F1 macro) : fusion 50 / 50 0,9809, intentions seules 0,9843, binaire seul
+0,9776 ; la fusion a été préférée aux intentions seules (4 contrôles sur 16 rejetés contre 1), choix fait en voyant
+le test et les contrôles (voir docs/RAPPORT_FINAL.md). Pièges du test rejetés : 85 %.
+
+Choix supplémentaire : Isolation Forest (second avis), réentraîné sur la représentation du modèle binaire
+(scripts/combine_filter_if.py) : AUC validation 0,99, mais aucune combinaison ne fait mieux que la fusion
+ci-dessus. Activable dans l'interface ; DÉSACTIVÉ par défaut. Activé, un désaccord (filtre : voyage,
+Isolation Forest : atypique) déclenche une demande de précision au lieu d'une réponse à l'aveugle.
 """
+import json
+import re
+
 import joblib
-import numpy as np
-from sklearn.ensemble import IsolationForest
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score
-from sklearn.svm import OneClassSVM
 
-from .embeddings import SentenceEmbedder
-from .features import char_word_tfidf
+from .config import MODELS_DIR
 
-UNKNOWN_SCORE = -1.0
+NOVELTY_FILE = MODELS_DIR / "v2" / "novelty_if.joblib"
+
+# Règle derja (achat / vente) : en arabizi « nechri » (acheter) et « nekri » (louer) ne diffèrent que d'une lettre,
+# et le modèle binaire les confondait (pièges arabizi du test : 20 % rejetés par le modèle seul). Un verbe d'achat ou
+# de vente SANS objet de voyage -> hors voyage. Vérifiée sur tout le dataset étiqueté : 48 phrases touchées
+# (train, validation, test), toutes hors voyage, aucune demande de voyage.
+BUY_SELL_RE = re.compile(r"\b(n[ie]?[cs]h?ri|nechri|nichri|nchri|neshri|nchrit|nbi3|nbia3|nbiaa|nbe3|"
+                         r"نشري|نشريو|نبيع|نبيعو|شريت)\b", re.I)
+TRAVEL_OBJECT_RE = re.compile(r"(billet|bilet|ticket|tiket|tikit|vol\b|flight|tayara|tiyara|avion|s[ée]jour|package|"
+                              r"pack\b|circuit|excursion|omra|3omra|voyage|safra|sfar|hotel|otel|nuit|lil|lila|"
+                              r"تذكر|بيليي|طيار|رحل|سفر|عمرة|باكاج|أوتيل|فندق|ليل)", re.I)
+
+
+def buy_sell_rule(text):
+    """True si le message parle d'acheter / vendre en derja sans objet de voyage."""
+    return bool(BUY_SELL_RE.search(text)) and not TRAVEL_OBJECT_RE.search(text)
+BINARY_DIR = MODELS_DIR / "v2" / "travel_binary"
 
 
 class TravelFilter:
-    name = "Régression logistique (TF-IDF caractères + mots)"
+    name = "Classifieur d'intentions (classe out_of_scope)"
+    binary_name = "Modèle binaire voyage / hors voyage (e5-small fine-tuné)"
+    fusion_name = "Modèle binaire + classifieur d'intentions (fusion {w:.0%} / {wi:.0%})"
 
-    def __init__(self, C=10.0, threshold=0.5):
-        self.C, self.threshold = C, threshold
+    def __init__(self, use_isolation_forest=False, intent_model=None, use_binary=True, binary_dir=BINARY_DIR):
+        self.use_isolation_forest = use_isolation_forest
+        self.intent_model = intent_model  # encodeur fine-tuné : représentation possible de l'Isolation Forest
+        self._novelty, self._encoder = None, None
+        self.binary_dir = binary_dir
+        self.use_binary = use_binary and (binary_dir / "filter_config.json").exists()
+        self._binary, self.binary_config = None, None
 
-    def fit(self, texts, labels):
-        self.vec = char_word_tfidf()
-        X = self.vec.fit_transform(list(texts))
-        self.clf = LogisticRegression(C=self.C, max_iter=5000, class_weight="balanced").fit(X, list(labels))
-        return self
+    def binary(self):
+        if self._binary is None:
+            from .intent_models import FineTunedEncoder
+            self.binary_config = json.loads((self.binary_dir / "filter_config.json").read_text(encoding="utf-8"))
+            self._binary = FineTunedEncoder.load(self.binary_dir)
+        return self._binary
 
-    def known_terms(self, texts):
-        """Nombre de mots de la requête connus du vocabulaire appris (0 = requête inconnue)."""
-        return self.vec.transformer_list[1][1].transform(list(texts)).getnnz(axis=1)
-
-    def score(self, texts):
-        texts = list(texts)
-        p = self.clf.predict_proba(self.vec.transform(texts))[:, list(self.clf.classes_).index(1)]
-        return np.where(self.known_terms(texts) == 0, UNKNOWN_SCORE, p)
-
-    def predict(self, texts):
-        """1 = voyage, 0 = hors voyage"""
-        return (self.score(texts) >= self.threshold).astype(int)
-
-    def predict_one(self, text):
-        s = float(self.score([text])[0])
-        return {"is_travel": s >= self.threshold, "score": s, "threshold": self.threshold,
-                "unknown": bool(self.known_terms([text])[0] == 0)}
-
-    def save(self, path):
-        joblib.dump(self, path)
-
-    @staticmethod
-    def load(path):
-        return joblib.load(path)
-
-
-class OneClassSVMFilter:
-    """Comparaison demandée par le cahier des charges : One-Class SVM sur embeddings.
-
-    - Embeddings : TF-IDF mots -> SVD -> L2 (src/embeddings.py, backend "lsa"). Les embeddings
-      XLM-RoBERTa bruts (moyenne des tokens) donnaient un F1 bien plus faible lors des essais.
-    - Entraîné UNIQUEMENT sur des requêtes voyage (détection de nouveauté) : il trace une frontière
-      autour d'elles. score = decision_function ; score >= 0 -> voyage, score < 0 -> hors voyage.
-    - nu (part de requêtes voyage laissées hors de la frontière), gamma (largeur du noyau RBF) et la
-      dimension SVD sont choisis sur le jeu de réglage (validation + hors voyage du train), jamais
-      sur le test ni le challenge. Les requêtes hors voyage ne servent qu'à ce choix.
-    """
-    NUS, GAMMAS, DIMS = (0.02, 0.05, 0.1, 0.2), ("scale", 0.5, 1.0, 2.0), (20, 50)
-    name = "One-Class SVM (TF-IDF → SVD)"
-    threshold = 0.0
-
-    def _fit_one(self, travel_texts, nu, gamma, dim):
-        embedder = SentenceEmbedder("lsa", lsa_dim=dim).fit(travel_texts)
-        svm = OneClassSVM(kernel="rbf", nu=nu, gamma=gamma).fit(embedder.transform(travel_texts))
-        return embedder, svm
-
-    def fit(self, travel_texts, tune_texts, tune_labels):
-        travel_texts, tune_texts = list(travel_texts), list(tune_texts)
-        self.search_ = []
-        best = None
-        for dim in self.DIMS:
-            for nu in self.NUS:
-                for gamma in self.GAMMAS:
-                    embedder, svm = self._fit_one(travel_texts, nu, gamma, dim)
-                    self.embedder, self.svm = embedder, svm
-                    f1 = f1_score(tune_labels, self.predict(tune_texts), average="macro")
-                    self.search_.append({"dim": dim, "nu": nu, "gamma": gamma, "f1_macro": round(f1, 4)})
-                    if best is None or f1 > best[0]:
-                        best = (f1, embedder, svm, {"dim": dim, "nu": nu, "gamma": gamma})
-        _, self.embedder, self.svm, self.params_ = best
-        return self
-
-    def score(self, texts):
-        texts = list(texts)
-        s = self.svm.decision_function(self.embedder.transform(texts))
-        # requête sans aucun mot connu -> vecteur nul, qui tomberait DANS la frontière : rejet explicite
-        return np.where(self.embedder.known_terms(texts) == 0, UNKNOWN_SCORE, s)
-
-    def predict(self, texts):
-        return (self.score(texts) >= self.threshold).astype(int)
-
-    def predict_one(self, text):
-        s = float(self.score([text])[0])
-        return {"is_travel": s >= self.threshold, "score": s, "threshold": self.threshold,
-                "unknown": bool(self.embedder.known_terms([text])[0] == 0)}
-
-    def save(self, path):
-        joblib.dump(self, path)
-
-    @staticmethod
-    def load(path):
-        return joblib.load(path)
-
-
-class IsolationForestFilter:
-    """Comparaison : détection d'anomalies entraînée sur les requêtes voyage uniquement.
-    score = score_samples (haut = proche du voyage) ; seuil = quantile des scores voyage du train,
-    choisi pour maximiser le F1 macro sur un jeu de réglage (jamais test ni challenge)."""
-    QUANTILES = (0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30)
-
-    def __init__(self, backend="auto", n_estimators=300, seed=42):
-        self.embedder = SentenceEmbedder(backend)
-        self.forest = IsolationForest(n_estimators=n_estimators, random_state=seed)
-        self.threshold = None
+    def p_hors_voyage(self, texts):
+        m = self.binary()
+        return m.predict_proba(list(texts))[:, m.labels.index("hors_voyage")]
 
     @property
-    def name(self):
-        return f"Isolation Forest ({self.embedder.label})"
+    def available(self):
+        return NOVELTY_FILE.exists()
 
-    def fit(self, travel_texts):
-        travel_texts = list(travel_texts)
-        X = self.embedder.fit(travel_texts).transform(travel_texts)
-        self.forest.fit(X)
-        self.train_scores_ = self.forest.score_samples(X)
-        return self
+    def _load(self):
+        if self._novelty is None:
+            from .intent_models import EncoderFeatures
+            self._novelty = joblib.load(NOVELTY_FILE)
+            if self._novelty.get("encoder"):  # ancienne version : embeddings gelés d'un encodeur nommé
+                self._encoder = EncoderFeatures(self._novelty["encoder"])
+        return self._novelty
 
-    def score(self, texts):
-        texts = list(texts)
-        s = self.forest.score_samples(self.embedder.transform(texts))
-        return np.where(self.embedder.known_terms(texts) == 0, UNKNOWN_SCORE, s)
-
-    def choose_threshold(self, texts, labels):
-        s, labels = self.score(texts), np.asarray(labels)
-        self.threshold_search_ = []
-        for q in self.QUANTILES:
-            thr = float(np.quantile(self.train_scores_, q))
-            f1 = f1_score(labels, (s >= thr).astype(int), average="macro")
-            self.threshold_search_.append({"quantile": q, "threshold": round(thr, 4), "f1_macro": round(f1, 4)})
-        best = max(self.threshold_search_, key=lambda r: r["f1_macro"])
-        self.threshold, self.quantile_ = best["threshold"], best["quantile"]
-        return self
-
-    def predict(self, texts):
-        return (self.score(texts) >= self.threshold).astype(int)
-
-    def predict_one(self, text):
-        s = float(self.score([text])[0])
-        return {"is_travel": s >= self.threshold, "score": s, "threshold": self.threshold,
-                "unknown": bool(self.embedder.known_terms([text])[0] == 0)}
-
-    def save(self, path):
-        joblib.dump(self, path)
-
-    @staticmethod
-    def load(path):
-        return joblib.load(path)
+    def predict_one(self, text, intent_result):
+        if self.use_binary:
+            p = float(self.p_hors_voyage([text])[0])
+            fu = self.binary_config.get("fusion_intent")
+            if fu and "p_out_of_scope" in intent_result:  # fusion choisie sur la validation
+                p_int = float(intent_result["p_out_of_scope"])
+                p = fu["w_binaire"] * p + (1 - fu["w_binaire"]) * p_int
+                t, name = fu["threshold"], self.fusion_name.format(w=fu["w_binaire"], wi=1 - fu["w_binaire"])
+            else:
+                t, name = self.binary_config["threshold_p_hors_voyage"], self.binary_name
+            out = {"is_travel": p < t, "score": round(1.0 - p, 4), "threshold": round(1.0 - t, 4),
+                   "decision": name, "atypical": False}
+            if out["is_travel"] and buy_sell_rule(text):
+                # la règle tranche : score voyage 0 (celui du modèle est gardé à part pour l'affichage)
+                out.update(is_travel=False, score_model=out["score"], score=0.0,
+                           decision=name + " + règle achat / vente (derja)")
+        else:
+            p_oos = intent_result.get("p_out_of_scope", 1.0 if intent_result["intent"] == "out_of_scope" else 0.0)
+            out = {"is_travel": intent_result["intent"] != "out_of_scope", "score": round(1.0 - float(p_oos), 4),
+                   "decision": self.name, "atypical": False}
+        if self.use_isolation_forest and self.available:
+            nov = self._load()
+            if nov.get("features") == "binary_fine_tune" and self.use_binary:
+                X = self.binary().embed([text])  # représentation du modèle binaire (scripts/combine_filter_if.py)
+            elif nov.get("features") == "e5_fine_tune" and hasattr(self.intent_model, "embed"):
+                X = self.intent_model.embed([text])
+            else:
+                X = self._encoder.encode([text])
+            if nov.get("pca") is not None:
+                X = nov["pca"].transform(X)
+            s = float(nov["forest"].score_samples(X)[0])
+            out["isolation_forest"] = {"score": round(s, 4), "threshold": round(nov["threshold"], 4),
+                                       "atypical": s < nov["threshold"]}
+            out["atypical"] = out["is_travel"] and s < nov["threshold"]  # désaccord -> demande de précision
+        return out

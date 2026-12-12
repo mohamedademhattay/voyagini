@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_search",
+ "language": "ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:11:56+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Sousse, Charm el-Cheikh, Japon, Doha, Tozeur, Marrakech, Alger, Lisbonne, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز فندق في سوسة لمدة أسبوعين في شهر يوليو للزوجين.",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم إقليمي فندق خمس نجوم في أنطاليا للزيارة في عطلة نهاية الأسبوع القادمة؟",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع القادمة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن إقامة في مطار الدوحة لرحلتي العملية من 10 إلى 15 سبتمبر لثلاثة أشخاص.",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 15 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج فندق قريب من سوق سوق في مراكش لثلاث ليالٍ بميزانية 800 درهم فقط.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث ليالٍ",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 درهم",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "من فضلكم ابحثوا عن فندق في بودابست للزيارة خلال شهر مارس مع عائلتي المكوّنة من 4 أفراد.",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي المكوّنة من 4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز شقة فندقية في لزبونة للسبعينات بمدة ليلة واحدة فقط.",
+   "entities": [
+    {
+     "text": "لزبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد فنادق اقتصادية في طوزر للرحلة الصيفية من 5 إلى 12 أغسطس؟",
+   "entities": [
+    {
+     "text": "طوزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 12 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج فندقًا في جزر القمر لرحلة شهرية بمبلغ 1200 يورو.",
+   "entities": [
+    {
+     "text": "جزر القمر",
+     "label": "LOC"
+    },
+    {
+     "text": "مبلغ 1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد إقامتين في فندق في ليشبونة لمدة 4 أيام في شهر نوفمبر للزوجين.",
+   "entities": [
+    {
+     "text": "ليشبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنكم العثور على فندق في تشارم الشيخ لقضاء 3 أيام في عطلة الصيف؟",
+   "entities": [
+    {
+     "text": "تشارم الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "عطلة الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن فندق في اليابان للزيارة في ربيع 2025 مع ميزانية 2000 دولار أمريكي للزوجين.",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "ربيع 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إقامة في فندق في تونس العاصمة لرحلة عمل لمدة يومين فقط.",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز فندق في أليغري لرحلة عائلية من 2 إلى 8 ديسمبر لخمسة أشخاص.",
+   "entities": [
+    {
+     "text": "أليغري",
+     "label": "LOC"
+    },
+    {
+     "text": "2 إلى 8 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يتوفر فندق في موريان للساعة السابعة من مساءً في عطلة نهاية الأسبوع؟",
+   "entities": [
+    {
+     "text": "موريان",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج فندقًا في سيدي بوسعيد للزيارة في موسم الربيع مع ميزانية 600 دينار تونسي للزوجين.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "موسم الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "600 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

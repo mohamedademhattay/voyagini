@@ -1,0 +1,431 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "booking_conditions",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:07:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Kuala Lumpur, Dubaï, Naples, Maroc, Cappadoce, Tozeur, Marrakech, Kairouan, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaiterais réserver un séjour à Marrakech du 5 au 12 juin pour deux adultes, avec un acompte de 30 % et les documents nécessaires à l'arrivée.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30 %",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Dubaï pour une semaine en juillet, et j'aimerais savoir si le paiement complet est requis ou si un acompte est suffisant. Je suis seul.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en juillet",
+     "label": "DURATION"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Tozeur du 15 au 22 juillet, combien faut-il verser en acompte et quelles pièces je dois fournir?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un séjour à Antalya du 20 août à 4 nuits. Je voudrais connaître les conditions de paiement et si un acompte est exigé.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "20 août à 4 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Kairouan du 1er au 8 septembre, pourriez-vous m'indiquer le montant de l'acompte et la liste des documents à présenter à l'arrivée?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Naples du 10 au 20 septembre pour trois personnes (2 adultes et 1 enfant). Pourriez‑vous me préciser les conditions de réservation, l’acompte, le paiement complet et les pièces requises?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois personnes (2 adultes et 1 enfant)",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un séjour en famille de 4 à Kuala Lumpur du 5 au 12 décembre. Je voudrais savoir si un acompte est nécessaire et quels documents je dois fournir. Le budget est de 2000 €.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Marrakech en octobre, de deux nuits, pour un adulte seul. Pouvez‑vous me dire si je dois verser un acompte et quels papiers sont requis?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "en octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "un adulte seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Antalya du 15 au 25 novembre, je suis intéressé par les conditions de paiement et les pièces à fournir. Je voyage en couple, 2 adultes.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver à Dubaï du 20 à 30 janvier, en famille de 4 (2 adultes, 2 enfants). Pouvez‑vous me préciser l’acompte à verser et les documents nécessaires?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "20 à 30 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 (2 adultes, 2 enfants)",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Tozeur du 5 au 12 mars, pour un couple. J’aimerais savoir si un acompte est requis et quels papiers je dois apporter. Le budget est de 800 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Kairouan du 10 au 17 avril, je voyage en famille de 3 (2 adultes, 1 enfant). Est-ce nécessaire de verser un acompte et quelles pièces sont obligatoires?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3 (2 adultes, 1 enfant)",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Naples du 1er au 8 juillet, pour un adulte et un enfant. J'aimerais connaître les conditions de réservation, l’acompte et les documents requis. Mon budget est de 1200 €.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte et un enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver à Kuala Lumpur du 15 au 22 septembre, pour 2 adultes. Veuillez m'indiquer le montant de l'acompte à verser et les documents à fournir à l'arrivée. Budget : 1800 €.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Marrakech du 12 au 19 octobre, je voyage en couple. J'aimerais savoir si l'acompte est nécessaire et quelles pièces sont requises. Je suis prêt à payer 1500 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "en couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un séjour à Antalya du 3 au 10 novembre, pour trois personnes (2 adultes, 1 enfant). Quels sont les détails du paiement et les documents exigés?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 personnes (2 adultes, 1 enfant)",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Dubaï du 15 au 20 janvier, pour un couple. Pouvez‑vous me dire si je dois verser un acompte et quelles pièces je dois fournir?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Tozeur du 20 à 27 février, je voyage en famille de 5 (2 adultes, 3 enfants). J'aimerais connaître les conditions de paiement, l'acompte à verser et les papiers requis. Mon budget est de 2500 dinars.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "20 à 27 février",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 5 (2 adultes, 3 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver à Kairouan du 5 au 12 mars pour un couple. Pouvez‑vous me préciser l'acompte à verser et les documents nécessaires à l'arrivée?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Naples du 1er au 8 mai, en famille de 4 (2 adultes et 2 enfants). J'aimerais savoir si un acompte est requis et quelles pièces je dois fournir. Le budget est de 2000 €.",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4 (2 adultes et 2 enfants)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Kuala Lumpur du 10 au 17 avril, pour un couple. Quelles sont les conditions de paiement, l’acompte à verser et les documents requis?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "un couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Marrakech du 20 au 27 juin, je voyage en famille de 3 (2 adultes, 1 enfant). J'aimerais connaître les détails de l'acompte, le paiement complet et les pièces à fournir. Budget : 1800 €.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 3 (2 adultes, 1 enfant)",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver à Antalya du 5 au 12 juillet, pour un adulte seul. Veuillez m'indiquer l’acompte à verser, le paiement total et les documents nécessaires à l'arrivée.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "un adulte seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

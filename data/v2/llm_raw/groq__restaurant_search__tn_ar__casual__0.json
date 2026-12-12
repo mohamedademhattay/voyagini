@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "restaurant_search",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:29:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Dubaï, Doha, Monastir, Séville, Charm el-Cheikh, Tabarka, Grèce, Kélibia, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نقترحلي مطعم في تونس قريب للبحر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب ناكل حاجة تونسية في دُبي",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وين نلقى مطعم ساهل في مونستير",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم رومانسي في سيفيليا",
+   "entities": [
+    {
+     "text": "سيفيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مطعم ساهل للغداء في كليبيا",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم ياسر بنين في طبرقة",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية احسن مطعم في براغ",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم في قاعة الشاطئ في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم ساهل في جربة",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في أي مطعم تنصحني في الدوحة",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم في شاطئ كريستال في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مطعم غربي في تشارم الشيخ",
+   "entities": [
+    {
+     "text": "تشارم الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم مع عائلة في مونستير",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم ساهل في تونس للغداء",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية مطعم مزيان في دُبي",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم رومانسي في سيفيليا",
+   "entities": [
+    {
+     "text": "سيفيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم في طبرقة قريب للمارينا",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم للغداء في براغ",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وين نلقى مطعم في القصرين",
+   "entities": [
+    {
+     "text": "القصرين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم ساهل في تونس للغداء",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم سواقة في مونستير",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية مطعم قريب للبحر في تشارم",
+   "entities": [
+    {
+     "text": "تشارم",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم في طبرقة للسهرة",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم هندي في دُبي",
+   "entities": [
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي مطعم في تونس للسهرة مع صديقات",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب مطعم في سيفيليا للغداء",
+   "entities": [
+    {
+     "text": "سيفيليا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

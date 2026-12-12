@@ -1,0 +1,530 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:45:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Kuala Lumpur, Nice, New York, Médine, Naples, Londres, Berlin, Prague, Dubaï (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Chahbni nemchi l Brussels l3am 10,3 a3tini 3la visa li me7taj?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "10,3",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mawad 5 jours f Nice, 2 adultes, 800 € budget, 3 mars 2025, t9oulni 3la visa?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 mars 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb ndir trip l New York men 15 l 20 juin, 3 adults + 2 kids, 1200 dinars, visa?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "15 l 20 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults + 2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "L3am 12,7 fi Kuala Lumpur, 4 jours, 5 adults, 2500 $ budget, visa?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "12,7",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Jibli l visa 5 jours f Berlin, 1 adulte, 300€ budget, 2024-09-15",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300€",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2024-09-15",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Jebni l visa l Londres l3am 20,3, 2 adults + 1 kid, 950 dinars, 7 jours",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "20,3",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults + 1 kid",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nemchi l Prague l 5-10 avril, 2 adults, 700 € budget, visa?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5-10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mchna l Dubaï 22-29 avril 2025, 2 adults, 1000 dinars, visa?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "22-29 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Jib l visa l Médine, 3 jours, 1 adult, 150 € budget, 2024-11-01",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "150 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2024-11-01",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T7eb n9oul 3la visa l Naples, 4 jours, 2 adults, 2000 dinars, 25-30 juin",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "25-30 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Ana f 3am 12-14 mars 2024, 3 adults + 1 kid, 800 € budget, visa l Brussels?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "12-14 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults + 1 kid",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7ayeb n9oul 3la visa l Nice, 6 jours, 2 adults, 1200 dinars, 18-23 mai",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "18-23 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T3awni 3la visa l New York, 10-15 juillet 2025, 4 adults, 1500 $ budget, 1 week",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "10-15 juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 $",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9oul 3la visa l Kuala Lumpur, 2 jours, 1 adult, 500 dinars, 5-6 avril 2024",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5-6 avril 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mchna l Berlin l 7-9 avril, 3 adults + 2 kids, 900 € budget, visa?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "7-9 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults + 2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T7eb t3arraf 3la visa l Londres, 8 jours, 2 adults, 1200 dinars, 1-8 août 2025",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1-8 août 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7ib n9oul 3la visa l Prague, 3 jours, 1 adult, 700 € budget, 15-17 mars",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "15-17 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T7eb n3arf 3la visa l Dubaï, 5-10 septembre, 2 adults, 1100 dinars, 5 jours",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "5-10 septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9oul 3la visa l Médine, 2 jours, 1 adult, 250 € budget, 20-21 octobre",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "20-21 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T3awdni 3la visa l Naples, 4 jours, 3 adults, 1800 dinars, 30 juillet-4 août 2024",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "30 juillet-4 août 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "T7eb n9oul 3la visa l Brussels, 5 jours, 1 adult, 500 € budget, 2024-12-15",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2024-12-15",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7ib 3la visa l Nice, 3-5 mai 2025, 2 adults, 900 dinars, 3 jours",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "3-5 mai 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

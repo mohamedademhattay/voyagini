@@ -1,0 +1,554 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_price",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:17:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Vienne, Rome, Tozeur, Mahdia, Lyon, Tabarka, Genève, Bizerte, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to know the price for a round-trip ticket from Tunis to Vienne on 12th July for two adults with a budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "12th July",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me an estimate for a flight ticket to Rome in September for a family of 4, staying for a week, and I am looking at around 1500 USD?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the cost of a one-way ticket from Tabarka to Lyon on 3rd October for a single traveler?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd October",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am interested in the price of a flight from Mahdia to Geneva for two adults, departing next Friday and staying 5 days, budget 1300 CHF.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1300 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much would a round trip cost from Bizerte to Hammamet for three people with a 2000 dinars budget?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "three people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me the fare for a flight from Tozeur to Paris next month for a couple?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need the price for a flight from Tunis to Charm el-Cheikh on the 15th of August for a family of five, budget 1800 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of August",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What would be the cost of a one-way ticket to Rome for a single person traveling in December?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’m looking for the price of a flight from Lyon to Geneva on 22nd November for four adults staying for two weeks, budget 2500 CHF.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd November",
+     "label": "DATE"
+    },
+    {
+     "text": "four adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you inform me of the ticket cost from Bizerte to Tabarka for a group of 6 people, budget 3000 dinars, departing next weekend?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the price of a round-trip from Tunis to Vienne for two adults, leaving on 5th May, staying 7 days, under 1100 €?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5th May",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know how much a flight to Rome would cost for a family of three, departing in June, with a budget of 1600 USD.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please give me the fare for a flight from Mahdia to Geneva for a single traveler in September, staying 3 days, budget 900 CHF.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How much would a one-way ticket to Tozeur be for a couple traveling in early July?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "early July",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’m interested in the price of a flight from Hammamet to Lyon for four adults, leaving on 18th November, staying a week, budget 2000 €.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "18th November",
+     "label": "DATE"
+    },
+    {
+     "text": "four adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the cost of a ticket from Charm el-Cheikh to Paris for a single person in October?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me the price for a round trip from Bizerte to Tozeur for a family of five, departing in early December?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "early December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the fare for a flight from Vienne to Rome on 20th March for two adults, with a budget of 1200 € and a stay of 5 days.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "20th March",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What would be the cost of a one-way ticket from Mahdia to Lyon for a single traveler in late January?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "late January",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the price for a flight to Geneva from Hammamet for three adults, traveling in mid-August, staying 10 days, budget 2200 €?",
+   "entities": [
+    {
+     "text": "Geneva",
+     "label": "LOC"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-August",
+     "label": "DATE"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know the ticket cost for a round-trip from Bizerte to Vienne for two adults, departing in April, staying 8 days, under 1400 €.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "April",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What is the price of a flight from Tozeur to Paris for a couple traveling in September, staying 4 days, with a budget of 1500 USD?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:37:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Comment faire un gâteau au chocolat sans gluten ?",
+   "entities": []
+  },
+  {
+   "text": "Je cherche la solution d'une équation quadratique, peux‑tu m'aider ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le meilleur programme d'entraînement pour le marathon ?",
+   "entities": []
+  },
+  {
+   "text": "Peux‑tu me dire où se trouve l'hôtel de ville de ma commune ?",
+   "entities": [
+    {
+     "text": "l'hôtel de ville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais réserver une table de ping‑pong au club ce soir.",
+   "entities": []
+  },
+  {
+   "text": "Le vol de mon vélo a eu lieu hier soir, que faire ?",
+   "entities": []
+  },
+  {
+   "text": "Quel type de compte bancaire est le plus avantageux pour un étudiant ?",
+   "entities": []
+  },
+  {
+   "text": "Je veux préparer un couscous maison, quelles épices sont indispensables ?",
+   "entities": []
+  },
+  {
+   "text": "Comment installer une prise RJ45 dans mon salon ?",
+   "entities": []
+  },
+  {
+   "text": "Peux‑tu me donner les dernières nouvelles politiques en Tunisie ?",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix du billet d'avion pour Paris la semaine prochaine ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un rappel pour prendre mes médicaments à 18h00.",
+   "entities": [
+    {
+     "text": "18h00",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur logiciel pour créer une base de données ?",
+   "entities": []
+  },
+  {
+   "text": "Je souhaite apprendre à jouer du oud, quelles méthodes recommandes‑tu ?",
+   "entities": []
+  },
+  {
+   "text": "Comment réparer une fuite d'eau sous l'évier de cuisine ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le taux de change actuel entre l'euro et le dinar tunisien ?",
+   "entities": []
+  },
+  {
+   "text": "Je veux préparer un repas de fête pour 10 personnes, des idées ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le meilleur film de science‑fiction sorti en 2023 ?",
+   "entities": [
+    {
+     "text": "2023",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Comment faire un entraînement HIIT efficace à la maison ?",
+   "entities": []
+  },
+  {
+   "text": "Je cherche des conseils pour améliorer mon score au tennis.",
+   "entities": []
+  }
+ ]
+}

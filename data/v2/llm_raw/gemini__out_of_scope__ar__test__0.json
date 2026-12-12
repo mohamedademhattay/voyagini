@@ -1,0 +1,88 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:26:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "كيفاش نعمل صوص تومات بنينة كيما تاع المطاعم؟",
+   "entities": []
+  },
+  {
+   "text": "أريد حجز تذكرة لحفل سهرة السبت القادم في المسرح البلدي",
+   "entities": [
+    {
+     "text": "السبت القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنوا الفرق بين بايثون وجافا في البرمجة الكائنية؟",
+   "entities": []
+  },
+  {
+   "text": "تم سرقة دراجتي النارية قرب مركز الإرشاد",
+   "entities": []
+  },
+  {
+   "text": "ممكن طريقة حساب تكلفة بناء منزل من ثلاثة طوابق؟",
+   "entities": []
+  },
+  {
+   "text": "أنا مريض بعلف حاد في الحلق، شنوا الدواء المناسب؟",
+   "entities": []
+  },
+  {
+   "text": "هل يمكنني حجز ملعب تنس لفائدة فريق مكون من 4 أشخاص؟",
+   "entities": [
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هي آخر قرارات البنك المركزي بخصوص نسبة الفائدة المديرية؟",
+   "entities": []
+  },
+  {
+   "text": "أبحث عن أستاذ خصوصي لتدريس مادة الرياضيات لابني في المستوى الثانوي",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نصلح الموتور تاع الكرهبة كي يبدا يسخن برشا؟",
+   "entities": []
+  },
+  {
+   "text": "شكون ربح الماتش البارح بين الترجي والنجم الساحلي؟",
+   "entities": [
+    {
+     "text": "البارح",
+     "label": "DATE"
+    },
+    {
+     "text": "الترجي",
+     "label": "LOC"
+    },
+    {
+     "text": "النجم الساحلي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون رئيس بلدية تونس الجديد؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

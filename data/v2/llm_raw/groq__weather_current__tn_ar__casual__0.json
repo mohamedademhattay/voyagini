@@ -1,0 +1,246 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_current",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:27:44+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : New York, Athènes, Doha, Alger, Kélibia, Canada, Nice, Italie, Berlin, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة الطقس في نيويورك اليوم",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في برلين كيفاش؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش الماطر في الكلبيّة",
+   "entities": [
+    {
+     "text": "الكلبيّة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في الدوحة شنو؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اليوم الجو في نيس",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف الجو في الجزائر غدوة",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "برشا شتا في أثينا ولا لا",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في كندا اليوم",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الطقس في إيطاليا",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في نيويورك بارشا غيمة",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش المرة في برلين اليوم",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في شرم الشيخ كيف؟",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الجو في الكلبيّة اليوم",
+   "entities": [
+    {
+     "text": "الكلبيّة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش رياح الدوحة؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو اليوم في نيويورك",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف الطقس في نيس اليوم",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في إيطاليا شنو؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "برشا شمس في برلين ولا لا",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش شتا في الجزائر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الطقس في شرم الشيخ غدوة",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية حالة الجو في نيويورك",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اليوم الجو في كندا",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش مطر في أثينا اليوم",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف الجو في الدوحة غدوة",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في برلين شنو",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش حرارة النيس اليوم",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

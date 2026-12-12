@@ -1,0 +1,415 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "cancellation_modification",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:19:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Nice, Turquie, Tokyo, Médine, Marseille, Malaisie, Bruxelles, Égypte, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to cancel my flight to Nice that was booked for next Friday.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you help me modify the date of my stay in Marseille from 15th to 20th June?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "15th",
+     "label": "DATE"
+    },
+    {
+     "text": "20th June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "My reservation for a trip to Médine on the 12th of July needs to be changed to the 20th, please.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "12th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "20th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I must cancel my booking for a week in Tokyo that was scheduled for the beginning of September.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "beginning of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel my 2 adult tickets to the flight from Lyon to Brussels, originally set for 5th August.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5th August",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to modify my holiday in Malaisie from 22-30 December to 25-2 January, with a budget of 2000 €.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "22-30 December",
+     "label": "DATE"
+    },
+    {
+     "text": "25-2 January",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you cancel my booking for a 3 nights stay in Egypt during the winter?",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to change my travel dates from the 10th to the 15th of October for a trip to Alger, and I would like a refund for the difference.",
+   "entities": [
+    {
+     "text": "10th",
+     "label": "DATE"
+    },
+    {
+     "text": "15th of October",
+     "label": "DATE"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Please cancel the flight tickets I booked for 20 passengers to Brussels, scheduled for the 1st of September.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "20 passengers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1st of September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you modify my reservation for a 5 days holiday in Turkey to start from the 5th of June instead of the 1st?",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th of June",
+     "label": "DATE"
+    },
+    {
+     "text": "1st",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to cancel my trip to Lyon which was booked for the month of May, and I need a full refund.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "month of May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please change my flight dates from the 3rd of July to the 10th of July for a travel group of 3 adults to Tokyo.",
+   "entities": [
+    {
+     "text": "3rd of July",
+     "label": "DATE"
+    },
+    {
+     "text": "10th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need to cancel my hotel booking in Marseille, originally for 2 nights, and get a partial refund of 300 €.",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "2 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you modify the return date of my flight to Nice from 12th to 19th November?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "19th November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to cancel my trip to Médine that was scheduled for the 15th of October, and I want a full refund.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please change my travel dates in Turkey from the 20th to the 27th of August and adjust the price accordingly.",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "20th",
+     "label": "DATE"
+    },
+    {
+     "text": "27th of August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to cancel the booking for a 4 people family trip to Egypt, with a budget of 1800 dinars, scheduled for June.",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you modify the flight to Lyon from 2nd to 5th September?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd",
+     "label": "DATE"
+    },
+    {
+     "text": "5th September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to cancel my reservation for a 7 day stay in Tokyo, but I need a partial refund of 500 € for the inconvenience.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "7 day",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please modify my travel plans in Malaisie to extend the stay from 10 to 20 days, and adjust the budget to 2500 €.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "10",
+     "label": "DURATION"
+    },
+    {
+     "text": "20 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to cancel my booking to Brussels for a group of 5 adults, scheduled for the 5th of November, and request a refund.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5th of November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please change my flight dates to Algiers from the 8th to the 15th of December, and inform me about the cost difference.",
+   "entities": [
+    {
+     "text": "Algiers",
+     "label": "LOC"
+    },
+    {
+     "text": "8th",
+     "label": "DATE"
+    },
+    {
+     "text": "15th of December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I would like to cancel my 3 nights stay in Lyon that was planned for the 22nd to 25th of September, and receive a full refund.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "22nd to 25th of September",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

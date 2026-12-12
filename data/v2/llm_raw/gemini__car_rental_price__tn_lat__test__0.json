@@ -1,0 +1,132 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_price",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:49:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Londres, Genève, Lisbonne, Vienne, Djerba, Marseille, Budapest, Bruxelles, Rome, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi b9adech krwa karhba f rome jomla?",
+   "entities": [
+    {
+     "text": "rome",
+     "label": "LOC"
+    },
+    {
+     "text": "jomla",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chbih soum location karhba l wienne ena nlawej 3la soum mte3 3 ayam",
+   "entities": [
+    {
+     "text": "wienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ayam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kn nheb nkri taswira fel matar mte3 marseille 9adech tetkalef mel soum?",
+   "entities": [
+    {
+     "text": "marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "walahi la3dhim n7eb na3rf soum el karhba fi djerba l chhar kamel",
+   "entities": [
+    {
+     "text": "djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kadech thezou 3la krwa karhba fi londres mel tfol wella rjel?",
+   "entities": [
+    {
+     "text": "londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi tnajmo t9olouli soum l location fel 3asema wela fi bruxelles 9adech b dharba wa7da?",
+   "entities": [
+    {
+     "text": "bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena lyoum nlawej bech na3rf soum el karhba l lisbonne 9adech el prix b dinar?",
+   "entities": [
+    {
+     "text": "lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3rf 9adech tetsawer lokasyon karhba fi munich l familia fiha 4 wled?",
+   "entities": [
+    {
+     "text": "munich",
+     "label": "LOC"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": " بالله قداش تكلف كرا كرهبة في جنيفة؟",
+   "entities": [
+    {
+     "text": "جنيفة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله تحب نعرف سوم لكريان ديا كارتابل في بودابست بليكسار",
+   "entities": [
+    {
+     "text": "بودابست",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi 9adech y7asbou krwa karhba f rom",
+   "entities": [
+    {
+     "text": "rom",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yajem yfaserli soum l location karhba f djerba w 9adech soumha fel nhar?",
+   "entities": [
+    {
+     "text": "djerba",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

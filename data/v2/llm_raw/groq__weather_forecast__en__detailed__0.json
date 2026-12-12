@@ -1,0 +1,665 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_forecast",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:22:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, Tataouine, Berlin, Malte, Doha, Londres, New York, Prague, Budapest, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you please give me the weather forecast for Monastir from 15th to 20th February? I will be there with my wife and our son, and we plan to stay for 5 days. Our budget for accommodation and activities is 2000 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 20th February",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "our son",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know the weather forecast for a week in Berlin, starting on March 1st. I will travel with my friend and we are looking for a 7-night stay. Our total budget is 1500 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "March 1st",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please share the weather forecast for Malte next Saturday and Sunday. I will be there solo, staying for 2 days, and my travel budget is 400 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "next Saturday and Sunday",
+     "label": "DATE"
+    },
+    {
+     "text": "2 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the forecast for Doha from 5th to 10th April? I’ll be traveling with my husband and our two kids, and we plan a 6-day trip. We’ve set a budget of 1200 dinars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 10th April",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "our two kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the weather forecast for London between the 20th and 25th of May? I’ll be there with my sister, and we’re planning a 5-day visit. Our budget for the trip is 1800 £.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "20th and 25th of May",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need the weather forecast for New York during the first week of June. I will travel with my partner and we intend to stay for 7 nights. We have a budget of 2500 USD.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of June",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please give me the forecast for Prague for the 10th to 15th of July. I’ll be there with my family of 4 and plan a 6-day vacation. Our budget is 1700 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 15th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What will the weather be like in Budapest from 22nd to 29th August? I’m traveling with my brother, and we plan a 7-day trip. Our budget for the whole trip is 2000 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd to 29th August",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would appreciate a forecast for Monastir next month, specifically from the 5th to the 12th. I’ll be there alone for a 7-day stay. My travel budget is 900 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next month, specifically from the 5th to the 12th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the weather forecast for Tataouine from 1st to 8th September? I will go with my wife and two children and plan a week-long trip. Our total budget is 1600 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 8th September",
+     "label": "DATE"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the forecast for Berlin during the first weekend of November? I’ll travel with my friend, staying for 3 nights. We have a budget of 1100 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "first weekend of November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’d like the weather forecast for Malte in early December, specifically from the 5th to the 12th. I’ll be there with my partner, planning a 7-day stay, with a budget of 1400 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "early December, specifically from the 5th to the 12th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please share the forecast for Doha from 20th to 27th February. I’ll travel with my family of 3 and plan a week-long vacation. Our total budget is 1800 dinars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th February",
+     "label": "DATE"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the weather forecast for London for the period from the 10th to the 15th of March? I’ll be there with my sister and two kids, staying for 6 days. Our budget is 2100 £.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to the 15th of March",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "sister",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the forecast for New York from 25th to 30th April? I’ll travel with my partner and we’re planning a 5-night stay. Our budget for the trip is 2600 USD.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "25th to 30th April",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the weather forecast for Prague during the whole month of July? I will be there with my family of 5 and plan a 10-day visit. We have a budget of 1900 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "whole month of July",
+     "label": "DATE"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need the forecast for Budapest from 12th to 19th May. I’ll travel with my friend and we plan to stay for 7 nights. Our budget is 1300 €.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "12th to 19th May",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the weather forecast for Monastir next week, from the 3rd to the 10th of October? I’ll be there alone for a week. My budget for the trip is 800 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next week, from the 3rd to the 10th of October",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you share the forecast for Tataouine from 15th to 22nd November? I’ll go with my wife and two children, staying for 8 days. Our budget is 1700 dinars.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 22nd November",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the forecast for Berlin from 5th to 10th January? I’ll be there with my colleague and plan a 5-day stay. Our budget is 1000 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 10th January",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the weather forecast for Malte from 30th to 5th February? I’ll travel with my friend, staying for 6 days. We have a budget of 1200 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "30th to 5th February",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please share the forecast for Doha from 20th to 27th March. I’ll be there with my sister and two kids, planning a 8-day vacation. Our budget is 2000 dinars.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th March",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "sister",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to know the weather forecast for London from 10th to 17th April. I’ll travel with my wife and our son, staying for 7 days. Our total budget is 2200 £.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 17th April",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "our son",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What’s the forecast for New York during the first week of August? I’ll be there with my partner, staying for 7 nights. Our budget is 2800 USD.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "first week of August",
+     "label": "DATE"
+    },
+    {
+     "text": "7 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please give me the weather forecast for Prague from 5th to 12th September. I’ll travel with my friend and we plan a 7-day trip. Our budget is 1600 €.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 12th September",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

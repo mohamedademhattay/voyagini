@@ -1,0 +1,256 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "guided_circuit",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Munich, Sousse, Marrakech, Séville, Malte, Égypte, Malaisie, Grèce, Douz, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je voudrais réserver un circuit guidé de 5 jours qui inclut le désert de Douz et les ksour, c’est possible ?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me proposer un tour guidé de plusieurs étapes, incluant Marrakech et le désert, avec un guide français ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un circuit complet de 7 jours au Sahara, avec hébergement et transport ?",
+   "entities": [
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite un circuit guidé en Grèce qui passe par Athènes et les îles, avec plusieurs arrêts culturels.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que vous avez un circuit tout‑inclu de 4 jours en Malaisie, visite guidée des temples et du marché local ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit guidé pour 2 adultes, incluant un safari dans le désert de Douz et une nuit dans un camp berbère.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me donner les dates disponibles pour un circuit guidé de 6 jours à Séville et ses environs ?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais un circuit guidé de 8 jours en Égypte, incluant Le Caire, Louxor et une croisière sur le Nil.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d’un circuit guidé de 5 jours à Bali avec hébergement boutique ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nous voulons un circuit guidé pour une famille de 4, incluant le désert de Douz et une visite de la médina de Tunis.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que le circuit guidé de Munich que vous proposez comprend une visite du château de Neuschwanstein ?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un circuit guidé de 3 jours à Malte avec un guide anglophone pour découvrir les sites historiques.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel budget faut‑il prévoir pour un circuit guidé de 10 jours au Maroc, incluant le désert de Merzouga ?",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nous voudrions un circuit guidé de 2 semaines en Grèce, avec arrêts à Athènes, Mykonos et Santorin, et un guide privé.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous confirmer la disponibilité d’un circuit guidé de 5 jours à Séville pour 3 adultes ?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un circuit guidé de 6 jours au désert de Douz, incluant transport et repas ?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un circuit guidé de 4 jours à Marrakech, avec un guide local qui parle anglais.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que vous proposez un circuit guidé de 7 jours en Égypte, incluant les pyramides et la Vallée des Rois ?",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Nous aimerions un circuit guidé de 5 jours à Bali, incluant les rizières en terrasse et un trek dans la jungle ?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif pour un circuit guidé de 3 jours à Malte, avec hébergement en hôtel 4 étoiles ?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

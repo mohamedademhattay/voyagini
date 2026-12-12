@@ -1,0 +1,671 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "destination_info",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:24:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Grèce, Sidi Bou Saïd, Istanbul, Bruxelles, Kairouan, Lyon, Maroc, La Mecque, Le Caire (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I am planning a trip to Tozeur for a 10-day stay in February and would like to know the local language, safety situation, and the best time to visit. Budget is 1200 € for 2 adults.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide general information about Sidi Bou Saïd, especially regarding the primary language spoken, safety precautions, and the ideal months to visit? We are a family of 4 planning a 3-week stay in July, with a budget of 2500 dinars.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "3-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am interested in visiting Istanbul next month. Please give me an overview of the official language, safety conditions, and when is the best period to go. We will travel with 2 adults and 1 child, and our budget is 1800 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "We are planning a week-long trip to the Greek islands in October and would appreciate details about the main language, safety status, and the optimal visiting season. Our group consists of 2 adults with a budget of 1500 €.",
+   "entities": [
+    {
+     "text": "Greek islands",
+     "label": "LOC"
+    },
+    {
+     "text": "a week-long trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me about the language, safety, and best time to visit La Mecque? We are a group of 5 adults planning to go in September, with a budget of 3000 dinars.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know the language spoken and safety situation in the city of Le Caire, and the best months for a visit. Our family of 3 will be there for 8 days in November, and we have a budget of 900 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Planning a short trip to Kairouan during the month of May. What language is predominantly used there, how safe is the area, and when is the best time to travel? We are 2 adults, and our budget is 600 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "We are curious about the primary language and security in Lyon, and the best season for a visit. We plan to stay for 9 days in March, traveling alone, with a budget of 700 €.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide details on the main language, safety, and ideal visiting period for Brussels? We will be there for 5 days in June, as a couple, and our budget is 850 €.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want information on the language spoken in Tozeur, its safety level, and the best months to visit. We are traveling with 3 adults and 2 children, staying for 2 weeks in March, and our budget is 1400 €.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults and 2 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you share insights about the local language and security in Sidi Bou Saïd, and recommend the best period for a visit? Our party of 4 adults will stay for 12 days in late August, with a budget of 1900 dinars.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "party of 4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "late August",
+     "label": "DATE"
+    },
+    {
+     "text": "1900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "We plan to visit Istanbul for 4 weeks in February. Please let me know the official language, safety conditions, and the best time to visit. We have 2 adults and a budget of 2000 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "4 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for general info on the Greek islands: language, safety, and best months to go. We will be there for 10 days in September, traveling with 2 adults and 1 child, and our budget is 2200 €.",
+   "entities": [
+    {
+     "text": "Greek islands",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me about the main language and safety in La Mecque, plus when to visit? Our group of 6 adults plans a stay in December, with a budget of 3500 dinars.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 6 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "We are interested in the language spoken and safety situation in Le Caire, and the best time to go. We will stay for 7 days in October, traveling alone, with a budget of 800 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please give me information on the language, safety, and optimal visiting season for Kairouan. We plan to be there for 9 days in May, with 2 adults, and a budget of 750 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to learn about the official language in Lyon, its safety, and the best months to visit. We are traveling for 8 days in November, with 3 adults, and our budget is 950 €.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide general details about the language spoken in Brussels, safety conditions, and the best visiting period? We will stay for 5 days in July, traveling with 2 adults, and our budget is 800 €.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a trip to Tozeur for 14 days in March. Could you share information on the local language, safety, and the best period to visit? We have 2 adults and a budget of 1600 €.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "14 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "We would like general info about Sidi Bou Saïd: language, safety status, and best visiting season. Our group of 5 adults will stay for 7 days in October, with a budget of 2100 dinars.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 5 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "2100 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please let me know the primary language in Istanbul, safety conditions, and the best time to visit. We plan for a 3-week stay in April, with 2 adults, and a budget of 1900 €.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "April",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’m curious about the language spoken in the Greek islands, safety, and the optimal visiting season. We plan to stay for 9 days in May, traveling with 3 adults and 2 children, with a budget of 2300 €.",
+   "entities": [
+    {
+     "text": "Greek islands",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults and 2 children",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide general information about the language, safety, and best period for a trip to La Mecque? Our group of 7 adults will stay for 6 days in November, with a budget of 4000 dinars.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "group of 7 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please share the language spoken, safety conditions, and ideal visiting months for Le Caire. We plan to be there for 5 days in September, traveling alone, with a budget of 650 €.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "650 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know the official language in Kairouan, safety situation, and the best time to visit. We will be there for 7 days in December, traveling with 2 adults, and a budget of 800 €.",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me an overview of the language, safety, and optimal visiting period for Lyon? We plan a 4-day stay in October, with 3 adults, and our budget is 950 €.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "4-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need general details about Brussels: what language is spoken, how safe is the area, and when is the best time to visit. We will stay for 3 days in August, traveling with 2 adults, and our budget is 700 €.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

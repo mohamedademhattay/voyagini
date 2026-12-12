@@ -1,0 +1,135 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_price",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:18:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kélibia, Malte, Douz, Thaïlande, Turquie, Montréal, Grèce, Tunis, Cappadoce, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "C'est combien de louer un SUV pour une semaine à Tunis svp ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaitre les tarifs pr une bagnole a Kélibia du 12 au 19 aout",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 19 aout",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix journalier d'une citadine en Turquie ?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Budget a prevoir pr un vehicule de loc a Douz ??",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien coute la location d une berline pour 3 adultes à Malte",
+   "entities": [
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salut, vs louez des autos a quel tarif a Montréal en hiver ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "en hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tarif location voiture",
+   "entities": []
+  },
+  {
+   "text": "J aimerais savoir les prix pour louer un van 5 jours en Grèce",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien ça coute de louer un 4x4 en Tunisie ?",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Dis-moi le cout pr une bagnole pr le weekend prochain",
+   "entities": [
+    {
+     "text": "le weekend prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "C est quoi les tarifs pr un vehicule a Kélibia ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "quel tarif pr louer une voiture pr 2 personnes",
+   "entities": [
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Antalya, Espagne, Londres, Sidi Bou Saïd, Hammamet, Douz, Italie, Berlin, Égypte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هو سعر الإقامة في فندق في سيدي بوشعيّد لتاريخ 15 أغسطس؟",
+   "entities": [
+    {
+     "text": "سيدي بوشعيّد",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب بمعرفة تكلفة الليلة الواحدة في فندق بمدينة إسبانيا؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم يكلف الإقامة لزوجين في لندن خلال شهر أكتوبر؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني بالأسعار لليلة واحدة في فندق في ألمانيا",
+   "entities": [
+    {
+     "text": "ألمانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة ثمن الإقامة في فندق بالمنطقة اللاتينية للجزائر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة إقامتك في فندق بفلورنسا 10/10؟",
+   "entities": [
+    {
+     "text": "فلورنسا",
+     "label": "LOC"
+    },
+    {
+     "text": "10/10",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة السعر الليلي في فندق بالبحر الأبيض المتوسط في سيدي بوشعيّد",
+   "entities": [
+    {
+     "text": "سيدي بوشعيّد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الغرفة الواحدة في فندق بسنغافورة خلال موسم الصيف؟",
+   "entities": [
+    {
+     "text": "سنغافورة",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ثمن الإقامة لثلاثة أفراد في فندق في بلومبورغ",
+   "entities": [
+    {
+     "text": "بلومبورغ",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلف ليلة فندق في لوس أنجلوس في شهر يناير؟",
+   "entities": [
+    {
+     "text": "لوس أنجلوس",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني بالأسعار للغرف الواحدة في فندق في إيطاليا لشهر فبراير",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر الإقامة في فندق في جزيرة المالديف لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "جزيرة المالديف",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم هو السعر ليوم واحد في فندق في أندلسيا؟",
+   "entities": [
+    {
+     "text": "أندلسيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة ثمن الإقامة لأسرة من 4 في فندق ببارسلونا",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسرة من 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر غرفة فندق في تونس العاصمة في شهر مارس؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني ثمن الإقامة لليلة واحدة في فندق بباريس",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر الغرفة في فندق في دبي لشهر أبريل؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة تكلفة الإقامة لثلاثة أشخاص في فندق في سيشل لمدة أسبوع",
+   "entities": [
+    {
+     "text": "سيشل",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم يكلف الإقامة في فندق بباراس لليلة واحدة",
+   "entities": [
+    {
+     "text": "باراس",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

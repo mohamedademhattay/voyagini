@@ -1,0 +1,128 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:32:13+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج إلى نصائح حول تحضير طبق البرياني في المنزل، لا علاقة له بالسفر.",
+   "entities": []
+  },
+  {
+   "text": "كيف أبرمج تطبيقًا على Android باستخدام Kotlin؟",
+   "entities": []
+  },
+  {
+   "text": "هل يمكن أن تشرح لي خطوات عمل قهوة تركي؟",
+   "entities": []
+  },
+  {
+   "text": "أريد معرفة سعر شراء جهاز كمبيوتر محمول بسعر 800 دينار.",
+   "entities": []
+  },
+  {
+   "text": "ما هي أهم التمارين للرياضة اللياقة البدنية المنزلية؟",
+   "entities": []
+  },
+  {
+   "text": "هل تستطيع توضيح ما هي الإجراءات المطلوبة لفتح حساب بنكي؟",
+   "entities": []
+  },
+  {
+   "text": "كيف يمكنني حساب مسار الجري لمسافة 10 كيلومترات؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج مساعدة في فهم قانون الضرائب للمتقاضين في تونس.",
+   "entities": []
+  },
+  {
+   "text": "أرغب في معرفة وصفة لتحضير فطيرة الفواكه في المطبخ.",
+   "entities": []
+  },
+  {
+   "text": "أريد أن أتعرف على خطوات إصلاح سيارتي المتوقفة في الشارع.",
+   "entities": []
+  },
+  {
+   "text": "متى يبدأ الموسم السياحي في البحر الأحمر؟",
+   "entities": [
+    {
+     "text": "البحر الأحمر",
+     "label": "LOC"
+    },
+    {
+     "text": "الموسم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى استشارة طبية حول التهاب الحلق.",
+   "entities": []
+  },
+  {
+   "text": "أود معرفة مدة إقلاعي للبحر في الصيف.",
+   "entities": [
+    {
+     "text": "البحر",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف",
+     "label": "DATE"
+    },
+    {
+     "text": "مدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف أجد صديقًا لتبادل اللغات الفرنسية؟",
+   "entities": []
+  },
+  {
+   "text": "أريد نصائح حول ترتيب أرجوحة في حديقة المنزل.",
+   "entities": []
+  },
+  {
+   "text": "ما هو الوقت المثالي لتسويق منتج إلكتروني؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى طريقة لحجز طاولة للعبة الطاولة في نادي الأصدقاء.",
+   "entities": [
+    {
+     "text": "طاولة",
+     "label": "LOC"
+    },
+    {
+     "text": "نادي الأصدقاء",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر حجز مقعد في حفل موسيقي قريب.",
+   "entities": [
+    {
+     "text": "حفل موسيقي",
+     "label": "LOC"
+    },
+    {
+     "text": "قريب",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج مساعدة في إصلاح جهاز الطابعة الذي لا يطبع.",
+   "entities": []
+  }
+ ]
+}

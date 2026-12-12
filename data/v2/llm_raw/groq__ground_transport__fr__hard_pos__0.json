@@ -1,0 +1,291 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "ground_transport",
+ "language": "fr",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:08:04+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Paris, Amsterdam, Oran, Bangkok, Douz, Istanbul, Rome, Alger, Japon, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le meilleur moyen de prendre le train de Paris à Amsterdam pour un week‑end de deux nuits ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "deux nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un billet de bus de Douz à Tunis pour le 15 juillet, vous avez des options ?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me conseiller le ferry le plus rapide de Alger vers Oran pour un déplacement professionnel le mois prochain ?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour de 5 jours à Istanbul et j’aimerais connaître les horaires du métro entre le centre et le quartier de Sultanahmet.",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Sultanahmet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel train direct existe entre Rome et Paris pour partir le 10/09 avec 2 adultes ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "10/09",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un ticket de bus pour aller de Tabarka à Tunis le 2 août, budget max 30 €.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "2 août",
+     "label": "DATE"
+    },
+    {
+     "text": "30 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce possible de prendre le train de Tokyo à Osaka en une journée ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "Osaka",
+     "label": "LOC"
+    },
+    {
+     "text": "une journée",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le meilleur tarif pour le ferry de Bangkok à Phuket le week‑end prochain, 4 personnes.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "Phuket",
+     "label": "LOC"
+    },
+    {
+     "text": "le week‑end prochain",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le temps de trajet en métro entre la gare du Nord et le Louvre à Paris ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "gare du Nord",
+     "label": "LOC"
+    },
+    {
+     "text": "Louvre",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux louer un ticket de bus pour aller de Oran à Alger avec ma famille de 4, départ le 20 juin.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Existe‑t‑il un train de nuit entre Rome et Milan pour un voyage d’affaires en mars ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "Milan",
+     "label": "LOC"
+    },
+    {
+     "text": "mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix du ferry de la Tunisie vers la Sicile pour deux adultes le 5 septembre ?",
+   "entities": [
+    {
+     "text": "Tunisie",
+     "label": "LOC"
+    },
+    {
+     "text": "Sicile",
+     "label": "LOC"
+    },
+    {
+     "text": "deux adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je préfère le métro pour me rendre du centre de Bangkok à l’aéroport Suvarnabhumi, quelle ligne prendre ?",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "Suvarnabhumi",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel bus direct relie Douz à Gafsa pour un trajet le 12 avril, budget 20 dinars ?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "Gafsa",
+     "label": "LOC"
+    },
+    {
+     "text": "12 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "20 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître les horaires du train de Paris à Lyon pour un départ le 1er mai, seul voyageur.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "1er mai",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

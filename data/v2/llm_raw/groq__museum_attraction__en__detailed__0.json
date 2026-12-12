@@ -1,0 +1,527 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "museum_attraction",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:23:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « museum_attraction » (catégorie activities) — musées, monuments, sites à visiter, horaires et entrées.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : tourist_activities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Tokyo, Charm el-Cheikh, Munich, Kuala Lumpur, Doha, Mahdia, Espagne, Lyon, Médine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would love to visit the National Museum of Art in Paris for a 3-day trip in late April, but I have a budget of 1200 € for two adults.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "late April",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you recommend a museum near Hammamet that is open on Sundays and give me the entry fee for adults?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Sundays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit Tokyo for a week in early October and would like information on the Tokyo National Museum's opening hours and ticket prices for 2 adults and 1 child.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "early October",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "On my trip to Kuala Lumpur next month, I need details about the National Museum's visiting hours and the cost of entrance for a family of four.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a visit to the Musée d’Orsay in Paris on 15th March and would like to know the opening hours on that day and the price for a single adult ticket.",
+   "entities": [
+    {
+     "text": "15th March",
+     "label": "DATE"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide the opening hours of the Museum of Islamic Art in Doha for my visit on the 22nd of November, and also tell me the price for a family of three?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd of November",
+     "label": "DATE"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "We are a group of 5 adults planning to visit the National Museum of Mahdia during the spring break; can you give us the opening times and entry costs?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "spring break",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will be in Munich during the summer holidays, specifically from the 10th to the 20th July, and would like to visit the Deutsches Museum. Could you let me know its opening hours and adult ticket price?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "summer holidays",
+     "label": "DATE"
+    },
+    {
+     "text": "10th to the 20th July",
+     "label": "DURATION"
+    },
+    {
+     "text": "adult ticket price",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "My friends and I are planning a 5-day trip to Lyon in October, and we are interested in visiting the Musée des Beaux-Arts. What are its opening hours on weekdays and the cost for a student?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day trip",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the opening times of the National Museum of Tunisia in Tunis on the 5th of January and the ticket price for a family of 6?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of January",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 6",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit the National Museum of the Palace of the Emir in Tunis from 3rd to 7th February and would like to know the opening hours and the entrance fee for two adults and one child.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd to 7th February",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "one child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "During my trip to Charm el-Cheikh in mid-May, I want to visit the Musée d’Art de la Mer. Could you provide the opening hours on Wednesdays and the price for a single adult ticket?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "mid-May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling to Spain next summer and would like to visit the National Archaeological Museum of Spain in Madrid on 12th August. Could you share its opening times and ticket cost for two adults and a student?",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    },
+    {
+     "text": "12th August",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "a student",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "My family of four will be in Doha for a week in February. We want to visit the Museum of Islamic Art; please tell me the opening hours on Saturdays and the entrance fee for each of us.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 10-day tour of Tunisia, arriving in Tunis on 5th March. I'd like to know the opening hours of the National Museum of Carthage and the cost for a family of five.",
+   "entities": [
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    },
+    {
+     "text": "5th March",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you give me the opening hours and entrance fee of the Musée d'Histoire Naturelle in Lyon for a visit on a Tuesday next month, and do I need a reservation?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "We plan to visit the National Museum of the Arab World in Tunis during the week of 20th June. Could you tell us the opening hours and the price for two adults and two children?",
+   "entities": [
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    },
+    {
+     "text": "week of 20th June",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "two children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to schedule a visit to the Musée de la Marine in Marseille on 18th September. What are the opening hours on that day and the adult ticket price?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "18th September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you advise on the opening times for the National Museum of Fine Arts in Madrid on a public holiday in July, and what is the entrance fee for a group of 6 adults?",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "a public holiday in July",
+     "label": "DATE"
+    },
+    {
+     "text": "group of 6 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "During my trip to Munich from 2nd to 9th June, I want to visit the Museum of the History of the World. What are the opening hours on weekdays and the cost for a single adult ticket?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "2nd to 9th June",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I will be visiting the National Museum of the Philippines in Manila on 25th December. Please provide the opening hours on that day and the entrance fee for a couple.",
+   "entities": [
+    {
+     "text": "Manila",
+     "label": "LOC"
+    },
+    {
+     "text": "25th December",
+     "label": "DATE"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 6-day trip to Doha in January and would like to visit the National Museum of Qatar on the 12th. Could you tell me the opening hours that day and the ticket price for 2 adults?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "January",
+     "label": "DATE"
+    },
+    {
+     "text": "6-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I have a 7-day stay in Tokyo starting on 4th November. Could you provide the opening hours of the Tokyo National Museum on the 7th and the cost for a family of 3?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "7-day stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "4th November",
+     "label": "DATE"
+    },
+    {
+     "text": "7th",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "For my trip to Charm el-Cheikh in the last week of May, I wish to visit the Museum of the Sea. What are its opening hours on the 28th and the entrance fee for two adults and one child?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "last week of May",
+     "label": "DATE"
+    },
+    {
+     "text": "28th",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "one child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you give me details on the opening hours of the National Museum in Tunis on 1st June, and the cost for a family of four?",
+   "entities": [
+    {
+     "text": "Tunisia",
+     "label": "LOC"
+    },
+    {
+     "text": "1st June",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I am planning a 4-day trip to Madrid in March. I would like to know the opening hours of the Prado Museum on 15th March and the price for a single adult ticket.",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "4-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "15th March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I will be traveling to Lyon from 10th to 20th August and wish to visit the Musée des Confluences. Please tell me its opening hours on the 12th and the ticket price for 2 adults and 2 students.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 20th August",
+     "label": "DURATION"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 students",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

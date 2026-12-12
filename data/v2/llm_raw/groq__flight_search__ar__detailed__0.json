@@ -1,0 +1,515 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:28:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bangkok, Cappadoce, Santorin, Vienne, Zanzibar, Turquie, Munich, Antalya, La Mecque, Genève (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في حجز رحلة طيران من تونس إلى بانكوك في شهر أكتوبر مع موازنة 1800 دولار أمريكي لثلاثة ركاب بالغين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة ركاب بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى فحص أسعار الرحلات بين تونس وجنفري في نهاية شهر سبتمبر، مع إمكانية السفر في رحلة واحدة.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جنفري",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "رحلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن توفير رحلة طيران من تونس إلى سانتوريني في الأسبوع الأول من نوفمبر لسبعة أيام مع ميزانية 2000 يورو؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الأول من نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز رحلة طيران من تونس إلى فيينا في بداية شهر ديسمبر، مع توضيح تكلفة رحلة لشخصين بالغين وطفل صغير.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين بالغين وطفل صغير",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة خيارات الرحلات من تونس إلى أنطاليا في منتصف يناير، مع حدود 1500 دينار تونسي لكل مسافر.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 دينار تونسي لكل مسافر",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانكم اقتراح رحلة طيران من تونس إلى زنجبار في نهاية فبراير لمدة خمسة أيام؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران من تونس إلى مюнخ في شهر مارس، مع توضيح أنني مسافر بمجموع 4 أفراد بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مюнخ",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج رحلة طيران من تونس إلى تركيا في أوائل أبريل لثلاثة أيام، مع ميزانية 800 دينار تونسي لكل شخص.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أوائل أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 دينار تونسي لكل شخص",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز رحلة طيران من تونس إلى لامكّة في منتصف مايو لسبعة أيام مع حدود 2500 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "لامكّة",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "سبعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة الرحلات الجوية من تونس إلى سانتوريني في بداية يونيو مع تحديد مدة الرحلة بثماني أيام.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "ثماني أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى فحص مسارات الطيران من تونس إلى بانكوك في أوائل أكتوبر، مع توفير تفاصيل للمسافر الوحيد.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أوائل أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "المسافر الوحيد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز رحلة طيران من تونس إلى فيينا في أواخر نوفمبر، مع موازنة 1700 يورو لثلاثة ركاب بالغين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1700 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة ركاب بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانكم تقديم خيارات الرحلات الجوية من تونس إلى مюнخ في بداية ديسمبر مع مدة إقامة لا تتجاوز أسبوعاً؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مюнخ",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعاً",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة الرحلات بين تونس وجنفري في شهر سبتمبر مع توضيح عدد الركاب: 2 بالغين، 1 طفل.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جنفري",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين، 1 طفل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن رحلة طيران من تونس إلى أنطاليا في منتصف يناير مع ميزانية 1200 دينار تونسي لكل مسافر.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 دينار تونسي لكل مسافر",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانكم اقتراح رحلة طيران من تونس إلى زنجبار في نهاية فبراير مع مدة إقامة خمسة أيام؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران من تونس إلى تركيا في بداية مارس مع توضيح أنني مسافر بمجموع 5 أفراد بالغين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى خيارات الرحلات الجوية من تونس إلى لامكّة في منتصف مايو مع ميزانية 2600 دينار تونسي للثلاثة ركاب.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "لامكّة",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "2600 دينار تونسي للثلاثة ركاب",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أود حجز رحلة طيران من تونس إلى سانتوريني في أواخر يونيو، مع موازنة 1900 يورو لثلاثة بالغين وطفل واحد.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سانتوريني",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "1900 يورو لثلاثة بالغين وطفل واحد",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن مسار طيران من تونس إلى بانكوك في أوائل أكتوبر، مع توضيح أنني مسافر بمجموع 2 بالغين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "أوائل أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران من تونس إلى فيينا في أواخر نوفمبر مع موازنة 1600 يورو لزوجين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "1600 يورو لزوجين",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل بإمكانكم تقديم خيارات الرحلات بين تونس ومюнخ في بداية ديسمبر مع مدة إقامة أسبوعين؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مюнخ",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة الرحلات الجوية من تونس إلى جنفري في شهر سبتمبر مع عدد ركاب: 4 بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جنفري",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

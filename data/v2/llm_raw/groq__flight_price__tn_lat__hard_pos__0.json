@@ -1,0 +1,243 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_price",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Le Caire, Istanbul, Marseille, Lisbonne, Espagne, Malte, Zanzibar, Amsterdam, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom prix billet pour l Istanbul le 15 mars?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb nemchi Monastir en famille de 4, combien coûte le séjour 7 jours?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "B9adech le prix d'un vol direct Marseille le 22 juillet?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "22 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarif pour louer un appartement à Lisbonne 5 nuits?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Chkoune 800 dinars pour un billet vers le Caire le 1er août?",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1er août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb 3id billet 2 adultes à Malte la semaine prochaine?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom prix pour un vol retour à Amsterdam le 10 nov?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "10 nov",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech coût d'un billet vers Zanzibar 3 nuits en solo?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom prix de vol pour l Espagne 12 jours en famille?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "famille",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb louer une maison à Rome 5 nuits, combien ça coûte?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarif pour aller à Marseille 1 semaine en solo?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "B9adech un vol pour l Istanbul en 2 adultes, 250 €?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb 3id 2 vols vers le Caire 3 nuits, combien?",
+   "entities": [
+    {
+     "text": "le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 vols",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom prix d'un billet vers Rome le 5 avril 2025?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "5 avril 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "B9adech coût d'un vol vers Zanzibar en famille de 4 le 20 juin?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 juin",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

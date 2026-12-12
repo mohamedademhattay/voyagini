@@ -1,0 +1,159 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "package_tour",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:15:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Berlin, Marrakech, Tokyo, Le Caire, Barcelone, Prague, Marseille, Maroc, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "bonjour je cherche un pack all inclusive pr Tabarka la semaine prochaine",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Auriez-vous une formule vol et hotel pr le Japon pr 2 adultes budget max 4000 dinars",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "on veut partir en famille de 4 au Maroc en séjour tout compris pr les vacances d'avril",
+   "entities": [
+    {
+     "text": "en famille de 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "d'avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "besoin d'un voyage organisé pr Le Caire",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux reserver un package omra pour le mois prochain",
+   "entities": [
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "stp tu proposes quoi comme sejour tout compris pr Marrakech en ete",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "ete",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "combien coute un pack vol + hotel pr Berlin pr une duree de 5 jours",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "salut jaimerai un voyage organise sur Tokyo avec 1500 €",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "cherche formule tout compris à Barcelone pr deux personnes",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Dispo pour un package voyage à Prague cet hiver ?",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "cet hiver",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un séjour combiné vol plus hotel sur Marseille pour une semaine",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "on aimerait partir en formule tout inclus",
+   "entities": []
+  }
+ ]
+}

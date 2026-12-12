@@ -1,0 +1,120 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_status",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:44:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Maroc, Thaïlande, Budapest, Le Caire, Médine, Charm el-Cheikh, Hammamet, Santorin, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi el tayer eli jey min Le Caire wosel wala mazel?",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tawkiit tyara mte3 3ochia el 5ouj lel Japon chnowa bedabt?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "famchi ta5rib wala ta5ir fi re7lat Monastir el lyom?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "tayarét el maghreb mte3 el Marok 3andha retard?",
+   "entities": [
+    {
+     "text": "Marok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله نحب نعرف الفول طائرة متاع المدينا خوgت في وقتها ولا لا",
+   "entities": [
+    {
+     "text": "المدينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "est-ce que el vol mte3 Charm el-Cheikh t3adaw wela mazelou?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله حبيت نستقسى على الvol متاع سانتورين وقتاش تديكالاو",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "waktach t9la3 tyara mte3 Budapest?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله الطيارة اللي ماشية لتايلاند اليوم صبحت مرتونة ولا فيبالكم بيها?",
+   "entities": [
+    {
+     "text": "لتايلاند",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ech famm jdid 3la el vol eli mrawah min Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله العظيم راني تكسرت، طيارة المنسفير هبطت ولا مزالت تحوس في الجو؟",
+   "entities": [
+    {
+     "text": "المنسفير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله طمنوني، الفول متاع الكاير طلع ولا قاعد فما إشكال تقني؟",
+   "entities": [
+    {
+     "text": "الكاير",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

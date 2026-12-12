@@ -1,0 +1,156 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "thanks_goodbye",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:23:59+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "مرسي برشا على الخدمة",
+   "entities": []
+  },
+  {
+   "text": "برشا شكرًا، نتمنى نتلاقاو مرة أخرى",
+   "entities": []
+  },
+  {
+   "text": "يعطيك الصحة، باي باي",
+   "entities": []
+  },
+  {
+   "text": "شكرا، ربي يباركلكم",
+   "entities": []
+  },
+  {
+   "text": "نحب نقولك شكرًا، نتمنى سفر سعيد",
+   "entities": []
+  },
+  {
+   "text": "برك الله فيكم، نتلاقاو لاحقا",
+   "entities": []
+  },
+  {
+   "text": "ممتاز، عايشين بخير، يلا للسلامة",
+   "entities": []
+  },
+  {
+   "text": "عفوًا، شكرا برشا، نلقاكم في عطلة الصيف",
+   "entities": [
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "تسلم، نتمنى رحلة موفقة",
+   "entities": []
+  },
+  {
+   "text": "بركة، شكرا، نتقابل في ديسمبر",
+   "entities": [
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "مستحيل، شكرًا على المساعدة، إلى اللقاء",
+   "entities": []
+  },
+  {
+   "text": "شكرا، شنو رأيك في 5 أيام في تونس؟",
+   "entities": [
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "يعطيكم الصحة، نحب نرجع مرة أخرى",
+   "entities": []
+  },
+  {
+   "text": "بارك الله فيكم، رانا راضين",
+   "entities": []
+  },
+  {
+   "text": "مليون شكر، نتمنى لكم كل الخير",
+   "entities": []
+  },
+  {
+   "text": "بركة ربي، شكرًا، نشوفكم في 2024",
+   "entities": [
+    {
+     "text": "2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "مشكور برشة، يلا للسلامة",
+   "entities": []
+  },
+  {
+   "text": "نقّدم لك الشكر، نتلاقاو في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متشكرين، نرجعوا في 2 أسابيع",
+   "entities": [
+    {
+     "text": "2 أسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شكراً، باي باي",
+   "entities": []
+  },
+  {
+   "text": "برك الله فيك، نتمنى سفركم يكون سهل",
+   "entities": []
+  },
+  {
+   "text": "تسلم يا أخي، نلقاك في الجبل",
+   "entities": [
+    {
+     "text": "الجبل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكرًا للمتابعة، نتلاقاو في شهر رمضان",
+   "entities": [
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نقّدم لك الشكر، باي",
+   "entities": []
+  },
+  {
+   "text": "عزيزتي، شكرًا، نتمنى لك رحلة سعيدة",
+   "entities": []
+  },
+  {
+   "text": "برك الله فيكم، نشوفكم قريبًا",
+   "entities": []
+  }
+ ]
+}

@@ -1,0 +1,578 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_forecast",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:43:42+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bali, Lisbonne, Tabarka, Kélibia, Oran, Séville, Maroc, Japon, Hammamet, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit nheb nsem7 l3la3r w nheb n7dar 3la el forecast l3mal 7arira fi 7l7a w 9awma f 8 w 9 Juillet, 3andkom 3andkom forecast m3ahom?",
+   "entities": [
+    {
+     "text": "8",
+     "label": "DATE"
+    },
+    {
+     "text": "9",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "forecast",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Mouch mouchkil, nheb nheb nsem7 l3la3r fi Bali 7sab el forecast li yb9a 30-35°C fi 15-20 Juillet, 3andkom 5 jours?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "30-35°C",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salam, kifach 7asib forecast fi Tabarka fi 12-14 Septembre? 3andkom 2 adultes w 1 enfant, budget 1200 €?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "12-14",
+     "label": "DATE"
+    },
+    {
+     "text": "Septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ahlan, nheb nsem7 l3la3r w n7dar 3la forecast m3a 6 jours 30-40°C fi 1-3 Juin fi Oran. 3andkom 4 adultes?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1-3",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "30-40°C",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hey, kifach n9dar nsem7 forecast 3la l7adra fi Santorin 20-25 Juillet? 3andkom 3 adultes w 2 enfants, budget 2000 €?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Sbah lkhir, nheb nsem7 l3la3r fi Kélibia w n7dar forecast m3a 4 jours 25-28 Décembre? 3andkom 2 adultes?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "25-28",
+     "label": "DATE"
+    },
+    {
+     "text": "Décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Choukrane, nheb nsem7 forecast 3la 12-15 Juillet fi Lisbonne w 3andkom 5 adultes?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "12-15",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "5 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Ahlan, 3andkom forecast m3a 7 jours 5-10 Juin fi Japon? 3andkom 2 adultes w 1 enfant, budget 3000 €?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    },
+    {
+     "text": "5-10",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mouch mouchkil, nheb nsem7 forecast m3a 4 jours 15-19 Mai fi Séville? 3andkom 3 adultes?",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "15-19",
+     "label": "DATE"
+    },
+    {
+     "text": "Mai",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 7ab n7dar forecast 3la 10-12 Avril fi Morocco? 3andkom 2 adultes w 2 enfants, budget 1500 €?",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "10-12",
+     "label": "DATE"
+    },
+    {
+     "text": "Avril",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ahlan, kifach nsem7 forecast m3a 6 jours 20-25 Juillet fi Hammamet? 3andkom 4 adultes w 1 enfant?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Choukrane, nheb nsem7 forecast 3la 5-10 Juin fi Oran w 3andkom 2 adultes?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "5-10",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 7ab nsem7 forecast 3la 15-18 Juillet fi Bali? 3andkom 3 adultes?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "15-18",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hey, kifach 7asib forecast m3a 4 jours 20-24 Juin fi Lisbonne? 3andkom 2 adultes w 2 enfants?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "20-24",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Mouch mouchkil, nheb forecast 3la 10-15 Décembre fi Kélibia? 3andkom 3 adultes, budget 1800 €?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "10-15",
+     "label": "DATE"
+    },
+    {
+     "text": "Décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 7ab nsem7 forecast m3a 7 jours 22-29 Juillet fi Santorin? 3andkom 4 adultes?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "22-29",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Ahlan, kifach 7asib forecast 3la 8-12 Juin fi Tabarka? 3andkom 2 adultes w 1 enfant, budget 1200 €?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "8-12",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 7ab nsem7 forecast 3la 12-18 Juillet fi Oran? 3andkom 2 adultes?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "12-18",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Hey, kifach nsem7 forecast 3la 5-10 Juin fi Bali? 3andkom 2 adultes w 2 enfants, budget 2000 €?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "5-10",
+     "label": "DATE"
+    },
+    {
+     "text": "Juin",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mouch mouchkil, nheb forecast 3la 15-20 Juillet fi Lisbonne? 3andkom 3 adultes?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Salam, 7ab nsem7 forecast 3la 10-14 Décembre fi Hammamet? 3andkom 2 adultes w 1 enfant?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "10-14",
+     "label": "DATE"
+    },
+    {
+     "text": "Décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Ahlan, kifach 7asib forecast 3la 20-25 Juillet fi Morocco? 3andkom 3 adultes, budget 1500 €?",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    },
+    {
+     "text": "20-25",
+     "label": "DATE"
+    },
+    {
+     "text": "Juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_forecast",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:11:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Oran, Grèce, Lisbonne, Canada, Mahdia, Malaisie, Antalya, Thaïlande, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pourriez-vous me donner les prévisions météo pour Barcelone du 5 au 12 juillet ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai un voyage à Malaisie du 22 au 29 septembre, je souhaite connaître le temps qu’il fera à Kuala Lumpur.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 29 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un séjour à Lisbonne de trois semaines en septembre, quelles sont les températures attendues ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "trois semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Vous pouvez me dire si le climat à Antananarivo sera favorable pour une randonnée le 15 et 16 octobre ?",
+   "entities": [
+    {
+     "text": "Antananarivo",
+     "label": "LOC"
+    },
+    {
+     "text": "15 et 16 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je suis intéressé par la météo à New York la semaine prochaine, c’est le 3, 4, 5, 6, 7, 8, 9 octobre.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "3, 4, 5, 6, 7, 8, 9 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps fait-il généralement à Grèce pendant la haute saison ?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "haute saison",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Oran le 1er décembre, quelles sont les prévisions météo ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "1er décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Mahdia du 20 au 27 août, je voudrais connaître la météo prévue.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire s’il fera chaud à Barcelone en juillet prochain ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "juillet prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite voyager en Thaïlande du 15 au 25 janvier, quelles prévisions météo me conseilleriez‑vous ?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 25 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage en Canada le 10 au 20 novembre, je voudrais savoir les températures attendues.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 20 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le temps qu’il fera à Lisbonne la prochaine semaine, du 7 au 13 octobre.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "7 au 13 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps prévoit‑vous à Oran le 5 et le 6 avril ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "5 et le 6 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Mahdia de 3 à 10 juin, je veux les prévisions météo.",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 à 10 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie une visite à Malaisie du 12 au 20 mars, quel temps y aura‑il ?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois un voyage à Grèce du 1er au 15 juillet, quelle météo prévoir‑vous ?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître le temps à Barcelone en août prochain, pour un séjour de deux semaines.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "août prochain",
+     "label": "DATE"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Antananarivo le 12 au 20 février, quelles seront les prévisions météo ?",
+   "entities": [
+    {
+     "text": "Antananarivo",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 20 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je prévois une visite à New York du 25 au 30 juin, je voudrais le temps prévu.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "25 au 30 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Lisbonne du 5 au 12 septembre, quelles prévisions météo me conseillez‑vous ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel temps est prévu à Oran pour la semaine du 14 au 20 mars prochain ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 20 mars prochain",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

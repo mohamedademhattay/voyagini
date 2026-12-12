@@ -1,0 +1,131 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_price",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:35:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Alger, Budapest, Canada, Tataouine, Londres, Sousse, Rome, Montréal, Kélibia, Athènes (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي قداش سوم التذكرة لروما في العطلة القادمة",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نححب نعرف قداش يكلف الطيارات لباريس لشخصين",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "تونس لندن بالطائرة بقدش بالله",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باللهي فما شكون قالي غالي الطيران لمونتريال، صحيح؟ قداش السوم؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم الكراسي في الطيارة لبوظبي",
+   "entities": [
+    {
+     "text": "بوظبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "علاش البلايص للجزائر طلعو؟ قداش ولات التذكرة الحالية؟",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بدي نعرف قداش نسكتو فلوس لطيارة اسطنبول",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بربي قداش تتطلع الحسبة متاع السفرة لدبي طيار, عندي الف ميكرون",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "الف ميكرون",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم التيكيات لبرلين فيفري الجاي",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "فيفري الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ايا سيدي نورنا، قداش سوم البلاصة في الطيارة للمغرب؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش بش يتقام عليا الطيران لمصر مع الأداة",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم التذكرة",
+   "entities": []
+  }
+ ]
+}

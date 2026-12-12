@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "greeting",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:25:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "السلام عليكم ورحمة الله وبركاته، هل من أحد هنا للمساعدة؟",
+   "entities": []
+  },
+  {
+   "text": "مساء الخير يا فندم، كيف حالكم اليوم؟",
+   "entities": []
+  },
+  {
+   "text": "أهلاً وسهلاً، أود الاستفسار عن بعض الخدمات المتاحة لديكم",
+   "entities": []
+  },
+  {
+   "text": "صباح النور والسرور، هل أنتم مستعدون لخدمتي؟",
+   "entities": []
+  },
+  {
+   "text": "مرحباً بكم، أتمنى أن تكونوا في أفضل حال",
+   "entities": []
+  },
+  {
+   "text": "السلام عليكم، هل يمكنني طرح بعض الأسئلة من فضلك؟",
+   "entities": []
+  },
+  {
+   "text": "تحياتي الطيبة لكم جميعاً، هل أنتم متاحون الآن؟",
+   "entities": []
+  },
+  {
+   "text": "يا أهلا، كيف يمكنني بدء محادثة معكم؟",
+   "entities": []
+  },
+  {
+   "text": "السلام عليكم، هل من مساعد هنا للرد على استفساراتي؟",
+   "entities": []
+  },
+  {
+   "text": "صباح الخير، أتمنى لكم نهاراً سعيداً وموفقاً",
+   "entities": []
+  },
+  {
+   "text": "مرحباً، هل من الممكن التحدث مع أحدكم الآن؟",
+   "entities": []
+  },
+  {
+   "text": "السلام عليكم، كيف حال طاقم العمل اليوم؟",
+   "entities": []
+  }
+ ]
+}

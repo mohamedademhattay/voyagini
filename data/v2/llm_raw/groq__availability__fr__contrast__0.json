@@ -1,0 +1,296 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:38:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Kélibia, Espagne, Lyon, Sousse, Berlin, Bruxelles, Mahdia, Canada, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, avez‑vous encore des places disponibles pour un vol vers Rome le 12 août ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "12 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce qu’il reste des chambres libres à Kélibia du 5 au 10 juillet ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire si vous avez du stock pour le circuit en Espagne du 20 au 27 septembre ?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir s’il y a des places encore disponibles pour le train Lyon‑Berlin le 15 novembre ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "15 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il des chambres libres à Sousse pour la semaine du 3 au 9 juin ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "semaine du 3 au 9 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le nombre de places restantes pour le vol Bruxelles‑Montréal le 22 décembre ?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "22 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que le séjour à Mahdia du 1er au 5 août est complet ou il reste des chambres ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais connaître la disponibilité des billets pour le circuit Canada du 10 au 17 octobre ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "10 au 17 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il encore des places pour le tour de la ville de Rome le 2 septembre ?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "2 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous vérifier si vous avez des chambres disponibles à Berlin du 14 au 20 novembre pour 2 adultes ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "14 au 20 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir s’il reste du stock pour le safari en Espagne du 5 au 12 mars ?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Existe‑t‑il des places libres pour le vol vers Montréal le 30 janvier ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "30 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci de me dire s’il y a des chambres disponibles à Lyon du 8 au 15 avril pour une famille de 4 ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "8 au 15 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il encore des billets pour le circuit à Kélibia du 21 au 28 mai ?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "21 au 28 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le nombre de places disponibles pour le vol Bruxelles‑Rome le 18 juin ?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "18 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire si vous avez du stock pour le séjour à Sousse du 25 décembre au 2 janvier ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "25 décembre au 2 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce qu’il reste des chambres à Mahdia pour la période du 12 au 19 juillet ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "12 au 19 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais connaître la disponibilité du circuit Canada du 3 au 10 août pour 3 adultes ?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 août",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Y a‑t‑il des places encore disponibles pour le vol vers Berlin le 9 mars ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "9 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci de me dire s’il reste des chambres à Montréal du 15 au 22 septembre ?",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 22 septembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

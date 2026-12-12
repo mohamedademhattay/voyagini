@@ -1,0 +1,231 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "booking_conditions",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:26:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Djerba, Kairouan, Séville, Tokyo, Naples, Athènes, Tozeur, Antalya, Italie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعرف قداش يلزم الدبوز للرحلة لتونس لــمراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم شرط الدفعة الاولى قبل ما نحجز للـدجربة؟",
+   "entities": []
+  },
+  {
+   "text": "باش نعمل حجز لــدوجا، شنو الأوراق المطلوبة؟",
+   "entities": [
+    {
+     "text": "دوجا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش ياسر المبلغ اللي يلزم قبل ما نكمل؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف وقتاش نجم ندفع الباقي للـتوكيه",
+   "entities": [
+    {
+     "text": "توكيه",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي سؤال على الدفعة المتأخرة في حجز سيفيليا",
+   "entities": [
+    {
+     "text": "سيفيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نجي للـأنطاليا، شنو مدة الدفع قبل السفر؟",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم شرط الوديعة للـنابولي؟",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل حجز للـقيروان، نحتاج كم يوم قبل ما نكمل؟",
+   "entities": [
+    {
+     "text": "قيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج نعرف شنية الوثائق المطلوبة للـآثينا",
+   "entities": [
+    {
+     "text": "آثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يلزمنا من الفلوس قبل ما نحجز لــطوكيو؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا كان الدفعة الأولى لازمة ولا موش",
+   "entities": []
+  },
+  {
+   "text": "عندكم شرط الدفع على الاقساط للـإيطاليا؟",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف شنية المدة اللازمة لتسليم الأوراق للـدجربة",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم شرط الضمان للـتوكيه؟",
+   "entities": [
+    {
+     "text": "توكيه",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف قداش يلزم ندفّع قبل ما نطلع للـمراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى فيكم باش تعرفوا متى يلزم الدفعة للـنابولي",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف وثائق السفر للـدجربة",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش نحتاج نخلص قبل ما نحجز للـقيروان",
+   "entities": [
+    {
+     "text": "قيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى فيكم باش نعرفوا موعد الدفعة للـسيفيليا",
+   "entities": [
+    {
+     "text": "سيفيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف شنية الشروط المالية للـتوكيه",
+   "entities": [
+    {
+     "text": "توكيه",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي سؤال على الدفعة الاولى للـأنطاليا",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نعرف كم من الفلوس لازم نخلص قبل حجز آثينا",
+   "entities": [
+    {
+     "text": "آثينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قـدّاش يلزمنا ندفّع قبل ما نسافر للـطوكيو",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف شنية الوثائق المطلوبة للـمراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى فيكم باش تعرفوا موعد الدفع للـدجربة",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

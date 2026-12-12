@@ -1,0 +1,177 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "tn_ar",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:19:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kélibia, Canada, Genève, Berlin, Tokyo, Tabarka, Grèce, Londres, Hammamet, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل سافاري في كليبيا في الصيف، شنو التوقيت المناسب؟",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم يخرج إقامتـة بحديقة حيوان في طبرقا لمدة 3 أيام؟",
+   "entities": [
+    {
+     "text": "طبرقا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة عمل في لندن، نحتاج نلقى فندق بجوار محطة القطارات",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحجز برك 2 ليالي في نزل في سيدي بوزيد، بسعر 700 دينار",
+   "entities": [
+    {
+     "text": "سيدي بوزيد",
+     "label": "LOC"
+    },
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نريد نركب سيارة في تونس العاصمة للرحلة يوم الجمعة",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنو الأسعار للتأجير طوموبيل في طنجة؟",
+   "entities": [
+    {
+     "text": "طنجة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إجازة في غرينلاند، 5 أيام مع نشاطات قوارب؟",
+   "entities": [
+    {
+     "text": "غرينلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذكرة إلى بانكوك للرحلة الشهر القادم",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أنا مع 3 أفراد في العيلة، نبحث عن شقة للإيجار في تافيت على البحر",
+   "entities": [
+    {
+     "text": "تافيت",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نريد نعيش تجربة رحلة بحرية في البحر الأبيض المتوسط",
+   "entities": []
+  },
+  {
+   "text": "أحجز نزل على الكورنيش في نابل، نحب نروح على المتاحف بعدين",
+   "entities": [
+    {
+     "text": "نابل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقعد في تركيا ونحب نروح السوق المركزي في إسطنبول",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بش نجيب رحلة مغامرة في الصحراء، نحتاج دليل سياحي",
+   "entities": []
+  },
+  {
+   "text": "أريد إقامتـة في فندق هيلتون في برلين، لمدة أسبوع",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أشتري تذكرة للرحلة إلى جربة مع أصدقاء، نحب نغوص في البحر",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "أصدقاء",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "thanks_goodbye",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:43:11+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "yalla chukran 3la lkhidma",
+   "entities": []
+  },
+  {
+   "text": "barcha merci ya team",
+   "entities": []
+  },
+  {
+   "text": "tahya w salam w bye",
+   "entities": []
+  },
+  {
+   "text": "3andkom service mzyen, thnkom",
+   "entities": []
+  },
+  {
+   "text": "salam, chokrane w salam",
+   "entities": []
+  },
+  {
+   "text": "tahiya w tfaddalt, ba3d ma 5llit l9adi",
+   "entities": []
+  },
+  {
+   "text": "merci bzaaf, n3awd nkhdem m3akom",
+   "entities": []
+  },
+  {
+   "text": "thnnek ya admin, kolchi wadh",
+   "entities": []
+  },
+  {
+   "text": "chukran 7atta lma",
+   "entities": []
+  },
+  {
+   "text": "nheb n9oll likom thnna, merci",
+   "entities": []
+  },
+  {
+   "text": "bye bye, tfaddal b saha",
+   "entities": []
+  },
+  {
+   "text": "salam 3likom, thnna 3la l'info",
+   "entities": []
+  },
+  {
+   "text": "merci, nheb nkamel l7iwar",
+   "entities": []
+  },
+  {
+   "text": "thnkom w bslama",
+   "entities": []
+  },
+  {
+   "text": "shukran, tawa nheb n7eb l'outre",
+   "entities": []
+  },
+  {
+   "text": "thanks, n7eb nkamel ba3d l7kaya",
+   "entities": []
+  },
+  {
+   "text": "chukran w salam 3la kol wa7ed",
+   "entities": []
+  },
+  {
+   "text": "y3tik ssaha, thnna",
+   "entities": []
+  },
+  {
+   "text": "besslama, n9olk thnna",
+   "entities": []
+  },
+  {
+   "text": "merci, n3awd nkhdem m3ak",
+   "entities": []
+  },
+  {
+   "text": "3andkom service top, thnna",
+   "entities": []
+  },
+  {
+   "text": "tawa nhezz l'kher, thnkom",
+   "entities": []
+  },
+  {
+   "text": "bye, shukran 3la kol shay",
+   "entities": []
+  },
+  {
+   "text": "salam, thnkom b kol el woud",
+   "entities": []
+  },
+  {
+   "text": "nheb n9oll merci w n3awd nji",
+   "entities": []
+  },
+  {
+   "text": "thnna, n7eb n5alli l7aditha",
+   "entities": []
+  }
+ ]
+}

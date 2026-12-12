@@ -1,0 +1,115 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_info",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:33:03+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Kairouan, Tabarka, Médine, Grèce, Cappadoce, Bizerte, Alger, Rome, Douz, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هي اللغة الرسمية في براغ وهل هي آمنة للعائلات؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة أفضل وقت لزيارة كيروان وما هي حالة الطقس هناك في الشتاء",
+   "entities": [
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تفضل زيارة طبرقة في فصل الربيع وما هي الإجراءات الأمنية المتبعة؟",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معلومات عامة عن روما وتفاصيل ثقافية قبل السفر",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف هي الأوضاع الأمنية في دوز وهل اللغة العربية منتشرة שם?",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي أفضل فترة للسفر إلى اليونان من حيث المناخ وتكاليف المعيشة؟",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لمعرفة تفاصيل عن مدينة جزائر التاريخية وأفضل وقت لجولة سياحية",
+   "entities": [
+    {
+     "text": "جزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تعتبر كابادوكيا آمنة للمسافرين وحدها وما هي لغتهم؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في زيارة بنزرت ولكنني أجهل أحوال الطقس وأفضل الشهور للزيارة",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني عن مدينة القديمة ومدى أمانها للسيّاح في الفترة الحالية",
+   "entities": []
+  },
+  {
+   "text": "هل اللغة الإنجليزية كافية للتواصل عند زيارة روما وما هي مواسم الأمطار؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي نصائحكم حول الأمن والسلامة عند السفر إلى اليونان وحدي؟",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

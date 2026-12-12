@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "exchange_rate",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:31:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ما هو سعر صرف اليورو اليوم مقابل الدينار",
+   "entities": []
+  },
+  {
+   "text": "بكم الصing اليوم الله يعيشك بالنسبة للعملات الأجنبية",
+   "entities": []
+  },
+  {
+   "text": "أريد معرفة قيمة الدولار حاليا مقارنة بالعملة التونسية",
+   "entities": []
+  },
+  {
+   "text": "بربي قداش سوم صرف الجنيه الإسترليني مقارنة بالدينار التونسي",
+   "entities": []
+  },
+  {
+   "text": "ما هي النسبة المعتمدة لصرف العملات الأوروبية اليوم",
+   "entities": []
+  },
+  {
+   "text": "هل بإمكاني الاطلاع على جدول أسعار الصرف الحالية في السوق",
+   "entities": []
+  },
+  {
+   "text": "أحتاج لمعرفة سعر صرف الريال السعودي مقابل العملة المحلية",
+   "entities": []
+  },
+  {
+   "text": "كيف يتم احتساب سعر صرف الكندي اليوم",
+   "entities": []
+  },
+  {
+   "text": "ماهي آخر تحديثات سعر الصرف للعملات العربية والأجنبية",
+   "entities": []
+  },
+  {
+   "text": "أود الإستفسار عن ثمن صرف الدولار الأمريكي في الوقت الحالي",
+   "entities": []
+  },
+  {
+   "text": "ممكن اعلم سعر الصرف بين الدينار والفرنك الفرنسي",
+   "entities": []
+  },
+  {
+   "text": "أرغب في متابعة سعر صرف الليرة التركية اليوم",
+   "entities": []
+  }
+ ]
+}

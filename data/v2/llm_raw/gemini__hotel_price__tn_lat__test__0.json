@@ -1,0 +1,127 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "hotel_price",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:46:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Mahdia, Dubaï, Maroc, Canada, Paris, Turquie, Marrakech, Londres, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi b9adech lila f 9artaj fi saif?",
+   "entities": [
+    {
+     "text": "9artaj",
+     "label": "LOC"
+    },
+    {
+     "text": "saif",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "n7eb na3ref soum lila wa7da fel 7otpelaat ta3 Paris.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kan nchadi l Dubai nla9i prix mte3 lila b 3adad mochkel?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "9adech talbou fi lila f otel f Mahdia m3a 2 sghar?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 sghar",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "belehi toflous lila barka f Turquia w9tech?",
+   "entities": [
+    {
+     "text": "Turquia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3rf soum lila f 7otel fi London ?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi 9adech bch netkalfo lila f Canada",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chneya l'tarif mte3 lila f otel f Marrakech",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech lila f Cappadoce el weekend ejjey?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "el weekend ejjey",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "bellahi 9adech tetcalfa lila f Santorin?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "hotelfi Maroc b9adech yetba3 lila wa7da?",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kadech soum lila fel otel",
+   "entities": []
+  }
+ ]
+}

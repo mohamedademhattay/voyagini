@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_recommendation",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:40:16+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_recommendation » (catégorie destination) — conseil de destination selon un budget, une période ou des goûts.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_info.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Le Caire, Espagne, Antalya, Marrakech, Berlin, Canada, Prague, Montréal, Kélibia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي فماش بلاصة دافية في ديسمبر بمليون ونص؟",
+   "entities": [
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "بمليون ونص",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نقضي الجمعة الجاية في نابولي بوget محدود",
+   "entities": [
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    },
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي باجي تاع زوز ملاين و نص، وين تنصحني نمشي في الصيف مع العيلة؟",
+   "entities": [
+    {
+     "text": "زوز ملاين و نص",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "العيلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرشدني على وجهة باهية خارج الوطن فيفري هذا بليزر ملاين",
+   "entities": [
+    {
+     "text": "فيفري",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنوا تقترح عليا لجولة في إسبانيا مدتها أسبوعين؟",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نلوج على ويكون رومانسي في برلين لشخصين",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بربي دلني على بلاصة سياحية طيارة في تركيا بالضبط أنطاليا، الميزانية في حدود 3000 دينار",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "3000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عطني أفكار لسفرة سريعة لمدة 4 أيام في مارس",
+   "entities": [
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "محتار وين نعدي عطلة الربيع وحدي وبميزانية خفيفة",
+   "entities": [
+    {
+     "text": "عطلة الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "وحدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قترح عليا بلاد نزورها في شهر أوت تعجبني الثقافة والتاريخ",
+   "entities": [
+    {
+     "text": "شهر أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي نحب نعمل فكاهونس في كليبية جمعة كاملة",
+   "entities": [
+    {
+     "text": "كليبية",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أعطيني أقترح لبلاصة مزيونة في المغرب كيما مراكش لشهر العسل",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

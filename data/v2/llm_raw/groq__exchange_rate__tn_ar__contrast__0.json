@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "exchange_rate",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:23+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شحال هو الريال التونسي في اليورو في هاللحظة؟",
+   "entities": [
+    {
+     "text": "الريال التونسي",
+     "label": "LOC"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نجم نعرف سعر الدولار مقابل الدينار اليوم؟",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    },
+    {
+     "text": "الدينار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وشحال تبادل الدينار باليورو على الساعة الحالية؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "LOC"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تبديل 500 دينار على 1.10 يورو، ما هو السعر؟",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1.10 يورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم نجم نحصل على 1000 دولار مقابل اليورو؟",
+   "entities": [
+    {
+     "text": "1000 دولار",
+     "label": "LOC"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة سعر الدينار مقابل الين الياباني؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "LOC"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد نعرف كيف تبدل 2000 دينار للين في هذا الصباح؟",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تبديل 250 يورو مقابل 5000 دينار، ما هو السعر؟",
+   "entities": [
+    {
+     "text": "250 يورو",
+     "label": "LOC"
+    },
+    {
+     "text": "5000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قداش يجيب 3000 دينار في الدولار الآن؟",
+   "entities": [
+    {
+     "text": "3000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نبدل 7500 دينار في اليورو في وقت التوقيت الصيفي؟",
+   "entities": [
+    {
+     "text": "7500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شحال هو 1 دينار مقابل الدولار في السوق؟",
+   "entities": [
+    {
+     "text": "1 دينار",
+     "label": "LOC"
+    },
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر الدولار مقابل اليورو اليوم في الساعة 3؟",
+   "entities": [
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغي تبدل 600 دينار باليورو، شنو السعر؟",
+   "entities": [
+    {
+     "text": "600 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "اليورو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شحال يبقى 2000 دينار في الدولار؟",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف تبدل 800 دينار بالين الياباني في اليوم؟",
+   "entities": [
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سعر الدينار مقابل الدولار في الساعة الرابعة؟",
+   "entities": [
+    {
+     "text": "الدينار",
+     "label": "LOC"
+    },
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر 1000 يورو مقابل الدينار الآن؟",
+   "entities": [
+    {
+     "text": "1000 يورو",
+     "label": "LOC"
+    },
+    {
+     "text": "الدينار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج نعرف سعر 1500 دينار مقابل الدولار في السوق؟",
+   "entities": [
+    {
+     "text": "1500 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الدولار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نبدل 4000 دينار للين الياباني اليوم؟",
+   "entities": [
+    {
+     "text": "4000 دينار",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الين الياباني",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

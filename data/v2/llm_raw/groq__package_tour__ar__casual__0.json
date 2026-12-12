@@ -1,0 +1,337 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "package_tour",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:20:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Sidi Bou Saïd, Kairouan, Cappadoce, Istanbul, Rome, Naples, Douz, Paris, Marseille (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد باقة سفر تشمل طيران وفندق إلى إسطنبول لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل عندكم عروض باكيج للرحلة إلى كابادوكيا في الصيف؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب باكج مع كل شي لدوحة لعائلة من 4 افراد",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة من 4 افراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن باقة شاملة لباريس لزوجي و أنا",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة الباكيج لروما لثلاثة اشخاص 1500 يورو",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باكيج شامل إلى سيدي بوسعيد لزوجتي",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب رحلة كل شيء شامل لدوار 7 أيام",
+   "entities": [
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عرض باكيج لدوار ب2000 دينار",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد باكج للامام القيروان مع طيران",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باقة طيران وفندق لنفسنا إلى مارسيليا",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "نفسنا",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد باكج للدوحة ب2 بالغين؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بكج شمل كل شي لإسطنبول في شهر ابريل",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "ابريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب باكج لرحلة الى نابولي لخمسة ايام",
+   "entities": [
+    {
+     "text": "نابولي",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة ايام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عرض شامل لدوة 3 افراد 800 يورو",
+   "entities": [
+    {
+     "text": "3 افراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باكيج كامل لرحلة الى كابادوكيا في الربيع",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج باكيج للدوحة مع عائلة 2 بالغة 2 صغار",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة 2 بالغة 2 صغار",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر باكج للرحلة إلى طهران لا يوجد",
+   "entities": []
+  },
+  {
+   "text": "باكج شامل لدوحة 4 اشخاص 1200 دينار",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باقة سفر شاملة لروما شهر ماي",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "ماي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب باكج للدوحة مع طيران وفندق 10 أيام",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عرض باكج لدوة لسنة الجاية 2 بالغين",
+   "entities": [
+    {
+     "text": "دوة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "السنة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باغة شاملة لباريس لستة اشخاص",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "ستة اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "باكيج للدوحة مع فندق 4 نجوم",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باكج للرحلة الى سيدي بوسعيد لمدة أسبوع",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أريد باكج شامل للدوحة لميزانية 1000 دينار",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باقة شاملة للمارسيليا لزوجي فقط",
+   "entities": [
+    {
+     "text": "المارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "زوجي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

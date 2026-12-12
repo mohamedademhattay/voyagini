@@ -1,0 +1,196 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "itinerary",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:25:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Sousse, Istanbul, Lisbonne, Charm el-Cheikh, Marseille, Le Caire, Bali, Athènes, Tunis (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can u help me put together a 5 days plan for Tunis? Just need the daily schedule.",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "We want to visit Istanbul next month, give us a full day by day itinerary for 4 adults.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Need a program for Bali please. Arriving on July 10th for two weeks.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "July 10th",
+     "label": "DATE"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "organise un trip de 3 jours à Sousse pr moi stp, un programme cool",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What should I do during a weekend in Marseille?",
+   "entities": [
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "family of 5 heading to Le Caire this winter, map out our daily activities.",
+   "entities": [
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "this winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Build me an itinerary for Athens and surrounding islands, traveling alone for 10 days starting August 1st.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "alone",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "August 1st",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Lisbonne schedule please",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Planning to visit Grèce with my partner this spring. Can you draft a 7-day sightseeing route?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "this spring",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Charm el-Cheikh trip routine for 3 people over the autumn break.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "3 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "autumn break",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Im looking for a customized travel schedule for a week in Athens.",
+   "entities": [
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Set up a daily itinerary for 2 adults visiting Tunis from Monday to Friday.",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Monday to Friday",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

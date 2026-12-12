@@ -1,0 +1,92 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "human_agent",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je souhaiterais parler à un conseiller humain au sujet de mon dossier, pouvez‑vous me rappeler ?",
+   "entities": []
+  },
+  {
+   "text": "Je veux être contacté par un agent de votre agence, j’ai une réclamation à faire.",
+   "entities": []
+  },
+  {
+   "text": "Pouvez‑vous me mettre en relation avec un conseiller pour discuter de mon problème de réservation ?",
+   "entities": []
+  },
+  {
+   "text": "J’ai besoin d’un appel d’un agent, mon numéro est le 12345678, merci.",
+   "entities": []
+  },
+  {
+   "text": "Je souhaite parler à un humain, mon dossier n’a pas été traité correctement.",
+   "entities": []
+  },
+  {
+   "text": "Merci de me rappeler dès que possible, j’ai une plainte concernant les frais de bagages.",
+   "entities": []
+  },
+  {
+   "text": "Je voudrais être rappelé par un conseiller pour clarifier les conditions de mon voyage.",
+   "entities": []
+  },
+  {
+   "text": "Un agent doit me contacter rapidement, j’ai un problème avec mon billet.",
+   "entities": []
+  },
+  {
+   "text": "Je désire parler à un représentant de l’agence au sujet d’une erreur de facture.",
+   "entities": []
+  },
+  {
+   "text": "Veuillez me mettre en contact avec un opérateur humain, j’ai besoin d’assistance urgente.",
+   "entities": []
+  },
+  {
+   "text": "Je veux parler à quelqu’un de votre service client, j’ai une réclamation à formuler.",
+   "entities": []
+  },
+  {
+   "text": "Un conseiller doit me rappeler, mon email est client@exemple.com, problème de sur‑booking.",
+   "entities": []
+  },
+  {
+   "text": "Je demande à être rappelé par un agent parce que je n’ai pas reçu la confirmation de ma réservation.",
+   "entities": []
+  },
+  {
+   "text": "Contactez un humain pour moi, je suis mécontent du service reçu récemment.",
+   "entities": []
+  },
+  {
+   "text": "Je désire qu’un agent m’appelle pour régler une difficulté avec mon paiement.",
+   "entities": []
+  },
+  {
+   "text": "Un conseiller doit me joindre, j’ai besoin d’éclaircissements sur les assurances proposées.",
+   "entities": []
+  },
+  {
+   "text": "Merci de me connecter à un représentant, je veux déposer une plainte officielle.",
+   "entities": []
+  },
+  {
+   "text": "Je veux parler directement à un conseiller, je n’ai pas été satisfait du chatbot.",
+   "entities": []
+  },
+  {
+   "text": "Veuillez me rappeler, je souhaite discuter d’une réclamation concernant mon séjour prévu.",
+   "entities": []
+  },
+  {
+   "text": "Je sollicite un appel d’un agent pour régler un problème de visa que vous avez mal indiqué.",
+   "entities": []
+  }
+ ]
+}

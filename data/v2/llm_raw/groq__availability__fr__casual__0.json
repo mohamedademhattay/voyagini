@@ -1,0 +1,418 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:05:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Sousse, Santorin, Cappadoce, Londres, Marseille, Kuala Lumpur, Tataouine, Naples, Kairouan (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Yo, y a-t-il encore des places pour Budapest le 12/07?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "12/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sooo, je veux savoir si y a de la dispo à Sousse du 5 au 10 août",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 10 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Santorin dispo pour 2 pers du 15/09?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cappadoce, c’est possible d’avoir une chambre du 20/10 au 25/10",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "20/10 au 25/10",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, Londres 1 semaine à partir du 1er juin dispo?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Marseille 3 jours fin septembre libre?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "fin septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kuala Lumpur pour 4 adultes le 10/11, y a t il de la place?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10/11",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tataouine dispo du 2 au 7 déc?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 7 déc",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Naples en famille de 5, c’est bon pour le 22/12?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "en famille de 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "22/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kairouan, y a t il des chambres libres le 3 mars?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Yo, besoin d’info sur dispo à Budapest du 15 au 20 mai",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sousse, 2 pers, du 1 au 4 juillet, y a t il de la place?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 au 4 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Santorin pour seul le 30/09, dispo?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "30/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cappadoce, 1 semaine en juillet, places?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Londres du 10/02 au 15/02, y a t il des places?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "10/02 au 15/02",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Marseille, 3 pers, 12/04 dispo?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "12/04",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kuala Lumpur, besoin de chambre le 05/05, dispo?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "05/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tataouine 2 personnes du 20 au 25 nov, ok?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 au 25 nov",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Naples, 1 semaine à partir du 8 mars, dispo?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "8 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kairouan, 4 adultes, 15/06, y a t il de la dispo?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15/06",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Budapest du 30/09, places libres?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "30/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Sousse, besoin d’une chambre du 18/08 au 22/08",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "18/08 au 22/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Santorin, 2 pers, 2 semaines en juin, dispo?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cappadoce, seul, 5 jours fin mai, places?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "fin mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Londres, 3 pers, du 14 au 18 juillet, y a t il de la dispo?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "14 au 18 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Marseille, besoin d’une chambre le 01/01, dispo?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "01/01",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

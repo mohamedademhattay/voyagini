@@ -1,0 +1,259 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Dubaï, Prague, Bruxelles, Vienne, Tozeur, Rome, Marrakech, Espagne, Tunis (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نشوف شحال من فراش متاح في فندق تونس ليلة 10/06",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "10/06",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "في جربة، هل في غرفة حرة يوم الجمعة؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سؤال على إقامتك في براغ، في 5 أيام، هل تتوفر بيوت؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "محتاج نأكد إذا شحال من تاكسي فتوصل في الدوحة، 20 ديسمبر؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "20 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "متى متاح فندق في مراكش لو نحب نصاد؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "نصاد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي رغبة في تركيا، هل في حجز متاح يوم 15 ربيع؟",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعرف هل في أماكن سكنية ف دبي، 2 ليلة؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 ليلة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "في أندلس، هل في نُزُل فاضي للسبت؟",
+   "entities": [
+    {
+     "text": "أندلس",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قصد نعيش رحلة في بريسل، هل فضا في الإقامة 10 أيام؟",
+   "entities": [
+    {
+     "text": "بريسل",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأمن مكان في فيينا 12 يوليوز، شحال متبقى؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يوليوز",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "في تونس العاصمة، هل فندق 4 نجوم خالي 25/07؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "25/07",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قابلي نعرف إذا عندك بلاصة في برتغال 5 أيام؟",
+   "entities": [
+    {
+     "text": "برتغال",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي 2 بالغين ونحب نتحقق من شحال من شقة فاضية في روتانا؟",
+   "entities": [
+    {
+     "text": "روتن",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "في مونبلييه، هل يوجد خندق فاضي يوم الاثنين؟",
+   "entities": [
+    {
+     "text": "مونبلييه",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحب أستفسر على توزع الغرف في شمس 3 يوليوز، هل فاضي؟",
+   "entities": [
+    {
+     "text": "شمس",
+     "label": "LOC"
+    },
+    {
+     "text": "3 يوليوز",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "في جراند، هل شغل فندق متاح 4 أيام؟",
+   "entities": [
+    {
+     "text": "جراند",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "توجد غرف فارغة في لوس أنجلوس يوم 18/08؟",
+   "entities": [
+    {
+     "text": "لوس أنجلوس",
+     "label": "LOC"
+    },
+    {
+     "text": "18/08",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد إذا فندق في لندن متاح 2 أسبوع؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "في مدريد، هل تتوفر شقة خالية في 23/09؟",
+   "entities": [
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    },
+    {
+     "text": "23/09",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

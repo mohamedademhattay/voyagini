@@ -1,0 +1,128 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_price",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:44:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Espagne, Doha, Tozeur, Médine, Bizerte, Barcelone, Berlin, Sidi Bou Saïd, Thaïlande (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi b9adech soum tboyra l Doha ?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb na3ref les tarifs mte3 tayeret el Barça, famchi 3rodh ?",
+   "entities": [
+    {
+     "text": "Barça",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnwa el soum elli 7atotou l tayeret Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi lwe7ed 9adech y5alles tbisit l l'Espagne?",
+   "entities": [
+    {
+     "text": "l'Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun y9olli 9adech soum el vol lel Medine?",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "a9al soum b9adech lel vol mte3 Budapest ?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnia lteklfa mte3 l'avion l Berlin?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech tkalefni tayeret el Thailande fi mois de juillet?",
+   "entities": [
+    {
+     "text": "Thailande",
+     "label": "LOC"
+    },
+    {
+     "text": "mois de juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "belehi tounes Berlin b9adech tbi3ou fih?",
+   "entities": [
+    {
+     "text": "tounes",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "9adech y9ef 3liya tbisit l Tozeur ?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ena w s7abi el kol n7ebou na3rfou soum el vol l Sidi Bou Said",
+   "entities": [
+    {
+     "text": "Sidi Bou Said",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yfidni b soum el ticket d'avion l Doha l 3bed el kol?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

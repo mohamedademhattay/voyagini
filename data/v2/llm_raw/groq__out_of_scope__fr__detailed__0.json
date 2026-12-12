@@ -1,0 +1,162 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:04:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "J'ai besoin d'aide pour préparer un dîner de famille à la maison, comment cuisiner un couscous avec 4 épinards, 2 tomates et 1 litre de lait de chèvre ?",
+   "entities": []
+  },
+  {
+   "text": "Pouvez-vous me dire comment résoudre l'équation 2x+5=3y pour x et y ?",
+   "entities": []
+  },
+  {
+   "text": "Je cherche un tutoriel sur la programmation en Python pour créer une application de gestion de tâches.",
+   "entities": []
+  },
+  {
+   "text": "Quel est le meilleur moyen de gérer mon compte bancaire en ligne après le changement de mot de passe ?",
+   "entities": []
+  },
+  {
+   "text": "J'aimerais connaître les dernières élections municipales à Paris, quelles sont les tendances actuelles ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Peux-tu me donner des conseils pour améliorer mes performances à la course de 10 km que j'ai prévue le 12 juin ?",
+   "entities": [
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver une table de ping-pong au club près de l'enceinte, à quelle heure est-ce possible ?",
+   "entities": []
+  },
+  {
+   "text": "Comment organiser une soirée barbecue pour 5 amis ce week-end, quel budget prévoir en dinars ?",
+   "entities": [
+    {
+     "text": "week-end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Le vol de mon vélo a disparu depuis hier, quelles démarches pour le signaler auprès des autorités ?",
+   "entities": []
+  },
+  {
+   "text": "Je voudrais savoir si l'hôtel de ville de ma commune propose un service de restauration pour les visiteurs.",
+   "entities": [
+    {
+     "text": "l'hôtel de ville de ma commune",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me fournir un plan pour installer une nouvelle étagère en bois dans mon salon ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le meilleur traitement pour une inflammation des tendons après une séance de musculation ?",
+   "entities": []
+  },
+  {
+   "text": "Je souhaite améliorer ma concentration pendant mes séances d'étude, des exercices de respiration sains ?",
+   "entities": []
+  },
+  {
+   "text": "Comment calculer la moyenne d'une série de données sur un tableau Excel ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le taux d'intérêt actuel pour un prêt étudiant à la Banque Centrale ?",
+   "entities": []
+  },
+  {
+   "text": "Je voudrais une recette pour préparer des pancakes sans gluten, avec 200 g de farine d'amande et 2 œufs, 300 ml de lait d'avoine.",
+   "entities": []
+  },
+  {
+   "text": "Est-il possible d'obtenir un remboursement pour un ticket de concert annulé par la société ?",
+   "entities": []
+  },
+  {
+   "text": "J'aimerais un guide pour mesurer la densité d'un liquide dans un laboratoire, quel matériel est nécessaire ?",
+   "entities": []
+  },
+  {
+   "text": "Comment faire un suivi de mes dépenses mensuelles sur une application de budget en dollars ?",
+   "entities": []
+  },
+  {
+   "text": "Je cherche une astuce pour renforcer mes épaules après avoir soulevé des poids lourds, 3 séances par semaine, 20 kg.",
+   "entities": []
+  },
+  {
+   "text": "Quelle est la procédure pour déclarer une perte de passeport en dehors de la frontière ?",
+   "entities": []
+  },
+  {
+   "text": "Je voudrais un tableau comparatif des différents types de batteries pour téléphones, 5 modèles, prix en euros.",
+   "entities": []
+  },
+  {
+   "text": "Quel est le meilleur moyen de nettoyer un appareil photo après avoir pris 1000 clichés à l'extérieur ?",
+   "entities": []
+  },
+  {
+   "text": "Je souhaite savoir comment faire un bilan nutritionnel pour 70 kg de poids et 160 cm de taille.",
+   "entities": []
+  },
+  {
+   "text": "Je cherche un plan pour rénover une petite cuisine en 2 mois, budget 8000 € maximum, 1 adulte et 1 enfant.",
+   "entities": [
+    {
+     "text": "2 mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "8000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Comment faire une présentation PowerPoint pour un projet de 4 slides, 3 heures de travail, avec un thème de design minimaliste ?",
+   "entities": []
+  },
+  {
+   "text": "Je voudrais un guide pour apprendre à jouer du violon, 3 leçons par semaine, 1 mois de pratique.",
+   "entities": [
+    {
+     "text": "3 leçons par semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 mois",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

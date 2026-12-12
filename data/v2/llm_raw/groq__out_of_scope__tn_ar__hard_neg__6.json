@@ -1,0 +1,228 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "hard_neg",
+ "rep": 6,
+ "created": "2026-12-12T10:27:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages qui RESSEMBLENT à une demande de voyage (mêmes mots : voiture, hôtel, billet, aéroport, louer, réserver, acheter, une ville précise) mais dont le but n'a rien à voir avec un voyage ; messages courts et familiers mélangés à quelques messages plus longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage, chacun avec une ville (Sousse, Sfax, Tunis, Djerba, Hammamet, Paris...) : acheter ou vendre une voiture (souk, concessionnaire, occasion), acheter / louer un logement pour y habiter (à l'année, appartement, terrain), acheter un produit (dans un hôtel, un magasin, au souk), fournitures ou meubles pour son propre hôtel / restaurant, chercher un emploi (y compris à l'hôtel ou à l'aéroport), inscription à l'université ou à une école, démarches administratives locales (carte d'identité, permis de conduire, mairie), réparer sa voiture, médecin ou hôpital, livraison de colis, billet de match ou de concert près de chez soi. JAMAIS de location de vacances, d'hôtel pour y dormir, de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نشري سيارة جديدة من كراج في سوسة و نحب نعرف الأسعار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم شقة للإيجار في تونس العاصمة لمدة عام كامل؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري طاولة ومقعد لمطعم في دڨربة",
+   "entities": [
+    {
+     "text": "دڨربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل ريكابيتراسيون للسيارة متاعي بعد حادث في سڤاكس؟",
+   "entities": [
+    {
+     "text": "سڤاكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نبيع هوتيل صغير عندي في حمامـت، شكون مهتم؟",
+   "entities": [
+    {
+     "text": "حمامـت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قالي صاحبنا يبيع كمبيوتر في سوك سوسة، كم السعر؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى بطاقة هوية جديدة، وين نجم نعملها في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسجل في كلية الهندسة في سوسة للعام الجاي",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نشري تذكرة لمباراة كرة قدم في استاد سوسة الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نلقى فني صيانة للآيتو في سڤاكس بأسرع وقت",
+   "entities": [
+    {
+     "text": "سڤاكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري طقم أثاث للصالون من محل فخم في دڨربة",
+   "entities": [
+    {
+     "text": "دڨربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل طلب توصيل طعام من مطعم فندق في تونس للمنزل؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل استئجار شقة سكنية في حمامـت لمدة 6 شهور",
+   "entities": [
+    {
+     "text": "حمامـت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على رخصة القيادة الجديدة في سوسة، شنو الأوراق المطلوبة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري لاب توب من محل إلكترونيات في سڤاكس",
+   "entities": [
+    {
+     "text": "سڤاكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقصد نلقى فرصة عمل كمدير في فندق في تونس العاصمة، منين نتقدم؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجز لملابس عرس في متجر في سوسة، عندكم عروض؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نكري ورشة صيانة سيارات في حمامـت، شنو الأسعار؟",
+   "entities": [
+    {
+     "text": "حمامـت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري تذاكر لمهرجان موسيقي في دڨربة الشهر الجاي",
+   "entities": [
+    {
+     "text": "دڨربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نحصل على تمويل لبناء منزل في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نبيع دراجة نارية من سڤاكس، شكون مهتم؟",
+   "entities": [
+    {
+     "text": "سڤاكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على موعد عيادة طبيب أسنان في تونس قريب",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نستلم طرد من فرنسا في مطار سوسة، كيفاش نعمل؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقصد نجيب بطاقة إقامة للطالب في جامعة سوسة، شنو الإجراءات؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "thanks_goodbye",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:42:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "aya yatik essa7a walah 3awntni barcha mlawe5",
+   "entities": []
+  },
+  {
+   "text": "merci 5ouya w nchallah marra o5ra nzid nwasal m3akom",
+   "entities": []
+  },
+  {
+   "text": "ya3tik sa7a w baraka Allah fik 3al kolchi, nchallah nrawkom 9rib",
+   "entities": []
+  },
+  {
+   "text": "salam, w nchallah nharkom zin w merci",
+   "entities": []
+  },
+  {
+   "text": "eyy amaamr rabbi yfadlik w rabi yjazo5 5ir, bye bye",
+   "entities": []
+  },
+  {
+   "text": "ok c bon walah ma9ssartouch m3aya, tawa n5aliw rwa7na w nchallah marra o5ra",
+   "entities": []
+  },
+  {
+   "text": "yaatikom esa7a rta7tkom kbira barcha, w nchallah nerj3ou nwaslou ba3d",
+   "entities": []
+  },
+  {
+   "text": "bon allez merci w rabi m3akom",
+   "entities": []
+  },
+  {
+   "text": "walah mrigel w je suis tres satisfait, a plus",
+   "entities": []
+  },
+  {
+   "text": "yatik essa7a 3ala tawsil w el ma3louma, nchallah nharkom mabrouk",
+   "entities": []
+  },
+  {
+   "text": "eyy ya 5ouya walah mchet omouri, nchallah salamo 3alaykom",
+   "entities": []
+  },
+  {
+   "text": "merci bien w rabbi ysahilkom, bonne journée",
+   "entities": []
+  }
+ ]
+}

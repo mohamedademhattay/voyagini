@@ -1,0 +1,247 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_price",
+ "language": "tn_lat",
+ "style": "hard_pos",
+ "rep": 0,
+ "created": "2026-12-12T11:20:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE qui emploient des mots qu'on trouve aussi hors voyage : acheter (un billet, un séjour, une excursion), louer (une voiture pour les vacances, un appartement ou une maison pour quelques nuits), voiture, maison, appartement, hôtel, souk, travail (voyage d'affaires) ; le but touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Djerba, Nice, Malaisie, Berlin, Lyon, Marrakech, Kuala Lumpur, Zanzibar, Santorin, Médine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit n3awd 5 l3asr fi Djerba w n7eb n3ti b7al 300 dinars w 5 dinars fl khout l3aziz",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fakerni 7aja 3ndkom 7i7er 5 l9yma 3andouh 80 € fil hotel fi Lyon",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "80 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9iss 2 jours à Marrakech w n7eb n9addar 600 dinars 5 l3asr",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ti 4 l3asr fi Santorin w n7eb n9addar 2000 €",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3awd l7ad 3la 7ab l7aj w n7eb n9addar 900 dinars 5 l3asr",
+   "entities": [
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fakerni 7aja 3ndkom 3i9dar 1000 dinars 5 l3asr fi Nice",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7ab n3awd 5 l3asr f Berlin w n3ti 750 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "750 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ti l7aj 7k 3andna 4 l3asr fi Malaisie w n9addar 1200 €",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "4 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T7eb tkhdm f Zurich w tbarkallah 7ab l3asr 8 l3asr w n7eb n3ti 500 dinars",
+   "entities": [
+    {
+     "text": "Zurich",
+     "label": "LOC"
+    },
+    {
+     "text": "8 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fakerni 7aja 3ndkom 10 l3asr fi Kuala Lumpur w n7eb n9addar 1500 €",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "10 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9iss 3 l3asr fi Zanzibar w n7eb n9addar 800 dinars",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "3 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ti 6 l3asr fi Médine w 1000 dinars",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "6 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Fakerni 7aja 3ndkom 5 l3asr fi Berlin w n7eb n3ti 500 €",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9iss 2 l3asr w n3ti 400 dinars 7ala f Djerba",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 l3asr",
+     "label": "DURATION"
+    },
+    {
+     "text": "400 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n9addar 1 semaine fi Nice w n7eb n3ti 1200 €",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

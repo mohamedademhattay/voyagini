@@ -1,0 +1,128 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "restaurant_search",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:33:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : La Mecque, Thaïlande, Tataouine, Paris, Malte, Montréal, Alger, Cappadoce, Djerba, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "وين نلقى مطserاكل بحرية في مالte؟",
+   "entities": [
+    {
+     "text": "مالte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن طاولة في مطعم راق بباريس لعشية الغد",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "الغد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "حبّيت نعرف أسماء أحسن المطاعم التقليدية في جربة بربي",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "دلني على مطعم يقدم أكل حلال في مونتréal عاجل",
+   "entities": [
+    {
+     "text": "مونتréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز مكان لعشرة أشخاص في مطعم مشهور قرب وسط الجزائر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ممكن توصية على مطعم إيطالي ممتاز في كابادوكيا؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فين ناكل كويس في تطاوين الليلة؟",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "الليلة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عطيني اسم مطعم سمك باهي في شرم الشيخ",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تحب نعرف وين توجد أرقى المطاعم في تايلand للعشاء",
+   "entities": [
+    {
+     "text": "تايلand",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في مكة وحشتني الأكل الباهي، دلني على مطعم قريب",
+   "entities": [
+    {
+     "text": "مكة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ابحث عن مطاعم عائلية بباريس بميزانية متوسطة",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وين ناكل أكل شعبي في وسط مدينة الجزائر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

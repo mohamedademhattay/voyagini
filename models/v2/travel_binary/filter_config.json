@@ -1,0 +1,49 @@
+{
+ "model": "multilingual-e5-small fine-tuné (binaire)",
+ "lr": 5e-05,
+ "best_epoch": 5,
+ "threshold_p_hors_voyage": 0.9,
+ "val_macro_f1": 0.9776,
+ "class_weight": {
+  "hors_voyage": 4.551926845199216,
+  "voyage": 0.5616990408640283
+ },
+ "train_time_s": 607.0,
+ "weighting": "equilibree",
+ "candidates": [
+  {
+   "weighting": "equilibree",
+   "threshold": 0.9,
+   "val_macro_f1": 0.9776
+  },
+  {
+   "weighting": "racine",
+   "threshold": 0.75,
+   "val_macro_f1": 0.9729
+  }
+ ],
+ "fusion_intent": {
+  "w_binaire": 0.5,
+  "threshold": 0.5,
+  "val_macro_f1": 0.9809,
+  "val_macro_f1_binaire_seul": 0.9776,
+  "val_macro_f1_meilleur_w_libre": 0.9843,
+  "w_fixe": true
+ },
+ "combination": {
+  "retenu": "fusion binaire + intentions",
+  "binaire_seul": {
+   "f1": 0.9776
+  },
+  "binaire_ou_if": {
+   "f1": 0.9664,
+   "threshold_a_if": 0.99
+  },
+  "fusion": {
+   "f1": 0.9777,
+   "w_binaire": 0.9,
+   "threshold": 0.85
+  },
+  "note": "Validation (F1 macro) : fusion binaire + intentions 50/50 0.9809 ; meilleure combinaison avec l Isolation Forest 0.9777 ; binaire seul 0.9776. Isolation Forest : second avis optionnel."
+ }
+}

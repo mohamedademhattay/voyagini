@@ -1,0 +1,157 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_price",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:51:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Médine, Berlin, Athènes, Antalya, Munich, Thaïlande, Vienne, Malte, Monastir, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "ch7eb 9ra7a fl monastir",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom prix 1 jour",
+   "entities": []
+  },
+  {
+   "text": "bghit n3mel car rent 3 tounsia",
+   "entities": []
+  },
+  {
+   "text": "5 jours à athènes",
+   "entities": [
+    {
+     "text": "athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ou9al? 2000 din",
+   "entities": [
+    {
+     "text": "2000 din",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "car 3n7as 2 adults",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9ad 3amta 2025",
+   "entities": [
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 10 jours 1000 €",
+   "entities": [
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "wesh 3la car rent à montréal",
+   "entities": [
+    {
+     "text": "montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "t9dar t3ti price 3 la semaine",
+   "entities": [
+    {
+     "text": "la semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ch7eb prix 800 din 3 tounsia",
+   "entities": [
+    {
+     "text": "800 din",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "car 3n7as 4 personnes",
+   "entities": [
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "bghit 5 jours a malte",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "prix 1000 € 2 adults",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "car 3n7as 7 dias à malte",
+   "entities": [
+    {
+     "text": "7 dias",
+     "label": "DURATION"
+    },
+    {
+     "text": "malte",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

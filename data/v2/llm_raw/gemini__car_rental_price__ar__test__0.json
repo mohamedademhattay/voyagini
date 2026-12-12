@@ -1,0 +1,160 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "car_rental_price",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:34:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_price » (catégorie car_rental) — prix d'une location de voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Canada, Bizerte, Monastir, Japon, Kairouan, Oran, Athènes, Malaisie, Zanzibar (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بكم تأجير سيارة لمدة أسبوع في منستير؟",
+   "entities": [
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "منستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة كم تكلفة كراء سيارات في كيروان",
+   "entities": [
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماهي أسعار كراء السيارات لشخصين في بنزرت",
+   "entities": [
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم كراء كرهبة في دبي مدة ثلاثة أيام",
+   "entities": [
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تكلفة استئجار سيارة عائلية في كندا لشهر",
+   "entities": [
+    {
+     "text": "عائلية",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر إيجار عربية في اليابان يوم واحد",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "يوم واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هي تسعيرة كراء السيارات في زنجبار",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بكم تكلف كراء سيارة في أثينا لمدة خمسة أيام",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم مطلوب لكراء سيارة في ماليزيا لمدة أسبوعين",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بر بالله أحب نعرف ثمن استئجار سيارة في وهران",
+   "entities": [
+    {
+     "text": "وهران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم أسعار كراء السيارات في منستير لعائلة مكونة من 4 أفراد",
+   "entities": [
+    {
+     "text": "منستير",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ماهي تكلفة استئجار سيارة سياحية في بنزرت لمدة 4 أيام",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

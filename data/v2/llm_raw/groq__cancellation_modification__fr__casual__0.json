@@ -1,0 +1,330 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "cancellation_modification",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:03:28+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Paris, Douz, La Mecque, Le Caire, Prague, Amsterdam, Athènes, Barcelone, Bali (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Salut, je veux annuler mon vol pour Paris la semaine prochaine",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "pouvez vous changer ma reservation à Bali du 12/05 au 20/05",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05",
+     "label": "DATE"
+    },
+    {
+     "text": "20/05",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un remboursement pour le billet à Amsterdam, c'est urgent",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Annule mon ticket pour le Caire, je ne peux plus y aller",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je dois décaler mon départ à Prague à la fin du mois",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "fin du mois",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "pouvons changer la date de mon vol à Athènes du 15 juillet",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un remboursement pour le train à Montréal du 3 juin",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulation du séjour à La Mecque, je suis malade",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux changer ma reservation pour 2 adultes à Barcelone le 10/08",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "10/08",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "c est impossible, annulez mon billet pour Douz svp",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Peux-tu reporter mon vol à Paris du 22/09 au 30/09",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "22/09",
+     "label": "DATE"
+    },
+    {
+     "text": "30/09",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un remboursement, mon vol pour Athènes a été annulé",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Annule ma reservation du 5 mai à Amsterdam",
+   "entities": [
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux reporter mon séjour à Bali d'une semaine",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "d'une semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Change la date du billet pour le Caire au 14 octobre",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "14 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulons le voyage à Montréal, trop cher pour le moment",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je dois changer mon vol à Prague, je serai là le 2 juin",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "2 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Remboursement s.v.p. pour le billet de Barcelone du 1er juillet",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "1er juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "cancelle ma reservation à La Mecque le 20/11",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "20/11",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux reporter mon vol à Paris de 3 jours",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Annuler le ticket pour Douz, je ne pourrai pas venir",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Peux tu me rembourser le vol à Amsterdam du 08/12",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "08/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite changer mon voyage à Bali, je serai là le 15 septembre",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "15 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Annulons le séjour à Barcelone, c'est plus possible",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Changez ma date d'arrivée à Athènes au 05/04",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "05/04",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J'ai besoin d'un remboursement pour le billet du Caire du 30/03",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "30/03",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

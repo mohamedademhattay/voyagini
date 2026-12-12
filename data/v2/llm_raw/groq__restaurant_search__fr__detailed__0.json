@@ -1,0 +1,468 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "restaurant_search",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:13:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « restaurant_search » (catégorie food) — trouver un restaurant.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : local_food.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malaisie, Charm el-Cheikh, Kélibia, Tabarka, Tozeur, Berlin, Londres, Tokyo, Bali, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je planifie un séjour à Kélibia du 5 au 12 juin et j'aimerais réserver un restaurant pour deux personnes afin de goûter les spécialités locales.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 12 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un bon restaurant à Charm el-Cheikh pour une soirée en famille de quatre, le 23 juillet prochain.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "23 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "en famille de quatre",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon voyage à Berlin entre le 1er et le 7 août, pourriez‑vous me proposer un restaurant qui offre une cuisine locale authentique ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "entre le 1er et le 7 août",
+     "label": "DATE"
+    },
+    {
+     "text": "une cuisine locale authentique",
+     "label": "food"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver une table pour deux à l’auberge du bord de mer à Tabarka, le 14 novembre, avec un budget de 150 € pour le dîner.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "le 14 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "150 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nous serons à Tozeur pour une semaine en septembre, et nous cherchons un restaurant qui propose une cuisine tunisienne traditionnelle.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en septembre",
+     "label": "DURATION"
+    },
+    {
+     "text": "une cuisine tunisienne traditionnelle",
+     "label": "food"
+    }
+   ]
+  },
+  {
+   "text": "À Tokyo, du 22 au 26 janvier, nous aimerions un restaurant qui offre des sushis et une ambiance conviviale pour trois personnes.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "du 22 au 26 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un restaurant à Bali pour deux, le 10 août, avec un budget de 2000 dinars.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "le 10 août",
+     "label": "DATE"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nous voyons visiter Amsterdam du 3 au 10 mars, et nous souhaitons un dîner à deux dans un restaurant qui sert des spécialités locales.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "du 3 au 10 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "à deux",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Londres, du 15 au 20 juillet, j'aimerais un restaurant où je pourrai déguster des plats anglais pour une famille de quatre.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "du 15 au 20 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis en voyage à la Malaisie pour une semaine, le 5 au 12 février, et je souhaite un restaurant pour deux avec un budget de 1000 €.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "le 5 au 12 février",
+     "label": "DATE"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nous serons à Charm el-Cheikh pour 10 jours en juin, et nous aimerions un restaurant qui propose des fruits de mer frais pour deux personnes.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours en juin",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un séjour à Kélibia du 12 au 18 mars, j'aimerais un restaurant qui offre une cuisine méditerranéenne pour une famille de cinq.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 18 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de cinq",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un voyage à Berlin en octobre, du 2 au 9, et je cherche un restaurant qui sert des plats allemands pour trois personnes.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "en octobre",
+     "label": "DATE"
+    },
+    {
+     "text": "du 2 au 9",
+     "label": "DATE"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Londres, du 25 au 30 juillet, je souhaite réserver un restaurant pour deux, avec un budget de 180 € pour le dîner.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "du 25 au 30 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "180 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je vais à Tokyo du 10 au 15 janvier et je cherche un restaurant pour une famille de trois, qui propose des plats japonais authentiques.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 15 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de trois",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour mon séjour à Bali en mai, du 5 au 12, je cherche un restaurant pour deux qui sert des plats thaïlandais, avec un budget de 1200 dinars.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "en mai",
+     "label": "DATE"
+    },
+    {
+     "text": "du 5 au 12",
+     "label": "DATE"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je m'installe à Amsterdam du 20 au 27 avril et je voudrais un restaurant qui propose une cuisine locale pour deux personnes.",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "du 20 au 27 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "À Malaisie, du 12 au 18 mars, je souhaite réserver un restaurant pour trois, avec un budget de 2500 dinars pour le repas.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "du 12 au 18 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je vais à Tabarka du 2 au 9 juillet et je cherche un restaurant pour une famille de quatre, qui propose une cuisine méditerranéenne.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "du 2 au 9 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je suis en voyage à Tozeur pour 7 jours en septembre, et j'aimerais un restaurant pour deux avec un budget de 700 €.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours en septembre",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "À Berlin, du 15 au 22 mars, je souhaite réserver un restaurant pour deux personnes qui propose des plats végétariens.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "du 15 au 22 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je planifie un séjour à Charm el-Cheikh en décembre, du 5 au 12, et je cherche un restaurant pour trois avec un budget de 900 €.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "en décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "du 5 au 12",
+     "label": "DATE"
+    },
+    {
+     "text": "trois",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nous serons à Kélibia pour une semaine en février, et nous aimerions un restaurant pour deux, qui propose des spécialités tunisiennes.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine en février",
+     "label": "DURATION"
+    },
+    {
+     "text": "deux",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pour un voyage à Berlin du 1er au 8 avril, je cherche un restaurant pour une famille de quatre, qui sert des plats allemands.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1er au 8 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "une famille de quatre",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

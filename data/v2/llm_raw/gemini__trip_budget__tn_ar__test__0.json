@@ -1,0 +1,156 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "trip_budget",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:41:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Kuala Lumpur, Malaisie, Hammamet, Médine, Bali, Istanbul, Japon, Grèce, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي أحسبلي قداش يتكلفليسفر لإسطنبول مدة أسبوع",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قداش تفوتني الحسبة لوكي باش نمشي لبالي وحدي جمعتين",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعتين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي مليون ونص ميزانية، تجم تكفيني لفيينا؟",
+   "entities": [
+    {
+     "text": "مليون ونص",
+     "label": "BUDGET"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تحetلي بقدّاش تقف عليا طريحة لليونان مع المدام",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باللهي كليمة، طyyارة الملقى للماليزيا قداش تخرج عليا",
+   "entities": [
+    {
+     "text": "الماليزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف قداش يلزم فلوس باش نزور المديتة سمانة",
+   "entities": [
+    {
+     "text": "المديتة",
+     "label": "LOC"
+    },
+    {
+     "text": "سمانة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قداش بش تصبح الفاتورة جملة اذا عايلة من 4 عباد ماشين لحمامات",
+   "entities": [
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "برv فكلي قداش توقفت على كوالالمبور باليورو",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تجم تخرجلي كالسيلكيلاسيون متع وجوبة للژابون شهر جاي",
+   "entities": [
+    {
+     "text": "الژابون",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش يكلفني رحلة لأوران في مارس الجاي",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "زعما 3 ملاين يخلصوني في سفرة لفيينا لثلاثة أيام",
+   "entities": [
+    {
+     "text": "3 ملاين",
+     "label": "BUDGET"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أعطيني سوم مبدئي لرحلة كاملة لماليزيا لشخصين",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

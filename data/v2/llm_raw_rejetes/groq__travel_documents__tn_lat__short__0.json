@@ -1,0 +1,159 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:50:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Sousse, Séville, Santorin, Nice, La Mecque, Charm el-Cheikh, Kuala Lumpur, Alger, Monastir, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom pasport kif ma7all?",
+   "entities": [
+    {
+     "text": "pasport",
+     "label": "DOC"
+    }
+   ]
+  },
+  {
+   "text": "t9der t9ou 3adna?",
+   "entities": []
+  },
+  {
+   "text": "b9adech 3andkom carte d'identité?",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOC"
+    }
+   ]
+  },
+  {
+   "text": "n9adar n9awwel 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "je veux un assurance voyage",
+   "entities": [
+    {
+     "text": "assurance voyage",
+     "label": "DOC"
+    }
+   ]
+  },
+  {
+   "text": "kif n9awd 3la 9edra parentale",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "DOC"
+    }
+   ]
+  },
+  {
+   "text": "7eb n7eb l'3id 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "je cherche un visa_requirements",
+   "entities": []
+  },
+  {
+   "text": "je voudrais savoir le passport pour Monastir",
+   "entities": [
+    {
+     "text": "passport",
+     "label": "DOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "sousse passport deadline",
+   "entities": [
+    {
+     "text": "passport",
+     "label": "DOC"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "la mecque assurance 2 jours",
+   "entities": [
+    {
+     "text": "assurance",
+     "label": "DOC"
+    },
+    {
+     "text": "la mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "je besoin carte d'identité 5€",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOC"
+    },
+    {
+     "text": "5€",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9adna pasport 3yom",
+   "entities": [
+    {
+     "text": "pasport",
+     "label": "DOC"
+    },
+    {
+     "text": "3yom",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "n9awd 3la autorisation parentale 2 adultes",
+   "entities": [
+    {
+     "text": "autorisation parentale",
+     "label": "DOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche 3andkom carte d'identité 800 dinars",
+   "entities": [
+    {
+     "text": "carte d'identité",
+     "label": "DOC"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

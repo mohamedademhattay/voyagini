@@ -1,0 +1,418 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_status",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:05:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Londres, Dubaï, Cappadoce, La Mecque, Vienne, Lyon, Marrakech, Paris, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pourriez-vous me dire le statut du vol 7C 1285 à destination de Londres prévu le 12 juillet ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite connaître la situation actuelle de mon vol 3A 4569, départ d'Oran le 5 août, arrive à Paris.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "5 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol vers Dubaï, 6B 7890, est-il en retard et quel est son heure d'arrivée prévue le 22 septembre ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "6B 7890",
+     "label": "LOC"
+    },
+    {
+     "text": "22 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me confirmer le statut du vol 9C 3214 à destination de Berlin, départ prévu le 30 octobre ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "9C 3214",
+     "label": "LOC"
+    },
+    {
+     "text": "30 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 5A 1111 à destination de Vienne, départ le 2 novembre, a-t‑il été annulé ?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5A 1111",
+     "label": "LOC"
+    },
+    {
+     "text": "2 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais savoir si le vol 4D 2222 de Marrakech à Paris, prévu le 15 novembre, est toujours en service.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "4D 2222",
+     "label": "LOC"
+    },
+    {
+     "text": "15 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Le vol 2E 3333 vers Cappadoce, départ prévu le 20 décembre, est‑il à l’heure ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "2E 3333",
+     "label": "LOC"
+    },
+    {
+     "text": "20 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je m’informe sur le statut du vol 8F 4444 qui part d’Oran le 25 janvier en direction de Lyon.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "8F 4444",
+     "label": "LOC"
+    },
+    {
+     "text": "25 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S’il vous plaît, indiquez l’état du vol 7G 5555 à destination de La Mecque, départ le 30 janvier.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "7G 5555",
+     "label": "LOC"
+    },
+    {
+     "text": "30 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le suivi actuel du vol 1H 6666 vers Londres, départ le 5 février, arrivée prévue à 14h00 ?",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "1H 6666",
+     "label": "LOC"
+    },
+    {
+     "text": "5 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 9I 7777, départ de Marrakech le 10 mars, arrive-t‑il à l’heure à Paris ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "9I 7777",
+     "label": "LOC"
+    },
+    {
+     "text": "10 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me donner les informations sur le vol 6J 8888 vers Dubaï, qui part le 15 mars ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "6J 8888",
+     "label": "LOC"
+    },
+    {
+     "text": "15 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 5K 9999 de Lyon à Berlin, prévu le 20 mars, est‑il toujours en cours ?",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5K 9999",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S’il vous plaît, indiquez le statut de mon vol 4L 0001 vers Cappadoce, départ le 25 mars.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "4L 0001",
+     "label": "LOC"
+    },
+    {
+     "text": "25 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite savoir le statut de mon vol 3M 1112 de Londres à Oran, départ prévu le 1er avril.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3M 1112",
+     "label": "LOC"
+    },
+    {
+     "text": "1er avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me dire le suivi du vol 2N 2223 vers La Mecque, départ le 5 avril ?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2N 2223",
+     "label": "LOC"
+    },
+    {
+     "text": "5 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 1O 3334 de Paris à Marrakech, prévu le 10 avril, arrive‑t‑il à l’heure ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "1O 3334",
+     "label": "LOC"
+    },
+    {
+     "text": "10 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le statut du vol 9P 4445 à destination de Vienne, départ le 15 avril.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "9P 4445",
+     "label": "LOC"
+    },
+    {
+     "text": "15 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 8Q 5556 d’Oran vers Lyon, prévu le 20 avril, a‑t‑il été retardé ?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "8Q 5556",
+     "label": "LOC"
+    },
+    {
+     "text": "20 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "S’il vous plaît, donnez-moi le suivi du vol 7R 6667 vers Berlin, départ le 25 avril.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "7R 6667",
+     "label": "LOC"
+    },
+    {
+     "text": "25 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je m’informe sur le statut du vol 6S 7778, de Londres à Dubaï, départ le 30 avril.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "6S 7778",
+     "label": "LOC"
+    },
+    {
+     "text": "30 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mon vol 5T 8889 vers Marrakech, départ le 5 mai, arrive‑t‑il à l’heure à Oran ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "5T 8889",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_status",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:35:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Barcelone, Antalya, Égypte, Zanzibar, Malaisie, Kuala Lumpur, Sousse, Bangkok, Djerba (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي الطيارة متاع أنطاليا متاع اليوم طاحت في الرطار والا في الوقت؟",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "وقتاش يوصل فول برشلونة تعيش خويا؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "زعمة الطائرة متاع جربة مزالت في المطار والا طلعت؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نثبت في الـ vol بتاع إسطنبول صار فيه تأخير ولا لا",
+   "entities": []
+  },
+  {
+   "text": " بالله أعطيني الهورار الجديد متاع طيارة بانكوك",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "رحلة ماليزيا وقتاش تحط بضبط؟",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل الطيارة الجاية لـ كوالالمبور مشات في وقتها؟",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي شكون جاي في فول مصر، وصلو والا مزالو؟",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "وشنوا حكاية الرطار متاع رحلة زنجبار اليوم؟",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي طيارة وهران هبطت والا تعطلت؟",
+   "entities": [
+    {
+     "text": "وهران",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نححب نعرف التيترو متاع الطيارة وصل والا فيه retard",
+   "entities": []
+  },
+  {
+   "text": " بالله شوفلي الطائرة خرجت في وقتها والا لا",
+   "entities": []
+  }
+ ]
+}

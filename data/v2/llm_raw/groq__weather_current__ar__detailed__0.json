@@ -1,0 +1,484 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_current",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:50:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Kélibia, Marrakech, Tokyo, Tozeur, Malaisie, Budapest, Italie, Sidi Bou Saïd, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أود معرفة الطقس في طوكيو خلال رحلتي المقررة في شهر يوليو، وسأكون مع زوجتي في رحلة لمدة أسبوعين، ميزانيتي تبلغ 3000 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو حالة الطقس الحالية في سيدي بوسعيد قبل موعد اقترابنا للزيارة يوم الاثنين القادم؟",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرجو تزويدي بمعلومات عن الطقس في كليبيا اليوم، لأنني سأغادر إلى هناك مع عائلتي المكونة من 3 بالغين وطفلين اثنين.",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    },
+    {
+     "text": "3 بالغين وطفلين اثنين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك إخبارني عن حالة الطقس في تورونتو؟ لا أريد معلومات عن التنبؤات المستقبلية، فقط الطقس الحالي.",
+   "entities": [
+    {
+     "text": "تورونتو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة الطقس في مدنتي المنزلة في البوسنة في اليوم الخامس من الشهر المقبل، مع وضع اعتبار لموسم الربيع.",
+   "entities": [
+    {
+     "text": "البوسنة",
+     "label": "LOC"
+    },
+    {
+     "text": "الخامس من الشهر المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أستعد لرحلة إلى أنقرة، وأبحث عن الطقس الحالي قبل الانطلاق في منتصف الشهر الجاري، مع إحضار حقيبة صغيرة للموسم.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف الشهر الجاري",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم هو درجة الحرارة الحالية في باريس، وأحتاج هذه المعلومة قبل أن أرتب سفري في عطلة نهاية الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة الطقس في مراكش قبل موعد وصولي يوم الجمعة، لأنني سأقضي ثلاثة أيام هناك مع شريكتي.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شريكتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس في طابركة هذا الأسبوع، لأنني أخطط للذهاب إلى هناك مع زوجي في نهاية الشهر؟",
+   "entities": [
+    {
+     "text": "طابركة",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الأسبوع",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد أي تحديثات لطقس سيدي بوسعيد اليوم، وسأكون هناك مع عائلتي في فترة الصيف؟",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "فترة الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة الطقس الحالي في أنقرة قبل السفر في بداية نوفمبر، مع اهتمامي بطقس الجو العاصف.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "بداية نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "الجو العاصف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس في طوكيو خلال يوم 12 يوليو، لأنني أخطط للرحلة مع زوجتي في 7 أيام؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرجو أن تخبرني عن الطقس في طابركة قبل موعد حجز الرحلة في الشهر المقبل، وسأذهب مع زوجتي وأطفالنا في 15 يومًا.",
+   "entities": [
+    {
+     "text": "طابركة",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر المقبل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وأطفالنا",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "15 يومًا",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف يكون الطقس في أنقرة في الأيام القادمة؟ سأرحل مع عائلتي في عطلة نهاية الأسبوع المقبل.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "الأيام القادمة",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة حالة الطقس في كليبيا خلال رحلتي المقررة في شهر أغسطس، مع 2 بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "كليبيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس في مراكش حاليًا، وسأذهب مع زوجتي لمدة أربعة أيام في منتصف الشهر؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "الطقس حاليًا",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أربعة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "منتصف الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة الطقس في سيدي بوسعيد قبل موعد السفر في يوم الخميس، وسأكون مع صديقي لمدة 5 أيام.",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "الخميس",
+     "label": "DATE"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ما هو حالة الطقس في طابركة اليوم، لأنني أخطط للذهاب مع عائلتي في 10 أيام؟",
+   "entities": [
+    {
+     "text": "طابركة",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيف هو الطقس في أنقرة في شهر سبتمبر؟ أرغب في الذهاب مع زوجتي وطفلين في عطلة نهاية الأسبوع.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وطفلين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس الحالي في مراكش، وأريد أن أزور هناك مع شريكتي لمدة ثلاثة أيام في شهر ديسمبر؟",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "الطقس الحالي",
+     "label": "DATE"
+    },
+    {
+     "text": "شريكتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة الطقس في طوكيو قبل السفر في منتصف الشهر، وسأذهب مع زوجتي في عطلة نهاية الأسبوع.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف الشهر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس الحالي في طابركة؟ سأذهب مع عائلتي في شهر أكتوبر، مع 4 بالغين وطفلين.",
+   "entities": [
+    {
+     "text": "طابركة",
+     "label": "LOC"
+    },
+    {
+     "text": "الطقس الحالي",
+     "label": "DATE"
+    },
+    {
+     "text": "شهر أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 بالغين وطفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة حالة الطقس في أنقرة اليوم، وسأزورها مع شريكتي لمدة أسبوعين في شهر يونيو.",
+   "entities": [
+    {
+     "text": "أنقرة",
+     "label": "LOC"
+    },
+    {
+     "text": "اليوم",
+     "label": "DATE"
+    },
+    {
+     "text": "شريكتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ما هو الطقس في طوكيو في 20 يوليو؟ سأكون مع أصدقائي لمدة 3 أيام في هذا الشهر.",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "20 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "أصدقائي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "هذا الشهر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

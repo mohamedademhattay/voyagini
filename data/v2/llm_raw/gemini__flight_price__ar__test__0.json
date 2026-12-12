@@ -1,0 +1,172 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "flight_price",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:27:09+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Médine, Mahdia, Genève, Malaisie, Tataouine, Maroc, Sousse, Thaïlande, Malte, Santorin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي قداش سوم تبيي من تونس لمدين لزوز عباد في رمضان؟",
+   "entities": [
+    {
+     "text": "مدين",
+     "label": "LOC"
+    },
+    {
+     "text": "لزوز عباد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بكم ثقلي السفرة لجنيف الشهر الجاي",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة تكلفة رحلة طيران إلى تايلاند لمدة أسبوع لفردين مع مصاريف السفر",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "لفردين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قداش يكلف البلاصة لمالطا بفلوسنا التونسية",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر التذكرة للمغرب في الصيف لشخص واحد",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "علاش ما تقوليش قداش سوم الطيارة لسانتورين",
+   "entities": [
+    {
+     "text": "لسانتورين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ماهي الأسعار المتوقعة للرحلات الجوية نحو ماليزيا في عطلة الربيع",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي فما شكون قالي طيارة تطاوين غالية، قداش السوم بالزبط؟",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن ثمن تذكرة الطائرة لزيارة سوسة لشخصين الاسبوع القادم",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الاسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قداش سوم الكارطة للبدان بعيدة كيما المهدية مثلا",
+   "entities": [
+    {
+     "text": "المهدية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ممكن أعرف سعر التذاكر ذهاب وإياب نحو جنيف لعائلة من اربعة اشخاص",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة من اربعة اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قداش تكلفني طيارة لتايلاند في ديسمبر لمدة عشرة أيام",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

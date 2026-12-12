@@ -1,0 +1,75 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "local_food",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:49:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Vienne, Santorin, Malaisie, Doha, Nice, Athènes, Kuala Lumpur, Thaïlande, Tabarka, Budapest (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi nheb naaraf el meكلة el tounsiya el irlikiya f Tabarka chnowa lmawad mte3ha",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "famachi chkoun yfahamni fl koujina w el aklat el ta9lidiya eli nalkawha hnek",
+   "entities": []
+  },
+  {
+   "text": "chnowa el aklet el cha3biya li lazem njarrboha fil blasa hedhi",
+   "entities": []
+  },
+  {
+   "text": " بالله nheb nsa9si 3la el makla l'original mte3 el jiha w asemi el mekla",
+   "entities": []
+  },
+  {
+   "text": "9oli chnowa a7sen taba5 wela aklat tounsiya tnajjam tdhaw9ha lnna mel blasa",
+   "entities": []
+  },
+  {
+   "text": "est ce que fama tqaliyd fl mekla wala spécialités mte3 el tounsi w la b7ar",
+   "entities": []
+  },
+  {
+   "text": "chnowa el fark bin el makla el ta9lidiya w el aklat el 3asriya f Tabarka",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "n7eb naaref a7sen w a9dem recipe taa makla ta9lidiya tounsiya lhem wela hout",
+   "entities": []
+  },
+  {
+   "text": "wine najmou nal9aw el aklat el baldiya w el mekla el asliya fi ay blasa",
+   "entities": []
+  },
+  {
+   "text": "chnia el maaslat wela el aklat el 7lowa el m3arfa biha el jiha hedhi",
+   "entities": []
+  },
+  {
+   "text": "ana nlawej 3la el aklat el kolliya el ta9lidiya w el akl el baldi mte3na",
+   "entities": []
+  },
+  {
+   "text": " بالله chnya el osous w el asrar mte3 el makla el tounsiya el ta9lidiya fi Tabarka",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

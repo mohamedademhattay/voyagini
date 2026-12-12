@@ -1,0 +1,409 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "en",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:11:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Bruxelles, Djerba, Mahdia, Médine, La Mecque, Monastir, Bali, Kélibia, Munich (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Need a flight from Lyon to Djerba next week",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cheap tickets bruxelles to mahdi tomorrow?",
+   "entities": [
+    {
+     "text": "bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "mahdi",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a flight to Bali for 2 adults in July",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Any vols Lyon-Munich 5 days stay",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Want a cheap flight to monastir 3 pax",
+   "entities": [
+    {
+     "text": "monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "3 pax",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "fly me to medine next month",
+   "entities": [
+    {
+     "text": "medine",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "budget 1200 € for a flight brussels to La Mecque",
+   "entities": [
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "search flight from Djerba to Lyon 2 adults",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any flight to Kélibia 1 week from now",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "need tickets to Bali 4 people",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "looking for a flight brussels->Munich next fri",
+   "entities": [
+    {
+     "text": "brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "next fri",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "fly from Lyon to medine cheap",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "need a flight to Djerba 2 weeks later",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "any vols from mahdi to la mecque 5 days",
+   "entities": [
+    {
+     "text": "mahdi",
+     "label": "LOC"
+    },
+    {
+     "text": "la mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "searching for flight to monastir for 1 adult in August",
+   "entities": [
+    {
+     "text": "monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight bruxelles to bali next summer",
+   "entities": [
+    {
+     "text": "bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "bali",
+     "label": "LOC"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "need a ticket lyon->Munich 3 ppl",
+   "entities": [
+    {
+     "text": "lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ppl",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any cheap flight to Djerba 2 adults",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "looking for flight medine to la mecque tomorrow",
+   "entities": [
+    {
+     "text": "medine",
+     "label": "LOC"
+    },
+    {
+     "text": "la mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight from brussels to kélibia for 2 weeks",
+   "entities": [
+    {
+     "text": "brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "need cheap tickets to Bali 1 week trip",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "search flight lyon to mahdi next friday 2 adults",
+   "entities": [
+    {
+     "text": "lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "mahdi",
+     "label": "LOC"
+    },
+    {
+     "text": "next friday",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "any vols monastir->Munich 3 days later",
+   "entities": [
+    {
+     "text": "monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days later",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight bruxelles to medine 1500 € budget",
+   "entities": [
+    {
+     "text": "bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "medine",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "looking for a flight to Kélibia next month for family of 4",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

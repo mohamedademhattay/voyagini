@@ -1,0 +1,491 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "human_agent",
+ "language": "fr",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:04:16+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, j’aimerais qu’un conseiller me contacte au sujet d’un voyage à la Méditerranée prévu pour la semaine du 12 juillet, budget 1200 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "la semaine du 12 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me rappeler concernant un séjour à Paris du 5 au 15 août, pour 4 personnes, 1500 € ?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "du 5 au 15 août",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite contacter un agent pour organiser un voyage à Marrakech en septembre, budget 800 € pour 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, il faudrait que quelqu’un me rappelle pour un séjour en Italie, 10 jours, 2000 € pour 3 adultes.",
+   "entities": [
+    {
+     "text": "Italie",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite parler à un conseiller pour un voyage en Suisse, du 20 au 27 décembre, 1800 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Suisse",
+     "label": "LOC"
+    },
+    {
+     "text": "du 20 au 27 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Il me faut un agent pour organiser un voyage en Afrique du Nord, 7 jours, budget 900 dinars pour 1 adulte.",
+   "entities": [
+    {
+     "text": "Afrique du Nord",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’aimerais être rappelé pour un séjour à Tokyo, 5 semaines, 2500 € pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "5 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite contacter un conseiller pour un voyage à Barcelone, du 1 au 7 juin, 1100 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "du 1 au 7 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me rappeler pour un séjour à Dubaï, 12 jours, 3000 € pour 2 adultes ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "12 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je voudrais parler à un agent au sujet d’un voyage en Espagne, 2 semaines, budget 1400 € pour 1 adulte et 1 enfant.",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Il me faut être rappelé concernant un séjour à New York, du 10 au 20 novembre, 3500 € pour 3 adultes.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "du 10 au 20 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite contacter un conseiller pour organiser un voyage à Bali, 8 jours, 2200 € pour 2 adultes et 2 enfants.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 2 enfants",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai besoin d’un agent pour un séjour en Grèce, 3 semaines, budget 1700 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "3 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaiterais être rappelé pour un voyage à Phuket, du 15 au 22 août, 1300 € pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Phuket",
+     "label": "LOC"
+    },
+    {
+     "text": "du 15 au 22 août",
+     "label": "DATE"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me contacter à propos d’un séjour en Afrique, 10 jours, budget 950 dinars pour 1 adulte.",
+   "entities": [
+    {
+     "text": "Afrique",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "950 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, je souhaite parler à un conseiller pour un voyage à New Zealand, 4 semaines, 4000 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "New Zealand",
+     "label": "LOC"
+    },
+    {
+     "text": "4 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’être rappelé pour un séjour à Rio de Janeiro, du 3 au 10 décembre, 1900 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Rio de Janeiro",
+     "label": "LOC"
+    },
+    {
+     "text": "du 3 au 10 décembre",
+     "label": "DATE"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite contacter un agent pour un voyage à Hong Kong, 7 jours, 2100 € pour 2 adultes et 1 enfant.",
+   "entities": [
+    {
+     "text": "Hong Kong",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonjour, j’ai besoin d’un conseiller pour un séjour en Thaïlande, 5 semaines, budget 1800 € pour 3 adultes.",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    },
+    {
+     "text": "5 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Pourriez‑vous me rappeler concernant un voyage à Londres, du 7 au 14 mars, 1600 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "du 7 au 14 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite contacter un agent pour organiser un séjour au Maroc, 6 jours, 900 € pour 1 adulte et 1 enfant.",
+   "entities": [
+    {
+     "text": "Maroc",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 adulte et 1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bonsoir, il faut que quelqu’un me rappelle pour un voyage en Allemagne, 10 jours, 1400 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Allemagne",
+     "label": "LOC"
+    },
+    {
+     "text": "10 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un conseiller pour un séjour en Islande, 8 jours, 2500 € pour 2 adultes.",
+   "entities": [
+    {
+     "text": "Islande",
+     "label": "LOC"
+    },
+    {
+     "text": "8 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

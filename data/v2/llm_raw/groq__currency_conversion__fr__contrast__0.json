@@ -1,0 +1,192 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "currency_conversion",
+ "language": "fr",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:24+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pouvez-vous convertir 250 euros en dinars tunisiens ?",
+   "entities": [
+    {
+     "text": "250 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel serait le montant en dollars si je change 1000 dinars ?",
+   "entities": [
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais savoir combien vaut 75 £ en euros aujourd'hui.",
+   "entities": [
+    {
+     "text": "75 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Convertissez 500 € en dollars US, s'il vous plaît.",
+   "entities": [
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le taux pour transformer 3000 TND en euros ?",
+   "entities": [
+    {
+     "text": "3000 TND",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Si je change 200 dollars, quel sera le montant en dinars ?",
+   "entities": [
+    {
+     "text": "200 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Aide‑moi à convertir 1500 £ en dinars tunisiens.",
+   "entities": [
+    {
+     "text": "1500 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel serait le résultat d'une conversion de 850 € en dinars ?",
+   "entities": [
+    {
+     "text": "850 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître la valeur de 1200 dinars en euros.",
+   "entities": [
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Combien de dollars je recevrai pour 400 € ?",
+   "entities": [
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Convertissez 600 £ en euros, merci.",
+   "entities": [
+    {
+     "text": "600 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel montant en dinars correspond à 2500 € ?",
+   "entities": [
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Si je change 300 dollars, quelle somme obtient‑on en euros ?",
+   "entities": [
+    {
+     "text": "300 dollars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J’ai 900 € ; quel serait le montant en dinars tunisiens ?",
+   "entities": [
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Convertir 450 £ en dollars, c’est possible ?",
+   "entities": [
+    {
+     "text": "450 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le résultat d'une conversion de 1000 € en dollars US ?",
+   "entities": [
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais savoir la valeur en euros de 2000 dinars.",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Si je convertis 750 $ en euros, quel sera le montant ?",
+   "entities": [
+    {
+     "text": "750 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Combien de dinars recevrons‑nous pour 600 € ?",
+   "entities": [
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Quel serait le montant en dollars si je change 1800 £ ?",
+   "entities": [
+    {
+     "text": "1800 £",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

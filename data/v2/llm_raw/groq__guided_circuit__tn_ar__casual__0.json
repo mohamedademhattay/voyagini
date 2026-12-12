@@ -1,0 +1,274 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "guided_circuit",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:27:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Berlin, Zanzibar, Tokyo, Tozeur, Douz, Monastir, Kairouan, Bangkok, Italie, Montréal (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل جولة في توزر مع مرشد، 3 أيام",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الأسعار لباكيت ديزرت توة للدوّار 2 افراد",
+   "entities": [
+    {
+     "text": "2 افراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي برنامج سفاري في دوّز، 5 أيام",
+   "entities": [
+    {
+     "text": "دوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قالي صديقك يزور توزر في صيف 2025، نحب نفس الجولة",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "صيف 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بش نعمل كركتور للغرب في تونس، مع كساور و صحراء",
+   "entities": []
+  },
+  {
+   "text": "تونس ولا تونس، نحب تور متكامل للمدن و الصحراء",
+   "entities": []
+  },
+  {
+   "text": "شنوة البرنامج لمدن تونس و كساور 4 أيام",
+   "entities": [
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب كيرست توزير، 2 بالغين و 1 طفل، بميزانية 1200 دينار",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "2 بالغين و 1 طفل",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "في تونس نحب نعمل كركتور للغرب 7 ايام",
+   "entities": [
+    {
+     "text": "7 ايام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندكم باكيت دزرت 3 نهارات للدوّار؟",
+   "entities": [
+    {
+     "text": "الدوّار",
+     "label": "LOC"
+    },
+    {
+     "text": "3 نهارات",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قولي شنية الوتيرة لبرنامج صحراء و قصور 6 أيام",
+   "entities": [
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستنى عرض لجولة كساور توزر لل 2 اشخاص",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حاب نكتشف توزر مع دليل، مدة اسبوع",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "برشا صديقات حابة دزاير فتوّر معانا؟",
+   "entities": []
+  },
+  {
+   "text": "قمت نسأل على باكيت صحراء، 1500 € لل 4 اشخاص",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترحلي جولة للغرب مع زيارة كساور، 5 يومين",
+   "entities": [
+    {
+     "text": "5 يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حبيت نعمل كركتور في توزر في اوت 2024",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "اوت 2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب برنامج لدوّار و توزر 2 اسابيع",
+   "entities": [
+    {
+     "text": "2 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "في الصيف حاب نعمل تور صحراء، شنية الأسعار؟",
+   "entities": [
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب جولة في تونس مع كساور و صحراء، 3 أيام للغروب",
+   "entities": [
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قعدت نستنى باكيت للغرب 2025، نحب تفاصيل",
+   "entities": [
+    {
+     "text": "2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "شنو باكيت الصحراء للزوجين؟",
+   "entities": [
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على تور صحراء 7 ايام لل 2 بالغين",
+   "entities": [
+    {
+     "text": "7 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب برنامج كساور توزر مع مرشد 6 أيام",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندكم عرض لدوّار توزر لثلاث ايام",
+   "entities": [
+    {
+     "text": "دوّار توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث ايام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

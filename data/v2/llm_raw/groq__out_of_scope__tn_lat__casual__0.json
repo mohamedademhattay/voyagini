@@ -1,0 +1,145 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:43:37+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nSujets variés hors voyage : cuisine à la maison, devoirs, programmation, santé, sport, banque, politique, musique, relations, bricolage... Inclure quelques pièges qui empruntent des mots du voyage dans un autre sens (« réserver une table de ping-pong au club », « le vol de mon vélo », « l'hôtel de ville de ma commune »).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andek recette 3la bssla w kamoun?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3ml sou9 m3a l'kharrej, ken 7ajti n9ess fl'khal",
+   "entities": []
+  },
+  {
+   "text": "Kif n9adar n5alli l'kharita t3ml back up?",
+   "entities": []
+  },
+  {
+   "text": "L9it 7alib m3a l'fruits w 5obz fil frigo",
+   "entities": []
+  },
+  {
+   "text": "T3alim 3la calculus, 2+2 = 4?",
+   "entities": []
+  },
+  {
+   "text": "Cheft el match mta3 l'Espérance w 7ab ykoun f'7adra",
+   "entities": []
+  },
+  {
+   "text": "3andi flous 3000 dinars w nheb n7othom fi bank",
+   "entities": [
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7eb el piano w n3alem chords",
+   "entities": []
+  },
+  {
+   "text": "N7eb n7ott l'khobz 3la 3ali",
+   "entities": []
+  },
+  {
+   "text": "Yom l'3id yjibna mraja3a",
+   "entities": [
+    {
+     "text": "l'3id",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Kif n7eb n3ml rezervation table ping-pong f club?",
+   "entities": []
+  },
+  {
+   "text": "Vol mte3 vélo mte3i fel 7anut",
+   "entities": []
+  },
+  {
+   "text": "Hotel de ville mte3 commune ma3rouf b'architecture",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3ml 5 days training f gym",
+   "entities": [
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Kif n9dar na9ra 3la programming Python?",
+   "entities": []
+  },
+  {
+   "text": "Kif n7ott l'café fel koussi?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf 7aja 3la l'politique tounsiya",
+   "entities": []
+  },
+  {
+   "text": "3andkom 2 adultes w 1 enfant fl hotel?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 enfant",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Mouch moudar w ma n9darsh n5alli l'flouss",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3mel sport b'kayak fel wadi",
+   "entities": []
+  },
+  {
+   "text": "Kifech n7eb n9ra math fi dar?",
+   "entities": []
+  },
+  {
+   "text": "Mra li t7eb t3mel taziza f cuisine",
+   "entities": []
+  },
+  {
+   "text": "N7eb n7ot l'coca cola fl frigo",
+   "entities": []
+  },
+  {
+   "text": "Chnowa l'price mte3 800 dinars fl ticket?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N9oullek bech n9ra 3la l'kora",
+   "entities": []
+  },
+  {
+   "text": "Sahbi t3allemni kif n9ra HTML?",
+   "entities": []
+  }
+ ]
+}

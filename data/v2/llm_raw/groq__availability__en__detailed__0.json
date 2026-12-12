@@ -1,0 +1,518 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:19:04+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, Tunis, Japon, Djerba, Monastir, Malte, Zanzibar, Bruxelles, Canada, Oran (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you please let me know if there are any available rooms at the Hotel La Soukra in Tunis for the 15th to 20th of September for two adults, budget around 1200 €?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 20th of September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for availability in Charm el-Cheikh for a family of four from 10 March to 17 March 2025. Our budget is 2000 dinars.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "10 March to 17 March 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there any spare capacity in Djerba for a single traveler on 22 July 2024, with a maximum spend of 700 €?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "22 July 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me if you have rooms available in Monastir during the week of 5-12 April 2026 for three adults, and what would be the cost per night?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 April 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "week",
+     "label": "DURATION"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I'm interested in checking availability in Malte from 1-10 October for a group of five, with a budget of 3500 €.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "1-10 October",
+     "label": "DATE"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any vacant rooms in Zanzibar for a couple from 20th to 27th December? We would like to spend no more than 1500 USD.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 27th December",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you check if there are any available slots in Brussels for a single person on 5 June 2025, with a budget cap of 300 €?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "5 June 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to know if there is room availability in Canada for a family of three, from 12 to 19 August 2024, and if you can provide the total price in CAD.",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "12 to 19 August 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Are there any unoccupied rooms in Oran for a couple from 2 to 9 February 2026, within a budget of 1800 dinars?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "2 to 9 February 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me if there are any vacancies in Tunis for a single traveler on 30 April 2025.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "30 April 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Is there any availability for a group of six in Charm el-Cheikh from 15-22 November 2025?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15-22 November 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of six",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you confirm if there is room stock left in Djerba for a family of four from 1st to 8th September 2024, budget about 2200 €?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "1st to 8th September 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I'm wondering if you have any availability in Monastir for a couple between 10 and 15 March 2025, with a maximum spend of 1200 USD.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "10 and 15 March 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any unfilled rooms in Malte for a single person on 5-12 July 2026?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 July 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please let me know if there are any spots available in Zanzibar for a family of five from 20-27 May 2024, budget 4000 USD.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "20-27 May 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you check availability in Brussels for a group of eight from 15 to 22 January 2025, with a budget limit of 2800 €?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "15 to 22 January 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of eight",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there any room left in Canada for a single traveler on 3 March 2026, with a maximum cost of 600 CAD?",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3 March 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 CAD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Are there any vacancies in Oran for a couple from 10 to 17 June 2025, within 1500 dinars?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "10 to 17 June 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to know if you have any availability in Tunis for a family of two from 25 July to 1 August 2024, budget 1000 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "25 July to 1 August 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of two",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you let me know if there are any vacant rooms in Charm el-Cheikh for a single traveler on 12 October 2025, budget 500 €?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "12 October 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any available slots in Djerba for a group of four from 20-27 December 2024, with a total budget of 2500 €?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "20-27 December 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "group of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Is there any room left in Monastir for a family of three from 5-12 February 2026, budget 1800 €?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5-12 February 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of three",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

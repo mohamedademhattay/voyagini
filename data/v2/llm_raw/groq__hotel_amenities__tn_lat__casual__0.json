@@ -1,0 +1,186 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_amenities",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:45:53+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_amenities » (catégorie accommodation) — équipements d'un hôtel (piscine, wifi, petit-déjeuner, parking, animaux).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_price.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Alger, Séville, Rome, Doha, Cappadoce, Tunis, Japon, Bangkok, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom piscine w wifi fi hotel fi Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref 5ala parking w pet friendly?",
+   "entities": []
+  },
+  {
+   "text": "Barcha wifi w petit dejeuner fil hotel b Doha",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fama wifi w piscine fi hotel b Barcelona?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hotel fi Rome fih wifi w 2 pools?",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9adech t9der t9olli 3la parking w wifi?",
+   "entities": []
+  },
+  {
+   "text": "3andkom wifi bel 5ir w petit dej fil hotel?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3ich b wifi w pool fi Dubaï",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit hotel li 3andu wifi w pet friendly fi Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fama pool w wifi fil hotel fi Cappadoc?",
+   "entities": [
+    {
+     "text": "Cappadoc",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Hotel fi Alger li 3andu wifi w parking?",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "M3ak wifi w petit dej bel matin?",
+   "entities": []
+  },
+  {
+   "text": "Nheb wifi w piscine w parking fil hotel b Sevilla",
+   "entities": [
+    {
+     "text": "Sevilla",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom wifi 7aditha w pool?",
+   "entities": []
+  },
+  {
+   "text": "Hotel fi Japon li fih wifi w petit dej?",
+   "entities": [
+    {
+     "text": "Japon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fama wifi w pool w 5ar9a?",
+   "entities": []
+  },
+  {
+   "text": "Bch nji l hotel w n9alleb 3ala wifi w parking",
+   "entities": []
+  },
+  {
+   "text": "T9oulili 3la hotel b wifi w petit dej fi Tunis",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb wifi w pool w 2 places parking",
+   "entities": []
+  },
+  {
+   "text": "Hotel li fih wifi w petit dej fil 7ifz?",
+   "entities": []
+  },
+  {
+   "text": "Fama wifi w pet friendly w pool fi Dubaï?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom wifi w petit dej 24/7?",
+   "entities": []
+  },
+  {
+   "text": "Nqoullek 3la hotel b wifi w pool fi Rome",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Fama wifi w parking w 5ara fil hotel?",
+   "entities": []
+  },
+  {
+   "text": "Hotel fi Barcelona li 3andu wifi w petit dej",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit wifi w pool w animal friendly fi Seoul",
+   "entities": []
+  }
+ ]
+}

@@ -4,7 +4,8 @@ Onglets : 💬 Chat (deux boutons : Analyser / Voyagini répond) · 🗺️ Cart
           · 🌍 Destinations · 🧰 Outils (change, météo, check-list) · 📊 Modèles (benchmark)
 
 Lancement (depuis la racine du projet) :  streamlit run app/streamlit_app.py
-Prérequis : modèles entraînés  ->  python scripts/train_all.py
+Prérequis : dataset + modèles v2  ->  python scripts/build_dataset.py ; python scripts/train_nlu.py ;
+            base documentaire du RAG  ->  python scripts/build_kb.py
 """
 import csv
 from html import escape as escape_html
@@ -28,22 +29,29 @@ from src.destinations import CITY_COORDS, DESTINATIONS, city_from_text
 from src.integrations.currency import ExchangeRateConnector
 from src.integrations.weather import OpenWeatherMapConnector
 from src.llm import PRESETS, LLMClient, LLMError, backup_providers, default_provider, load_env, model_for
+from src import profiles as P
+from src.dialogue import DialogueState, save_quote, validate_quote
+from src.hotel_assistant import ask as ask_hotels
+from src.logging_setup import setup_logging
 from src.pipeline import TravelAgentPipeline
 from src.responder import Voyagini
 
 load_env()
+setup_logging()
 st.set_page_config(page_title="Voyagini — agent de voyage", page_icon="✈️", layout="wide")
 st.markdown(style.CSS, unsafe_allow_html=True)
 
 SUGGESTIONS = [
-    ("🏨", "Je cherche un hôtel à Djerba en juillet."),
+    ("🇹🇷", "Je veux voyager en Turquie en août avec un budget de 1 500 €."),
     ("🌤️", "Kifech el meteo taw fi Sousse?"),
     ("💱", "Convertis 100 euros en dinars tunisiens."),
-    ("🐪", "نحب نمشي لتوزر في ديسمبر."),
+    ("🐪", "فما سيركوي في الصحراء من دوز؟"),
+    ("🛂", "Do Tunisians need a visa for Canada?"),
+    ("❌", "Je voudrais annuler ma réservation."),
 ]
 MODES = {"ia": "✨ Voyagini répond", "analyse": "🔎 Analyser"}
 MODE_HELP = {"ia": "Voyagini rédige une réponse dans votre langue.",
-             "analyse": "Affiche ce que voient les modèles : langue, filtre, catégorie, entités."}
+             "analyse": "Affiche ce que voient les modèles : langue, intention, entités, API prévue."}
 WELCOME = ("**Marhba ! Bienvenue ! أهلا وسهلا !** Je suis **Voyagini**, votre agent de voyage.\n\n"
            "Demandez-moi un hôtel, la météo, un taux de change ou une idée de destination, "
            "en français, en anglais, en arabe ou en tounsi. Écrivez votre message tout en bas 👇")
@@ -53,14 +61,22 @@ setTimeout(() => {
   if (msgs.length) msgs[msgs.length - 1].scrollIntoView({behavior: "smooth", block: "start"});
 }, 300);
 </script>"""
-LABEL_COLORS = {"LOC": "#0B6FA4", "DATE": "#14A3B8"}
+LABEL_COLORS = {"LOC": "#0B6FA4", "DATE": "#14A3B8", "DURATION": "#7A5AF8", "BUDGET": "#C2410C",
+                "TRAVELERS": "#15803D"}
 STAR_COLORS = {5: [231, 0, 19], 4: [11, 79, 138], 3: [20, 163, 184]}
 
 
 # ================================================================== utilitaires
 @st.cache_resource
-def load_pipeline(classifier):
-    return TravelAgentPipeline.load(classifier=classifier)
+def load_pipeline():
+    return TravelAgentPipeline.load()
+
+
+@st.cache_resource
+def load_retriever():
+    """Base documentaire du RAG ; None si l'index n'a pas encore été construit."""
+    from src.rag import INDEX, Retriever
+    return Retriever() if INDEX.exists() else None
 
 
 def load_hotels():
@@ -106,9 +122,9 @@ def save_feedback(result, value, response=""):
         w = csv.writer(f)
         if new:
             w.writerow(FEEDBACK_COLUMNS)
-        cls = result.get("classification", {})
+        it = result.get("intent", {})
         w.writerow([datetime.now().isoformat(timespec="seconds"), result["query"], result["language"]["label"],
-                    result["status"], cls.get("category", ""), cls.get("subcategory", ""),
+                    result["status"], it.get("category", ""), result.get("resolved_intent", it.get("intent", "")),
                     json.dumps([(e["text"], e["label"]) for e in result.get("entities", [])], ensure_ascii=False),
                     value, response])
 
@@ -118,11 +134,14 @@ def map_data(df):
     d["stars"] = pd.to_numeric(d["stars"], errors="coerce").fillna(0).astype(int)
     d["stars_txt"] = d["stars"].map(lambda s: "★" * s if s else "non classé")
     d["color"] = d["stars"].map(lambda s: STAR_COLORS.get(s, [120, 120, 120]))
-    return d.fillna("")[["name", "lat", "lon", "stars_txt", "city", "color"]]
+    coast = d["coast_km"] if "coast_km" in d else pd.Series(float("nan"), index=d.index)
+    d["sea_txt"] = coast.map(lambda k: f"🌊 {k:.1f} km de la mer" if k == k else "")
+    return d.fillna("")[["name", "lat", "lon", "stars_txt", "city", "color", "sea_txt"]]
 
 
-def show_map(df, center=(34.2, 9.6), zoom=5.6, with_cities=True):
-    """Carte pydeck (incluse avec Streamlit) : hôtels colorés par étoiles + destinations."""
+def show_map(df, center=(34.2, 9.6), zoom=5.6, with_cities=True, highlight=()):
+    """Carte pydeck (incluse avec Streamlit) : hôtels colorés par étoiles + destinations.
+    highlight : osm_id des hôtels recommandés par l'assistant IA (anneau doré + nom affiché)."""
     import pydeck as pdk
     layers = []
     if with_cities:
@@ -137,18 +156,28 @@ def show_map(df, center=(34.2, 9.6), zoom=5.6, with_cities=True):
         layers.append(pdk.Layer("ScatterplotLayer", data=map_data(df), get_position="[lon, lat]",
                                 get_fill_color="color", get_radius=300, radius_min_pixels=4, radius_max_pixels=10,
                                 pickable=True, opacity=0.85))
+        top = df[df["osm_id"].isin(list(highlight))] if len(highlight) else df.iloc[0:0]
+        if len(top):
+            top = map_data(top)
+            layers += [pdk.Layer("ScatterplotLayer", data=top, get_position="[lon, lat]", get_radius=500,
+                                 radius_min_pixels=9, radius_max_pixels=16, filled=False, stroked=True,
+                                 get_line_color=[245, 166, 35], line_width_min_pixels=3, pickable=True),
+                       pdk.Layer("TextLayer", data=top, get_position="[lon, lat]", get_text="name", get_size=12,
+                                 get_color=[120, 72, 0], get_pixel_offset=[0, -20])]
     st.pydeck_chart(pdk.Deck(layers=layers, map_style=None,
                              initial_view_state=pdk.ViewState(latitude=center[0], longitude=center[1], zoom=zoom),
-                             tooltip={"html": "<b>{name}</b><br/>{stars_txt}<br/>{city}",
+                             tooltip={"html": "<b>{name}</b><br/>{stars_txt}<br/>{city}<br/>{sea_txt}",
                                       "style": {"backgroundColor": "#0B4F8A", "color": "white"}}))
 
 
-def city_hotels_block(analysis, hotels_df):
-    """Sous une réponse « hébergement » : mini-carte des hôtels OSM de la ville demandée."""
-    if analysis.get("status") != "voyage" or analysis["classification"]["category"] != "accommodation":
+def city_hotels_block(analysis, hotels_df, destination=None):
+    """Sous une réponse « hôtel » : mini-carte des hôtels OSM de la ville demandée (ou mémorisée)."""
+    intent = analysis.get("resolved_intent", analysis.get("intent", {}).get("intent", ""))
+    if not intent.startswith("hotel"):
         return
-    for e in analysis["entities"] + analysis.get("context_entities", []):
-        city = city_from_text(e["text"]) if e["label"] == "LOC" else None
+    places = [e["text"] for e in analysis["entities"] if e["label"] == "LOC"] + ([destination] if destination else [])
+    for place in places:
+        city = city_from_text(place)
         if city:
             sub = H.in_city(hotels_df, city)
             if len(sub):
@@ -162,26 +191,28 @@ def render_analysis(res):
     c1, c2, c3 = st.columns(3)
     c1.metric("Langue", res["language"]["label"], f'{res["language"]["confidence"]:.0%}', delta_color="off")
     c1.caption(res["language"]["name"])
-    ok = res["status"] == "voyage"
-    c2.metric("Filtre voyage", "✅ Voyage" if ok else "⛔ Hors voyage",
-              f'probabilité {max(res["travel"]["score"], 0):.0%} (seuil {res["travel"]["threshold"]:.0%})',
+    it = res["intent"]
+    c2.metric("Intention", it["intent"], f'{it["confidence"]:.0%}', delta_color="off")
+    c2.caption("Autres hypothèses : " + ", ".join(f"{n} {p:.0%}" for n, p in it["top3"][1:]))
+    c3.metric("Catégorie", it["category_name"], "⛔ hors sujet" if res["status"] == "hors_voyage" else None,
               delta_color="off")
-    if not ok:
-        st.warning(res.get("message", "Hors voyage"))
-        return
-    cls = res["classification"]
-    c3.metric("Catégorie", cls["category_name"], f'{cls["category_confidence"]:.0%}', delta_color="off")
-    c3.caption(f'Sous-catégorie : **{cls["subcategory"]}** ({cls["subcategory_confidence"]:.0%})')
+    tv = res.get("travel")
+    if tv:  # module de filtrage voyage / hors voyage
+        line = (f"**Filtre voyage / hors voyage** : {'✅ voyage' if tv['is_travel'] else '⛔ hors voyage'} "
+                f"(score voyage {tv['score']:.2f}, décision : {tv['decision']})"
+                + (f" · score du modèle seul {tv['score_model']:.2f}" if "score_model" in tv else ""))
+        if "isolation_forest" in tv:
+            f = tv["isolation_forest"]
+            line += (f" · 🌲 Isolation Forest : score {f['score']:.3f} (seuil {f['threshold']:.3f}) → "
+                     + ("⚠️ message atypique" if f["atypical"] else "normal"))
+        st.markdown(line)
     st.markdown(highlight(res["query"], res["entities"]), unsafe_allow_html=True)
     if res["entities"]:
         st.dataframe(pd.DataFrame([{"entité": e["text"], "type": e["label"], "début": e["start"], "fin": e["end"],
                                     "source": e["source"]} for e in res["entities"]]),
                      hide_index=True, width="stretch")
     with st.expander("Détails des modèles"):
-        alt = res.get("classification_alt")
-        st.write(f'Classificateur principal : {cls["model"]}')
-        if alt:
-            st.write(f'Second avis ({alt["model"]}) : **{alt["category"]}** / {alt["subcategory"]}')
+        st.write(f'Classifieur d\'intentions : {it["model"]}')
         r = res["routing"]
         st.write(f'API prévue : **{r["connector"] or "—"}** · {r["status"]}')
         st.write("Temps (ms) :", {k: round(v, 1) for k, v in res["timings_ms"].items()})
@@ -209,10 +240,57 @@ def send(q, mode, messages, pipe, bot):
     history = [{"role": m["role"], "content": m["content"]} for m in messages
                if (m["role"] == "user" and m.get("mode") == "ia") or m.get("type") == "ai"]
     messages.append({"role": "user", "content": q, "mode": "ia"})
+    state = st.session_state.setdefault("dialogue", DialogueState())  # mémoire du voyage pour la conversation
     with st.spinner("Voyagini réfléchit…"):
-        r = bot.respond(q, history)
+        ctx = bot.prepare(q, history, state)
+    if ctx.get("messages"):
+        # réponse du LLM affichée au fil de l'écriture, puis vérifiée (chiffres, sources) par finalize()
+        with st.chat_message("user", avatar="🧑"):
+            st.markdown(style.USER_MARK + escape_html(q), unsafe_allow_html=True)
+        with st.chat_message("assistant", avatar="✈️"):
+            st.markdown(style.BOT_MARK, unsafe_allow_html=True)
+            st.write_stream(bot.stream(ctx))
+        r = bot.finalize(ctx, ctx.get("stream_body"), ctx.get("stream_errors", []))
+    else:
+        r = bot.finalize(ctx)
     messages.append({"role": "assistant", "type": "ai", "content": r["text"], "analysis": r["analysis"],
-                     "mode": r["mode"], "latency_ms": r["latency_ms"], "live": r["live"], "error": r["error"]})
+                     "mode": r["mode"], "latency_ms": r["latency_ms"], "live": r["live"], "error": r["error"],
+                     "sources": [{k: h.get(k) for k in ("title", "section", "url", "type", "score")}
+                                 for h in r.get("sources", [])],
+                     "slots": dict(state.slots), "handoff": bool(r.get("handoff"))})
+    profile = st.session_state.get("profile")
+    if profile is not None:  # mémoire durable : historique des demandes + conversation en cours
+        P.save(P.record(profile, r["analysis"], state, messages))
+
+
+def quote_form(i, msg):
+    """Après un transfert vers un conseiller : formulaire de demande de devis pré-rempli avec le voyage mémorisé."""
+    if msg.get("quote_sent"):
+        st.success("📨 Demande de devis enregistrée (démonstration : stockée localement, data/feedback/devis.jsonl).")
+        return
+    slots = msg.get("slots") or {}
+    with st.expander("📝 Demander un devis à un conseiller", expanded=True):
+        with st.form(f"quote_{i}"):
+            q1, q2 = st.columns(2)
+            name = q1.text_input("Nom", key=f"q_name_{i}")
+            contact = q2.text_input("E-mail ou téléphone", key=f"q_contact_{i}")
+            dest = q1.text_input("Destination", value=slots.get("destination", ""), key=f"q_dest_{i}")
+            dates = q2.text_input("Dates", value=slots.get("date", ""), key=f"q_dates_{i}")
+            trav = q1.text_input("Voyageurs", value=slots.get("travelers", ""), key=f"q_trav_{i}")
+            budget = q2.text_input("Budget", value=slots.get("budget", ""), key=f"q_budget_{i}")
+            note = st.text_area("Précisions", key=f"q_note_{i}")
+            st.caption("Ne saisissez jamais de numéro de carte bancaire ni de passeport ici.")
+            sent = st.form_submit_button("Envoyer la demande")
+        if sent:
+            form = {"name": name, "contact": contact, "destination": dest, "dates": dates, "travelers": trav,
+                    "budget": budget, "note": note}
+            errors = validate_quote(form)
+            if errors:
+                st.error("À compléter : " + ", ".join(errors))
+            else:
+                save_quote(form, st.session_state.get("dialogue", DialogueState()))
+                msg["quote_sent"] = True
+                st.rerun()
 
 
 def available_models(provider, api_key):
@@ -272,19 +350,33 @@ llm = LLMClient(provider, model=model or None, api_key=api_key or None)
 fallbacks = [LLMClient(b) for b in backups] if use_backup else []
 st.sidebar.caption("État IA : " + ("✅ " + llm.label if llm.is_configured else "⚪ hors-ligne (réponses prédéfinies)")
                    + "".join(f" · 🔁 secours : {f.label}" for f in fallbacks))
-with st.sidebar.expander("🧠 Modèles NLP"):
-    clf_choice = st.radio("Classificateur", ["mlp", "logreg"],
-                          format_func=lambda x: "MLP from scratch (NumPy)" if x == "mlp" else "LogReg hiérarchique")
-st.sidebar.caption("API météo : " + ("✅ OpenWeatherMap" if os.environ.get("OPENWEATHER_API_KEY") else "✅ Open-Meteo")
-                   + " · API change : " + ("✅ clé" if os.environ.get("EXCHANGERATE_API_KEY") else "✅ accès libre"))
+with st.sidebar.expander("🔑 Clés des données (optionnel)"):
+    st.caption("Sans clé, toutes les API de données fonctionnent sauf le statut des vols. Clé gardée pour cette "
+               "session seulement ; pour la garder, l'écrire dans le fichier .env.")
+    av_key = st.text_input("Clé Aviationstack (statut des vols, gratuit : 100 requêtes/mois)", type="password",
+                           help="https://aviationstack.com")
+    if av_key.strip():
+        os.environ["AVIATIONSTACK_API_KEY"] = av_key.strip()
+st.sidebar.caption("API : météo " + ("OpenWeatherMap" if os.environ.get("OPENWEATHER_API_KEY") else "Open-Meteo")
+                   + " · change " + ("ExchangeRate-API" if os.environ.get("EXCHANGERATE_API_KEY") else "Frankfurter")
+                   + " · Nominatim · Wikipedia · OSM · vols "
+                   + ("✅ Aviationstack" if os.environ.get("AVIATIONSTACK_API_KEY") else "⚪ (clé Aviationstack absente)"))
 
+with st.sidebar.expander("🌲 Filtre voyage / hors voyage"):
+    use_if = st.toggle("Second avis : Isolation Forest", value=False, key="use_if",
+                       help="Désactivé par défaut : il n'améliore pas le filtre en validation (reports/v2/novelty.json). "
+                            "Activé, un désaccord avec le classifieur déclenche une demande de précision.")
 try:
-    pipe = load_pipeline(clf_choice)
+    pipe = load_pipeline()
 except FileNotFoundError:
-    st.error("Modèles introuvables. Lancez d'abord :  python scripts/train_all.py")
+    st.error("Modèles introuvables. Lancez d'abord :  python scripts/build_dataset.py  puis  python scripts/train_nlu.py")
     st.stop()
+pipe.filter.use_isolation_forest = use_if
 hotels_df, hotels_date = load_hotels()
-bot = Voyagini(pipe, llm, hotels=hotels_df, fallbacks=fallbacks)
+retriever = load_retriever()
+bot = Voyagini(pipe, llm, hotels=hotels_df, fallbacks=fallbacks, retriever=retriever)
+st.sidebar.caption("Base documentaire (RAG) : " + (f"✅ {len(retriever.meta)} segments" if retriever
+                                                   else "⚪ absente (python scripts/build_kb.py)"))
 messages = st.session_state.setdefault("messages", [])
 
 st.sidebar.divider()
@@ -293,15 +385,49 @@ st.sidebar.markdown(f"**Conversation** : {sum(m['role'] == 'user' for m in messa
                     + (f" · langues : {', '.join(sorted(set(langs)))}" if langs else ""))
 st.sidebar.download_button("💾 Exporter la conversation", export_text(messages) or "(vide)",
                            file_name="conversation_voyagini.txt", width="stretch")
+slots = st.session_state.get("dialogue", DialogueState()).summary()
+if slots:
+    st.sidebar.caption(f"🧳 Voyage mémorisé : {slots}")
 if st.sidebar.button("🗑️ Nouvelle conversation", width="stretch"):
     st.session_state["messages"] = []
+    st.session_state["dialogue"] = DialogueState(profile_note=st.session_state.get("dialogue", DialogueState()).profile_note)
     st.rerun()
+
+with st.sidebar.expander("👤 Mon profil (mémoire entre les visites)"):
+    st.caption("Démonstration locale : un simple pseudo, sans mot de passe. Vos demandes et votre dernière "
+               "conversation sont gardées sur cet ordinateur pour personnaliser les réponses.")
+    pseudo = st.text_input("Pseudo", key="pseudo", placeholder="ex. amira")
+    if pseudo.strip():
+        if st.session_state.get("profile", {}).get("pseudo") != pseudo.strip():
+            st.session_state["profile"] = P.load(pseudo)
+        profile = st.session_state["profile"]
+        note = P.summary(profile)
+        st.session_state.setdefault("dialogue", DialogueState()).profile_note = note
+        st.caption(("🧠 " + note) if note else "Nouveau profil : rien d'enregistré pour l'instant.")
+        c1, c2 = st.columns(2)
+        if profile.get("messages") and not messages and c1.button("↩️ Reprendre", width="stretch",
+                                                                   help="Reprendre la dernière conversation"):
+            st.session_state["messages"] = [dict(m, analysis={"language": {"label": "?"}, "status": "?",
+                                                              "intent": {}, "entities": []},
+                                                 latency_ms=0, mode=m.get("mode", "reprise"), live=None, error=None)
+                                            if m["role"] == "assistant" else m for m in profile["messages"]]
+            st.session_state["dialogue"] = P.state_from_dict(profile.get("state"))
+            st.session_state["dialogue"].profile_note = note
+            st.rerun()
+        if c2.button("🧹 Effacer mes données", width="stretch"):
+            P.delete(pseudo)
+            st.session_state.pop("profile", None)
+            st.session_state["dialogue"] = DialogueState()
+            st.rerun()
+    else:
+        st.session_state.pop("profile", None)
 
 # ================================================================== en-tête + onglets
 # Bannière complète sur l'écran d'accueil, compacte pendant la conversation (plus de place pour le chat).
 st.markdown(style.hero(compact=bool(messages)), unsafe_allow_html=True)
-tab_chat, tab_map, tab_dest, tab_tools, tab_models, tab_eval = st.tabs(
-    ["💬 Chat", "🗺️ Carte des hôtels", "🌍 Destinations", "🧰 Outils", "📊 Modèles", "📝 Évaluation"])
+tab_chat, tab_map, tab_dest, tab_tools, tab_docs, tab_models, tab_eval, tab_stats = st.tabs(
+    ["💬 Chat", "🗺️ Carte des hôtels", "🌍 Destinations", "🧰 Outils", "📚 Documents", "📊 Modèles", "📝 Évaluation",
+     "📈 Suivi"])
 
 # ------------------------------------------------------------------ 💬 chat
 with tab_chat:
@@ -331,10 +457,20 @@ with tab_chat:
                 meta = f"🤖 {msg['mode']} · {msg['latency_ms']:.0f} ms"
                 if msg.get("live"):
                     meta += " · données réelles utilisées"
+                if msg.get("handoff"):
+                    meta += " · 👤 transmis à un conseiller"
                 st.caption(meta)
+                if msg.get("sources"):
+                    with st.expander(f"📚 {len(msg['sources'])} extrait(s) de la base documentaire"):
+                        for h in msg["sources"]:
+                            demo = " — *agence de démonstration (fictif)*" if h["type"] == "agence_demo" else ""
+                            st.markdown(f"- **{h['title']}** / {h['section']} (similarité {h['score']:.2f}){demo}"
+                                        + (f" — [lien]({h['url']})" if h.get("url") else ""))
                 if msg.get("error"):
                     st.error(f"Le LLM n'a pas répondu ({msg['error']}). Réponse de secours affichée.")
-                city_hotels_block(msg["analysis"], hotels_df)
+                city_hotels_block(msg["analysis"], hotels_df, (msg.get("slots") or {}).get("destination"))
+                if msg.get("handoff"):
+                    quote_form(i, msg)
                 feedback_buttons(i, msg)
 
     # Choix du mode pour le prochain message (juste au-dessus de la barre de saisie).
@@ -342,6 +478,25 @@ with tab_chat:
     mode = c_mode.segmented_control("Mode de réponse", list(MODES), default="ia", key="chat_mode",
                                     format_func=MODES.get, label_visibility="collapsed") or "ia"
     c_help.caption(MODE_HELP[mode])
+
+    # Saisie vocale : enregistrement -> transcription Whisper (Groq ou OpenAI) -> message envoyé
+    voice = st.audio_input("🎤 Parler à Voyagini (français, anglais, arabe ; le tunisien est transcrit moins bien)",
+                           key=f"voice_{st.session_state.get('voice_n', 0)}")
+    if voice is not None:
+        stt = next((c for c in [llm, *fallbacks, LLMClient("groq"), LLMClient("openai")] if c.can_transcribe), None)
+        if stt is None:
+            st.warning("La saisie vocale demande une clé Groq ou OpenAI (fichier .env ou barre latérale).")
+        else:
+            try:
+                with st.spinner("Transcription…"):
+                    spoken = stt.transcribe(voice.getvalue(), "voix.wav")
+            except LLMError as e:
+                st.error(f"Transcription impossible : {e}")
+                spoken = ""
+            st.session_state["voice_n"] = st.session_state.get("voice_n", 0) + 1  # nouvel enregistreur vide
+            if spoken:
+                send(spoken, mode, messages, pipe, bot)
+                st.rerun()
 
 # ------------------------------------------------------------------ barre de saisie du chat
 # Placée hors des onglets : Streamlit l'épingle en bas de l'écran, elle reste donc toujours
@@ -378,11 +533,63 @@ with tab_map:
         k2.markdown(style.kpi(hotels_df["city"].nunique(), "zones"), unsafe_allow_html=True)
         k3.markdown(style.kpi(int(hotels_df["stars"].notna().sum()), "avec étoiles"), unsafe_allow_html=True)
         k4.markdown(style.kpi(int((hotels_df["stars"] >= 5).sum()), "5 étoiles"), unsafe_allow_html=True)
-        f1, f2, f3 = st.columns([2, 1, 2])
+        # ---- assistant IA : une question -> filtres de la carte + hôtels recommandés (données réelles OSM)
+        ai = st.session_state.get("hotel_ai")
+        with st.container(border=True):
+            st.markdown("**🤖 Demandez à Voyagini de vous aider à choisir** — il filtre la carte et recommande des "
+                        "hôtels réels. *Sans prix ni disponibilités : OpenStreetMap n'en fournit pas.*")
+            with st.form("hotel_ai_form", border=False):
+                a1, a2 = st.columns([5, 1], vertical_alignment="bottom")
+                hq = a1.text_input("Votre question sur les hôtels", label_visibility="collapsed",
+                                   placeholder="Ex : un 4 étoiles à Djerba avec un site web · nheb hotel fi Sousse "
+                                               "9rib mel centre · فندق فاخر في الحمامات")
+                asked = a2.form_submit_button("✨ Demander", width="stretch")
+            if asked and hq.strip():
+                with st.spinner("Voyagini parcourt la carte…"):
+                    res = ask_hotels(hq.strip(), hotels_df, lang=pipe.lang.predict_one(hq)["label"],
+                                     llm=llm, fallbacks=fallbacks, previous=st.session_state.get("hotel_ai"))
+                st.session_state["hotel_ai"] = {**res, "question": hq.strip()}
+                # les filtres proposés sont appliqués aux contrôles de la carte (modifiables ensuite)
+                st.session_state["map_cities"] = res["filters"]["cities"]
+                st.session_state["map_stars"] = res["filters"]["min_stars"]
+                st.session_state["map_website"] = res["filters"].get("website", False)
+                st.session_state["map_sea"] = res["filters"].get("near_sea", False)
+                st.session_state["map_search"] = ""
+                st.rerun()
+            if ai:
+                st.markdown(f"🧑 *{escape_html(ai['question'])}*")
+                st.markdown(style.BOT_MARK + ai["answer"], unsafe_allow_html=True)
+                rec = hotels_df[hotels_df["osm_id"].isin(ai["recommended"])]
+                if len(rec):
+                    st.markdown("**Recommandés** (entourés en or sur la carte) : " + " · ".join(
+                        f"{r.name}" + (f" {int(r.stars)}★" if r.stars == r.stars else "") for r in rec.itertuples()))
+                f = ai["filters"]
+                st.caption(f"🤖 {ai['mode']} · filtres appliqués : "
+                           + (", ".join(f["cities"]) or "toutes les villes")
+                           + (f" · {f['min_stars']}★ et plus" if f["min_stars"] else "")
+                           + (" · avec site web" if f.get("website") else "")
+                           + (" · à moins d'1 km de la mer" if f.get("near_sea") else "")
+                           + (f" · noms ignorés (absents des données) : {', '.join(ai['rejected'])}"
+                              if ai.get("rejected") else ""))
+                if ai.get("error"):
+                    st.caption(f"⚠️ LLM indisponible, réponse de secours : {ai['error'][:150]}")
+                if st.button("✖️ Effacer la suggestion et les filtres"):
+                    for k in ("hotel_ai", "map_cities", "map_stars", "map_website", "map_search", "map_sea"):
+                        st.session_state.pop(k, None)
+                    st.rerun()
+
+        f1, f2, f3, f4, f5 = st.columns([2, 1, 2, 1, 1], vertical_alignment="bottom")
         all_cities = sorted(hotels_df["city"].unique())
-        sel = f1.multiselect("Villes", all_cities, placeholder="Toutes les villes")
-        min_stars = f2.slider("Étoiles min.", 0, 5, 0)
-        search = f3.text_input("Rechercher un hôtel", placeholder="Nom…")
+        st.session_state.setdefault("map_cities", [])
+        st.session_state.setdefault("map_stars", 0)
+        st.session_state.setdefault("map_search", "")
+        st.session_state.setdefault("map_website", False)
+        st.session_state.setdefault("map_sea", False)
+        sel = f1.multiselect("Villes", all_cities, placeholder="Toutes les villes", key="map_cities")
+        min_stars = f2.slider("Étoiles min.", 0, 5, key="map_stars")
+        search = f3.text_input("Rechercher un hôtel", placeholder="Nom…", key="map_search")
+        website = f4.checkbox("Avec site web", key="map_website")
+        near_sea = f5.checkbox("Près de la mer", key="map_sea", help="À moins d'1 km du trait de côte (calculé)")
         view = hotels_df
         if sel:
             view = view[view["city"].isin(sel)]
@@ -390,16 +597,25 @@ with tab_map:
             view = view[view["stars"].fillna(0) >= min_stars]
         if search:
             view = view[view["name"].str.contains(search, case=False, na=False)]
+        if website:
+            view = view[view["website"].fillna("").astype(str).str.len() > 0]
+        if near_sea and "coast_km" in view:
+            view = view[view["coast_km"] <= 1.0]
+        highlight = ai["recommended"] if ai else []
         if sel and len(sel) == 1 and sel[0] in CITY_COORDS:
-            show_map(view, center=CITY_COORDS[sel[0]], zoom=10.5)
+            show_map(view, center=CITY_COORDS[sel[0]], zoom=10.5, highlight=highlight)
         else:
-            show_map(view)
-        st.caption("Couleur : 🔴 5★ · 🔵 4★ · 🟢 3★ · ⚪ autres/non classés. Cercles beiges = destinations.")
-        st.dataframe(view[["name", "stars", "city", "address", "phone", "website"]]
-                     .rename(columns={"name": "Hôtel", "stars": "Étoiles", "city": "Zone", "address": "Adresse",
-                                      "phone": "Téléphone", "website": "Site"}),
+            show_map(view, highlight=highlight)
+        st.caption("Couleur : 🔴 5★ · 🔵 4★ · 🟢 3★ · ⚪ autres/non classés. Cercles beiges = destinations. "
+                   "Anneau doré = recommandé par l'assistant.")
+        table = view.assign(reco=view["osm_id"].isin(highlight)).sort_values("reco", ascending=False)
+        st.dataframe(table[["reco", "name", "stars", "city", "coast_km", "address", "phone", "website"]]
+                     .rename(columns={"reco": "⭐", "name": "Hôtel", "stars": "Étoiles", "city": "Zone",
+                                      "coast_km": "Mer (km)",
+                                      "address": "Adresse", "phone": "Téléphone", "website": "Site"}),
                      hide_index=True, width="stretch",
-                     column_config={"Site": st.column_config.LinkColumn("Site")})
+                     column_config={"Site": st.column_config.LinkColumn("Site"),
+                                    "⭐": st.column_config.CheckboxColumn("⭐", help="Recommandé par l'assistant")})
         st.download_button("💾 Exporter la sélection (CSV)", view.to_csv(index=False).encode("utf-8"),
                            file_name="hotels_tunisie.csv")
     else:
@@ -469,17 +685,62 @@ with tab_tools:
                      "Médicaments", "Copie des documents (papier + téléphone)"]:
             st.checkbox(item, key=f"chk_{item}")
 
+# ------------------------------------------------------------------ 📚 documents de l'agence (RAG)
+with tab_docs:
+    from src import kb_import as K
+    st.subheader("📚 Base documentaire de Voyagini")
+    st.caption("Voyagini répond à partir de ces documents et cite ses sources. Ajoutez les vrais documents de "
+               "l'agence (offres, conditions, FAQ) : ils passent avant les documents fictifs de démonstration.")
+    docs = pd.DataFrame(K.list_documents())
+    if not docs.empty:
+        counts = docs["type"].value_counts()
+        names = {"wikivoyage": "guides Wikivoyage", "visa": "fiche visas", "agence": "documents de l'agence",
+                 "agence_demo": "documents fictifs (démo)"}
+        cols = st.columns(len(counts))
+        for col, (t, n) in zip(cols, counts.items()):
+            col.markdown(style.kpi(int(n), names.get(t, t)), unsafe_allow_html=True)
+    ups = st.file_uploader("Ajouter des documents (.pdf, .docx, .md, .txt)", type=["pdf", "docx", "md", "txt"],
+                           accept_multiple_files=True)
+    if ups and st.button("📥 Importer et réindexer", width="stretch"):
+        done, failed = [], []
+        for f in ups:
+            try:
+                K.import_document(f.name, f.getvalue())
+                done.append(f.name)
+            except ValueError as e:
+                failed.append(f"{f.name} : {e}")
+        if done:
+            with st.spinner("Réindexation de la base (environ 30 s)…"):
+                n = K.rebuild()
+            load_retriever.clear()
+            st.success(f"{len(done)} document(s) importé(s) ; base réindexée ({n} segments).")
+        for msg_ in failed:
+            st.error(msg_)
+    def _toggle_demo():
+        """Appelé UNIQUEMENT quand l'utilisateur clique sur l'interrupteur (jamais lors d'un simple
+        rafraîchissement : avant, une valeur périmée d'une autre session pouvait désactiver les documents)."""
+        K.set_demo_enabled(st.session_state["demo_docs"])
+        K.rebuild()
+        load_retriever.clear()
+
+    st.session_state["demo_docs"] = K.demo_enabled()  # toujours l'état réel du disque avant l'affichage
+    st.toggle("Utiliser les documents fictifs de démonstration", key="demo_docs", on_change=_toggle_demo,
+              help="À désactiver dès que les vrais documents de l'agence sont importés.")
+    if not docs.empty:
+        st.dataframe(docs[["title", "type", "source"]].rename(columns={"title": "Document", "type": "Type",
+                                                                      "source": "Source"}),
+                     hide_index=True, width="stretch")
+
 # ------------------------------------------------------------------ 📊 modèles
 with tab_models:
-    st.subheader("📊 Benchmark des modèles")
-    st.caption("Scores mesurés par scripts/train_all.py et evaluation/benchmark.py. "
-               "test = CSV fourni (dédoublonné, sans fuite) ; challenge = requêtes écrites à la main, jamais vues.")
-    bench = config.REPORTS_DIR / "benchmark_table.csv"
-    if bench.exists():
-        st.dataframe(pd.read_csv(bench), hide_index=True, width="stretch")
-    else:
-        st.info("Lancez  python evaluation/benchmark.py  pour générer le tableau.")
-    figs = sorted(config.FIGURES_DIR.glob("*.png")) if config.FIGURES_DIR.exists() else []
+    st.subheader("📊 Comparaison des modèles (v2)")
+    st.caption("Scores mesurés par scripts/train_nlu.py. Choix du modèle sur la validation ; test = généré par une "
+               "autre famille de LLM (Gemini) que le train (gpt-oss) ; challenge = requêtes écrites à la main.")
+    for name in ("comparison_before_after.md", "benchmark.md"):
+        path = config.REPORTS_DIR / "v2" / name
+        if path.exists():
+            st.markdown(path.read_text(encoding="utf-8"))
+    figs = sorted((config.REPORTS_DIR / "v2" / "figures").glob("*.png"))
     for i in range(0, len(figs), 2):
         cols = st.columns(2)
         for col, fig in zip(cols, figs[i:i + 2]):
@@ -525,10 +786,47 @@ with tab_eval:
                 st.radio("Note de 1 (mauvaise) à 5 (excellente)", [1, 2, 3, 4, 5], index=None, horizontal=True,
                          key=f"eval_note_{k}")
 
-        if st.button("💾 Enregistrer l'évaluation", width="stretch", disabled=not rated):
+        evaluator = st.text_input("Votre nom ou initiales (évaluateur)", key="evaluator",
+                                  help="Idéalement deux personnes notent les mêmes réponses : le script "
+                                       "evaluation/human_eval_report.py calcule alors leur accord.")
+        if st.button("💾 Enregistrer l'évaluation", width="stretch", disabled=not rated or not evaluator.strip()):
             config.FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
-            out = pd.DataFrame(runs).assign(note=notes, timestamp=datetime.now().isoformat(timespec="seconds"))
+            out = pd.DataFrame(runs).assign(note=notes, evaluator=evaluator.strip(),
+                                            timestamp=datetime.now().isoformat(timespec="seconds"))
             path = config.FEEDBACK_DIR / "human_eval.csv"
             out.to_csv(path, mode="a", header=not path.exists(), index=False)
             st.success(f"Évaluation enregistrée dans {path.relative_to(config.ROOT)} "
                        f"({len(rated)} notes, moyenne {sum(rated) / len(rated):.2f}).")
+
+# ------------------------------------------------------------------ 📈 suivi d'usage
+with tab_stats:
+    from src import monitoring as M
+    st.subheader("📈 Suivi d'usage de Voyagini")
+    st.caption("Lu dans logs/voyagini.log et data/feedback/ (local). Aucun texte de message n'est journalisé : "
+               "seulement la langue, l'intention, le mode de réponse et la durée.")
+    chats, apis, warns = M.read_logs()
+    act = M.activity()
+    k = M.summary(chats, apis, warns, act)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown(style.kpi(k["messages"], "messages traités"), unsafe_allow_html=True)
+    c2.markdown(style.kpi(f"{k.get('latency_median_ms', 0) / 1000:.2f} s", "temps médian (p90 "
+                          f"{k.get('latency_p90_ms', 0) / 1000:.1f} s)"), unsafe_allow_html=True)
+    c3.markdown(style.kpi(f"{k['handoffs']} · {k['quotes']}", "transferts · devis"), unsafe_allow_html=True)
+    c4.markdown(style.kpi(f"👍 {k['likes']} · 👎 {k['dislikes']}", "avis"), unsafe_allow_html=True)
+    if len(chats):
+        st.caption(f"Demandes de précision : {k['clarification_rate']:.0%} · intention reprise du contexte : "
+                   f"{k['context_rate']:.0%} · réponses dont des chiffres non sourcés ont été corrigés : "
+                   f"{k['unsupported_number_warnings']}"
+                   + (f" · appels d'API : {k['api_calls']} (cache {k['cache_hit_rate']:.0%})" if "api_calls" in k else ""))
+        g1, g2 = st.columns(2)
+        g1.markdown("**Intentions les plus demandées**")
+        g1.bar_chart(chats["intent"].value_counts().head(12))
+        g2.markdown("**Langues**")
+        g2.bar_chart(chats["lang"].value_counts())
+        g3, g4 = st.columns(2)
+        g3.markdown("**Mode de réponse**")
+        g3.bar_chart(chats["family"].value_counts())
+        g4.markdown("**Temps de réponse par mode (médiane, ms)**")
+        g4.bar_chart(chats.groupby("family")["ms"].median())
+    else:
+        st.info("Aucune conversation journalisée pour l'instant : posez quelques questions dans l'onglet 💬 Chat.")

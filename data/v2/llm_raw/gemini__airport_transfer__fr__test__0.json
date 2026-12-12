@@ -1,0 +1,139 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "airport_transfer",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:13:39+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « airport_transfer » (catégorie transport) — navette ou taxi entre l'aéroport et l'hôtel ou la ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, ground_transport.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Médine, Athènes, Doha, Espagne, Dubaï, Séville, Turquie, New York, Sousse, Naples (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Est ce possible de reserver une navette qui vient nous chercher à aeroport de Monastir pour aller direct à Sousse svp ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un taxi pr le 14 juin de aeroport Carthage jusqu'à mon hotel à Médine",
+   "entities": [
+    {
+     "text": "14 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "Médine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On arrive à 4 personnes, vous proposez des transferts en vtc depuis aeroport de Tunis?",
+   "entities": [
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "je cherche un chauffeur privé pr nous amener de l aeroport à notre logement à Doha le 22 decembre",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "22 decembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Organisez vous des navettes aeroport pour le trajet retour vers aeroport d'Enfidha depuis Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "combien coute un transfer en taxi de aeroport de Dubai vers le centre ville pour 2 adultes ?",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Prevoir un vehicule avec chauffeur pour mon arrivee à aeroport de Naples svp",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Salut, je veux reserver une voiture avec chauffeur pour le 3 janvier pr aller de l'aeroport à Sousse",
+   "entities": [
+    {
+     "text": "3 janvier",
+     "label": "DATE"
+    },
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce qu'on peut reserver le transfert aeroport hotel directement chez vous pour notre sejour à Istanbul ?",
+   "entities": []
+  },
+  {
+   "text": "Besoin d un taxi de l aeroport d'Athènes jusqu à mon hotel dimanche pro",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais booker un transfer aeroport pour demain matin tot, on est 3",
+   "entities": [
+    {
+     "text": "demain matin",
+     "label": "DATE"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Aller simple en navette aeroport pour Séville le 10 aout",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "10 aout",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

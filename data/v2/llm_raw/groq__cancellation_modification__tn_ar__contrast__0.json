@@ -1,0 +1,275 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "cancellation_modification",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:34:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Tataouine, Barcelone, Marseille, Amsterdam, Malaisie, Prague, Canada, Tozeur, Rome (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد إلغاء حجز تذكرة طيران إلى بريطانيا في تاريخ 15 ديسمبر",
+   "entities": [
+    {
+     "text": "تذكرة طيران",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "بريطانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف نجم نبدل موعد رحلتي إلى بارسلونا من 3 حتى 10 أغسطس؟",
+   "entities": [
+    {
+     "text": "بارسلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 حتى 10 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "8",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أرجو إلغاء الحجز اللي هو 2 أشخاص في مطار مارسيليا",
+   "entities": [
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحب نطلب تعديل مدة الإقامة في توزر من 5 ل7 أيام",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ل7 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نعرف إذا ممكن نرجع فلوس تذكرة طيران للمدينة نفسها",
+   "entities": [
+    {
+     "text": "تذكرة طيران",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد إلغاء حجز مطعم في مونتريال؟",
+   "entities": [
+    {
+     "text": "مونتريال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما نجمش نروح توا، نحب نأجل رحلتي للمنار من 12 إلى 20 سبتمبر",
+   "entities": [
+    {
+     "text": "المنار",
+     "label": "LOC"
+    },
+    {
+     "text": "12 إلى 20 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "8",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تعديل حجز فندق في تاتاوين من 5 إلى 15 مارس؟",
+   "entities": [
+    {
+     "text": "تاتاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 15 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلغاء رحلة طيران إلى براغ بسبب مرض، هل ممكن استرداد المبلغ؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "المبلغ",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد تعديل موعد موعد قضاء أسبوع في ماليزيا من 1 إلى 8 فبراير",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "1 إلى 8 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "7",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نبدل رحلتي إلى أميستردام من 10 إلى 15 مايو، مع 3 أفراد",
+   "entities": [
+    {
+     "text": "أميستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "10 إلى 15 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحب إلغاء حجز طيران للمدينة نفسها مع طلب استرداد 500 دينار",
+   "entities": [
+    {
+     "text": "500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تعديل موعد سفرنا إلى طُزر من 20 إلى 25 نوفمبر، مع 2 نساء",
+   "entities": [
+    {
+     "text": "طُزر",
+     "label": "LOC"
+    },
+    {
+     "text": "20 إلى 25 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2 نساء",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نبدل تذكرة طيران من تونس إلى برشلونة يوم 18 يونيو",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "18 يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد إلغاء حجز مطار مارسيليا بتاريخ 5 أكتوبر مع 4 أفراد",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تعديل تاريخ رحلتي إلى طَجَرُة من 3 إلى 10 أكتوبر؟",
+   "entities": [
+    {
+     "text": "طَجَرُة",
+     "label": "LOC"
+    },
+    {
+     "text": "3 إلى 10 أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد إلغاء حجز رحلة طيران للمنطقة نفسها واسترداد 2000 دينار",
+   "entities": [
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحب تغيير مدة الإقامة في باريس إلى 10 أيام بدلاً من 7",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "7",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نطلب إلغاء حجز في كندا لرحلة 12 يناير",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 يناير",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

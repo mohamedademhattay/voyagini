@@ -1,0 +1,92 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "exchange_rate",
+ "language": "tn_lat",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:31:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Chnowa taux de conversion bin el dollar w el dinar?",
+   "entities": []
+  },
+  {
+   "text": "9oul liya ch7al ywalli euro ba3d ma nbadlouh l dinar tounsi?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3aref combien vaut le dollar US en dinars tounsi lyoum",
+   "entities": []
+  },
+  {
+   "text": "Sahbi, 3tini taux ta3 l'euro fil dinar tounsi sbeh",
+   "entities": []
+  },
+  {
+   "text": "Bch n7seb el prix, chnowa taux ta3 l'euro w dollar fi dinar tounsi?",
+   "entities": []
+  },
+  {
+   "text": "Ch7al t9oul l'euro ba3d ma nsawer 500 dinar?",
+   "entities": []
+  },
+  {
+   "text": "Tawa chnowa l'exchange rate bin el pound w el dinar?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf taux ta3 le yen vs dinar tounsi",
+   "entities": []
+  },
+  {
+   "text": "9adach ywalli dollar kan nbadlouh 1000 dinar?",
+   "entities": []
+  },
+  {
+   "text": "Sbeh el khir, 3tini le taux actuel du franc suisse en dinar",
+   "entities": []
+  },
+  {
+   "text": "Chnowa le taux de conversion du dirham marocain l dinar tounsi?",
+   "entities": []
+  },
+  {
+   "text": "Bch n3ayet lil bank, besoin du taux euro/dinar maintenant",
+   "entities": []
+  },
+  {
+   "text": "9oul liya ch7al ywalli l'euro ba3d ma nbadlouh 200 dinar",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3aref le taux de change du dollar canadien en dinar tounsi",
+   "entities": []
+  },
+  {
+   "text": "Ch7al ywalli l'euro fi dinar tounsi lyoum?",
+   "entities": []
+  },
+  {
+   "text": "Tawa, combien vaut le pound britannique en dinars?",
+   "entities": []
+  },
+  {
+   "text": "9adach ywalli dollar aandi b 1500 dinar?",
+   "entities": []
+  },
+  {
+   "text": "Sbah el khir, 3tini taux de conversion du yen japonais en dinar",
+   "entities": []
+  },
+  {
+   "text": "Chnowa le taux de change entre le franc CFA et le dinar tounsi?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3aref ch7al ywalli l'euro ba3d ma nsawer 300 dinar",
+   "entities": []
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "destination_info",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:28:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Dubaï, Amsterdam, La Mecque, Sidi Bou Saïd, Lisbonne, Rome, Sousse, Genève, Turquie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعرف شنوما اللغات المتحدثة في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة احسن وقت باش نمشي لامسترد",
+   "entities": [
+    {
+     "text": "امسترد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الامان في دبي كيفاش",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادرش نلقى معلومات على الطقس في روما في الصيف",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قداش الكلفة تقريبا للرحلة لليزبن لزوج أيام",
+   "entities": [
+    {
+     "text": "ليزبن",
+     "label": "LOC"
+    },
+    {
+     "text": "زوج أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنوما القوانين الأمنية في تركيا",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف اللغة الرسمية في سيدي بو سعيـد",
+   "entities": [
+    {
+     "text": "سيدي بو سعيـد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في امسترد في شتا",
+   "entities": [
+    {
+     "text": "امسترد",
+     "label": "LOC"
+    },
+    {
+     "text": "شتا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "فيما يخص الأمن في جنيف",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف احسن فصل نسافر فيه لامسترد",
+   "entities": [
+    {
+     "text": "امسترد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة اللغة في دبي؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الامان في سوسة كيفاش؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قديش المدة المثالية لرحلة لروما",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف موسم الربيع في لسا",
+   "entities": [
+    {
+     "text": "لسا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنية اللغة المتحدثة في سيدي بو سعيـد",
+   "entities": [
+    {
+     "text": "سيدي بو سعيـد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش درجة الحرارة في مارسيليا في الخريف",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    },
+    {
+     "text": "الخريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف اشنوما النصايح للامن في دبي",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الجو في سوسة شتوية ولا صيفية؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نتحصل على معلومات عن اللغة في لسا",
+   "entities": [
+    {
+     "text": "lsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قيمة الرحلة لامسترد لزوج اشخاص",
+   "entities": [
+    {
+     "text": "امسترد",
+     "label": "LOC"
+    },
+    {
+     "text": "زوج",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "شنوة احسن وقت للزيارة لروما",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش المدة للرحلة لتركيا",
+   "entities": [
+    {
+     "text": "تركيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف الأمن في جنيف",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اللغة المتحدثة في سوسة ؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة احسن موسم للذهاب لامسترد",
+   "entities": [
+    {
+     "text": "امسترد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قداش تنجم تكون التكلفة لروما في الربيع",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

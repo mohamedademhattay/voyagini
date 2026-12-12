@@ -1,0 +1,628 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "thanks_goodbye",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:15:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « thanks_goodbye » (catégorie conversation) — remerciement, satisfaction ou au revoir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Thank you so much for the quick response, I appreciate your help with my trip to Paris this July for 7 days and a budget of 1200 € for 2 adults.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’m grateful for your assistance; my family of four will be traveling to Spain from August 15 to 22 and we’re looking at a total of 2500 €.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "August 15",
+     "label": "DATE"
+    },
+    {
+     "text": "22",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Thanks a lot, I’m pleased with the itinerary for Rome next month, a 10-day stay for 3 adults within 1800 €.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "10-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Your prompt service has made me confident about booking my solo trip to Greece in September for 5 days; the price of 900 € works for me.",
+   "entities": [
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I appreciate the suggestions and will confirm a 14-day adventure in Turkey for 2 adults, keeping the cost under 2000 €.",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "14-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thank you for arranging the 3-day escape to Malta for my 1st solo vacation; I’m happy with the 600 € package.",
+   "entities": [
+    {
+     "text": "Malta",
+     "label": "LOC"
+    },
+    {
+     "text": "3-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st solo vacation",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Your help is appreciated; I plan to travel to New York next week for 8 days with my partner, budgeting 3000 € for the trip.",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "8 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "partner",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks for the itinerary. I will be in Tokyo from 10th to 20th of December, 12 days in total for 2 adults, with a budget of 4000 €.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "10th",
+     "label": "DATE"
+    },
+    {
+     "text": "20th",
+     "label": "DATE"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "12 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I appreciate your assistance. My daughter and I will fly to Cancun in early July for a 7-day stay, and we’ve allocated 2500 USD for the whole trip.",
+   "entities": [
+    {
+     "text": "Cancun",
+     "label": "LOC"
+    },
+    {
+     "text": "early July",
+     "label": "DATE"
+    },
+    {
+     "text": "7-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "daughter and I",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks, the proposal looks great. I will visit Barcelona in September, a 9‑day holiday for 2 people with a budget of 1100 €.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "9‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thank you for your prompt reply. I am traveling to Oslo from November 5th to 12th, 7 days, for 2 adults and will spend 1800 € in total.",
+   "entities": [
+    {
+     "text": "Oslo",
+     "label": "LOC"
+    },
+    {
+     "text": "November 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Your support has been great; we are planning a trip to Nairobi from 1st to 5th January, 5 days with 3 travelers and a budget of 1500 £.",
+   "entities": [
+    {
+     "text": "Nairobi",
+     "label": "LOC"
+    },
+    {
+     "text": "1st",
+     "label": "DATE"
+    },
+    {
+     "text": "5th",
+     "label": "DATE"
+    },
+    {
+     "text": "January",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks a lot for the detailed plan. My group of 5, including 2 kids, will be in Lisbon for 10 days during spring, with a budget of 2200 €.",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "group of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 kids",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I appreciate the suggestions. I will fly to Dubai next month for 6 days, 2 adults, and we’re aiming for a total of 2000 AED.",
+   "entities": [
+    {
+     "text": "Dubai",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 AED",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks for arranging the 8‑day stay in Reykjavik in July; 3 adults will travel, and the budget is set at 2500 €.",
+   "entities": [
+    {
+     "text": "Reykjavik",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "8‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I’m grateful for your help. I plan a solo trip to Cairo for 4 days in the fall with a budget of 700 £.",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "fall",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks, the itinerary works well. My family of 6 will be in Sydney for 14 days during summer, budgeting 6000 AUD.",
+   "entities": [
+    {
+     "text": "Sydney",
+     "label": "LOC"
+    },
+    {
+     "text": "14 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 6",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "6000 AUD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Your quick response is appreciated. I will visit Prague next Friday for 3 days with 2 adults, with a budget of 900 € for the entire trip.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks for the details. I’ll be in Seoul for 10 days in October with 2 travelers and the budget is 1200 USD.",
+   "entities": [
+    {
+     "text": "Seoul",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "2 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I appreciate the support. My sister and I will travel to Zurich in February for 5 days and we’re allocating 1400 CHF.",
+   "entities": [
+    {
+     "text": "Zurich",
+     "label": "LOC"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "sister and I",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 CHF",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thank you for your help. I plan a trip to Melbourne for 9 days in March, 2 adults, with a total budget of 2600 AUD.",
+   "entities": [
+    {
+     "text": "Melbourne",
+     "label": "LOC"
+    },
+    {
+     "text": "9 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2600 AUD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks, the plan is fine. My friends and I will go to Vienna for a 7‑day vacation in spring, staying within 2000 € for 4 people.",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "7‑day",
+     "label": "DURATION"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Your assistance is appreciated. I will travel to Nairobi for 5 days in early May with 3 travelers, budgeting 1600 USD.",
+   "entities": [
+    {
+     "text": "Nairobi",
+     "label": "LOC"
+    },
+    {
+     "text": "early May",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 travelers",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Thanks for arranging the trip. My family of 5 will be in Lima for 12 days during winter, spending 1800 USD for the whole journey.",
+   "entities": [
+    {
+     "text": "Lima",
+     "label": "LOC"
+    },
+    {
+     "text": "12 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 USD",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

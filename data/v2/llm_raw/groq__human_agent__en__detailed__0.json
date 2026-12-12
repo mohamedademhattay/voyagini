@@ -1,0 +1,527 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "human_agent",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:16:18+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « human_agent » (catégorie conversation) — demande à parler à un conseiller humain, à être rappelé, réclamation, contacter l'agence.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : greeting, thanks_goodbye, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I would like to speak with a human agent about booking a 10-night stay in Paris from 5th to 15th July for two adults with a budget of 2000 €.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 15th July",
+     "label": "DATE"
+    },
+    {
+     "text": "10-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you please connect me to a live representative? I need help with a refund for my recent flight from Tunis to Rome that was cancelled last week.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "last week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for a human operator to discuss the price of a 5-day tour in Marrakech, including two adults and one child, and I prefer a budget not exceeding 1200 USD.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "5-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you please transfer me to a customer service agent? I have a complaint about the overcharged hotel fees for my stay from 12-15 June in Lyon.",
+   "entities": [
+    {
+     "text": "12-15 June",
+     "label": "DATE"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "overcharged hotel fees",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to talk to a live chatperson regarding my booking of a 7-night stay in Barcelona from 22nd August for 3 adults, but I only have 1800 € available.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd August",
+     "label": "DATE"
+    },
+    {
+     "text": "7-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a human agent to clarify the terms of my cruise ticket that I purchased for a 14-day journey from 1st to 15th September in the Mediterranean, for 4 people.",
+   "entities": [
+    {
+     "text": "1st to 15th September",
+     "label": "DATE"
+    },
+    {
+     "text": "14-day journey",
+     "label": "DURATION"
+    },
+    {
+     "text": "Mediterranean",
+     "label": "LOC"
+    },
+    {
+     "text": "4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please connect me to a customer service representative. I booked a 3-day trip to Santorini for two adults and a baby, but the price quoted was 950 euros, which seems too high for my budget of 800 euros.",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "3-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "two adults and a baby",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "950 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to speak with a live agent regarding the cancellation of my reservation for a 6-night stay in Istanbul from 5th to 11th November for 2 adults, and I am expecting a full refund.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 11th November",
+     "label": "DATE"
+    },
+    {
+     "text": "6-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a human operator to discuss a discrepancy in the ticket price for a flight from Tunis to London on 23rd March, the price listed was 300 £ but I paid 350 £.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "23rd March",
+     "label": "DATE"
+    },
+    {
+     "text": "300 £",
+     "label": "BUDGET"
+    },
+    {
+     "text": "350 £",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you please transfer me to a customer support person? I want to change the dates of my trip to Vienna from 10th to 20th May and add another adult, but my budget remains at 1400 €.",
+   "entities": [
+    {
+     "text": "Vienna",
+     "label": "LOC"
+    },
+    {
+     "text": "10th to 20th May",
+     "label": "DATE"
+    },
+    {
+     "text": "another adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to talk to a live agent about my 2-week stay in Lisbon from 15th June to 1st July for 2 adults, but my total spending cannot exceed 2500 €.",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "15th June to 1st July",
+     "label": "DATE"
+    },
+    {
+     "text": "2-week stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you please connect me to a human representative? I booked a 4-day safari in Kenya for 3 adults, but the package price was 2000 USD and I need to confirm if that includes meals.",
+   "entities": [
+    {
+     "text": "Kenya",
+     "label": "LOC"
+    },
+    {
+     "text": "4-day safari",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to speak with a live customer service agent about the delay of my hotel reservation in Prague from 25th to 30th September for 2 adults and 1 child, and I am requesting compensation.",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    },
+    {
+     "text": "25th to 30th September",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to talk to a human operator to discuss the cancellation policy of my 8-night stay in Madrid for a family of 4 from 12th to 20th October and the refund amount of 1000 € I was supposed to receive.",
+   "entities": [
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "12th to 20th October",
+     "label": "DATE"
+    },
+    {
+     "text": "8-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please connect me to a customer support representative. I booked a 3-day tour of the Amalfi Coast from 5th to 8th July for 2 adults, but the itinerary does not match what was advertised and I need a refund of 700 euros.",
+   "entities": [
+    {
+     "text": "Amalfi Coast",
+     "label": "LOC"
+    },
+    {
+     "text": "5th to 8th July",
+     "label": "DATE"
+    },
+    {
+     "text": "3-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to speak with a live agent to discuss a double booking for a 5-night stay in Dubrovnik for 2 adults, one of the reservations was at 1500 € and the other at 1450 €.",
+   "entities": [
+    {
+     "text": "Dubrovnik",
+     "label": "LOC"
+    },
+    {
+     "text": "5-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1450 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you please connect me to a human representative? I want to clarify the payment terms for a 12-day cruise from 1st to 13th December in the Caribbean for 2 adults and a child, and my budget is 3000 USD.",
+   "entities": [
+    {
+     "text": "1st to 13th December",
+     "label": "DATE"
+    },
+    {
+     "text": "12-day cruise",
+     "label": "DURATION"
+    },
+    {
+     "text": "Caribbean",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adults and a child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I would like to talk to a live customer support agent regarding a complaint about the incorrect luggage allowance for my flight from Tunis to Madrid on 28th October, the booking says 1 carry-on but I was allowed only 20 kg.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "text": "28th October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please connect me to a human operator to discuss the refund of my 6-night stay in Venice from 15th to 21st November for 3 adults, as the hotel overcharged me 200 € for minibar usage.",
+   "entities": [
+    {
+     "text": "Venice",
+     "label": "LOC"
+    },
+    {
+     "text": "15th to 21st November",
+     "label": "DATE"
+    },
+    {
+     "text": "6-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need to talk to a live chatperson about canceling my 4-day tour in Reykjavik for 2 adults and 1 child, scheduled for 3rd to 6th June, with a total cost of 1800 USD.",
+   "entities": [
+    {
+     "text": "Reykjavik",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd to 6th June",
+     "label": "DATE"
+    },
+    {
+     "text": "4-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults and 1 child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you please connect me to a customer service agent? I booked a 10-night stay in Istanbul from 20th to 30th September for 2 adults, but I received an incorrect confirmation code and need the correct details.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "20th to 30th September",
+     "label": "DATE"
+    },
+    {
+     "text": "10-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would like to speak with a human operator about my reservation for a 5-day cultural tour in Kyoto from 5th to 10th August for a family of 4, but I want to add a 6th day at an extra cost of 250 USD.",
+   "entities": [
+    {
+     "text": "Kyoto",
+     "label": "LOC"
+    },
+    {
+     "text": "5-day cultural tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th to 10th August",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "250 USD",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you connect me to a live customer support agent? I need to confirm the refund for my flight from Tunis to Madrid that was delayed by 5 hours and the compensation was promised at 250 € per passenger, but I have not received it yet.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    },
+    {
+     "\"text": "5 hours",
+     "label": "DURATION"
+    },
+    {
+     "text": "250 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

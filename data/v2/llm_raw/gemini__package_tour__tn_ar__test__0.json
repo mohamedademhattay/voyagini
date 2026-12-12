@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "package_tour",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:38:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Tataouine, Lyon, Malaisie, Japon, Séville, Athènes, Espagne, Charm el-Cheikh, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "عطيني العروض متاع الطيارة والوتيل لليون بش نمشي في أوت",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشوف بارتي لتوكيو جمعة كاملة مع بعضها",
+   "entities": [
+    {
+     "text": "توكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندكمش باكج شامل الطيران والإقامة في تطاوين؟",
+   "entities": [
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شكون يعاوني في فصحة تبدا vol w otel لماليزيا بـ3500 دينار",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "3500 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أعطيني سوم فاميل des vacances في صبخة شرم الشيخ جمعتين",
+   "entities": [
+    {
+     "text": "شرم الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعتين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نلوج على فوميل سهلية لهواة السفر لإسبانيا لفردين",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "فردين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بربي فمة فورمول فلفل ول فندق في أثينا للشتاء الجاي؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "الشتاء الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطلع لليابان أنا ومرتي في العيد بـتور منظم",
+   "entities": [
+    {
+     "text": "ليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "أنا ومرتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "العيد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قداش تسوى العرض تاع الوتيل والطيارة لسيبييا لمدة 4 أيام",
+   "entities": [
+    {
+     "text": "سيبييا",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي عطلة فيفري نحب نمشي في سفرة كاملة لليون بـ2000 أورو",
+   "entities": [
+    {
+     "text": "فيفري",
+     "label": "DATE"
+    },
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 أورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "شكوني Agency لي تخدم voyage tout compris للمستير لـ3 أشخاص؟",
+   "entities": [
+    {
+     "text": "المستير",
+     "label": "LOC"
+    },
+    {
+     "text": "لـ3 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بش نعملو كرهبة ونوتيل في طوكيو سويباع باهي",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

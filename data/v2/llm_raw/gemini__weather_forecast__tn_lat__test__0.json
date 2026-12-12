@@ -1,0 +1,168 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "weather_forecast",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:47:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_forecast » (catégorie weather) — prévisions météo pour des jours à venir.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_current.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Médine, Dubaï, Londres, Hammamet, Tabarka, Alger, Berlin, Zanzibar, Marrakech, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "brabi kifach tji l'meteo ghodwa fel 3assima Londres",
+   "entities": [
+    {
+     "text": "ghodwa",
+     "label": "DATE"
+    },
+    {
+     "text": "Londres",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "netmana ta3tini fekra 3al ta9s fi Marrakech men jem3a o5ra",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "men jem3a o5ra",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3ref 3la manzar l'jouw kifech bech ikoun fi Tabarka l'weekend ejjey",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "l'weekend ejjey",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": " بالله نحب نعرف الطقس كيفاش يكون في الدوباي نهار الجمعة",
+   "entities": [
+    {
+     "text": "الدوباي",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الجمعة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": " بالله عليك اعطيني توقعات الجو في برلين السمانة الجاية",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "السمانة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "bellehi nheb naref l'météo chnowa ahwelha fi Hammamet nhar l'tniin",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "nhar l'tniin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chkoun yajem y9ouli chnowa l'jouw fi Médine l'chher ejjey",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "l'chher ejjey",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ta9s fi Alger fel ayamet l'jeya chnowa bch ykoun",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    },
+    {
+     "text": "fel ayamet l'jeya",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": " بالله تحب نعرف طقس تبarka نهار الإثنين الجاي",
+   "entities": [
+    {
+     "text": "تبarka",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار الإثنين الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "bellahi netmana ta3tini l meteo bch tkon fi Zanzibar fel week end",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "fel week end",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "chnowa ahwel l'jouw bech ykoun fi Cappadoce ghodwa w ba3dou",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "ghodwa w ba3dou",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": " بالله كيفاش باش يكون الجو في مراكش في العطلة القادمة",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "في العطلة القادمة",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

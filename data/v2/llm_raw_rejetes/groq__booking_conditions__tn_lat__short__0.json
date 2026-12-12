@@ -1,0 +1,106 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "booking_conditions",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:48:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « booking_conditions » (catégorie booking) — conditions de réservation : acompte, paiement, pièces à fournir, délais.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Montréal, Mahdia, Bruxelles, Athènes, Lyon, Médine, Tunis, Lisbonne, Malte, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chouf le prix 3a 5 jours",
+   "entities": []
+  },
+  {
+   "text": "kif nheb n3raf conditions de paiement",
+   "entities": []
+  },
+  {
+   "text": "b9ad 1500 dinars pour booking",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nheb 3ahad 2 adultes 9y",
+   "entities": [
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9y",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 20% de acompte",
+   "entities": [
+    {
+     "text": "20%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t9dar t3ti l infos fi 9l9",
+   "entities": [
+    {
+     "text": "9l9",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "l'achri 5 jours fi Mahdia",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est combien le transfert",
+   "entities": []
+  },
+  {
+   "text": "kif ykhdem le remboursement",
+   "entities": []
+  },
+  {
+   "text": "3andkom fi 25% de paiement",
+   "entities": [
+    {
+     "text": "25%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t9dar 2i3ti l pièces",
+   "entities": []
+  },
+  {
+   "text": "t9dar n7taj pas d'excise",
+   "entities": []
+  },
+  {
+   "text": "t9dar ta3tik l documents?",
+   "entities": []
+  },
+  {
+   "text": "3andkom l infos sur l'acompte?",
+   "entities": []
+  }
+ ]
+}

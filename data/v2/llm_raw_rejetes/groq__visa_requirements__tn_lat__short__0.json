@@ -1,0 +1,72 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T11:50:47+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Barcelone, Malaisie, Médine, Turquie, Montréal, Marrakech, Tokyo, Nice, Athènes (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "9a7eb visa 3la Madrid",
+   "entities": []
+  },
+  {
+   "text": "5d9 9rib li visa Tunis",
+   "entities": []
+  },
+  {
+   "text": "chnowa tl9a fi visa 3andkom",
+   "entities": []
+  },
+  {
+   "text": "nheb n9ra visa 3la Djerba",
+   "entities": []
+  },
+  {
+   "text": "3andkom visa li 7ta 9bal l3am?",
+   "entities": []
+  },
+  {
+   "text": "bghit visa 3la Paris",
+   "entities": []
+  },
+  {
+   "text": "9dir li visa 7ta 3id",
+   "entities": []
+  },
+  {
+   "text": "kif n9dar ndir visa 3la Tokyo",
+   "entities": []
+  },
+  {
+   "text": "9dar n9ra visa 3la Athènes 5yom?",
+   "entities": []
+  },
+  {
+   "text": "9dir li visa 3la Brüssel 2w9?",
+   "entities": []
+  },
+  {
+   "text": "kif n9dar ns7ab visa 3la Barcelone",
+   "entities": []
+  },
+  {
+   "text": "9dar n9ra visa 3la Monro",
+   "entities": []
+  },
+  {
+   "text": "9dir li visa 3la Malaisie 4 9yom?",
+   "entities": []
+  },
+  {
+   "text": "kif n9dar ndir visa 3la Marrakech?",
+   "entities": []
+  },
+  {
+   "text": "9dar n9ra visa 3la Nice 1 9yom?",
+   "entities": []
+  }
+ ]
+}

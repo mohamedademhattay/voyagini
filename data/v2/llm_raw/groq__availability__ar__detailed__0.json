@@ -1,0 +1,511 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:46:21+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Cappadoce, Maroc, Hammamet, Bangkok, Alger, Rome, Séville, Douz, Tozeur, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل توجد قاعات متاحة في هاماتم في الفترة من 15 إلى 20 يناير؟",
+   "entities": [
+    {
+     "text": "هاماتم",
+     "label": "LOC"
+    },
+    {
+     "text": "15 إلى 20 يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة ما إذا كان هناك أية فواتير متاحة في كابادوكيا لشهر يونيو، لمدة خمسة أيام، للثلاثة من عائلتي.",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخبرني إذا كان هناك أية عروض متاحة في سرفيلي في رمضان القادم، لرحلة لمدة أسبوع، لزوجين.",
+   "entities": [
+    {
+     "text": "سرفيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "رمضان القادم",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "سأحتاج إلى معرفة ما إذا كانت هناك أية غرف متاحة في روما في تاريخ 12 مارس، لمدة ثلاثة أيام، مع ميزانية 1200 يورو.",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك أي قاعات متاحة في المغرب خلال عطلة نهاية الأسبوع القادمة، لأربع أشخاص، مع ميزانية 2000 دينار تونسي؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "عطلة نهاية الأسبوع القادمة",
+     "label": "DATE"
+    },
+    {
+     "text": "أربع أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ما إذا كان هناك مكان متاح في الدوز في شهر نوفمبر، لمدة 4 أيام، لخمسة أفراد، دون تجاوز 9000 دينار.",
+   "entities": [
+    {
+     "text": "الدوز",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "خمسة أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "9000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يتوفر أي مخزون من الغرف في توزر في تاريخ 5 أغسطس، لمدة أسبوعين، لزوجين؟",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تأكيد ما إذا كان هناك أي شقق متاحة في بانكوك بين 20 و25 مارس، للثلاثة من عائلتي، مع حدود ميزانية 2500 دولار أمريكي.",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "20 و25 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك أية مساحات متاحة في الجزائر العاصمة في الأسبوع الثاني من مايو، لأفراد عائلة يتألفون من 2 بالغين و2 طفلين؟",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الثاني من مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "2 بالغين و2 طفلين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود التأكد من وجود أي مخزون للغرف في سيفيل خلال شهر سبتمبر، لمدة يومين، لثلاثة أشخاص.",
+   "entities": [
+    {
+     "text": "سيفيل",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر أي أماكن فندقية في كابادوكيا بتاريخ 10 يونيو، لمدة 6 أيام، لزوجين، بحدود 1800 يورو؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في معرفة ما إذا كان هناك مخزون متاح في هاماتم خلال 22 و23 نوفمبر، للثلاثة من عائلتي، بحد أقصى 1400 دينار.",
+   "entities": [
+    {
+     "text": "هاماتم",
+     "label": "LOC"
+    },
+    {
+     "text": "22 و23 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد أي غرف متاحة في سرفيلي في 18 مايو، لمدة 3 أيام، للزوجين، بميزانية 1100 يورو؟",
+   "entities": [
+    {
+     "text": "سرفيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "18 مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى التأكد من وجود أي شقق في روما خلال 2 إلى 4 فبراير، للثلاثة من عائلتي، بحد أقصى 2000 يورو.",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "2 إلى 4 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يتوفر أي مخزون في الدوز في شهر ديسمبر، لمدة 5 أيام، لزوجين؟",
+   "entities": [
+    {
+     "text": "الوز",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد أن أعرف ما إذا كان هناك أية أماكن متاحة في توزر خلال 15 و20 يونيو، للثلاثة من عائلتي، مع ميزانية 3000 دينار.",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "15 و20 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد أي مخزون متاح في بانكوك في 25 مارس، لمدة 4 أيام، لزوجين، بحد أقصى 1200 دولار أمريكي؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "25 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التأكد من وجود أي غرف في الجزائر العاصمة في 5 إلى 7 أغسطس، للثلاثة من عائلتي، بميزانية 1600 دينار.",
+   "entities": [
+    {
+     "text": "الجزائر العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 إلى 7 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاثة من عائلتي",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل هناك أية أماكن متاحة في سيفيل في 10 و11 أكتوبر، لمدة يومين، لزوجين، بحد أقصى 900 يورو؟",
+   "entities": [
+    {
+     "text": "سيفيل",
+     "label": "LOC"
+    },
+    {
+     "text": "10 و11 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل تتوفر أي شقق فندقية في هاماتم في 28 يوليو، لمدة 5 أيام، لثلاثة أشخاص، بحد أقصى 2000 دينار؟",
+   "entities": [
+    {
+     "text": "هاماتم",
+     "label": "LOC"
+    },
+    {
+     "text": "28 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معرفة ما إذا كان هناك أي مخزون في كابادوكيا خلال 12 و15 أبريل، للزوجين، بميزانية 1700 يورو؟",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 و15 أبريل",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "هل توجد أي غرف متاحة في روما في 3 و4 ديسمبر، لمدة يومين، لثلاثة أفراد، بحد أقصى 1500 يورو؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "3 و4 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "ثلاثة أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التأكد من وجود أي شقق في سرفيلي في 18 و19 يونيو، للزوجين، بحد أقصى 1000 يورو.",
+   "entities": [
+    {
+     "text": "سرفيلي",
+     "label": "LOC"
+    },
+    {
+     "text": "18 و19 يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

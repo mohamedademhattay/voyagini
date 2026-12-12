@@ -1,0 +1,115 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "destination_info",
+ "language": "tn_lat",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:48:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « destination_info » (catégorie destination) — informations générales sur une destination (langue, sécurité, meilleure période).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : destination_recommendation.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tozeur, Tataouine, Londres, Le Caire, Grèce, Thaïlande, Naples, Munich, Tokyo, Bruxelles (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "belehi n7eb na3ref 2w9at el 5oroj el mliha lel Caire w kifach el amon famachi mochkol?",
+   "entities": [
+    {
+     "text": "Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnwa n-najmou na3mlo f Tozeur w chneya el fabel el jaw fiha fil seif?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله تحب نعرف الطقس في لندن كيفاش يكون في الشهر الجاي و الاوضاع الأمنية غادي؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi aatini fekra 3la el lo8a w el thakafa f Tokyo, s3ibch el t3amoul m3a el 3bed?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa ra2ik f Bruxelles fel rabie? fama amaken ma tetfawatech wala 5ir nemchiw blassa o5ra?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "est-ce que tnajjem t9olli wa9tash a7san wa9t l'seفر lel Gherass w kifach el 7ala temma?",
+   "entities": []
+  },
+  {
+   "text": "n7eb na3rfou 5asayis el ta9s w el mel7a f Tataouine 9bal ma na7gzou l'ghadi, famachi a5bar 3la el amen?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chkoun ya3rfelna el jaw f Napoli fel shita? w chneya el adab el 3ama w el lo8a el mosta5dema?",
+   "entities": [
+    {
+     "text": "Napoli",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "yé5i Munich aàla chnewa tzidni? aatini ma3loumat 3la el 7aya fel lila w el 5torat ken fama.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "brabi n7eb na5ou ideya 3la el toraq w el safety f Thailand, w chneya a7san fos7a n7eb na3rfoha?",
+   "entities": [
+    {
+     "text": "Thailand",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": " بالله أعطيني فكرة على العادات و التقاليد في اليونان و كيفاش نجموا نتصرفوا غادي بلا ما نطيحوا في مشاكل؟",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "belehi nlawej 3la ma3loumat 3amma 3la el safety f Tokyo w el ta9s mte3ha 3am sawwa",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

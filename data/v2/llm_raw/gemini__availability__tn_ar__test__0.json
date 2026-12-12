@@ -1,0 +1,144 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "availability",
+ "language": "tn_ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:37:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Italie, Oran, Sousse, Barcelone, Doha, Berlin, Grèce, Istanbul, Dubaï, Alger (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بربي فamma بلايص خاوية في إسطنبول لشهر أوت؟",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أوت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mazelou 9taya3 l souse wela wféw?",
+   "entities": [
+    {
+     "text": "souse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "زعمة نلقى بلاصة في الرحلة الجاية لـ دبي؟",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قولي بربي، فama chams f talyen wela lkol fer8in?",
+   "entities": [
+    {
+     "text": "talyen",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا فama blayes mzalw f ohran wela sée bon?",
+   "entities": [
+    {
+     "text": "ohran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "تنجمش تشوفلي إذا اكو بلاصة لبرلين في العطلة الجاية؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مزالو بلايص في الدوحة ليومين اخرين؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "ليومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد شواغر نحو برشلونة في أواخر جوان؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "أواخر جوان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "بربي فammach بلاصة خالية لليونان بـ 1200 دينار؟",
+   "entities": [
+    {
+     "text": "اليونان",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "الجو باهي في الجزائر؟ حبيت نعرف إذا فama places.",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي جمعية متاع عباد، فama بلايص في السفرة لـ إطاليا لـ 5 أشخاص؟",
+   "entities": [
+    {
+     "text": "إطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "باللهي فama بلاصة فارغة لـ الدوحة غدوة؟",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_status",
+ "language": "fr",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:04:33+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_status » (catégorie transport) — statut, horaire, retard ou suivi d'un vol précis.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, ground_transport, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Athènes, Turquie, Tunis, Doha, Séville, Dubaï, Lisbonne, Santorin, Thaïlande, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "c'est quoi le retard du vol pour Athènes demain ?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "mon vol vers Doha a du retard ou pas",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "peux tu me dire l'heure de décollage du vol pour Santorin",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "le vol Tunis - Séville est il à l'heure aujourd'hui",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "aujourd'hui",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "ou en est le vol pour Lisbonne ce soir",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "ce soir",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "flight d9 pour Dubaï, status ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "je veux savoir si mon vol pour la Turquie est retardé",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "est ce que le vol vers Thaïlande part à l'heure",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "retard du vol vers Charm el-Cheikh ?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "cette nuit mon vol pour Athènes sera t il à l'heure",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "cette nuit",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "statut du vol pour Séville demain matin",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "demain matin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "mon vol Dubaï - retard ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "peux tu me dire le statut du vol Lisbonne ?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "le vol pour la Turquie est il parti ?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "voila j'attends le vol Athènes, il est en retard",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "est-ce que le vol vers Santorin est à l'heure ce soir",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "ce soir",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "status du vol pour Doha ce matin",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "ce matin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "le vol pour Lisbonne a du retard aujourd'hui",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "aujourd'hui",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je veux le suivi du vol vers Charm el-Cheikh",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "mon vol pour la Turquie, il a décollé ?",
+   "entities": [
+    {
+     "text": "Turquie",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "retard du vol pour Dubaï ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "c'est quoi le statut du vol pour Séville ce soir",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "ce soir",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "le vol vers Athènes est en retard ou pas",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "flight status Lisbonne aujourd'hui",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "aujourd'hui",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "est le vol pour Santorin à l'heure ?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "statut du vol Doha demain",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "je check le vol pour Thaïlande, il est bon?",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

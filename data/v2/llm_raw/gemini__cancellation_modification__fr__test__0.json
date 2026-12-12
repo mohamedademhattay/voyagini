@@ -1,0 +1,155 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "cancellation_modification",
+ "language": "fr",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:14:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « cancellation_modification » (catégorie booking) — annuler ou modifier une réservation, un billet, une date, remboursement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, availability, booking_conditions.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Barcelone, Athènes, Istanbul, Bangkok, Séville, Cappadoce, Rome, Lyon, Tozeur, Tunis (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bonjour, je voudrais décaler mon voyage à Tozeur prévu le 12 mars, c'est possible ?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Salut, on doit annuler sec notre séjour à Istanbul pour le mois prochain, est-ce qu'on aura un remboursement ?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite changer les dates de mes billets pour Rome svp.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Franchement c la cata, je peux plus partir à Bangkok en août, faut tout modifier ou tout annuler là.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce qu'on peut reporter notre départ de 3 jours pour notre escapade à Séville ?",
+   "entities": [
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Séville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Annulation de dernière minute pour mon billet vers Tunis, combien on va me retenir ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "On aimerait bien modifier notre réservation d'hôtel sur Lyon pour n'y rester qu'une seule nuit au lieu de trois.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "une seule nuit",
+     "label": "DURATION"
+    },
+    {
+     "text": "trois",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je veux annuler.",
+   "entities": []
+  },
+  {
+   "text": "Hello l'agence, y a moyen de basculer notre voyage en Cappadoce du week-end prochain à la semaine d'après ?",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "week-end prochain",
+     "label": "DATE"
+    },
+    {
+     "text": "la semaine d'après",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin urgent de modifier le vol pour Athènes, on sera 2 adultes de moins sur le dossier.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Dis-moi, si j'annule mon package pour Barcelone maintenant, je récupère mes 1500 € ou pas du tout ?",
+   "entities": [
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mon patron a changé mes congés donc je dois absolument décaler le départ prévu en fin de semaine.",
+   "entities": [
+    {
+     "text": "en fin de semaine",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

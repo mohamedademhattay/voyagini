@@ -1,0 +1,388 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "weather_current",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:21:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Kélibia, Kuala Lumpur, Italie, Hammamet, Londres, Lyon, Munich, Berlin, Nice (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Could you tell me what the weather is like today in Santorin?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m planning a trip to Kélibia next week and would like to know the current weather there.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What’s the temperature in Kuala Lumpur right now, please?",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need to know if it’s raining in Italy today, as I’ll be traveling tomorrow.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you provide me the weather update for Hammamet for the next two days?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "next two days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m checking in for a flight to London and would like to know the weather today there.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is it sunny in Lyon at the moment? I’m planning a visit tomorrow.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "at the moment",
+     "label": "DATE"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the current temperature in Munich?",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What’s the weather like in Berlin today, as I’m flying there at noon?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’d like to know if there’s a chance of rain in Nice right now, as I plan to visit next week.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "right now",
+     "label": "DATE"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the weather conditions in Santorin this afternoon?",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "this afternoon",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What is the current weather in Kélibia? I’ll be there tomorrow with my family of 4.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the current weather report for Kuala Lumpur as I am arriving tomorrow morning.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow morning",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me the weather in Italy today. I’m traveling on the 12th for a week.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Do you know what the current temperature is in Hammamet? I’m planning a weekend trip.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "this weekend",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can you check the weather in London at the moment? I’ll be there from 15th to 20th March.",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "at the moment",
+     "label": "DATE"
+    },
+    {
+     "text": "15th",
+     "label": "DATE"
+    },
+    {
+     "text": "20th March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What’s the weather like in Lyon right now? I’m traveling next month for a 5-day visit.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "right now",
+     "label": "DATE"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "5-day visit",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me if it’s currently sunny in Munich? I’ll be there tomorrow evening.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "currently sunny",
+     "label": "DATE"
+    },
+    {
+     "text": "tomorrow evening",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the weather update for Berlin at the moment, as I’ll be arriving in the evening.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "at the moment",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What’s the weather in Nice today? I will be visiting from 5th to 12th August.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "today",
+     "label": "DATE"
+    },
+    {
+     "text": "5th to 12th August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is it raining in Santorin now? I’m scheduled to visit on 22nd July for a 3-day stay.",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "now",
+     "label": "DATE"
+    },
+    {
+     "text": "22nd July",
+     "label": "DATE"
+    },
+    {
+     "text": "3-day stay",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "What is the current weather in Kélibia? I’ll be traveling next Friday with 2 adults and 2 children.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2 children",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you give me the weather forecast for Kuala Lumpur this morning? I am staying for a week starting 1st September.",
+   "entities": [
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "this morning",
+     "label": "DATE"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Please tell me if it’s hot in Italy at the moment. I’ll be traveling from 10th to 17th June for a family trip of 4 people.",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "at the moment",
+     "label": "DATE"
+    },
+    {
+     "text": "10th to 17th June",
+     "label": "DATE"
+    },
+    {
+     "text": "family trip of 4 people",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

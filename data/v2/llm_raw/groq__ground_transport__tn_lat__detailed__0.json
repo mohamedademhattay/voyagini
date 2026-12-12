@@ -1,0 +1,579 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:39:20+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Munich, Le Caire, Tunis, Hammamet, Vienne, Dubaï, Malaisie, Bali, Turquie, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Bghit nemchi l Munich b'daraja 5,7,9 2025, 3 adults, budget 1200 €",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "5,7,9 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Taw7i n9addar 7 10 2024, 5 jours, 2 adultes, 1 enfant, 700 dinars, nheb el bus l Tunis",
+   "entities": [
+    {
+     "text": "7 10 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3i7eb n9addar el ferri l Djerba 12-15 mars 2025, 4 jours, 2 adults, budget 500 €",
+   "entities": [
+    {
+     "text": "12-15 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ana w 5 l 6 f 2024, 7 jours, 4 adultes, 3 enfants, budget 2000 dinars, besh n3tiw el metro l Vienne",
+   "entities": [
+    {
+     "text": "f 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adultes, 3 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9addar 15-20 avril 2025, 5 jours, 2 adultes, 800 dinars, louage l New York",
+   "entities": [
+    {
+     "text": "15-20 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sahha 3andkom 7 12 2025, 3 jours, 2 adultes, 1000 € budget, bus l Tunis",
+   "entities": [
+    {
+     "text": "7 12 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el train l Dubaï 20 mars 2026, 2 adultes, 1 enfant, 1500 dinars budget",
+   "entities": [
+    {
+     "text": "20 mars 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb el ferry l Bali 10-15 juillet 2024, 6 jours, 3 adultes, 2000 € budget",
+   "entities": [
+    {
+     "text": "10-15 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ana w 5 l 6 f 2025, 4 jours, 2 adults, 600 dinars budget, louage l Hammamet",
+   "entities": [
+    {
+     "text": "f 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el bus l Le Caire 1-4 mai 2026, 4 jours, 1 adulte, 300 dinars budget",
+   "entities": [
+    {
+     "text": "1-4 mai 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Taw7i n9addar el train l Munich 5 10 2024, 3 jours, 2 adults, 900 € budget",
+   "entities": [
+    {
+     "text": "5 10 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3i7eb n9addar el ferry l Djerba 25-30 juin 2025, 6 jours, 2 adultes, 700 dinars budget",
+   "entities": [
+    {
+     "text": "25-30 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el metro l Vienne 10 12 2024, 4 jours, 3 adults, 1200 € budget",
+   "entities": [
+    {
+     "text": "10 12 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sahha 3andkom 15 8 2025, 5 jours, 2 adultes, 1000 dinars, louage l New York",
+   "entities": [
+    {
+     "text": "15 8 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb el train l Tunis 3-5 septembre 2024, 3 jours, 1 adulte, 400 € budget",
+   "entities": [
+    {
+     "text": "3-5 septembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "400 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el ferry l Bali 20 24 octobre 2025, 5 jours, 4 adults, 1500 dinars budget",
+   "entities": [
+    {
+     "text": "20 24 octobre 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Ana w 2 l 3 f 2024, 2 jours, 2 adultes, 300 dinars budget, bus l Hammamet",
+   "entities": [
+    {
+     "text": "f 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el train l Le Caire 5 7 2025, 4 jours, 1 adulte, 500 € budget",
+   "entities": [
+    {
+     "text": "5 7 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Taw7i n9addar el ferry l Djerba 10-12 novembre 2024, 3 jours, 2 adults, 600 dinars budget",
+   "entities": [
+    {
+     "text": "10-12 novembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el metro l Munich 15 20 2025, 5 jours, 3 adults, 1300 € budget",
+   "entities": [
+    {
+     "text": "15 20 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1300 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Munich",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb el train l Dubaï 5-9 décembre 2024, 6 jours, 4 adults, 2000 dinars budget",
+   "entities": [
+    {
+     "text": "5-9 décembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sahha 3andkom 12 15 mars 2026, 4 jours, 2 adultes, 900 dinars budget, louage l Vienne",
+   "entities": [
+    {
+     "text": "12 15 mars 2026",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bghit el ferry l New York 1-5 avril 2025, 5 jours, 3 adultes, 1800 € budget",
+   "entities": [
+    {
+     "text": "1-5 avril 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "New York",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

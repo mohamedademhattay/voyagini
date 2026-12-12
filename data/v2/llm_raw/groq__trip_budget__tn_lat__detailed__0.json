@@ -1,0 +1,560 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "trip_budget",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:48:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « trip_budget » (catégorie travel_planning) — estimer le budget total d'un voyage.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : itinerary, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Berlin, Santorin, Barcelone, Doha, Paris, Monastir, Kélibia, Naples, Mahdia, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "A nheb na3raf sh7a l budget total 3la safra 7fifa l 30 mars 2025 5 nuits a Paris, 2 adultes, 1 enfant, budget 2000 €",
+   "entities": [
+    {
+     "text": "30 mars 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb n7ot l trip l 15-20 avril 2024 f Berlin, 3 nuits, 3 adultes, 2 enfants, 3500 dinars",
+   "entities": [
+    {
+     "text": "15-20 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes, 2 enfants",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed wa n3ayet 3la b7t l budget mta3 trip l 2 jn l 5i7an 2025 f Monastir, 1 adult, 1500 €",
+   "entities": [
+    {
+     "text": "2 jn l 5i7an 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Mchou nheb n9addar l budget mta3 7yem 4 l 20/09/2024 f Santorin, 4 adults, 1800 €",
+   "entities": [
+    {
+     "text": "20/09/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "7yem 4",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "4 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch na3ref sh7a l budget 3la safra f Doha, 6 jours, 2 adultes, 2000 dinars",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "6 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ayet 3la budget mta3 trip l 12-18 octobre 2023 f Barcelone, 2 adultes, 1 enfant, 2200 €",
+   "entities": [
+    {
+     "text": "12-18 octobre 2023",
+     "label": "DATE"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7ot l budget 3la safra f Kélibia l 1-5 juillet 2024, 1 adulte, 900 dinars",
+   "entities": [
+    {
+     "text": "1-5 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9addar l budget total 3la trip l 30/11/2023 f Naples, 3 nuits, 2 adultes, 1 enfant, 2500 €",
+   "entities": [
+    {
+     "text": "30/11/2023",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed w b9adech 3la budget mta3 safra f Mahdia, 5 jours, 2 adultes, 1000 dinars",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7ab n3ayet 3la budget mta3 3-5 jn 2024 f Charm el-Cheikh, 2 adultes, 800 €",
+   "entities": [
+    {
+     "text": "3-5 jn 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9addar sh7a l budget mta3 safra 12/02/2025 f Berlin, 4 nuits, 3 adultes, 1 enfant, 2800 dinars",
+   "entities": [
+    {
+     "text": "12/02/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed wa t7eb 3la budget mta3 trip 15-20 mars 2024 f Paris, 1 adult, 1200 €",
+   "entities": [
+    {
+     "text": "15-20 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9addar l budget total 3la safra 10/04/2023 f Santorin, 5 nuits, 2 adultes, 1500 €",
+   "entities": [
+    {
+     "text": "10/04/2023",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T7eb 3la budget mta3 trip l 1-4 mai 2024 f Doha, 3 jours, 2 adultes, 1700 dinars",
+   "entities": [
+    {
+     "text": "1-4 mai 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed, nheb n3ayet 3la budget mta3 safra 20-25 juin 2025 f Barcelone, 2 adultes, 1 enfant, 2100 €",
+   "entities": [
+    {
+     "text": "20-25 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9addar l budget mta3 trip 5-7 juillet 2024 f Kélibia, 1 adulte, 700 dinars",
+   "entities": [
+    {
+     "text": "5-7 juillet 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adulte",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ayet 3la budget mta3 safra 15-20 octobre 2025 f Naples, 4 nuits, 3 adultes, 2500 €",
+   "entities": [
+    {
+     "text": "15-20 octobre 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed w n9addar sh7a l budget mta3 3-5 jn 2023 f Mahdia, 2 adultes, 600 dinars",
+   "entities": [
+    {
+     "text": "3-5 jn 2023",
+     "label": "DATE"
+    },
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "600 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7ot l budget mta3 safra 1-6 novembre 2024 f Charm el-Cheikh, 2 adultes, 1 enfant, 800 €",
+   "entities": [
+    {
+     "text": "1-6 novembre 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "T7eb 3la budget mta3 trip 10-15 décembre 2025 f Berlin, 5 nuits, 2 adultes, 3000 dinars",
+   "entities": [
+    {
+     "text": "10-15 décembre 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed, nheb n9addar budget mta3 safra 22-27 janvier 2024 f Paris, 1 adult, 1100 €",
+   "entities": [
+    {
+     "text": "22-27 janvier 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7ot l budget mta3 trip 5-9 février 2024 f Santorin, 3 nuits, 2 adultes, 1800 €",
+   "entities": [
+    {
+     "text": "5-9 février 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 nuits",
+     "label": "DURATION"
+    },
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ayet 3la budget mta3 safra 30 mars - 4 avril 2024 f Doha, 4 jours, 3 adultes, 2000 dinars",
+   "entities": [
+    {
+     "text": "30 mars - 4 avril 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "4 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Ana wa7ed w n9addar sh7a l budget mta3 3-6 jn 2024 f Barcelone, 2 adultes, 1 enfant, 2200 €",
+   "entities": [
+    {
+     "text": "3-6 jn 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    },
+    {
+     "text": "2 adultes, 1 enfant",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "2200 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

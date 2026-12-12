@@ -1,0 +1,184 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "guided_circuit",
+ "language": "en",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:22:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « guided_circuit » (catégorie packages) — circuit touristique, excursion guidée, tour de plusieurs étapes (désert, ksour...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : package_tour, tourist_activities, itinerary.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lisbonne, Budapest, Hammamet, Istanbul, Égypte, Cappadoce, Tunis, Kélibia, Barcelone, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hey, looking to book a guided circuit through the desert with a local expert next month for 2 persons.",
+   "entities": [
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "2 persons",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Wanna do a multi-city guided tour starting from Tunis down to the south, maybe 7 days long.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Any multi-stop guided trip packages available for Budapest and surrounding areas this autumn?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "this autumn",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Planning a guided circuit around Cappadoce in spring, total budget around 1200 euros for me and my wife.",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "1200 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "me and my wife",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you organize a full guided circuit in Espagne for a group of 5?",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Im searching for a guided cultural circuit across multiple historical sites in Égypte this winter.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "this winter",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "We need a 5-day guided circuit starting from Hammamet to explore the old ksour.",
+   "entities": [
+    {
+     "text": "5-day",
+     "label": "DURATION"
+    },
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Got any guided circuit deals that cover Istanbul and nearby regions?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Thinking about a 10 days guided circuit in Espagne, departing early July for solo traveler.",
+   "entities": [
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    },
+    {
+     "text": "early July",
+     "label": "DATE"
+    },
+    {
+     "text": "solo traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please show me some options for a guided circuit from Lisbonne to Barcelone.",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "Barcelone",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a 4 days guided circuit near Kélibia for a family of 4 max 800 dinars.",
+   "entities": [
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Show me a complete guided circuit package including transport and guide for Égypte.",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

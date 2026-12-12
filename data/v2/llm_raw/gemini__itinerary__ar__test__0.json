@@ -1,0 +1,180 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "intent": "itinerary",
+ "language": "ar",
+ "style": "test",
+ "rep": 0,
+ "created": "2026-12-10T19:34:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 12 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; évite les tournures les plus banales.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Italie, Malaisie, Zanzibar, Douz, Tataouine, Athènes, Sousse, Espagne, Lyon (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "بر بالله أحب خطة رحلة لزيارة روما لمدة 4 أيام في الشهر الجاي.",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نححب نعمل برنامج متكامل لرحلتنا إلى إيطاليا، عنا جمعة كاملة غادي.",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعة كاملة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنia البرنامج المناسب لعائلة فيها 3 أشخاص ماشيين لـ ماليزيا جمعتين؟",
+   "entities": [
+    {
+     "text": "3 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "جمعكتين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "برنامج سياحي لـ زنجبار في الصيف، اعطيني تفاصيل كل يوم.",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عايز جدول مفصل لزيارة دوز وتطاوين في الصحراء، قاعدين 5 أيام.",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    },
+    {
+     "text": "تطاوين",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "اريد مسار رحلة يومي إلى أثينا، سنقضي أسبوعا كاملا هناك مع زوجتي.",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعا كاملا",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "تحب نعمل عطلة في سousse، ممكن تحطلي برنامج متاع 3 ليالي؟",
+   "entities": [
+    {
+     "text": "سousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عطني اقتراح برنامج في إسبانيا مدة عشرة أيام لشخصين.",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "عشرة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب ننظم سياحة في ليون، اعد لي جدولا للأنشطة لمدة 4 أيام.",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نقسم وقتي في روما وأنا قاعد فيها سيمانتي؟",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "سيمانتي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أعطني تفاصيل برنامج الرحلة يوما بيوم نحو إيطاليا لفترة العيد.",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "العيد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تصميم مسار سياحي متكامل وموزع على الأيام لرحلة نحو ماليزيا.",
+   "entities": [
+    {
+     "text": "ماليزيا",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

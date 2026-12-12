@@ -1,0 +1,429 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:38:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Naples, Le Caire, Antalya, Égypte, Bruxelles, Santorin, Kairouan, Grèce, Marseille, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "How much does a round‑trip ticket to Naples cost for two adults in June?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the price for a one‑way flight from Marseille to Antalya for a single traveler?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "single",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the fare for a business class seat from Brussels to Cairo next month?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need the cost of an economy ticket from Santorini to Kuala Lumpur for a family of four in July.",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Price estimate for a direct flight from Athens to Egypt for 1 adult in September?",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How expensive is a cheap flight from Kairouan to Greece for two people in the winter season?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Greece",
+     "label": "LOC"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "two people",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the ticket price for a 5‑day trip from Marseille to Antalya for a couple?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Give me the cost of a flight from Brussels to Naples for three adults in early May.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "early May",
+     "label": "DATE"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How much would a last‑minute ticket from Cairo to Santorini cost for a solo traveler?",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Can you provide the fare for a round‑trip from Athens to Kuala Lumpur for 2 kids and 2 adults in August?",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "2 kids and 2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the price of a one‑way ticket from Kairouan to Naples for a business traveler in December?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "business traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How much does a flight from Marseille to Egypt cost for a family of three in the spring?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "spring",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need the cost for a direct flight from Brussels to Antalya for 1 adult in October.",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What is the fare for a round‑trip flight from Naples to Kuala Lumpur for two seniors?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Kuala Lumpur",
+     "label": "LOC"
+    },
+    {
+     "text": "two seniors",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the price of a cheap ticket from Cairo to Athens for a student traveling in June?",
+   "entities": [
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "June",
+     "label": "DATE"
+    },
+    {
+     "text": "student",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How much would a business class seat from Brussels to Egypt cost for one executive?",
+   "entities": [
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "one executive",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What does a 7‑day round‑trip from Santorini to Marseille cost for a couple in November?",
+   "entities": [
+    {
+     "text": "Santorini",
+     "label": "LOC"
+    },
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Give me the price for a flight from Athens to Kairouan for a family of five in the holiday season.",
+   "entities": [
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "holiday season",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "How expensive is a last‑minute ticket from Marseille to Brussels for a solo traveler?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the fare for a direct flight from Naples to Cairo for two adults in early March?",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "Cairo",
+     "label": "LOC"
+    },
+    {
+     "text": "early March",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please provide the cost of a round‑trip flight from Antalya to Brussels for a family of four in May.",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "Brussels",
+     "label": "LOC"
+    },
+    {
+     "text": "May",
+     "label": "DATE"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

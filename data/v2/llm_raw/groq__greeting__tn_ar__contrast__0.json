@@ -1,0 +1,88 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "greeting",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:36:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "السلام عليكم، كيف حالكم؟",
+   "entities": []
+  },
+  {
+   "text": "أهلا وسهلا، شنوّة الأخبار؟",
+   "entities": []
+  },
+  {
+   "text": "مرحبا، نحب نبدأ الحديث",
+   "entities": []
+  },
+  {
+   "text": "أهلاً، شنوّة الحالة؟",
+   "entities": []
+  },
+  {
+   "text": "صباح الخير، نحب نسأل",
+   "entities": []
+  },
+  {
+   "text": "يا جماعة، كيف الحال؟",
+   "entities": []
+  },
+  {
+   "text": "هلا يا أصدقاء، شنوّة الأخبار اليوم؟",
+   "entities": []
+  },
+  {
+   "text": "صباح السعادة، كيفك؟",
+   "entities": []
+  },
+  {
+   "text": "سلام، نحب نبدأ الدردشة",
+   "entities": []
+  },
+  {
+   "text": "مرحباً، شنوّة الجديد؟",
+   "entities": []
+  },
+  {
+   "text": "يا حبايبي، كيف الأحوال؟",
+   "entities": []
+  },
+  {
+   "text": "هلا هلا، نحب نسألكم عن يومكم",
+   "entities": []
+  },
+  {
+   "text": "أهلاً وسهلاً، شنوّة الأخبار؟",
+   "entities": []
+  },
+  {
+   "text": "صباح الخير يا ناس، شنوّة الأخبار؟",
+   "entities": []
+  },
+  {
+   "text": "يا جماعة، كيف حالكم اليوم؟",
+   "entities": []
+  },
+  {
+   "text": "سلام، شنوّة الحكاية؟",
+   "entities": []
+  },
+  {
+   "text": "أهلاً وسهلا، كيف حالكم؟",
+   "entities": []
+  },
+  {
+   "text": "مرحباً، شنوّة الأخبار؟",
+   "entities": []
+  },
+  {
+   "text": "يا جماعة، كيف الأحوال؟",
+   "entities": []
+  }
+ ]
+}

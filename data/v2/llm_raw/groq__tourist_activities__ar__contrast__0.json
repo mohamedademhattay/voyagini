@@ -1,0 +1,255 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "tourist_activities",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:59+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « tourist_activities » (catégorie activities) — activités et choses à faire sur place.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : museum_attraction.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Bangkok, Berlin, Bali, Kuala Lumpur, Marrakech, Paris, Maroc, Barcelone, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في حجز جولة سفاري في المغرب هذا الصيف",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة رحلة ركوب القوارب في بالي لمدة أسبوع؟",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "كم",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني تعديل موعد زيارة كوالالمبور في 12 مارس؟",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن رحلة مشي على الرمال في مراكش مع 3 أفراد",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز جولة بالدراجات في برشلونة في الأسبوع القادم",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر رحلة الغوص في بانكوك مع شخص واحد؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن أنشطة استكشاف المدينة في برلين لحد يوم 20 فبراير",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "20 فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد حجز جولة معجزة في إيطاليا لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن أسعار الغداء في أندلس مع عائلة من 4",
+   "entities": [
+    {
+     "text": "أندلس",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلة من 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يوجد خصم على جولة الطيران إلى باريس للزوجين؟",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد ترتيب رحلة معجزة للتمثال الحر في القاهرة",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى ستبدأ الجولات الليلية في جزر المالديف؟",
+   "entities": [
+    {
+     "text": "جزر المالديف",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف أستأجر دراجة في طوكيو لحد يوم 15 أغسطس؟",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز نشاط تسلق الجبال في أنطاليا مع 2 أشخاص",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أود معرفة تكلفة جولة السفاري في سافانا مع 6 أفراد",
+   "entities": [
+    {
+     "text": "سافانا",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج معلومات عن رحلات الطيران إلى دبي مع شخصان",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصان",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز جولة قوارب في جزيرة بالي لثلاثة أيام",
+   "entities": [
+    {
+     "text": "جزيرة بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر رحلة طيران إلى سانت بارتلمون مع 2 شقيقات؟",
+   "entities": [
+    {
+     "text": "سانت بارتلمون",
+     "label": "LOC"
+    },
+    {
+     "text": "2 شقيقات",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد حجز جولة غوص في جزر سيشل في أغسطس",
+   "entities": [
+    {
+     "text": "جزر سيشل",
+     "label": "LOC"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

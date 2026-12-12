@@ -1,0 +1,631 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "package_tour",
+ "language": "en",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-10T19:21:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « package_tour » (catégorie packages) — voyage organisé, séjour tout compris, formule avec vol + hôtel, omra.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : guided_circuit, destination_recommendation.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Hammamet, Berlin, Djerba, Munich, Istanbul, Genève, Montréal, Doha, Médine, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I am planning a 10-day all-inclusive package to Hammamet next April, with a budget of 1800 € for two adults and one child.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "next April",
+     "label": "DATE"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Could you arrange a week-long trip to Istanbul with flights and a 4-star hotel, for a family of four, priced under 2500 €?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "week-long",
+     "label": "DURATION"
+    },
+    {
+     "text": "under 2500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I would love an all-inclusive package to Djerba from June 15th to 22nd, including a private transfer, for three adults.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "June 15th to 22nd",
+     "label": "DATE"
+    },
+    {
+     "text": "all-inclusive package",
+     "label": "LOC"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Please propose a 12-day tour in Munich, starting early July, for a couple on a budget of 2000 € including airfare and accommodation.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "12-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "early July",
+     "label": "DATE"
+    },
+    {
+     "text": "budget of 2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "a couple",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a 5-night package to Genève in September, with flights and a 3-star hotel, for a single traveler.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "5-night package",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "flights and a 3-star hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need an all-inclusive 7-day getaway to Berlin in winter, for two adults, spending no more than 1400 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "7-day getaway",
+     "label": "DURATION"
+    },
+    {
+     "text": "winter",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1400 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a 9-day trip to Doha with included flights and a boutique hotel, for a family of five, by the end of May.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "9-day trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "included flights and a boutique hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "by the end of May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book me a 14-day all-inclusive package to Médine in November, for four adults, with a total cost around 3000 €?",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "14-day all-inclusive package",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "four adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "3000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for a 6-night package to Vienne in late October, with flight tickets included, for two adults and one child, budget 1600 €.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "6-night package",
+     "label": "DURATION"
+    },
+    {
+     "text": "late October",
+     "label": "DATE"
+    },
+    {
+     "text": "flight tickets included",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults and one child",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1600 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please suggest a 10-day all-inclusive itinerary to Montréal in March, for a couple, with airfare and 4-star accommodation, under 2000 €.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "10-day all-inclusive itinerary",
+     "label": "DURATION"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "airfare and 4-star accommodation",
+     "label": "LOC"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I want a 5-day package to Hammamet during the summer, for a single person, including hotel and meals, budget 900 €.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "5-day package",
+     "label": "DURATION"
+    },
+    {
+     "text": "summer",
+     "label": "DATE"
+    },
+    {
+     "text": "single person",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you organize a 7-night stay in Berlin, starting April 5th, for two adults, all-inclusive with flights, not exceeding 1200 €?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "7-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "April 5th",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "all-inclusive with flights",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I wish to book a 13-day package to Munich in late December, for a family of six, with flights and a hotel, budget 3500 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "13-day package",
+     "label": "DURATION"
+    },
+    {
+     "text": "late December",
+     "label": "DATE"
+    },
+    {
+     "text": "family of six",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "flights and a hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "3500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a 4-night all-inclusive trip to Djerba in early June, for two adults, with meals included, budget 700 €.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "4-night all-inclusive trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "early June",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Propose a 9-day tour to Doha in September, including airfare, a 3-star hotel, for a couple, budget 1900 €.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "9-day tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "September",
+     "label": "DATE"
+    },
+    {
+     "text": "airfare, a 3-star hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1900 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I am searching for a 12-day package to Médine in February, for a single traveler, all-inclusive with flights, budget 2800 €.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "12-day package",
+     "label": "DURATION"
+    },
+    {
+     "text": "February",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "all-inclusive with flights",
+     "label": "LOC"
+    },
+    {
+     "text": "2800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a 5-night stay in Vienne in July for three adults, with included meals and flights, not more than 1500 €?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5-night stay",
+     "label": "DURATION"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    },
+    {
+     "text": "three adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "included meals and flights",
+     "label": "LOC"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a 7-day all-inclusive vacation to Montréal in late September, for a family of four, flights and hotel, budget 2500 €.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "7-day all-inclusive vacation",
+     "label": "DURATION"
+    },
+    {
+     "text": "late September",
+     "label": "DATE"
+    },
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "flights and hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Seeking a 8-night package to Berlin in November, including airfare and a 4-star hotel, for two adults, with a budget of 1700 €.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "8-night package",
+     "label": "DURATION"
+    },
+    {
+     "text": "November",
+     "label": "DATE"
+    },
+    {
+     "text": "airfare and a 4-star hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1700 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Arrange a 10-day all-inclusive trip to Munich in August for a couple, flights included, budget 2100 €.",
+   "entities": [
+    {
+     "text": "Munich",
+     "label": "LOC"
+    },
+    {
+     "text": "10-day all-inclusive trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "August",
+     "label": "DATE"
+    },
+    {
+     "text": "couple",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "flights included",
+     "label": "LOC"
+    },
+    {
+     "text": "2100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Please book a 6-night package to Doha in October, for one adult, including meals and flights, budget 1100 €.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "6-night package",
+     "label": "DURATION"
+    },
+    {
+     "text": "October",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "including meals and flights",
+     "label": "LOC"
+    },
+    {
+     "text": "1100 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I wish to book a 14-day all-inclusive excursion to Médine in December, for a family of five, with airfare and hotel, budget 4000 €.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "14-day all-inclusive excursion",
+     "label": "DURATION"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    },
+    {
+     "text": "family of five",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "airfare and hotel",
+     "label": "LOC"
+    },
+    {
+     "text": "4000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a 3-night package to Genève in early November, for two adults, flights and meals included, budget 600 €.",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    },
+    {
+     "text": "3-night package",
+     "label": "DURATION"
+    },
+    {
+     "text": "early November",
+     "label": "DATE"
+    },
+    {
+     "text": "two adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "flights and meals included",
+     "label": "LOC"
+    },
+    {
+     "text": "600 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

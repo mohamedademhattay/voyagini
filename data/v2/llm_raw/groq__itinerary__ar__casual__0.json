@@ -1,0 +1,393 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "itinerary",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:23:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « itinerary » (catégorie travel_planning) — construire un programme ou un itinéraire jour par jour.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : trip_budget.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Japon, Sousse, New York, Douz, Séville, Kuala Lumpur, Athènes, Bali, Rome, La Mecque (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل يمكنك عمل برنامج لرحلة 5 أيام إلى سوسة في الصيف؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج جدول يومي لزيارة اليابان في أبريل",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "مسار 3 أيام في نيويورك لعائلة من 4",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلة من 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد برنامج لرحلة إلى دووز مع صديقي",
+   "entities": [
+    {
+     "text": "دووز",
+     "label": "LOC"
+    },
+    {
+     "text": "صديقي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كيف ننظم جدول زيارة إشبيلية لمدة أسبوعين؟",
+   "entities": [
+    {
+     "text": "إشبيلية",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "برنامج يومي لروما في شهر مايو لشخصين",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "عايز مسار ل 4 ايام في كوالالمبور",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ايام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "جدول رحلتي إلى بالي مع عائلتي",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل ممكن تخطيط يومي لمكة المكرمة في رمضان؟",
+   "entities": [
+    {
+     "text": "مكة المكرمة",
+     "label": "LOC"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج برنامج 6 ايام لسوسة مع 2 بالغين",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "6 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "ممكن تخطيط يوم لزيارة أثينا في الصيف؟",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "خططلي رحلة 7 ايام لروما مع صديقتين",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "7 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "صديقتين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد برنامج سريع لزيارة اليابان في الشتاء",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "الشتاء",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "جدول 3 أيام في نيويورك للزوجين",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "خطط لي مسار يومي لدوز في فصل الربيع",
+   "entities": [
+    {
+     "text": "دووز",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عايز برنامج ل5 ايام في كوالالمبور مع 3 اطفال",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 اطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نقترح لي جدول لرحلة إلى إشبيلية لمدة اسبوع",
+   "entities": [
+    {
+     "text": "إشبيلية",
+     "label": "LOC"
+    },
+    {
+     "text": "اسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "ممكن تخطيط 2 يوم لزيارة بالي مع شريك",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 يوم",
+     "label": "DURATION"
+    },
+    {
+     "text": "شريك",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "احتاج برنامج يومي لرحلة مكة في شهر رجب",
+   "entities": [
+    {
+     "text": "مكة",
+     "label": "LOC"
+    },
+    {
+     "text": "رجب",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيف نعمل جدول لرحلة 10 أيام لأثينا مع 2 بالغين",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 بالغين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "مخطط يومي لروما في الربيع ل 3 اشخاص",
+   "entities": [
+    {
+     "text": "روما",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    },
+    {
+     "text": "3 اشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن جدول 4 ايام لسوسة للزوجين؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "برنامج سهل لزيارة نيويورك في شهر يونيو لشخص واحد",
+   "entities": [
+    {
+     "text": "نيويورك",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "خططلي مسار 8 ايام في اليابان مع عائلتي",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "8 ايام",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "محتاج جدول 5 أيام في كوالالمبور للزوجين",
+   "entities": [
+    {
+     "text": "كوالالمبور",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

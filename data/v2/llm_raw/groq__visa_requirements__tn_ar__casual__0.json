@@ -1,0 +1,347 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "visa_requirements",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:28:46+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Budapest, Vienne, Zanzibar, La Mecque, Antalya, Naples, Cappadoce, Montréal, Séville, Amsterdam (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "برشا حاب نعرف إذا لازمني فيزا لــBudapest؟",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لـAntalya شهر مارس، الفيزا صعيبة؟",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قادر تقوللي شنوة الورق اللازم للفيزا لــZanzibar",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل سفرة لــLa Mecque في رمضان، نحتاج فيزا؟",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "رمضان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "فيزا نونت للـNaples ولا لا؟",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلف الفيزا لــCappadoce للزوجين؟",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف وقتاش نجم نطلب الفيزا لــMontréal",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الوثائق المطلوبة للفيزا لــSeville؟",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لــAmsterdam في الصيف، الفيزا صارت ولا لا",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى فيزا لــBudapest 5 أيام، ينجح ولا لا",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل فيزا لــAntalya مع 2 اطفال",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اطفال",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "قادر تقوللي شنو الأوراق للفيزا لــZanzibar ؟",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مستعجل نحب فيزا لــLa Mecque قبل العيد",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "العيد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل فيزا للـNaples للزوجة وحدها",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف كم الفيزا لــCappadoce للثلاثة",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب سفرة لــMontréal في خريف، الفيزا صعيبة؟",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "خريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "فيزا Seville للستة أيام، شنو الوثائق؟",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "ستة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على فيزا Amsterdam للزوجين بميزانية 1200 يورو",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "قادر تقوللي إذا لازمني فيزا لــBudapest ولا لا؟",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل فيزا لــAntalya في شهر جوان",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "جوان",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كم مدة الفيزا لــZanzibar للزوجة؟",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نستنى الفيزا لــLa Mecque 2 اسابيع",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "2 اسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الفيزا للـNaples للزوجين؟",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "فيزا Cappadoce للثلاثة أيام، كيفاش نعملها؟",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف وثائق الفيزا لــMontréal للوالدين",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "الوالدين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على فيزا Seville للزوجة بس 800 دينار",
+   "entities": [
+    {
+     "text": "Seville",
+     "label": "LOC"
+    },
+    {
+     "text": "الزوجة",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل فيزا Amsterdam لــ 4 اشخاص في الصيف",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "4 اشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

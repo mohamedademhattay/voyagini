@@ -1,0 +1,307 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_booking",
+ "language": "ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:29:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Londres, Cappadoce, Monastir, Djerba, Dubaï, Alger, Grèce, Nice, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد حجز رحلة طيران من مونستير إلى باريس في الأول من يوليو",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    },
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "أول من يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني حجز تذكرة طيران إلى دجربا لشخصين في نهاية الشهر؟",
+   "entities": [
+    {
+     "text": "دجربا",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "نهاية الشهر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لحجز رحلة طيران مباشرة من لندن إلى دُبي في 15 أغسطس",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد تأكيد حجز طيران من الجزائر إلى أنطاليا في منتصف سبتمبر",
+   "entities": [
+    {
+     "text": "الجزائر",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "منتصف سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن حجز طيران من برلين إلى نيس لشهر أكتوبر؟",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "نيس",
+     "label": "LOC"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لحجز رحلة طيران من صفاقس إلى القاهرة مع سفر لشخصين",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    },
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز تذكرة طيران إلى إسبانيا لشهر فبراير",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "فبراير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران إلى كابادوكيا في شهر سبتمبر مع إقامتك",
+   "entities": [
+    {
+     "text": "كابادوكيا",
+     "label": "LOC"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران من تونس إلى مدريد في نهاية أبريل",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران إلى جنيف لشهر يونيو مع فندق",
+   "entities": [
+    {
+     "text": "جنيف",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز رحلة طيران من تونس إلى أنطاليا في 20 نوفمبر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "20 نوفمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز تذكرة طيران إلى مونستر لشهر يناير",
+   "entities": [
+    {
+     "text": "مونستر",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران من برلين إلى دُبي في 5 ديسمبر",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "دُبي",
+     "label": "LOC"
+    },
+    {
+     "text": "5 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران إلى سانت-تروبيه في يوليو مع تذكرة للعودة",
+   "entities": [
+    {
+     "text": "سانت-تروبيه",
+     "label": "LOC"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران من طهران إلى إسطنبول لشهر يونيو",
+   "entities": [
+    {
+     "text": "طهران",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في حجز تذكرة طيران إلى القاهرة مع إقامتك لمدة أسبوع",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران من ريو دي جانيرو إلى دبي في 10 مارس",
+   "entities": [
+    {
+     "text": "ريو دي جانيرو",
+     "label": "LOC"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "10 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز رحلة طيران من مراكش إلى أنطاليا لشهر يناير",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز طيران إلى برلين مع شقة للإقامة لمدة 3 أيام",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

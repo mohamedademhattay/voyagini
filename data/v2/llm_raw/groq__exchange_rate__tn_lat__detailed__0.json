@@ -1,0 +1,303 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "exchange_rate",
+ "language": "tn_lat",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:44:17+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « exchange_rate » (catégorie currency) — taux de change entre deux devises.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : currency_conversion.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Kifeh n9adar n3awdha 1000 TND b 1.5% fi l7arij?",
+   "entities": [
+    {
+     "text": "1000 TND",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1.5%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n7eb el taux de change pour 200 euros vers dollars américains",
+   "entities": [
+    {
+     "text": "200 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollars américains",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb 500$ bach n9adar na9is fih 50% 3la l7arij",
+   "entities": [
+    {
+     "text": "500$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "50%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Tawa 3andkom taux de change m3a 3% fee l7arij fi l3id?",
+   "entities": [
+    {
+     "text": "3%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 700 euros bach na5dem 7 marra?",
+   "entities": [
+    {
+     "text": "700 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa taux de change li n9adar ndir bih 3000 dinars fi euros?",
+   "entities": [
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "euros",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9ad 600$ 3la 1000 euros, kif n9adar n3awdha?",
+   "entities": [
+    {
+     "text": "600$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1000 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb na3raf el taux de change 2 dollars 3la 1 euro 9dim?",
+   "entities": [
+    {
+     "text": "2 dollars",
+     "label": "LOC"
+    },
+    {
+     "text": "1 euro",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 1500 TND bach na3ti l7arij 2%?",
+   "entities": [
+    {
+     "text": "1500 TND",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n5awel 400 euros l dollars fi l3id 2024?",
+   "entities": [
+    {
+     "text": "400 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollars",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom taux de change 1.1 li n9dar n3awdha fi l7arij?",
+   "entities": [
+    {
+     "text": "1.1",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "B9ed 2000 dinars bach ndir 30% fi l7arij?",
+   "entities": [
+    {
+     "text": "2000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "30%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9adar 150 euros fi dollars 9dim?",
+   "entities": [
+    {
+     "text": "150 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "dollars",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb el taux 1.3 3la 1 euro 9dim?",
+   "entities": [
+    {
+     "text": "1.3",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 euro",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 250$ bach ndir l7arij 5%?",
+   "entities": [
+    {
+     "text": "250$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "5%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "B9ad 800 euros fi l7arij 3la 1.4?",
+   "entities": [
+    {
+     "text": "800 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1.4",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9adar 500 TND 3la 0.9 l euros?",
+   "entities": [
+    {
+     "text": "500 TND",
+     "label": "BUDGET"
+    },
+    {
+     "text": "0.9 l euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb taux 1.2 3la 1 dollar?",
+   "entities": [
+    {
+     "text": "1.2",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 dollar",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 1000$ 9dim fi l7arij 10%?",
+   "entities": [
+    {
+     "text": "1000$",
+     "label": "BUDGET"
+    },
+    {
+     "text": "10%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "B9ad 150 euros bach ndir 25% l l7arij?",
+   "entities": [
+    {
+     "text": "150 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "25%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n9adar 3000 dinars 9dim bach na5dem 2% fi l7arij?",
+   "entities": [
+    {
+     "text": "3000 dinars",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2%",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7eb taux 1.25 3la 1 euro fi l7arij?",
+   "entities": [
+    {
+     "text": "1.25",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 euro",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B9ad 600 euros fi l7arij 4% 3la 1 dollar?",
+   "entities": [
+    {
+     "text": "600 euros",
+     "label": "BUDGET"
+    },
+    {
+     "text": "4%",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1 dollar",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

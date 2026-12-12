@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "greeting",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T20:08:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "sbah elkhir",
+   "entities": []
+  },
+  {
+   "text": "ahlein w marhaba",
+   "entities": []
+  },
+  {
+   "text": "3aslema",
+   "entities": []
+  },
+  {
+   "text": "salut kifek",
+   "entities": []
+  },
+  {
+   "text": "hey, labess?",
+   "entities": []
+  },
+  {
+   "text": "yo salam",
+   "entities": []
+  },
+  {
+   "text": "sba7 il7al?",
+   "entities": []
+  },
+  {
+   "text": "ahlen",
+   "entities": []
+  },
+  {
+   "text": "ch7alek",
+   "entities": []
+  },
+  {
+   "text": "salam 3likom",
+   "entities": []
+  },
+  {
+   "text": "hey wla kif?",
+   "entities": []
+  },
+  {
+   "text": "ahsen w sahha",
+   "entities": []
+  },
+  {
+   "text": "salut, 5ir?",
+   "entities": []
+  },
+  {
+   "text": "wesslet 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "3andkom salam",
+   "entities": []
+  },
+  {
+   "text": "mar7ba bik",
+   "entities": []
+  },
+  {
+   "text": "hey, kifeh el 7al",
+   "entities": []
+  },
+  {
+   "text": "sba7 lkhir",
+   "entities": []
+  },
+  {
+   "text": "salam, kif nji?",
+   "entities": []
+  },
+  {
+   "text": "ahlein w sahla",
+   "entities": []
+  },
+  {
+   "text": "hey, chnoua?",
+   "entities": []
+  },
+  {
+   "text": "ahlen w mar7ba",
+   "entities": []
+  },
+  {
+   "text": "sba7 w nhar",
+   "entities": []
+  },
+  {
+   "text": "ahsen, 3andek?",
+   "entities": []
+  },
+  {
+   "text": "hey, salam",
+   "entities": []
+  }
+ ]
+}

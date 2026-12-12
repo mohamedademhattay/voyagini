@@ -1,0 +1,92 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "greeting",
+ "language": "en",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:42:50+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Hello, I was wondering if you could help me with some travel info?",
+   "entities": []
+  },
+  {
+   "text": "Hi there, just wanted to say good morning!",
+   "entities": []
+  },
+  {
+   "text": "Hey, is anyone available to answer a quick question?",
+   "entities": []
+  },
+  {
+   "text": "Good afternoon, could you assist me with a few details?",
+   "entities": []
+  },
+  {
+   "text": "Greetings! I'm interested in learning more about your tours.",
+   "entities": []
+  },
+  {
+   "text": "Hi, can you tell me a bit about the packages you offer?",
+   "entities": []
+  },
+  {
+   "text": "Hey there, I’d like to get some advice on my upcoming trip.",
+   "entities": []
+  },
+  {
+   "text": "Hello! Could you please give me some guidance on travel options?",
+   "entities": []
+  },
+  {
+   "text": "Good day, I have a couple of queries regarding your services.",
+   "entities": []
+  },
+  {
+   "text": "Hi, I’m reaching out to see if you’re able to help me plan a vacation.",
+   "entities": []
+  },
+  {
+   "text": "Hey, I’d love some assistance with choosing a destination.",
+   "entities": []
+  },
+  {
+   "text": "Greetings, could you provide some initial information for me?",
+   "entities": []
+  },
+  {
+   "text": "Hello, I’m looking for a quick chat about travel possibilities.",
+   "entities": []
+  },
+  {
+   "text": "Hi there, I’d like to start a conversation about my travel plans.",
+   "entities": []
+  },
+  {
+   "text": "Good morning, can we discuss some travel ideas?",
+   "entities": []
+  },
+  {
+   "text": "Hey, I’m hoping to get some friendly advice on where to go.",
+   "entities": []
+  },
+  {
+   "text": "Hello, could you spare a moment to answer a few questions?",
+   "entities": []
+  },
+  {
+   "text": "Hi, I’d appreciate a brief intro to your travel services.",
+   "entities": []
+  },
+  {
+   "text": "Greetings, I’m curious about what you can offer for a holiday.",
+   "entities": []
+  },
+  {
+   "text": "Hey there, can we talk about possible trips I could take?",
+   "entities": []
+  }
+ ]
+}

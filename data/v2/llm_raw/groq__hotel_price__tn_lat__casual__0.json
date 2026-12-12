@@ -1,0 +1,345 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "tn_lat",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-11T18:45:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Doha, Turquie, Monastir, Charm el-Cheikh, Égypte, Lisbonne, Douz, Tunis, Malte, Prague (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chnowa thaman l hotel fi Monastir le 12 juin?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "b9a le prix lyoum 5 nights fi Doha?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom offre 300 dinars le chambre?",
+   "entities": [
+    {
+     "text": "300 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al 3andkom tarif pour 2 adultes a Lisbonne",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3aref thaman l hotel fi Charm el-Cheikh 7 jours",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "7 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kifach n9adar n9ra le prix lyoum?",
+   "entities": []
+  },
+  {
+   "text": "b9adech le chambre a 4 personnes a Malte",
+   "entities": [
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom discount 200 € pour 3 nights fi Prague?",
+   "entities": [
+    {
+     "text": "200 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih thaman l hotel fi Douz?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar na3ref thaman l hotel pour 1 personne a Tunis?",
+   "entities": [
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit price l hotel a 5 nights in Egypte",
+   "entities": [
+    {
+     "text": "5 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom 1500 € le chambre 2 adults a Madrid?",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Madrid",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnowa thaman l hotel le 20 fevrier a Tunis",
+   "entities": [
+    {
+     "text": "20 fevrier",
+     "label": "DATE"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a thaman l chambre fi Doha 3 days",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar n7seb thaman l hotel li ykoun 800 dinars?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom tarif spécial pour 4 nights a Lisbonne?",
+   "entities": [
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3ref thaman l hotel fi Charm el-Cheikh le 15 mars",
+   "entities": [
+    {
+     "text": "15 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "kif n7seb thaman l chambre le 2 adults a Malte?",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih l prix lhotel fi Douz le 5 days?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "b9a thaman l hotel fi Prague le 10 June",
+   "entities": [
+    {
+     "text": "10 June",
+     "label": "DATE"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom thaman l hotel fi Monastir le 3 nights?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "3 nights",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9dar n3arf thaman l hotel 7 days a Tunis?",
+   "entities": [
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bghit tarif lhotel fi Egypte le 2 adults 1 week",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chbih thaman l hotel fi Doha 4 nights 500 €?",
+   "entities": [
+    {
+     "text": "4 nights",
+     "label": "DURATION"
+    },
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Doha",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9a l prix l hotel fi Lisbonne le 20?",
+   "entities": [
+    {
+     "text": "Lisbon",
+     "label": "LOC"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "3andkom thaman l hotel a 6 days a Charm el-Cheikh?",
+   "entities": [
+    {
+     "text": "6 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

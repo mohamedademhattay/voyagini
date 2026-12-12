@@ -1,0 +1,335 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "currency_conversion",
+ "language": "ar",
+ "style": "detailed",
+ "rep": 0,
+ "created": "2026-12-11T18:50:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages complets et polis, souvent avec plusieurs détails : destination, dates, durée, budget (montant + devise), nombre de voyageurs (adultes, enfants).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أرغب في تحويل 5000 دينار تونسي إلى يورو لتغطية مصاريف رحلتي إلى باريس في شهر سبتمبر المقبل.",
+   "entities": [
+    {
+     "text": "5000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك تحويل 1200 دولار أمريكي إلى دينار تونسي لتأمين إقليدي في تونس خلال أسابيع أكتوبر؟",
+   "entities": [
+    {
+     "text": "1200 دولار أمريكي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تحويل 2000 يورو إلى دينار تونسي لتغطية نفقات إقليدي للرحلة القادمة.",
+   "entities": [
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك قل لي كم ستكلف تحويل 7500 دينار تونسي إلى شلن نيجيري لأغراض السفر في يناير.",
+   "entities": [
+    {
+     "text": "7500 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 3000 جنيه إسترليني إلى دينار تونسي لتغطية تكاليف الإقامة في تونس خلال الشهر المقبل.",
+   "entities": [
+    {
+     "text": "3000 جنيه إسترليني",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "من الممكن تحويل 6500 دينار تونسي إلى يورو لشراء تذاكر طيران خلال الربيع القادم؟",
+   "entities": [
+    {
+     "text": "6500 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تحويل 1500 دينار تونسي إلى دولارات أمريكية لتغطية مصاريف السفر في الصيف.",
+   "entities": [
+    {
+     "text": "1500 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد تحويل 2200 يورو إلى دينار تونسي لتغطية رحلة في يناير مع عائلتي من 4 أفراد.",
+   "entities": [
+    {
+     "text": "2200 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كيف يمكن تحويل 3000 دينار تونسي إلى جنيه سوداني لتغطية نفقات رحلة إلى الخرطوم في أغسطس؟",
+   "entities": [
+    {
+     "text": "3000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 8000 دينار تونسي إلى يورو لتمويل إقليدي في فرنسا خلال شهر يوليو.",
+   "entities": [
+    {
+     "text": "8000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "من فضلك، كيف أتحويل 2500 يورو إلى دينار تونسي قبل السفر في شهر مارس مع زوجتي؟",
+   "entities": [
+    {
+     "text": "2500 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تحويل 6000 دينار تونسي إلى جنيه إسترليني لتغطية رحلة إلى لندن خلال موسم الخريف المقبل.",
+   "entities": [
+    {
+     "text": "6000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "الخريف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 900 دينار تونسي إلى شلن كينيا لرحلة إلى كينيا خلال شهر يونيو مع صديق",
+   "entities": [
+    {
+     "text": "900 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يونيو",
+     "label": "DATE"
+    },
+    {
+     "text": "صديق",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "من الممكن تحويل 3500 دينار تونسي إلى يورو لتغطية إقليدي للرحلة المقبلة؟",
+   "entities": [
+    {
+     "text": "3500 دينار تونسي",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 4500 دينار تونسي إلى يورو لتغطية رحلة في شهر أكتوبر مع عائلتي من 3 أفراد",
+   "entities": [
+    {
+     "text": "4500 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تحويل 4000 دينار تونسي إلى جنيه سوداني لتغطية رحلة في نوفمبر مع زوجتي وأطفالنا",
+   "entities": [
+    {
+     "text": "4000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي وأطفالنا",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكن تحويل 2000 دينار تونسي إلى يورو لرحلة إلى إسبانيا خلال شهر مارس؟",
+   "entities": [
+    {
+     "text": "2000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 1200 دينار تونسي إلى يورو لتغطية رحلة قصيرة إلى بوسطن خلال شهر مايو مع زميل",
+   "entities": [
+    {
+     "text": "1200 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "مايو",
+     "label": "DATE"
+    },
+    {
+     "text": "زميل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "كيف أتحويل 7000 دينار تونسي إلى يورو لتغطية رحلة في ديسمبر مع عائلتي من 5 أفراد؟",
+   "entities": [
+    {
+     "text": "7000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد تحويل 3000 دينار تونسي إلى يورو لتغطية إقليدي في فرنسا خلال أسابيع يوليو",
+   "entities": [
+    {
+     "text": "3000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "يوليو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تحويل 500 دينار تونسي إلى دينار جزائري لتغطية رحلة في أغسطس مع أصدقائي",
+   "entities": [
+    {
+     "text": "500 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "أصدقائي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في تحويل 1000 دينار تونسي إلى شلن نيجيري لتغطية نفقات سفر في أكتوبر مع زوجتي",
+   "entities": [
+    {
+     "text": "1000 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "زوجتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "من الممكن تحويل 2500 دينار تونسي إلى يورو لتغطية رحلة في منتصف ديسمبر مع عائلتي",
+   "entities": [
+    {
+     "text": "2500 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

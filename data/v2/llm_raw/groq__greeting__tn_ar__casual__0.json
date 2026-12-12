@@ -1,0 +1,112 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "greeting",
+ "language": "tn_ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:23:51+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « greeting » (catégorie conversation) — salutation ou prise de contact (bonjour, salut, ça va ?).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : thanks_goodbye, human_agent.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "سلام",
+   "entities": []
+  },
+  {
+   "text": "هاي ، شنو حوالك؟",
+   "entities": []
+  },
+  {
+   "text": "يا صباح الخير",
+   "entities": []
+  },
+  {
+   "text": "مرحبا بيك",
+   "entities": []
+  },
+  {
+   "text": "عسلامة",
+   "entities": []
+  },
+  {
+   "text": "نحب نسألك حاجة",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نعمل حجز؟",
+   "entities": []
+  },
+  {
+   "text": "صباح النور",
+   "entities": []
+  },
+  {
+   "text": "أهلا وسهلا",
+   "entities": []
+  },
+  {
+   "text": "صباح الفل",
+   "entities": []
+  },
+  {
+   "text": "يا شنو تعمل",
+   "entities": []
+  },
+  {
+   "text": "صباح الخير يا جماعة",
+   "entities": []
+  },
+  {
+   "text": "هاي يا سيدي",
+   "entities": []
+  },
+  {
+   "text": "يا أخي شنو الأخبار",
+   "entities": []
+  },
+  {
+   "text": "سلااام",
+   "entities": []
+  },
+  {
+   "text": "عسلامة برشا",
+   "entities": []
+  },
+  {
+   "text": "يا سلاام",
+   "entities": []
+  },
+  {
+   "text": "صباحو",
+   "entities": []
+  },
+  {
+   "text": "يا نهاركم سعيد",
+   "entities": []
+  },
+  {
+   "text": "سلااام عليكم",
+   "entities": []
+  },
+  {
+   "text": "سلامات",
+   "entities": []
+  },
+  {
+   "text": "أهلا",
+   "entities": []
+  },
+  {
+   "text": "يا نهاركم بخير",
+   "entities": []
+  },
+  {
+   "text": "هلا وغلا",
+   "entities": []
+  },
+  {
+   "text": "صباح الخير يا صديقي",
+   "entities": []
+  }
+ ]
+}

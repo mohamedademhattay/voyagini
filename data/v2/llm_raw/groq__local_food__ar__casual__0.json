@@ -1,0 +1,216 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "local_food",
+ "language": "ar",
+ "style": "casual",
+ "rep": 0,
+ "created": "2026-12-10T19:22:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « local_food » (catégorie food) — plats et spécialités locales.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : restaurant_search.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages courts et familiers, comme tapés sur un téléphone : parfois sans ponctuation, sans accents, avec 1 ou 2 fautes de frappe dans environ un tiers des messages.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Le Caire, Dubaï, Nice, Lisbonne, Tunis, Prague, Maroc, Hammamet, Monastir (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد تجربة الطاجين التقليدي في مراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو أشهر طبق بحري في تونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تنصحوا بطاجين الدجاج في الدار البيضاء",
+   "entities": []
+  },
+  {
+   "text": "أحب المأكولات التونسية خاصة الكسكسي",
+   "entities": []
+  },
+  {
+   "text": "نقترح عليّ أكلات محلية في ليب",
+   "entities": [
+    {
+     "text": "ليب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن فطائر الساموسا في دبي",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو أحلى أكل في كاير؟",
+   "entities": [
+    {
+     "text": "كاير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحب الكسكسي في تونس برشا",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجرب الملوخية في ماراكش",
+   "entities": [
+    {
+     "text": "ماراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الأكلات التقليدية في براج",
+   "entities": [
+    {
+     "text": "براج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في نهار العطلة نحب ناكل طاجين في مراكش",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحوا عليّ أكلات حارة في مونستير",
+   "entities": [
+    {
+     "text": "مونستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد أكل محلي في ليون",
+   "entities": []
+  },
+  {
+   "text": "ما هو أحلى طعم في طاجين الحوت في ماراكش",
+   "entities": [
+    {
+     "text": "ماراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجرب الكسكس في حمامات",
+   "entities": [
+    {
+     "text": "حمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي شنو الأكل المشهور في ليبر",
+   "entities": [
+    {
+     "text": "ليبر",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب أطباق بحرية في دُباي",
+   "entities": [
+    {
+     "text": "دُباي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "الكسكسي باللحم في تونس يجنن",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنو أحلى مطبخ محلي في نيس",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نجرب الملوخية في ماراكس",
+   "entities": [
+    {
+     "text": "ماراكس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم مقترحات لأكلات سريعة في لزبن",
+   "entities": [
+    {
+     "text": "لزبن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أعطوني أسماء أطباق تونسية تقليدية",
+   "entities": []
+  },
+  {
+   "text": "أريد أطباق محلية في مراكش خلال أسبوع",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "فين نلقى طاجين في كايرو",
+   "entities": [
+    {
+     "text": "كايرو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقترحوا عليّ وجبة فطور تونسية",
+   "entities": []
+  },
+  {
+   "text": "نحب نجرب الفلفل الحار في الدار البيضاء",
+   "entities": []
+  }
+ ]
+}

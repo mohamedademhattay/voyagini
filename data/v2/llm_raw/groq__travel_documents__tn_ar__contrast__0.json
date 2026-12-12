@@ -1,0 +1,247 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "tn_ar",
+ "style": "contrast",
+ "rep": 0,
+ "created": "2026-12-11T18:35:43+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 20 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages volontairement PROCHES des intentions voisines citées plus haut (mêmes mots, même sujet), mais qui relèvent sans ambiguïté de l'intention demandée : l'indice décisif doit être présent (ex. « réserver / confirmer » pour une réservation, « combien » pour un prix, « annuler » pour une annulation, « parler à quelqu'un » pour un conseiller, plusieurs étapes guidées pour un circuit).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bizerte, Kairouan, Tabarka, Malaisie, Vienne, Kélibia, Antalya, Barcelone, Djerba, Kuala Lumpur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "محتاج نعرف شنوة الأوراق اللازمة قبل ما نسافر للـ بیزرتة",
+   "entities": [
+    {
+     "text": "بیزرتة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الوثائق اللي لازم نأخذها معايا للـ ديربا؟",
+   "entities": [
+    {
+     "text": "ديربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا عاوني نتحقق من جواز سفري قبل ما نسافر للـ كيلبيا",
+   "entities": [
+    {
+     "text": "جواز سفري",
+     "label": "LOC"
+    },
+    {
+     "text": "كيلبيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كاش شي لازم نعدّيه في تأمين السفر قبل ما نسافر للـ مالايزيا؟",
+   "entities": [
+    {
+     "text": "تأمين السفر",
+     "label": "LOC"
+    },
+    {
+     "text": "مالايزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نجيب تصريح الوالدين للـ فيينا؟",
+   "entities": [
+    {
+     "text": "تصريح الوالدين",
+     "label": "LOC"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نأكد إنّو جواز سفري صالح حتى ديسمبر",
+   "entities": [
+    {
+     "text": "جواز سفري",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج نسخة من بطاقة هوية لتجربتي للـ كوالالومور",
+   "entities": [
+    {
+     "text": "بطاقة هوية",
+     "label": "LOC"
+    },
+    {
+     "text": "كوالالومور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على القيمات اللازمة للـ جواز سفر للـ أندالوس",
+   "entities": [
+    {
+     "text": "جواز سفر",
+     "label": "LOC"
+    },
+    {
+     "text": "أندالوس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل لازم أجيب تأمين سفر قبل ما نسافر للـ برشلونة؟",
+   "entities": [
+    {
+     "text": "تأمين سفر",
+     "label": "LOC"
+    },
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى أحتاج أن أخرّج تصريح الوالدين للـ كيروان؟",
+   "entities": [
+    {
+     "text": "تصريح الوالدين",
+     "label": "LOC"
+    },
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنيّة الأوراق اللي نحتاجها للـ جربة؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في التأكد من صلاحية جواز السفر للـ كوالالومور",
+   "entities": [
+    {
+     "text": "جواز السفر",
+     "label": "LOC"
+    },
+    {
+     "text": "كوالالومور",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نطلب نسخة من بطاقة الهوية للرحلة للـ كيلبيا",
+   "entities": [
+    {
+     "text": "بطاقة الهوية",
+     "label": "LOC"
+    },
+    {
+     "text": "كيلبيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحب أعرف متى ينتهي تأمين السفر للـ ديربا؟",
+   "entities": [
+    {
+     "text": "تأمين السفر",
+     "label": "LOC"
+    },
+    {
+     "text": "ديربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج تصريح وديان للوالدين للرحلة للـ مالايزيا",
+   "entities": [
+    {
+     "text": "تصريح وديان للوالدين",
+     "label": "LOC"
+    },
+    {
+     "text": "مالايزيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "متى ينتهي صلاحية جواز سفري للـ بیزرتة؟",
+   "entities": [
+    {
+     "text": "جواز سفري",
+     "label": "LOC"
+    },
+    {
+     "text": "بیزرتة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحب نأكد أن تأمين السفر متوافق مع القوانين فيـ فيينا",
+   "entities": [
+    {
+     "text": "تأمين السفر",
+     "label": "LOC"
+    },
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد نسخة من بطاقة الهوية للرحلة للـ ديربا",
+   "entities": [
+    {
+     "text": "بطاقة الهوية",
+     "label": "LOC"
+    },
+    {
+     "text": "ديربا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف نجيب تصريح الوالدين للرحلة للـ كيروان؟",
+   "entities": [
+    {
+     "text": "تصريح الوالدين",
+     "label": "LOC"
+    },
+    {
+     "text": "كيروان",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}
