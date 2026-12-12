@@ -184,3 +184,12 @@ Sur les jeux connus, chaque ajout aide (contrôles acceptés 62 % → 94 %, piè
 - 45 lots de données du 10/12 (style détaillé, arabe et derja en lettres arabes) n'ont pas été générés, faute de quota Groq.
 - **Évaluation humaine et test externe : à réaliser par des personnes** avec les outils fournis (`docs/GUIDE_ANNOTATION.md`).
   Les étiquettes du test aveugle ont été vérifiées par l'assistant, pas par un humain.
+
+### État à la clôture du projet (12/12/2026)
+- Le **test aveugle n° 2** (`data/v2/filter_blind_test2.tsv`, 184 messages, commit `b10d65c`) a été créé et figé
+  avant toute correction, puis **n'a pas été utilisé** : il reste disponible, vierge, pour mesurer une future version.
+- Des données correctrices ont été générées (voyages d'affaires / santé / études, pièges d'emploi, arabizi court),
+  mais **ne sont pas intégrées** : le dataset et les modèles en service sont ceux mesurés dans ce rapport.
+- Seul changement après la mesure du test aveugle n° 1 : la règle derja reconnaît aussi « tadhkira » et « tayer »
+  (billets) ; elle ne touche toujours que des phrases hors voyage du dataset étiqueté (48 / 48).
+- Évaluation humaine et test externe : outils prêts (`docs/KIT_EVALUATION_HUMAINE.md`), non réalisés.
