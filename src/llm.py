@@ -11,6 +11,7 @@ Configuration : fichier .env à la racine du projet (voir .env.example) ou barre
 """
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 import uuid
@@ -74,6 +75,46 @@ def backup_providers(primary):
     (quota atteint, modèle surchargé HTTP 503, coupure réseau…)."""
     return [name for name, cfg in PRESETS.items()
             if name != primary and cfg["key_env"] and os.environ.get(cfg["key_env"])]
+
+
+# Secours dans le MÊME fournisseur : chez Groq, chaque modèle a son propre quota quotidien gratuit ; quand
+# gpt-oss-120b est épuisé, gpt-oss-20b répond encore (mieux que Gemini flash-lite en tunisien, mesuré le 12/12).
+SAME_PROVIDER_BACKUP = {("groq", "openai/gpt-oss-120b"): "openai/gpt-oss-20b"}
+
+
+def fallback_clients(primary, model=None):
+    """Clients de secours, dans l'ordre : autre modèle du même fournisseur (quota séparé), puis les autres
+    fournisseurs dont la clé est présente."""
+    out = []
+    backup_model = SAME_PROVIDER_BACKUP.get((primary, model or (PRESETS.get(primary) or {}).get("model")))
+    if backup_model and os.environ.get(PRESETS[primary]["key_env"]):
+        out.append(LLMClient(primary, model=backup_model))
+    return out + [LLMClient(b) for b in backup_providers(primary)]
+
+
+def friendly_error(raw):
+    """Erreur d'un fournisseur (JSON, HTTP...) -> phrase courte pour l'interface, sans identifiant de compte.
+    Le texte brut reste dans le journal (logs/voyagini.log)."""
+    t = str(raw)
+    wait = re.search(r"try again in ((?:\d+h)?(?:\d+m)?[\d.]+s)", t)
+    when = ""
+    if wait:
+        w = wait.group(1)
+        mins = sum(float(x) * {"h": 60, "m": 1, "s": 1 / 60}[u] for x, u in re.findall(r"([\d.]+)([hms])", w))
+        when = f", à nouveau disponible dans {max(1, round(mins))} min" if mins < 120 else ""
+    if "429" in t and ("per day" in t or "TPD" in t or "RPD" in t):
+        return "quota gratuit du jour atteint" + when
+    if "429" in t or "rate limit" in t.lower() or "RESOURCE_EXHAUSTED" in t:
+        return "trop de demandes en ce moment" + when
+    if "503" in t or "overloaded" in t.lower() or "UNAVAILABLE" in t or "high demand" in t:
+        return "service surchargé, réessayer dans un instant"
+    if "401" in t or "403" in t or "invalid api key" in t.lower() or "API key not valid" in t:
+        return "clé API refusée (vérifier .env ou la barre latérale)"
+    if "timed out" in t.lower() or "timeout" in t.lower():
+        return "délai dépassé"
+    if "connexion" in t.lower() or "connection" in t.lower() or "getaddrinfo" in t.lower():
+        return "pas de connexion Internet"
+    return "erreur du service"
 
 
 def default_provider():

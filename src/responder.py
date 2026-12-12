@@ -22,7 +22,7 @@ from .config import CATEGORY_NAMES_FR_V2, INTENT_TO_CAT
 from .dialogue import (CHOICE_TEXT, CLARIFY_THRESHOLD, HANDOFF_INTENTS, NON_TRAVEL, REQUIRED, choice_answer,
                        intent_label, needs_choice, DialogueState, missing_slot, question,
                        save_handoff, update_slots)
-from .llm import LLMClient, LLMError
+from .llm import LLMClient, LLMError, friendly_error
 
 log = logging.getLogger("voyagini.chat")
 
@@ -556,7 +556,10 @@ class Voyagini:
                     out["unsupported_numbers"] = bad
                     body = self.offline_answer(intent, lang, state, facts, hits, ask)
                     out["mode"] = "hors-ligne (erreur LLM)" if not bad else "hors-ligne (chiffres non sourcés)"
-                out["error"] = " | ".join(errors) or None
+                out["error_detail"] = " | ".join(errors) or None  # texte brut : journal seulement
+                if errors:
+                    log.warning("LLM indisponible : %s", out["error_detail"][:800])
+                out["error"] = " | ".join(f"{e.split(' : ', 1)[0]} : {friendly_error(e)}" for e in errors) or None
             else:
                 body = ctx["body"]
             from .rag import sources_line

@@ -459,3 +459,22 @@ def test_invented_phone_number_is_flagged():
     from src.responder import unsupported_numbers
     assert unsupported_numbers("Appelez le +216 71 xxx xxx.", ["aucune donnée"]) == ["+216 71 xxx xxx"]
     assert unsupported_numbers("Appelez le +216 71 733 433.", ["téléphone +216 71 733 433"]) == []
+
+
+def test_llm_errors_are_shown_briefly_and_groq_falls_back_to_its_small_model(monkeypatch):
+    """Quota Groq atteint : phrase courte (sans JSON ni identifiant de compte) ; secours gpt-oss-20b d'abord."""
+    from src.llm import fallback_clients, friendly_error
+    raw = ('HTTP 429 : {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization '
+           '`org_abc` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198969, Requested 1279. '
+           'Please try again in 1m47.136s."}}')
+    msg = friendly_error(raw)
+    assert msg == "quota gratuit du jour atteint, à nouveau disponible dans 2 min" and "org_" not in msg
+    assert friendly_error("HTTP 503 : model overloaded").startswith("service surchargé")
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setenv("GEMINI_API_KEY", "y")
+    for k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    chain = fallback_clients("groq", "openai/gpt-oss-120b")
+    assert [(c.provider, c.model) for c in chain][:1] == [("groq", "openai/gpt-oss-20b")]
+    assert chain[1].provider == "gemini"
+    assert all(c.provider != "groq" for c in fallback_clients("groq", "openai/gpt-oss-20b"))

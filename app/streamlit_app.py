@@ -28,7 +28,8 @@ from src import hotels as H
 from src.destinations import CITY_COORDS, DESTINATIONS, city_from_text
 from src.integrations.currency import ExchangeRateConnector
 from src.integrations.weather import OpenWeatherMapConnector
-from src.llm import PRESETS, LLMClient, LLMError, backup_providers, default_provider, load_env, model_for
+from src.llm import (PRESETS, LLMClient, LLMError, default_provider, fallback_clients, friendly_error, load_env,
+                     model_for)
 from src import profiles as P
 from src.dialogue import DialogueState, save_quote, validate_quote
 from src.hotel_assistant import ask as ask_hotels
@@ -341,13 +342,13 @@ with st.sidebar.expander("🤖 IA générative", expanded=True):
             model = st.text_input("Modèle", value=preferred)
             if models_error:
                 st.caption(f"⚠️ Liste des modèles indisponible : {models_error[:120]}")
-    backups = backup_providers(provider) if provider != "none" else []
+    backups = fallback_clients(provider, model or None) if provider != "none" else []
     use_backup = bool(backups) and st.toggle(
         "🔁 Secours automatique", value=True,
-        help="Si le fournisseur principal échoue (quota, surcharge 503…), Voyagini essaie : "
-             + ", ".join(PRESETS[b]["label"] for b in backups))
+        help="Si le fournisseur principal échoue (quota, surcharge 503…), Voyagini essaie dans l'ordre : "
+             + ", ".join(b.label for b in backups))
 llm = LLMClient(provider, model=model or None, api_key=api_key or None)
-fallbacks = [LLMClient(b) for b in backups] if use_backup else []
+fallbacks = backups if use_backup else []
 st.sidebar.caption("État IA : " + ("✅ " + llm.label if llm.is_configured else "⚪ hors-ligne (réponses prédéfinies)")
                    + "".join(f" · 🔁 secours : {f.label}" for f in fallbacks))
 with st.sidebar.expander("🔑 Clés des données (optionnel)"):
@@ -467,7 +468,10 @@ with tab_chat:
                             st.markdown(f"- **{h['title']}** / {h['section']} (similarité {h['score']:.2f}){demo}"
                                         + (f" — [lien]({h['url']})" if h.get("url") else ""))
                 if msg.get("error"):
-                    st.error(f"Le LLM n'a pas répondu ({msg['error']}). Réponse de secours affichée.")
+                    if "(secours)" in (msg.get("mode") or ""):  # un secours a répondu : simple information
+                        st.caption(f"ℹ️ Service principal indisponible ({msg['error']}) : réponse donnée par le secours.")
+                    else:
+                        st.warning(f"⚠️ Assistant IA indisponible ({msg['error']}) : réponse simplifiée, sans IA.")
                 city_hotels_block(msg["analysis"], hotels_df, (msg.get("slots") or {}).get("destination"))
                 if msg.get("handoff"):
                     quote_form(i, msg)
@@ -572,7 +576,7 @@ with tab_map:
                            + (f" · noms ignorés (absents des données) : {', '.join(ai['rejected'])}"
                               if ai.get("rejected") else ""))
                 if ai.get("error"):
-                    st.caption(f"⚠️ LLM indisponible, réponse de secours : {ai['error'][:150]}")
+                    st.caption(f"⚠️ IA indisponible ({friendly_error(ai['error'])}) : suggestion faite par règles.")
                 if st.button("✖️ Effacer la suggestion et les filtres"):
                     for k in ("hotel_ai", "map_cities", "map_stars", "map_website", "map_search", "map_sea"):
                         st.session_state.pop(k, None)

@@ -117,7 +117,8 @@ def test_voyagini_falls_back_when_llm_fails(server, pipe, offline_apis):
     FakeLLM.fail = True
     r = Voyagini(pipe, LLMClient("groq", api_key="bad", base_url=server)).respond("Find me a hotel in Paris next week.")
     FakeLLM.fail = False
-    assert r["mode"] == "hors-ligne (erreur LLM)" and "HTTP 401" in r["error"] and "Paris" in r["text"]
+    assert r["mode"] == "hors-ligne (erreur LLM)" and "Paris" in r["text"]
+    assert "clé API refusée" in r["error"] and "HTTP 401" in r["error_detail"]  # court à l'écran, brut au journal
 
 
 def test_voyagini_offline_languages(pipe, offline_apis):
