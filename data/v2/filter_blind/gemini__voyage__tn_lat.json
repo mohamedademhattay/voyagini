@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "tn_lat",
+ "created": "2026-12-12T14:09:08+00:00",
+ "prompt": "Imagine 20 clients différents d'une agence de voyage tunisienne. Chacun a un vrai projet de voyage, de séjour ou de déplacement (vacances, week-end, voyage d'affaires, visite de famille...) et l'écrit avec des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, maison, travail, billet, un nom de ville).\nÉcris le message de chacun, en dialecte tunisien en lettres latines (arabizi, avec les chiffres 3, 7, 9, 5), comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "brabi n7eb nchri ticket mte3 tayer lel Kef andi 3ars ghedwa",
+  "chkoun yaaref dar fi Sousse nlouha 3jimat wena w marti",
+  "chnawa el soum mte3 karhba lel louage bch nemshi n5dem fi Tabarka",
+  "asma3 3ndi rendez-vous fi Paris lasbet nlawej 3la billet teyyara r5is",
+  "n7eb ncri studio fi Mahdia n3addi fih el week-end m3a s7abi",
+  "brabi kifeh n9id billet train lel Jerjis 3andi shoghil hnek",
+  "chkoun ynajem yekriwli dar fi Gammarth 3chiyet el sebt",
+  "ena w o5ti n7ebbu nemchiw lel Djerba nchriw 9mach mel souk w narja3",
+  "weld 5alti 3arsou fi Tozeur w n7eb nlawej 3la car tkoudni hnek",
+  "sa7bi n7eb naamel excursion fi El Haouaria nchri fih 7out w narja3",
+  "andi 5edma fi Sfax el joum3a hedhi n7eb n9id 5edmet car wela train",
+  "brabi fammachi dar b 150dt fi Bizerte n3addi beha nhirin mta3 rfiha",
+  "nlawej 3la studio fi Monastir 9rib lel 9raya mte3 weld 5ouya",
+  "chnwa el hal mta3 ticket Tounis Milan ena n7eb nemshi nchri 7ajet",
+  "brabi n7eb nchri billet lel 7aj mte3i wela 3omra fi Mekka",
+  "chkoun yaaref darna kaddesh tkoune fi Hammamet l'ete hedha",
+  "n7eb nemshi n1zor omi fi Gabes brabi chnowa el ticket el r5isa",
+  "brabi n7eb nakra karhba 3ayamet fi Nabeul 3andi 9balet mta3 5edma",
+  "3andi sfar lel 9ods w n7eb naaref kifeh naamel el passport",
+  "brabi n7eb nlawej 3la dar fi Korba nerta7 fha chwaya mel 5edma"
+ ]
+}

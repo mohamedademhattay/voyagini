@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "tn_ar",
+ "created": "2026-12-12T14:09:01+00:00",
+ "prompt": "Imagine 20 clients différents d'une agence de voyage tunisienne. Chacun a un vrai projet de voyage, de séjour ou de déplacement (vacances, week-end, voyage d'affaires, visite de famille...) et l'écrit avec des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, maison, travail, billet, un nom de ville).\nÉcris le message de chacun, en dialecte tunisien (derja) en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "brabi n7eb nchari tkarhba mel jarda lel bled bch nemchi nrod biha l 3aila",
+  "chkoun yaaref dâr lel kra fi tozeur n7eb nchari week end",
+  "n7eb naadi simana f sidi bou said naamel jew nlawij 3la appartement",
+  "brabi famachi billet fel tayara lel manzel bourguiba",
+  "n7eb nlawej 3la dar f tajarb n7eb nechriha l rwa7i",
+  "ena w sahebni n7ebou nakriw tonobil bch nemchiw l sfax naamlou chwaya khdem",
+  "brabi n7eb nakri studio f sousse 3 jours bch n3adi el wekand",
+  "chkoun 3andou dar lel kra f tabarka n7eb nemchi nerta7 chwaya",
+  "n7eb nechri billet train lel jerba nchouf omi",
+  "brabi n7eb nchari dâr fi nabeul 3rossi 9rib",
+  "n7eb nakri tkarhba jem3a kemla bch nodoro biha l'tunis el kol",
+  "brabi famachi appartement f bizerte n7eb nechri",
+  "n7eb namchi l tozeur 3andi khedma temma n7eb nakri tkarhba",
+  "brabi n7eb nchari billet l paris bch nemchi nchouf weldi",
+  "n7eb nakri dar f mahdia n3adi m3a s7abi jem3a",
+  "brabi famachi tkarhba lel kra f monastir n7eb nemchi 3ars",
+  "n7eb nechri dar f hammamet bch n3adi feha sif",
+  "brabi n7eb naadi weekend f ghomrasen nlawij 3la dâr lel kra",
+  "ena w 5ouya n7ebou nechriw billet lel kafi bch nemchiw ldar",
+  "n7eb nakri studio f djerba n7eb n5dem men temma jem3a"
+ ]
+}

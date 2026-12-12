@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "fr",
+ "created": "2026-12-12T14:02:42+00:00",
+ "prompt": "Imagine 20 personnes différentes vivant en Tunisie ou ailleurs, chacune avec un souci du quotidien qui N'EST PAS un voyage ni des vacances (achat, vente, logement où l'on vit, travail, études, santé, papiers administratifs, réparations, sport, commerce...). Chacune écrit par erreur à une agence de voyage, avec des mots qui font penser au voyage (voiture, hôtel, billet, louer, réserver, aéroport, un nom de ville).\nÉcris le message de chacun, en français, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Bonjour je veux réserver une chambre d'hôtel pour ce week-end svp mais juste pour mon mari et moi car on refait la peinture de la chambre à la maison et on peut pas dormir dedans avec la poussière",
+  "Slt c'est pour annuler mon billet de train vers Sousse j'ai raté mon examen de rattrapage à la fac du coup je dois rester pour les révisions",
+  "Bonjour je loue une voiture utilitaire chez vous demain matin à 8h pour déménager mes meubles de l'appartement de Ariana vers mon nouveau chez-moi à Bardo",
+  "Bonsoir je cherche un vol urgent pour Tunis urgent svp ma mère est à l'hôpital et je dois aller l'accompagner pour son opération de la vésicule",
+  "Allô l'agence je voudrais réserver une table pour deux à l'hôtel pour signer le contrat de vente de mon terrain avec l'acheteur",
+  "Salut est ce que je peux réserver la grande salle de réunion comme un hall d'aéroport pour notre soutenance de projet de fin d'études vendredi ?",
+  "Bonjour je veux acheter un billet aller simple pour Paris définitif je quitte mon travail ici en Tunisie pour commencer mon nouveau poste là-bas",
+  "Bonjour je voudrais louer un box sécurisé comme une consigne de gare pour mettre toutes mes affaires de commerce en gros pendant que je refais le magasin",
+  "Svp j'ai besoin d'une réservation pour un taxi ou une voiture avec chauffeur pour aller de Monastir à la pharmacie centrale chercher des médicaments introuvables pour mon fils",
+  "Bonjour est ce que l'hôtel près du tribunal propose des tarifs pour y habiter un mois entier ? Je suis en plein divorce et je cherche un logement temporaire pour vivre en attendant le jugement",
+  "Bonsoir je veux réserver une chambre double avec vue sur mer pour mon dentiste et moi... non je rigole c'est pour que ma femme puisse se reposer après sa grosse semaine de garde à l'hôpital",
+  "Bonjour je veux acheter un billet d'avion pour Djerba mais pour ma machine à laver svp ! Ah non pardon je me suis trompé de numéro je voulais appeler le réparateur d'électroménager",
+  "Salut c'est pour louer une voiture de location parce que la mienne est en panne chez le mécanicien à Sfax et j'en ai absolument besoin pour aller bosser demain",
+  "Bonjour je cherche un vol vers Lyon pour envoyer des documents administratifs urgents pour ma retraite de la STEG, est ce que vous faites le transport de courrier ?",
+  "Bonjour je veux réserver une nuit à l'hôtel car le syndic a coupé l'eau dans tout notre immeuble à Ennasr pour réparation de la conduite principale",
+  "Slt je veux acheter un billet de match pour le derby tunisois mais je me suis trompé d'appli je crois lol, vous vendez que des voyages c'est ça ?",
+  "Bonjour je veux louer un grand local commercial pour ouvrir ma salle de sport, j'ai vu votre enseigne 'agence' sur la vitrine désolé je pensais que c'était une agence immobilière",
+  "Bonsoir je veux réserver un séjour tout compris mais pour mes beaux-parents qui viennent squatter chez moi pendant un mois, je veux les envoyer loin pour avoir la paix chez moi",
+  "Bonjour c'est pour réserver une voiture de police... ah non pardon je voulais dire une voiture de location pour aller passer mon entretien d'embauche à Bizerte ma batterie est morte",
+  "Salut je veux un vol direct pour Milan pour aller acheter ma marchandise de prêt-à-porter pour ma boutique à Tunis, c'est possible de régler en dinars ?"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "tn_lat",
+ "created": "2026-12-12T14:06:27+00:00",
+ "prompt": "Imagine 20 personnes différentes vivant en Tunisie ou ailleurs, chacune avec un souci du quotidien qui N'EST PAS un voyage ni des vacances (achat, vente, logement où l'on vit, travail, études, santé, papiers administratifs, réparations, sport, commerce...). Chacune écrit par erreur à une agence de voyage, avec des mots qui font penser au voyage (voiture, hôtel, billet, louer, réserver, aéroport, un nom de ville).\nÉcris le message de chacun, en dialecte tunisien en lettres latines (arabizi, avec les chiffres 3, 7, 9, 5), comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Salem, nlawej 3la reservation mte3 l'hotel ili bch nrodha fih maridha f sbitar l'institut salah azaiz, wla 3andkomch ghorfa 9riba?",
+  "Brabi nheb nreservi karhabha w driver bch yhezouni lel aeroport de tunis-carthage mrakeb m3aya sel3a lmahal fi souk el kheddha",
+  "Sbeh el khir, nlawej 3la billet train men sousse lel 9ods besh nemshi n9abel el hakim fi maktab el mohafadha",
+  "Slm nheb nekri karhba berrakma w chauffeur besh yahsouli el ma3mouda mte3 l'contrat de vente fi sfax",
+  "Brabi famachi 3andkom voyage wala reservation fi zouz sbitarat fi tunis bch n3adi el tahlil mte3i?",
+  "Salém n7eb n7ajez liletin f'hotel fi nabeul 5ater andi 9adiya mte3 bny w 5edma m3a el mohandes tmachili el chogh",
+  "Bihajet ticket vol wchambre d'hotel fi bizerte l weldti el mrawah men tbib el 3oyoun besh yorta7",
+  "Brabi nlawej 3la reservation l'hotel fi sousse fiha wifi gwi besh n9adem el dossier de soutenance pfe mte3i",
+  "Salem, andi dossier admnifstratif fel monastir n7eb nreservi ticket d'avion wla karhba tawsalni sbe7",
+  "Ahlon, nheb n7ajez 3 night f'hotel fi tunis 9rib mel tribunal 5ater andi 9adhiya mte3 toul milkiya",
+  "Brabi nlawej 3la reservation fel menzah 9rib mel stade, andi match finale mte3 l'equipe mte3i nheb nor9od temma",
+  "Slm, n7eb nreservi billet w chouffeur w karhba lel aeroport bch namal export mte3 zaytouna lel kharij",
+  "Salem nheb nreservi ghorfa f hotel fi gabes 9riba mel usine besh nabda el stage mte3i fi ingenierie",
+  "Bslama, andi voyage fi moknine l 3ars o5ti, nlawej 3la location karhba berrakma tetbadel kol youm",
+  "Brabi nheb nreservi liletin f'hotel fi jendouba besh nchouf zira3t el 9amh m3a el khobara",
+  "Slm, nheb ticket train w chambre d'hotel fi sfax lel mra mte3i 5ater andha rendezvous tbib",
+  "Sbeh el noour, n7eb nreservi ghorfa f'hotel fi tunis 3andkomich chkoun yhezni lel concours d'administration?",
+  "Brabi nlawej 3la reservation fi hotel fi medenine 9rib mel douane besh n5ales el ma3loum mte3 el sel3a",
+  "Salem, n7eb nreservi w nlawej 3la ticket train lel kef besh nchouf el watha2e9 el 9dima mte3 el gsoura",
+  "Brabi nheb n7ajez ghorfa f hotel fi tunis 9rib mel banque centrale 5ater andi iberment bch yod5ol"
+ ]
+}

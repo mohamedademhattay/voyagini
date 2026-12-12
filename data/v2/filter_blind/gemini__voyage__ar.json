@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "ar",
+ "created": "2026-12-12T14:08:55+00:00",
+ "prompt": "Imagine 20 clients différents d'une agence de voyage tunisienne. Chacun a un vrai projet de voyage, de séjour ou de déplacement (vacances, week-end, voyage d'affaires, visite de famille...) et l'écrit avec des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, maison, travail, billet, un nom de ville).\nÉcris le message de chacun, en arabe standard moderne, en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "سلام برashtri tadhkira lel 3asima w n7eb na7jez hotel qrib men markaz el 5idma",
+  "صباح الخير أريد حجز تذكرة طائرة إلى باريس الأسبوع القادم عندي اجتماع عمل مهم هناك",
+  "سلام عليكم نحب نكراء كرهبة لمدة سمانة في توزر باش نزور عائلة مرتي",
+  "Bonswaer nlawej 3la dar fi souseh n93ed feha jem3tin w n5dem men ghadi",
+  "سلام بالله عندي زيارة عمل لصفاقس نهار الاثْنَين نحب نلقى فندق باهي",
+  "chnia a7walek n7eb nchri tadhkira lel Kef 3andi 3رس w lazem nwasel el 9chach",
+  "مساء الخير أريد استئجار شقة مفروشة في الحمامات لعطلة نهاية الأسبوع مع العائلة",
+  "Brabi nlawej 3la taxi kbir wala lway bch nemchi n3adi el weekend fi tabarka",
+  "سلام نحب نحجز بلاصة في القطر نحو جنوب البلاد عندي قضيّة متاع أرض غادي",
+  "Bonjour n7eb nchri tadhkira mte3 6ous lel djerba n7eb n3addi vacances",
+  "السلام عليكم هل هناك حافلة متجهة إلى توزر غدا صباحا عندي ورشة عمل هناك",
+  "Sslam n7eb nkrée sayara mn matart tunis nrawah beha el bizerte",
+  "سلام بالله نحب نلقى فندق في المنستير قريب من البحر باش نرتاح شوية من الخدمة",
+  "Ahlén n7eb nchri tadhkira mte3 tairah lel dhouha 3andi ijtima3 m3a el charika",
+  "سلام عليكم، أريد حجز ليلة في فندق بمدنين لظروف عمل",
+  "Brabi nlawej 3la wost transport lel nabeul 3andi ahl fiha nheb nzorhom",
+  "السلام نحب نكراء دار في جربة مدة شهر خاتر عندي خدمة remote w n7eb nbadal el jou",
+  "Slm n7eb nchri billet train lel gabes 3andi awre9 lazm nwaselhom",
+  "مساء الخير أريد حجز غرفة في طبرقة للعطلة مع الأولاد",
+  "Salam n7eb nchri tadhkira lel monastir 3andi mo9abla m3a el modir"
+ ]
+}

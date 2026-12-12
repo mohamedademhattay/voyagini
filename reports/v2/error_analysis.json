@@ -1,0 +1,210 @@
+{
+ "test_gen": {
+  "erreurs": 609,
+  "meme_categorie": 150,
+  "paires": [
+   {
+    "vraie": "visa_requirements",
+    "predite": "travel_documents",
+    "n": 18
+   },
+   {
+    "vraie": "restaurant_search",
+    "predite": "local_food",
+    "n": 17
+   },
+   {
+    "vraie": "local_food",
+    "predite": "out_of_scope",
+    "n": 11
+   },
+   {
+    "vraie": "itinerary",
+    "predite": "tourist_activities",
+    "n": 9
+   },
+   {
+    "vraie": "booking_conditions",
+    "predite": "travel_documents",
+    "n": 8
+   },
+   {
+    "vraie": "car_rental_search",
+    "predite": "out_of_scope",
+    "n": 8
+   },
+   {
+    "vraie": "destination_recommendation",
+    "predite": "destination_info",
+    "n": 8
+   },
+   {
+    "vraie": "weather_forecast",
+    "predite": "weather_current",
+    "n": 8
+   },
+   {
+    "vraie": "currency_conversion",
+    "predite": "exchange_rate",
+    "n": 7
+   },
+   {
+    "vraie": "hotel_search",
+    "predite": "local_food",
+    "n": 7
+   },
+   {
+    "vraie": "flight_booking",
+    "predite": "flight_price",
+    "n": 6
+   },
+   {
+    "vraie": "hotel_amenities",
+    "predite": "local_food",
+    "n": 6
+   },
+   {
+    "vraie": "museum_attraction",
+    "predite": "local_food",
+    "n": 6
+   },
+   {
+    "vraie": "tourist_activities",
+    "predite": "local_food",
+    "n": 6
+   },
+   {
+    "vraie": "car_rental_search",
+    "predite": "car_rental_price",
+    "n": 5
+   }
+  ],
+  "par_langue": {
+   "tn_ar": 0.6,
+   "ar": 0.757,
+   "en": 0.839,
+   "fr": 0.798,
+   "tn_lat": 0.518
+  },
+  "par_categorie": {
+   "transport": 0.691,
+   "booking": 0.572,
+   "car_rental": 0.726,
+   "currency": 0.888,
+   "destination": 0.619,
+   "conversation": 0.814,
+   "packages": 0.765,
+   "accommodation": 0.637,
+   "travel_planning": 0.644,
+   "food": 0.717,
+   "activities": 0.72,
+   "out_of_scope": 0.883,
+   "documents": 0.675,
+   "weather": 0.769
+  }
+ },
+ "challenge_v2": {
+  "erreurs": 28,
+  "meme_categorie": 6,
+  "paires": [
+   {
+    "vraie": "guided_circuit",
+    "predite": "tourist_activities",
+    "n": 3
+   },
+   {
+    "vraie": "restaurant_search",
+    "predite": "local_food",
+    "n": 2
+   },
+   {
+    "vraie": "package_tour",
+    "predite": "destination_recommendation",
+    "n": 2
+   },
+   {
+    "vraie": "car_rental_search",
+    "predite": "out_of_scope",
+    "n": 1
+   },
+   {
+    "vraie": "flight_price",
+    "predite": "flight_search",
+    "n": 1
+   },
+   {
+    "vraie": "hotel_amenities",
+    "predite": "hotel_price",
+    "n": 1
+   },
+   {
+    "vraie": "tourist_activities",
+    "predite": "out_of_scope",
+    "n": 1
+   },
+   {
+    "vraie": "flight_search",
+    "predite": "flight_price",
+    "n": 1
+   },
+   {
+    "vraie": "weather_forecast",
+    "predite": "car_rental_price",
+    "n": 1
+   },
+   {
+    "vraie": "destination_recommendation",
+    "predite": "out_of_scope",
+    "n": 1
+   },
+   {
+    "vraie": "out_of_scope",
+    "predite": "local_food",
+    "n": 1
+   },
+   {
+    "vraie": "out_of_scope",
+    "predite": "exchange_rate",
+    "n": 1
+   },
+   {
+    "vraie": "thanks_goodbye",
+    "predite": "out_of_scope",
+    "n": 1
+   },
+   {
+    "vraie": "flight_status",
+    "predite": "destination_info",
+    "n": 1
+   },
+   {
+    "vraie": "flight_booking",
+    "predite": "flight_search",
+    "n": 1
+   }
+  ],
+  "par_langue": {
+   "fr": 0.882,
+   "en": 0.943,
+   "ar": 0.9,
+   "tn_ar": 0.742,
+   "tn_lat": 0.727
+  },
+  "par_categorie": {
+   "transport": 0.842,
+   "booking": 0.781,
+   "accommodation": 0.889,
+   "weather": 0.857,
+   "currency": 1.0,
+   "activities": 0.833,
+   "destination": 0.875,
+   "documents": 1.0,
+   "food": 0.6,
+   "car_rental": 0.8,
+   "travel_planning": 1.0,
+   "out_of_scope": 0.919,
+   "conversation": 0.947,
+   "packages": 0.462
+  }
+ }
+}

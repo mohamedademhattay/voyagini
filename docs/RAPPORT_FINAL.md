@@ -96,10 +96,91 @@ Recherche d'hyperparamètres sur 32 configurations : représentation (e5 gelé o
 - L'interrupteur des documents de démonstration pouvait les désactiver lors d'un simple rafraîchissement. Les documents ont été désactivés à votre insu le 11/12 ; ils sont restaurés, et l'interrupteur n'agit plus que sur un vrai clic.
 - Les tests automatiques écrivaient dans le journal réel et pouvaient déplacer les vrais documents de la base ; ils sont maintenant isolés.
 
-## 5. Limites
+## 5. Rigueur de l'évaluation (12/12)
 
-- Intentions voisines encore confondues (circuit / voyage organisé, recherche / réservation, annulation / conseiller) ; l'arabizi reste le plus difficile.
-- Entités DATE (F1 test 0,55) et TRAVELERS (0,64) : les annotations d'entraînement, produites par LLM, sont imparfaites.
+### 5.1 Significativité de l'avant / après (`python -m evaluation.statistics`, `reports/v2/statistics.json`)
+Intervalles de confiance à 95 % par bootstrap (2 000 tirages), bootstrap apparié de l'écart, test de McNemar exact.
+
+| Jeu | Accuracy avant [IC 95 %] | Accuracy après [IC 95 %] | Écart [IC 95 %] | McNemar (seul après juste / seul avant juste) |
+|---|---|---|---|---|
+| Challenge écrit à la main (180) | 0,478 [0,405 ; 0,550] | 0,844 [0,789 ; 0,894] | +0,367 [+0,289 ; +0,450] | 74 / 8, p ≈ 1,6·10⁻¹⁴ |
+| Test indépendant Gemini (2 048) | 0,274 [0,254 ; 0,293] | 0,703 [0,682 ; 0,722] | +0,428 [+0,402 ; +0,455] | 993 / 116, p ≈ 3·10⁻¹⁷⁴ |
+
+F1 macro (calculé ici sur les seules étiquettes vraies et prédites du jeu, d'où un léger écart avec le tableau 1) :
+challenge 0,388 → 0,808, écart +0,425 [+0,346 ; +0,505] ; test 0,244 → 0,708, écart +0,463 [+0,439 ; +0,487].
+
+### 5.2 Stabilité selon la graine aléatoire (`python scripts/seed_stability.py`, `reports/v2/seed_stability.json`)
+Le modèle retenu (graine 42) et 3 réentraînements identiques avec les graines 1, 2 et 3 (seule la graine change).
+Mesures du classifieur seul (sans alignement sur le filtre), moyenne ± écart-type sur 4 graines :
+
+| Jeu | Accuracy | F1 macro |
+|---|---|---|
+| Validation | 0,838 ± 0,009 (min 0,826, max 0,845) | 0,823 ± 0,009 (min 0,810, max 0,830) |
+| Test indépendant | 0,695 ± 0,013 (min 0,682, max 0,710) | 0,700 ± 0,013 (min 0,688, max 0,715) |
+| Challenge | 0,840 ± 0,018 (min 0,817, max 0,861) | 0,807 ± 0,017 (min 0,782, max 0,820) |
+
+L'écart dû à la graine (≈ 1 à 2 points) est très inférieur au gain avant / après (+37 à +43 points) : la conclusion
+ne dépend pas d'un tirage chanceux. Le modèle en service est dans la moyenne haute, sans être le meilleur tirage
+sur tous les jeux.
+
+### 5.3 Test AVEUGLE du filtre (`scripts/build_filter_blind_test.py`, `python -m evaluation.filter_blind_eval`)
+Créé APRÈS tous les réglages du filtre, mesuré une seule fois, rien n'a été réglé dessus. 200 messages Gemini
+(consigne différente des pièges), dont les étiquettes ont été relues une à une **par l'assistant (pas par un humain)**
+selon une règle écrite avant la mesure (`scripts/verify_filter_blind_test.py`) : 41 étiquettes de Gemini corrigées,
+19 messages ambigus retirés ; 181 gardés (123 voyage, 58 hors voyage, dont seulement 5 pièges en arabizi).
+
+| Filtre | Voyages acceptés | Hors voyage rejetés | Exactitude |
+|---|---|---|---|
+| Ancien (classifieur d'intentions du 11/12) | 96,8 % | 25,9 % | 0,740 |
+| Modèle binaire seul | 69,9 % | 74,1 % | 0,713 |
+| Fusion 50 / 50 | 60,2 % | 77,6 % | 0,657 |
+| **En service** (fusion + règle derja) | 56,1 % | 77,6 % | 0,630 |
+
+**Lecture honnête** : le nouveau filtre rejette trois fois plus de faux amis que l'ancien, mais sur ces messages
+nouveaux il refuse aussi beaucoup de vrais voyages, surtout les **voyages d'affaires, d'études ou pour raison de
+santé** (« acheter un billet pour Paris pour le boulot », « hôtel à Gabès pour mon stage »), et surtout en français
+(33 % acceptés). Cause identifiée : les pièges d'entraînement parlaient souvent d'emploi ou de travail, sans assez de
+voyages d'affaires en face ; la règle derja rejette aussi « nchri tadhkira » (« tadhkira » en lettres latines manque
+à sa liste). Sur ce jeu, le modèle binaire seul est le plus équilibré : la fusion et la règle, choisies sur des jeux
+du même style que les pièges, sur-ajustent ce style. La configuration en service n'a PAS été changée d'après ce
+jeu (il cesserait d'être aveugle) ; la correction prévue est dans la section 6.
+
+### 5.4 Ablation du filtre (`python -m evaluation.filter_ablation`, `reports/v2/filter_ablation.md`)
+**A. Données (modèle binaire seul)**
+
+| Variante | pièges rejetés | test : voyages acceptés | test : hors voyage rejetés | challenge : exactitude | contrôles acceptés | aveugle : voyages acceptés | aveugle : hors voyage rejetés |
+|---|---|---|---|---|---|---|---|
+| v1 (+ pièges) | 74% | 95% | 88% | 92% | 62% | 68% | 55% |
+| v2 (+ voyages contrastés) | 73% | 94% | 82% | 94% | 75% | 65% | 76% |
+| v3 (+ messages courts, arabizi incohérent) | 69% | 95% | 85% | 96% | 94% | 64% | 74% |
+| v4 (en service) | 72% | 97% | 82% | 96% | 94% | 70% | 74% |
+
+**B. Décision (modèle v4)**
+
+| Variante | pièges rejetés | test : voyages acceptés | test : hors voyage rejetés | challenge : exactitude | contrôles acceptés | aveugle : voyages acceptés | aveugle : hors voyage rejetés |
+|---|---|---|---|---|---|---|---|
+| intentions seules (argmax) | 81% | 96% | 82% | 96% | 81% | 57% | 76% |
+| binaire seul | 72% | 97% | 82% | 96% | 94% | 70% | 74% |
+| fusion 50/50 | 82% | 97% | 88% | 96% | 94% | 60% | 78% |
+| fusion 50/50 + règle derja (en service) | 85% | 97% | 88% | 96% | 94% | 56% | 78% |
+
+Sur les jeux connus, chaque ajout aide (contrôles acceptés 62 % → 94 %, pièges rejetés jusqu'à 85 %) ; sur le test aveugle, le gain des derniers ajouts disparaît (voir 5.3).
+
+### 5.5 Analyse d'erreurs des intentions (`python -m evaluation.error_analysis`, `reports/v2/error_analysis.md`)
+- Test : 609 erreurs ; paires les plus fréquentes : visa → documents de voyage (18), restaurant → cuisine locale (17),
+  cuisine locale → hors sujet (11), itinéraire → activités (9). Ce sont des frontières floues, même pour un humain.
+- Exactitude par langue (test) : anglais 84 %, français 80 %, arabe 76 %, **derja en lettres arabes 60 %, arabizi 52 %**.
+- Catégories les plus faibles : réservation 57 %, destination 62 %, hébergement 64 %.
+- Quelques phrases du test Gemini contiennent des caractères mélangés (« تأiza ») : bruit du générateur, gardé tel quel.
+
+## 6. Limites et suite
+
+- **Test aveugle du filtre** : voyages d'affaires / santé / études trop souvent rejetés (section 5.3). Suite : générer
+  des voyages motivés par le travail, la santé, les études (et des pièges d'emploi sans déplacement), compléter la
+  règle derja, réentraîner, puis mesurer sur un **deuxième** test aveugle, neuf.
+- **Arabizi** : langue la plus faible (intentions 52 % sur le test) ; à compléter avec des données gpt-oss-120b de qualité.
+- Entités DATE et TRAVELERS imparfaites (annotations d'entraînement produites par LLM), ex. « m3a marti » pris pour une date.
 - Aucun prix réel de vol ou d'hôtel (pas d'API gratuite accessible) ; documents d'agence fictifs à remplacer.
-- 45 lots de données (style détaillé, arabe et tunisien en lettres arabes) n'ont pas été générés, faute de quota Groq.
-- Évaluation humaine et test externe : à réaliser par des personnes avec les outils fournis (`docs/GUIDE_ANNOTATION.md`).
+- 45 lots de données du 10/12 (style détaillé, arabe et derja en lettres arabes) n'ont pas été générés, faute de quota Groq.
+- **Évaluation humaine et test externe : à réaliser par des personnes** avec les outils fournis (`docs/GUIDE_ANNOTATION.md`).
+  Les étiquettes du test aveugle ont été vérifiées par l'assistant, pas par un humain.

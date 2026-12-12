@@ -51,11 +51,28 @@ Python 3.11 recommandé. Au premier lancement, l'encodeur `intfloat/multilingual
 | Climat et niveau de prix par destination | `python scripts/build_destination_facts.py` |
 | Évaluation humaine (après notation dans l'interface) | `python -m evaluation.human_eval_report` |
 | Test externe (écrit par une autre personne, voir `docs/GUIDE_ANNOTATION.md`) | `python -m evaluation.external_test` |
-| Tableau avant / après | `python -m evaluation.compare_before_after` |
+| Filtre voyage / hors voyage (modèle binaire, fusion, Isolation Forest) | `python scripts/train_travel_filter.py` · `python scripts/tune_filter_fusion.py --w-binaire 0.5` · `python scripts/combine_filter_if.py` |
+| Évaluer le filtre (jeux connus, test aveugle, ablation) | `python -m evaluation.filter_eval` · `python -m evaluation.filter_blind_eval` · `python -m evaluation.filter_ablation` |
+| Tableau avant / après, puis rigueur statistique et erreurs | `python -m evaluation.compare_before_after` · `python -m evaluation.statistics` · `python -m evaluation.error_analysis` |
+| Stabilité (autres graines aléatoires) | `python scripts/seed_stability.py` |
 | Tests | `python -m pytest -q tests` |
 | Interface | `streamlit run app/streamlit_app.py` |
 
 Sous Windows, `lancer_projet.bat` enchaîne installation, entraînement (si nécessaire) et interface. Les mêmes étapes existent comme tâches VS Code.
+
+### Reproduire les modèles depuis un clone
+Les modèles fine-tunés (~470 Mo chacun) ne sont pas dans git. Après l'installation, avec un GPU (≈ 45 min sur une
+RTX 2050) ou un CPU (plusieurs heures) :
+```bash
+python scripts/build_dataset.py                       # dataset v2 depuis les réponses LLM gardées (data/v2/llm_raw)
+python scripts/train_nlu.py                           # langue, intentions, entités -> models/v2/
+python scripts/train_travel_filter.py                 # filtre binaire -> models/v2/travel_binary/
+python scripts/tune_filter_fusion.py --w-binaire 0.5  # fusion avec le classifieur d'intentions
+python scripts/build_kb.py --index                    # index du RAG (si absent)
+python -m pytest -q                                   # 91 tests ; sans les modèles, ceux qui les chargent sont ignorés
+```
+Les données ne sont pas régénérées par LLM : les réponses brutes sont versionnées, la reconstruction est
+déterministe (graine 42). L'intégration continue (`.github/workflows/tests.yml`) lance les tests sans modèles.
 
 ## 3. Organisation
 
@@ -114,4 +131,4 @@ Les réponses des API sont mises en cache dans `data/cache/` et journalisées da
 
 ## 7. Tests
 
-`python -m pytest -q tests` : entités, dialogue, API (réponses simulées), RAG, gradient du MLP vérifié numériquement, répondeur (faux LLM local), interface Streamlit (faux module). Aucun test n'appelle Internet.
+`python -m pytest -q tests` (91 tests) : filtre voyage / hors voyage, entités, dialogue, API (réponses simulées), RAG, gradient du MLP vérifié numériquement, répondeur (faux LLM local), interface Streamlit (faux module). Aucun test n'appelle Internet.

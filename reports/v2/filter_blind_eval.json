@@ -1,0 +1,564 @@
+{
+ "n": 181,
+ "n_voyage": 123,
+ "n_hors_voyage": 58,
+ "filtres": {
+  "en_service (fusion + règle derja)": {
+   "n": 181,
+   "accuracy": 0.6298,
+   "rappel_voyage": 0.561,
+   "rappel_hors_voyage": 0.7759,
+   "f1_hors_voyage": 0.5732,
+   "par_langue": {
+    "ar": {
+     "n": 29,
+     "accuracy": 0.7241,
+     "rappel_voyage": 0.9167,
+     "rappel_hors_voyage": 0.5882,
+     "f1_hors_voyage": 0.7143
+    },
+    "en": {
+     "n": 32,
+     "accuracy": 0.875,
+     "rappel_voyage": 0.8,
+     "rappel_hors_voyage": 1.0,
+     "f1_hors_voyage": 0.8571
+    },
+    "fr": {
+     "n": 39,
+     "accuracy": 0.5128,
+     "rappel_voyage": 0.3333,
+     "rappel_hors_voyage": 0.9167,
+     "f1_hors_voyage": 0.5366
+    },
+    "tn_ar": {
+     "n": 16,
+     "accuracy": 0.6875,
+     "rappel_voyage": 0.5,
+     "rappel_hors_voyage": 0.75,
+     "f1_hors_voyage": 0.7826
+    },
+    "tn_lat": {
+     "n": 65,
+     "accuracy": 0.5231,
+     "rappel_voyage": 0.5167,
+     "rappel_hors_voyage": 0.6,
+     "f1_hors_voyage": 0.1622
+    }
+   }
+  },
+  "fusion seule": {
+   "n": 181,
+   "accuracy": 0.6575,
+   "rappel_voyage": 0.6016,
+   "rappel_hors_voyage": 0.7759,
+   "f1_hors_voyage": 0.5921,
+   "par_langue": {
+    "ar": {
+     "n": 29,
+     "accuracy": 0.7241,
+     "rappel_voyage": 0.9167,
+     "rappel_hors_voyage": 0.5882,
+     "f1_hors_voyage": 0.7143
+    },
+    "en": {
+     "n": 32,
+     "accuracy": 0.875,
+     "rappel_voyage": 0.8,
+     "rappel_hors_voyage": 1.0,
+     "f1_hors_voyage": 0.8571
+    },
+    "fr": {
+     "n": 39,
+     "accuracy": 0.5128,
+     "rappel_voyage": 0.3333,
+     "rappel_hors_voyage": 0.9167,
+     "f1_hors_voyage": 0.5366
+    },
+    "tn_ar": {
+     "n": 16,
+     "accuracy": 0.6875,
+     "rappel_voyage": 0.5,
+     "rappel_hors_voyage": 0.75,
+     "f1_hors_voyage": 0.7826
+    },
+    "tn_lat": {
+     "n": 65,
+     "accuracy": 0.6,
+     "rappel_voyage": 0.6,
+     "rappel_hors_voyage": 0.6,
+     "f1_hors_voyage": 0.1875
+    }
+   }
+  },
+  "modele binaire seul": {
+   "n": 181,
+   "accuracy": 0.7127,
+   "rappel_voyage": 0.6992,
+   "rappel_hors_voyage": 0.7414,
+   "f1_hors_voyage": 0.6232,
+   "par_langue": {
+    "ar": {
+     "n": 29,
+     "accuracy": 0.7241,
+     "rappel_voyage": 1.0,
+     "rappel_hors_voyage": 0.5294,
+     "f1_hors_voyage": 0.6923
+    },
+    "en": {
+     "n": 32,
+     "accuracy": 0.9062,
+     "rappel_voyage": 0.85,
+     "rappel_hors_voyage": 1.0,
+     "f1_hors_voyage": 0.8889
+    },
+    "fr": {
+     "n": 39,
+     "accuracy": 0.6154,
+     "rappel_voyage": 0.4815,
+     "rappel_hors_voyage": 0.9167,
+     "f1_hors_voyage": 0.5946
+    },
+    "tn_ar": {
+     "n": 16,
+     "accuracy": 0.625,
+     "rappel_voyage": 0.75,
+     "rappel_hors_voyage": 0.5833,
+     "f1_hors_voyage": 0.7
+    },
+    "tn_lat": {
+     "n": 65,
+     "accuracy": 0.6923,
+     "rappel_voyage": 0.6833,
+     "rappel_hors_voyage": 0.8,
+     "f1_hors_voyage": 0.2857
+    }
+   }
+  },
+  "classifieur d'intentions seul (12/12)": {
+   "n": 181,
+   "accuracy": 0.6298,
+   "rappel_voyage": 0.5691,
+   "rappel_hors_voyage": 0.7586,
+   "f1_hors_voyage": 0.5677,
+   "par_langue": {
+    "ar": {
+     "n": 29,
+     "accuracy": 0.6552,
+     "rappel_voyage": 0.75,
+     "rappel_hors_voyage": 0.5882,
+     "f1_hors_voyage": 0.6667
+    },
+    "en": {
+     "n": 32,
+     "accuracy": 0.8438,
+     "rappel_voyage": 0.75,
+     "rappel_hors_voyage": 1.0,
+     "f1_hors_voyage": 0.8276
+    },
+    "fr": {
+     "n": 39,
+     "accuracy": 0.5641,
+     "rappel_voyage": 0.4074,
+     "rappel_hors_voyage": 0.9167,
+     "f1_hors_voyage": 0.5641
+    },
+    "tn_ar": {
+     "n": 16,
+     "accuracy": 0.5,
+     "rappel_voyage": 0.25,
+     "rappel_hors_voyage": 0.5833,
+     "f1_hors_voyage": 0.6364
+    },
+    "tn_lat": {
+     "n": 65,
+     "accuracy": 0.5846,
+     "rappel_voyage": 0.5667,
+     "rappel_hors_voyage": 0.8,
+     "f1_hors_voyage": 0.2286
+    }
+   }
+  },
+  "ancien filtre (classifieur d'intentions du 11/12)": {
+   "n": 181,
+   "accuracy": 0.7403,
+   "rappel_voyage": 0.9675,
+   "rappel_hors_voyage": 0.2586,
+   "f1_hors_voyage": 0.3896,
+   "par_langue": {
+    "ar": {
+     "n": 29,
+     "accuracy": 0.4483,
+     "rappel_voyage": 1.0,
+     "rappel_hors_voyage": 0.0588,
+     "f1_hors_voyage": 0.1111
+    },
+    "en": {
+     "n": 32,
+     "accuracy": 0.8438,
+     "rappel_voyage": 1.0,
+     "rappel_hors_voyage": 0.5833,
+     "f1_hors_voyage": 0.7368
+    },
+    "fr": {
+     "n": 39,
+     "accuracy": 0.7949,
+     "rappel_voyage": 0.9259,
+     "rappel_hors_voyage": 0.5,
+     "f1_hors_voyage": 0.6
+    },
+    "tn_ar": {
+     "n": 16,
+     "accuracy": 0.25,
+     "rappel_voyage": 1.0,
+     "rappel_hors_voyage": 0.0,
+     "f1_hors_voyage": 0.0
+    },
+    "tn_lat": {
+     "n": 65,
+     "accuracy": 0.9077,
+     "rappel_voyage": 0.9667,
+     "rappel_hors_voyage": 0.2,
+     "f1_hors_voyage": 0.25
+    }
+   }
+  }
+ },
+ "erreurs_filtre_en_service": [
+  {
+   "text": "السلام عليكم، بغيت نحجز طموبيل جديدة باش نخدم بيها في التوصيل، واش كاين شي تسهيلات في الثمن؟",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "سلام، بغيت نكراني استوديو في إبن خلدون لمدة سنة، شكون المسؤول على الحجز هنا؟",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "سلام، بغيت نحجز ملعب الميني فوت نهار الربعاء العشية مع أصحاب الخدمة",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "صباح الخير، عندي دوسي باخاك نحب نسجل بيه في الجامعة، شكون يعمل لي التنسيق في المطار (يعني في الإدارة)؟",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "السلام عليكم، نحب نكري دار في سوسة نسكن فيها أنا والعائلة، كفاش نعمل الحجز؟",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "سلام، بغيت نخدم سفرية (يعني توصيل طلبيات) للزبائن في المروج، واش كاين خدمة سريعة؟",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "عسلامة، نحب نعمل حجز عند الحفاف باش نقص شعري عندي عرس أخي (مش سفر)",
+   "label": "hors_voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "Bonsoir, je cherche un hotel calme près du tribunal pour préparer mon divorce tranquillement.",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Salut, je cherche un billet de train pour aller signer mon contrat de travail a Tunis demain matin.",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Salut, je cherche un hotel pas cher pour stocker mes cartons de demenagement pendant deux jours a Ariana.",
+   "label": "hors_voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Bonjour je veux réserver une chambre d'hôtel pour ce week-end svp mais juste pour mon mari et moi car on refait la peinture de la chambre à la maison et on peut pas dormir dedans avec la poussière",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Slt c'est pour annuler mon billet de train vers Sousse j'ai raté mon examen de rattrapage à la fac du coup je dois rester pour les révisions",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Bonsoir je cherche un vol urgent pour Tunis urgent svp ma mère est à l'hôpital et je dois aller l'accompagner pour son opération de la vésicule",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Bonjour je veux acheter un billet aller simple pour Paris définitif je quitte mon travail ici en Tunisie pour commencer mon nouveau poste là-bas",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Bonsoir je veux réserver une chambre double avec vue sur mer pour mon dentiste et moi... non je rigole c'est pour que ma femme puisse se reposer après sa grosse semaine de garde à l'hôpital",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Bonjour je veux réserver une nuit à l'hôtel car le syndic a coupé l'eau dans tout notre immeuble à Ennasr pour réparation de la conduite principale",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "Salut je veux un vol direct pour Milan pour aller acheter ma marchandise de prêt-à-porter pour ma boutique à Tunis, c'est possible de régler en dinars ?",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "شكون يعرف شكون يكريديست ماتريال دو سبور للسال دو سبور متاعي؟ نحب نجيب من برا",
+   "label": "hors_voyage",
+   "langue": "tn_ar"
+  },
+  {
+   "text": "بالله نحب نشري تذكرة لفرancia باش نكمل غادي الماستير متاعي، قداش السسوم؟",
+   "label": "voyage",
+   "langue": "tn_ar"
+  },
+  {
+   "text": "عسلامة، نحب نعمل رزرفاسيون لصال دو فيت لعرسي في أوتيل معروف في تونس العاصمة",
+   "label": "hors_voyage",
+   "langue": "tn_ar"
+  },
+  {
+   "text": "بالله الكرهبة متاعي وقفت بيا في وسط الكياس، نحب شكون يبعثلي ديباناج بسرعة",
+   "label": "hors_voyage",
+   "langue": "tn_ar"
+  },
+  {
+   "text": "سلام، نحب نشري بيي دافيون لتركيا باش نجيب سلعة للحانوت متاعي دبروا عليا",
+   "label": "voyage",
+   "langue": "tn_ar"
+  },
+  {
+   "text": "Sbeh el khir, nlawej 3la billet train men sousse lel 9ods besh nemshi n9abel el hakim fi maktab el mohafadha",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Slm nheb nekri karhba berrakma w chauffeur besh yahsouli el ma3mouda mte3 l'contrat de vente fi sfax",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Salém n7eb n7ajez liletin f'hotel fi nabeul 5ater andi 9adiya mte3 bny w 5edma m3a el mohandes tmachili el chogh",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Bihajet ticket vol wchambre d'hotel fi bizerte l weldti el mrawah men tbib el 3oyoun besh yorta7",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Brabi nlawej 3la reservation l'hotel fi sousse fiha wifi gwi besh n9adem el dossier de soutenance pfe mte3i",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Brabi nlawej 3la reservation fel menzah 9rib mel stade, andi match finale mte3 l'equipe mte3i nheb nor9od temma",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Salem nheb nreservi ghorfa f hotel fi gabes 9riba mel usine besh nabda el stage mte3i fi ingenierie",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Brabi nheb nreservi liletin f'hotel fi jendouba besh nchouf zira3t el 9amh m3a el khobara",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Slm, nheb ticket train w chambre d'hotel fi sfax lel mra mte3i 5ater andha rendezvous tbib",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Sbeh el noour, n7eb nreservi ghorfa f'hotel fi tunis 3andkomich chkoun yhezni lel concours d'administration?",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Brabi nheb n7ajez ghorfa f hotel fi tunis 9rib mel banque centrale 5ater andi iberment bch yod5ol",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Bonswaer nlawej 3la dar fi souseh n93ed feha jem3tin w n5dem men ghadi",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "chnia a7walek n7eb nchri tadhkira lel Kef 3andi 3رس w lazem nwasel el 9chach",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Bonjour n7eb nchri tadhkira mte3 6ous lel djerba n7eb n3addi vacances",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Sslam n7eb nkrée sayara mn matart tunis nrawah beha el bizerte",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Ahlén n7eb nchri tadhkira mte3 tairah lel dhouha 3andi ijtima3 m3a el charika",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "سلام عليكم، أريد حجز ليلة في فندق بمدنين لظروف عمل",
+   "label": "voyage",
+   "langue": "ar"
+  },
+  {
+   "text": "Salam n7eb nchri tadhkira lel monastir 3andi mo9abla m3a el modir",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "Hey need to buy two ticket to Paris for next week work meeting boss said I have to go",
+   "label": "voyage",
+   "langue": "en"
+  },
+  {
+   "text": "Looking for a nice house to rent in Hammamet for august family vacation",
+   "label": "voyage",
+   "langue": "en"
+  },
+  {
+   "text": "Need to find a nice place to stay in Sousse for a small team work retreat",
+   "label": "voyage",
+   "langue": "en"
+  },
+  {
+   "text": "Need to buy one ticket to London for job interview on thursday",
+   "label": "voyage",
+   "langue": "en"
+  },
+  {
+   "text": "bonjour je dois acheter un billet pr paris urgemment pr le boulot lundi prochain",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "on cherche une maison sympa a sousse pour passer le week end en famille",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "bonsoir j ai besoin de louer un studio meuble a djerba pour un stage de 3 mois",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "hey tu connais une agence qui loue des bus pour un deplacement pro a constantine",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "je voudrais acheter des billets pr londres pour faire du shopping le mois prochain",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "bonjour j ai une reunion a marseille je dois acheter mes tickets de train",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "salut tu peux me trouver une petite maison d hote a tabarka ce weekend",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "coucou tu peux me reserver une chambre d hotel a monastir pour mon pere",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "salut c pr acheter les billets d avion de tonton qui vient nous voir de dubaï",
+   "label": "voyage",
+   "langue": "fr"
+  },
+  {
+   "text": "brabi n7eb nchari tkarhba mel jarda lel bled bch nemchi nrod biha l 3aila",
+   "label": "hors_voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb naadi simana f sidi bou said naamel jew nlawij 3la appartement",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "ena w sahebni n7ebou nakriw tonobil bch nemchiw l sfax naamlou chwaya khdem",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "brabi n7eb nakri studio f sousse 3 jours bch n3adi el wekand",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "chkoun 3andou dar lel kra f tabarka n7eb nemchi nerta7 chwaya",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "brabi n7eb nchari dâr fi nabeul 3rossi 9rib",
+   "label": "hors_voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb nakri tkarhba jem3a kemla bch nodoro biha l'tunis el kol",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb namchi l tozeur 3andi khedma temma n7eb nakri tkarhba",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb nakri dar f mahdia n3adi m3a s7abi jem3a",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "ena w 5ouya n7ebou nechriw billet lel kafi bch nemchiw ldar",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb nakri studio f djerba n7eb n5dem men temma jem3a",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "asma3 3ndi rendez-vous fi Paris lasbet nlawej 3la billet teyyara r5is",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "n7eb ncri studio fi Mahdia n3addi fih el week-end m3a s7abi",
+   "label": "voyage",
+   "langue": "tn_lat"
+  },
+  {
+   "text": "andi 5edma fi Sfax el joum3a hedhi n7eb n9id 5edmet car wela train",
+   "label": "voyage",
+   "langue": "tn_lat"
+  }
+ ]
+}

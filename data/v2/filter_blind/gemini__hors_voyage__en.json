@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "en",
+ "created": "2026-12-12T14:02:47+00:00",
+ "prompt": "Imagine 20 personnes différentes vivant en Tunisie ou ailleurs, chacune avec un souci du quotidien qui N'EST PAS un voyage ni des vacances (achat, vente, logement où l'on vit, travail, études, santé, papiers administratifs, réparations, sport, commerce...). Chacune écrit par erreur à une agence de voyage, avec des mots qui font penser au voyage (voiture, hôtel, billet, louer, réserver, aéroport, un nom de ville).\nÉcris le message de chacun, en anglais, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Hi, I need to book a flight for my mom's bypass surgery in Istanbul next week, how much is the ticket?",
+  "Hello, I want to rent a car for my delivery business in Tunis, automatic transmission please.",
+  "Bonsoir, je cherche un hotel calme près du tribunal pour préparer mon divorce tranquillement.",
+  "Hey, I need to reserve a table at the station restaurant for the business lunch with the boss.",
+  "Bonjour, est ce que je peux louer un studio meublé à Sousse pour faire mes etudes de medecine svp ?",
+  "Hi, I lost my passport at the airport parking in Carthage, did anyone find it ?",
+  "Hello, I need a ticket to the dentist because my tooth is killing me, do you have an opening tomorrow?",
+  "Salut, je cherche une voiture d'occasion à vendre avec climatisation, vous avez des modeles a Sfax ?",
+  "Hi, I need to book the conference room at the hotel for our annual accountant meeting.",
+  "Bonjour, je veux reserver une chambre d'hopital pour mon accouchement la semaine prochaine.",
+  "Hey, my apartment in Bizerte has a huge water leak, can I rent your plumber for the whole day?",
+  "Hello, I need a cheap flight simulation software for my pilot license exam at university.",
+  "Salut, je cherche un billet de train pour aller signer mon contrat de travail a Tunis demain matin.",
+  "Hi, I want to rent the big hall in the city center for my daughter's graduation party.",
+  "Bonjour, je veux reserver un terrain de foot pour l'entrainement de l'equipe du quartier ce samedi.",
+  "Hello, I need to cancel my reservation at the repair shop, my brakes are still making noise.",
+  "Salut, je cherche un hotel pas cher pour stocker mes cartons de demenagement pendant deux jours a Ariana.",
+  "Hi, I need a one way ticket out of this miserable job, do you have any accountant openings in Paris?",
+  "Bonjour, est ce que je peux louer votre garage pour reparer ma machine a laver qui est en panne ?",
+  "Hello, I need to book an urgent MRI scan at the clinic, my doctor sent the paper."
+ ]
+}

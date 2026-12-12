@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "en",
+ "created": "2026-12-12T14:07:43+00:00",
+ "prompt": "Imagine 20 clients différents d'une agence de voyage tunisienne. Chacun a un vrai projet de voyage, de séjour ou de déplacement (vacances, week-end, voyage d'affaires, visite de famille...) et l'écrit avec des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, maison, travail, billet, un nom de ville).\nÉcris le message de chacun, en anglais, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Hey need to buy two ticket to Paris for next week work meeting boss said I have to go",
+  "Coucou can we rent a car for the weekend we want to drive down to Tozeur",
+  "Looking for a nice house to rent in Hammamet for august family vacation",
+  "Need to book a flight to Montreal to visit my sister she just had a baby",
+  "Hi can u help me find a cheap hotel in Djerba for 3 nights with my wife",
+  "Im trying to buy train ticket to Constantine for business trip next monday",
+  "Hello renting an apartment in Istanbul for 5 days work conference",
+  "Looking to buy plane ticket to Lyon to see my mom she is sick",
+  "Can we book a big van to drive to Sahara desert with friends this weekend",
+  "Need to find a nice place to stay in Sousse for a small team work retreat",
+  "Hey looking for flight to Dubai to buy stuff for my shop",
+  "Want to rent a small car for city driving in Tunis because mine is broken",
+  "Hello booking a trip to Rome for anniversary with my husband",
+  "Need to buy one ticket to London for job interview on thursday",
+  "Looking to rent a villa in Bizerte for family weekend barbecue",
+  "Can you find a cheap flight to Nice to visit my brother",
+  "Hello I need to buy bus ticket to Annaba to see my aunt",
+  "Want to book a hotel in Tabarka for quiet weekend working on my book",
+  "Looking for apartment to rent in Milan for fashion week work",
+  "Hey need flight to Cairo for a big meeting with new clients"
+ ]
+}

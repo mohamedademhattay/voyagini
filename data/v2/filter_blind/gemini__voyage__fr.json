@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "fr",
+ "created": "2026-12-12T14:07:06+00:00",
+ "prompt": "Imagine 20 clients différents d'une agence de voyage tunisienne. Chacun a un vrai projet de voyage, de séjour ou de déplacement (vacances, week-end, voyage d'affaires, visite de famille...) et l'écrit avec des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, maison, travail, billet, un nom de ville).\nÉcris le message de chacun, en français, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "salut c pour savoir si y a moyen de louer un apart a nice pour deux semaines en aout svp",
+  "bonjour je dois acheter un billet pr paris urgemment pr le boulot lundi prochain",
+  "coucou tu peux me reserver une voiture de loc a tunis du 10 au 15 stp",
+  "on cherche une maison sympa a sousse pour passer le week end en famille",
+  "bonsoir j ai besoin de louer un studio meuble a djerba pour un stage de 3 mois",
+  "allo c bon j ai trouve l appart a milan me reste juste les vols a acheter",
+  "je veux acheter 3 places pr istanbul au mois prochain avec mes economies",
+  "hey tu connais une agence qui loue des bus pour un deplacement pro a constantine",
+  "bonjour je dois aller voir ma famille a lyon je cherche le vol le moins cher",
+  "salut les gars je veux acheter une villa a hammamet pr y passer l ete",
+  "cc dis moi tu loues des voitures avec chauffeur pour un mariage asfax",
+  "bonsoir je cherche un hotel a paris proche du bureau ou je vais bosser",
+  "je voudrais acheter des billets pr londres pour faire du shopping le mois prochain",
+  "allo c pr louer un van pr un weekend entre amis dans le desert",
+  "bonjour j ai une reunion a marseille je dois acheter mes tickets de train",
+  "salut tu peux me trouver une petite maison d hote a tabarka ce weekend",
+  "je dois louer un appart vide a tunis centre pr m installer pr le travail",
+  "bonsoir je veux acheter un voyage complet pr madagascar en amoureux",
+  "coucou tu peux me reserver une chambre d hotel a monastir pour mon pere",
+  "salut c pr acheter les billets d avion de tonton qui vient nous voir de dubaï"
+ ]
+}
