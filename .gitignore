@@ -22,3 +22,6 @@ data/profiles/
 data/processed/tunisia_coastline.json
 # Documents fictifs désactivés depuis l'interface
 data/kb/_desactive/
+
+# Archives de livraison
+*.zip
