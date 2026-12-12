@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "ar",
+ "created": "2026-12-12T14:30:44+00:00",
+ "prompt": "Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement).\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en arabe standard moderne, en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "سلام بغيت حجز فندق فالدار البيضاء عندي مقابلة عمل نهار الإثنين",
+  "عafakom bghit nchri tskhr dyal ttrian lmarrakech 3ndi ightima3 m3a chrika",
+  "مساء الخير، بغيت ندير ريزيرفاسيون فصطوديو فباريس حيت عندي تدريب لمدة شهر هناك",
+  "Salam bghit nreservi hotel f Rabat 3ndi staj fwizarat siha",
+  "السلام عليكم، بغيت طيارة لمدريد ضروري عندي موعد طبي فالسبيطار نهار الاربعاء",
+  "Aji 3afakom bghit nchri ticket dyal lbas l Agadir 3ndi daf3 wtha2iq lwidat l9anonia",
+  "مرحبا، بغيت نكري أبارطمو فمراكش سيمانة كاملة لحقاش والدي مرضى وغنمشي نقابلهم",
+  "Salam bghit n7ajz tskr dyal tayan l Tanger bach nchof 3a2ilti",
+  "سلام بغيت نسافر لتونس عندي مؤتمر عمل ضروري وخاصني تسبوط وotel",
+  "Aafakom bghit nlaoui voiture f fes 3ndi ightima3at m3a lmolakhadatin",
+  "سلام بغيت نحجز فندق فأسفي عندي مقابلة عمل فالصناعة",
+  "Salam bghit tskr lparis 3ndi tanzim dyal m3ard tijari",
+  "مساء الخير بغيت نكري دار فإفران يومين عندي تكوين مهني",
+  "Salam bghit nreservi fhotel f wajda 3ndi isti3dad l imtihan dyal lmowadafin",
+  "عafakom bghit tskr dyal ttrian l tanger 3ndi mohadara 3ilmiya",
+  "سلام بغيت حجز فندق فمراكش للعائلة عطلة الصيف",
+  "Salam bghit nreservi sejour f agadir 4 jours ana w marti",
+  "مرحبا بغيت حجز فندق فإفران 3 ليالي نغيّرو الجو أنا ولاديب",
+  "Salam bghit nchri tskr dyal tairat l barcelona l3otla",
+  "عafakom bghit nreservi villa f tetouan sstikan dyal lba7r"
+ ]
+}

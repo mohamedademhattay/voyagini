@@ -11,8 +11,10 @@ Ce jeu-ci est généré une seule fois, mesuré une seule fois, et RIEN n'est r�
 - Anti-fuite : tout message trop proche d'un exemple d'entraînement ou de validation (cosinus n-grammes de
   caractères >= 0,9) est retiré ; le nombre retiré est publié.
 
-    python scripts/build_filter_blind_test.py
-Sorties : data/v2/filter_blind/*.json (réponses brutes), data/v2/filter_blind_test.tsv
+    python scripts/build_filter_blind_test.py              (test aveugle n° 1)
+    python scripts/build_filter_blind_test.py --version 2  (n° 2, créé et figé AVANT la correction du 12/12 soir,
+                                                           consigne qui contient la règle d'étiquetage)
+Sorties : data/v2/filter_blind[2]/*.json (réponses brutes), data/v2/filter_blind_test[2].tsv
 """
 import json
 import sys
@@ -47,6 +49,19 @@ SIDES = {
                "des mots du quotidien qu'on pourrait aussi employer hors voyage (acheter, louer, voiture, appartement, "
                "maison, travail, billet, un nom de ville)."),
 }
+RULE = ("Règle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville "
+        "ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, "
+        "santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un "
+        "logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études "
+        "sans déplacement.")
+SIDES_V2 = {
+    "hors_voyage": ("Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un "
+                    "voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, "
+                    "réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement."),
+    "voyage": ("Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif "
+               "non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste "
+               "pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement)."),
+}
 PROMPT = """{scenario}
 Écris le message de chacun, en {lang}, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.
 Le but (voyage ou non) doit être clair pour un humain.
@@ -54,6 +69,10 @@ Réponds UNIQUEMENT avec ce JSON : {{"items": ["message 1", "message 2", ...]}}"
 
 
 def main():
+    global RAW, OUT, SIDES, PROMPT
+    if "--version" in sys.argv and sys.argv[sys.argv.index("--version") + 1] == "2":
+        RAW, OUT, SIDES = DATA_V2 / "filter_blind2", DATA_V2 / "filter_blind_test2.tsv", SIDES_V2
+        PROMPT = PROMPT.replace("{scenario}", "{scenario}\n" + RULE)
     load_env()
     client = LLMClient("gemini", timeout=120)
     if not client.is_configured:

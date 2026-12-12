@@ -14,7 +14,8 @@ UN PAR UN (par l'assistant Claude, PAS par un humain) avec une règle fixée AVA
 La langue est corrigée d'après l'alphabet et la langue réelle (ex. arabizi rangé par Gemini en « tn_ar »).
 Une vérification humaine reste recommandée (docs/GUIDE_ANNOTATION.md).
 
-    python scripts/verify_filter_blind_test.py     (après build_filter_blind_test.py)
+    python scripts/verify_filter_blind_test.py              (test aveugle n° 1)
+    python scripts/verify_filter_blind_test.py --version 2  (n° 2 ; même règle ; dialecte marocain -> « ar_ma »)
 """
 import re
 import sys
@@ -33,9 +34,21 @@ RELABEL_VOYAGE = {1, 2, 20, 22, 32, 40, 41, 43, 46, 50, 54, 57, 59, 61, 63, 67, 
 RELABEL_HORS = {149, 156, 160, 164, 169, 171, 176}
 DROP = {4, 25, 48, 49, 51, 52, 53, 58, 64, 65, 69, 72, 81, 84, 91, 131, 150, 192, 195}
 FRENCH_IN_EN = {22, 24, 27, 29, 32, 36}  # messages en français rangés en « en »
+V2 = {  # test aveugle n° 2 (même règle, relu le 12/12 avant tout réentraînement)
+    "voyage": {7, 27, 37, 67, 71, 79, 82},
+    "hors": {165, 168, 171, 172, 175, 177},
+    "drop": {20, 23, 24, 25, 33, 39, 44, 47, 62, 65, 73, 77, 78, 80, 83, 99},
+    "fr_in_en": set(),
+}
+MOROCCAN = r"بغيت|bghit|عafakom|3afakom|aafakom|ديال|dyal|كتقدموا|ف الكراج|ندير|ستاد|ذيك|tskr|tskhr"
 
 
 def main():
+    global PATH, RELABEL_VOYAGE, RELABEL_HORS, DROP, FRENCH_IN_EN
+    v2 = "--version" in sys.argv and sys.argv[sys.argv.index("--version") + 1] == "2"
+    if v2:
+        PATH = DATA_V2 / "filter_blind_test2.tsv"
+        RELABEL_VOYAGE, RELABEL_HORS, DROP, FRENCH_IN_EN = V2["voyage"], V2["hors"], V2["drop"], V2["fr_in_en"]
     df = pd.read_csv(PATH, sep="\t", keep_default_na=False)
     if "label_gemini" in df.columns:
         sys.exit("déjà vérifié")
@@ -46,6 +59,8 @@ def main():
     df["language_gemini"] = df.language
     df.loc[list(FRENCH_IN_EN), "language"] = "fr"
     latin = df.text.map(lambda t: len(re.findall(r"[A-Za-z]", t)) > len(re.findall(r"[؀-ۿ]", t)))
+    if v2:  # messages « ar » de Gemini écrits en dialecte marocain : rangés à part
+        df.loc[(df.language == "ar") & df.text.str.contains(MOROCCAN, case=False), "language"] = "ar_ma"
     df.loc[latin & df.language.isin(["ar", "tn_ar"]), "language"] = "tn_lat"
     df["verifie_par"] = "assistant (Claude), règle du docstring de scripts/verify_filter_blind_test.py"
     df = df.drop(index=list(DROP))

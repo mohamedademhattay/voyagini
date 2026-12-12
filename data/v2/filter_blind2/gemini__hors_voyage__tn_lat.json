@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "tn_lat",
+ "created": "2026-12-12T14:30:29+00:00",
+ "prompt": "Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement.\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en dialecte tunisien en lettres latines (arabizi, avec les chiffres 3, 7, 9, 5), comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Brabi n7eb n7ajez l'hotel eelli f 7antouta 7 حديد 7edid bch na3ml feha 3arsi w n3ich fiha",
+  "Slm n7eb nchari tkarhba golf 7 melagence mte3kom, b9adech?",
+  "Eslam, n7eb n7ajez ticket mta3 train men sousse l tunis bch nod5ol f l'entretien mte3i ghodwa",
+  "Brabi famachi chappement l peugeot 206 loucation walla bi3?",
+  "Salem n7eb nakri salle des fetes fari7 l'anniversaire mte3 benthi fel msaied",
+  "Slem, n7eb nlawej 3la terrain f hammamet bch nabni fih dar w nstahfedh bel wéwra9",
+  "Brabi n7eb nbi3 daretna elli f bizerte, tnajmo t3awnooni f l'annonce?",
+  "Slm, n7eb n7ajez rendez vous m3a tbib f sbitar azeiz maher melagence mte3kom",
+  "Eslam ena nlawej 3la poste ta3 l'emploi fel agence mte3kom, famach stage?",
+  "Brabi n7eb n9os billet d'entrée l stade rades l matche l'étoile",
+  "Salem n7eb nakri studio fari7 l'annee scolaire kolha nskon fih wahdi",
+  "Slm brabi n7eb n7ajez garage bch na3ml fih vidange lel karhba w nbadal les pneux",
+  "Eslam n7eb n3amal darna b l'etancheite, tnajmo tb3thouli l ma3lem?",
+  "Brabi n7eb nchri wrakhelet l meuble mta3 kouzina jdida mel maghza",
+  "Salem n7eb n7ajez 9owat l'aeroport l mochkla f l'douane mte3i",
+  "Slm brabi n7eb nakri l'cabinet mta3 tbib nsta3mlo bch na3ml se3at ta3 revision",
+  "Eslam, n7eb nlawej 3la bniya bch tkhdem m3aya f l'agence b chahir",
+  "Brabi n7eb n9os billet de cinema fel 9orra",
+  "Salem, n7eb n7ajez l'adresse mta3 l'administration fiscale bch namel déclaration",
+  "Slm n7eb nakri car mte3 transport bch nediw biha l mgharba l mahetet ltrain"
+ ]
+}

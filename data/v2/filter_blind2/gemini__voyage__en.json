@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "en",
+ "created": "2026-12-12T14:30:38+00:00",
+ "prompt": "Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement).\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en anglais, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Hey can u book me a train ticket to Lyon for my job interview next Tuesday please",
+  "I need to rent a car for 3 days to visit my sick mom in Marseille",
+  "Please find me a cheap hotel near the hospital in Geneva for my surgery next week",
+  "Hi I want to book a flight to London for a 3 month business internship",
+  "Can you help me get a train ticket and a studio apartment in Berlin for my university semester abroad",
+  "I need to reserve a hotel room in Paris for a 2 day meeting with my boss",
+  "Book a round trip bus to Brussels for my visa appointment at the embassy",
+  "Hello I need to buy a flight to Dublin because I was hired for a new job there",
+  "Can you book a 3 night hotel in Bordeaux for my family reunion",
+  "I need a train ticket to Toulouse to go sign my work contract",
+  "Hey we want to book a 2 week holiday in Greece with flights and a nice beach hotel",
+  "Can u find us a nice villa to rent in Spain for our summer vacation in august",
+  "Hi I want to buy a 7 day cruise package in the Mediterranean for my birthday",
+  "Book a flight to New York and a hotel downtown for my holiday next month",
+  "We need a ski chalet rental in the Alps for one week in winter",
+  "Hello can you reserve a resort in Thailand for our honeymoon",
+  "Looking for a cheap weekend getaway to Rome with flights included",
+  "Please book a camping pitch and a mobile home in Corsica for our family holiday",
+  "I want to buy a guided tour package to Japan for sightseeing",
+  "Can you book a hotel in Amsterdam for a 4 day city break with my friends"
+ ]
+}

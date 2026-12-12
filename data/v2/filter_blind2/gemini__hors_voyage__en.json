@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "en",
+ "created": "2026-12-12T14:30:11+00:00",
+ "prompt": "Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement.\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en anglais, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Hi, I want to book a hotel room for six months starting next week. I need a place to live while working here.",
+  "Hello, can I reserve a table for four at your restaurant tonight? We need to discuss business.",
+  "Hey, I need to rent a car for my daily commute to the office. Do you have monthly rates?",
+  "Good morning, I would like to buy a plane ticket to sell my old house in another city. Wait, can you help me sell it?",
+  "Hi! I need a visa to work permanently in your country. Can you process my employment papers?",
+  "Hello, I want to book an all-inclusive resort stay to live there permanently. I am retiring.",
+  "Hey, can I reserve a hotel conference room for a job interview tomorrow morning?",
+  "Hi, I need to book a flight ticket to go buy a used car in the capital.",
+  "Hello, I would like to rent a villa for the next year. It is my main residence now.",
+  "Hey, can you book my university semester? I am studying locally, no travel needed.",
+  "Hi, I need a ticket to the local theater in town. Can you get me good seats?",
+  "Hello, I want to reserve a mechanic to fix my car engine. Do you offer this service?",
+  "Hey, can I book a hotel room to use as my permanent office space?",
+  "Hi, I need to buy a train ticket to visit my doctor for a routine checkup in town.",
+  "Hello, I would like to rent a studio apartment for my long-term lease starting June.",
+  "Hey, can you book a table at a spa for a massage? I need to relax after work.",
+  "Hi, I need to reserve a catering service for our company meeting this Friday.",
+  "Hello, I want to book a flight just to buy a plot of land near the coast. I am investing.",
+  "Hey, can I rent a parking space in your city center for my daily job?",
+  "Hi, I need a visa for my new job contract here. Can you help with my work permit?"
+ ]
+}

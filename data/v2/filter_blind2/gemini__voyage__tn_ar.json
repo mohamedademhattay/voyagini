@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "tn_ar",
+ "created": "2026-12-12T14:30:49+00:00",
+ "prompt": "Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement).\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en dialecte tunisien (derja) en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "سلام بالله نحب نحجز تذكرة طيارة لباريس عندي إentretien d'embauche نهار الاثنين",
+  "بربي نحب نكري كرهبة في صفاقس خاطر ماشي نعمل ستاصيون غادي مدة شهر",
+  "عايش خويا فماش كرهبة فورغون بيل كاش لليوم ماشي نخدم بها في الجنوب",
+  "بالله لوجلي شقة قريبة لكلينيك في تونس العاصمة عندي عملية جراحة السبت الجاي",
+  "صباح الخير، نحب نسأل على فندق في جربة 4 نجوم عطلة مع العائلة الجمعة الجاية",
+  "نحب نشري دار في الحمامات فيها جردة، قداش السسوم؟",
+  "سلام عليكم، نحب نعمل حجز في دار ضيافة في توزر نعملو ويكاند عائلية",
+  "بربي نحب نخلص الباسبور والفيزا خاطر ماشي نقرا ماستر في فرنسا العام هذا",
+  "عسلامة، فماش ستوديو في المنار نحب نشريه باش نقعد فيه وقت نقرا؟",
+  "بالله حبيت نعمل حجز فندق في إسطنبول سياحة مع المدام 5 ليالي",
+  "نحب نشريت تذكرة قطار لقفصة عندي عرس خالتي الغادي",
+  "خويا فماش شقة للإيجار الشهري في سوسة خاطر نقلت لخدمة جديدة غادي؟",
+  "بربي شكون يبيع غسالة نوع بيكو تكون نظيفة ومستعملة؟",
+  "سلام، نحب نحجز بلاصة في كروازيير في البحر الأبيض المتوسط عطلة الصيف",
+  "عسلامة، عندي مؤتمر علمي في برلين نهار 15، نحب تذكرة طيارة وotel قريب",
+  "نحب نصلح كرهبتي تصومت في الدار، شكون يعرف ميكانيكي باهي؟",
+  "بالله نحب نكري كرهبة لمدة أسبوعين ماشي نزور عائلتي في الجزائر",
+  "صباح النور، نحب نشري قطعة أرض في كبرية فلاحية",
+  "سلام، نحب نحجز فندق في طبرقة 3 ليالي رحتنا شوية جو",
+  "بربي نحب نخلص تذكرة باص لمصر عندي تمشيات إدارية لشركة تماك"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "tn_lat",
+ "created": "2026-12-12T14:30:56+00:00",
+ "prompt": "Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement).\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en dialecte tunisien en lettres latines (arabizi, avec les chiffres 3, 7, 9, 5), comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Salem, n7eb n7ajez ticket tarrain l Sfax 3la 9rib 3andi entrtien mta3 5edma l sabt ejjay",
+  "Brabi n7eb na3mel reservation hotel fi Sousse 3andi 3رس mta3 5ouya w n7eb na93od tnin w tlet ayam",
+  "Sbeh el 5ir, n7eb nchuf billet avion l Paris 3andi stage ta9rib djem3tin temma",
+  "Ahlon, n7eb na9ri billet train l Gabes 3andi 3ars o5ti",
+  "Salem brabi fammachi blasa fi hotel f Monastir? n7eb nemshi na3mel 3omla mta3 sterda w nrawwe7",
+  "N7eb nreservi studio f Tunis 3andi dawra todawia f tbib 4 ayam",
+  "Brabi n7eb nchri ticket bus l Tozeur 3andi tfolo mch nchofo",
+  "Salem, n7eb n7ajez 3 liéli fi hotel f Jerba l 3ayla l kol, 3id milad w n7ebou nbarbou",
+  "Sbeh el nour, n7eb ticket avion l Marseille 3andi mokabla mta3 5edma",
+  "Brabi n7eb na3mel reservation l 3 lielt f Tabarka 3andi tanzim mta3 5edma m3a chreka temma",
+  "Salem n7eb na7jez billet l Allemagn 3andi l 9bol f 9raya f jam3a",
+  "Ahlon, n7eb nreservi hotel f Nabeul 3andi ijtima3 mta3 chreka n'har tnin",
+  "Brabi n7eb nchri ticket train l Bizerte 3andi wlaydi y9ra temma w n7eb nemshi nzorou",
+  "Salem, n7eb n7ajez 3 ayam f hotel f Hammamet 3andi tbib y9oli lezmou ra7a w bahr",
+  "Sbeh el 5ir, n7eb ticket avion l Canada 3andi ijtima3 5edma mohim",
+  "Brabi n7eb nchri ticket bus l Sousse 3andi a5bar mouch behya 3la 3aylti temma",
+  "Salem n7eb nreservi chabka wela hotel f Medenine 3andi 9adhiya mta3 wirte lezmouni n7dhor",
+  "Ahlon, n7eb n7ajez voyage organise l Turquia m3a l 3ayla l sefret el sayfiya",
+  "Brabi n7eb nchri ticket taran l Gafsa 3andi tawdi3 jidda",
+  "Salem, n7eb nreservi hotel f Djerba weekend hedha rta7a mn sba3 w el stress"
+ ]
+}

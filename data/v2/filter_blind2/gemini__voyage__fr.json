@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "voyage",
+ "language": "fr",
+ "created": "2026-12-12T14:30:34+00:00",
+ "prompt": "Imagine 20 clients avec un vrai VOYAGE selon la règle ci-dessous, dont la moitié au moins pour un motif non touristique (travail, entretien d'embauche, stage, études, santé, démarche, famille) et le reste pour des vacances, avec des mots du quotidien (acheter un billet, louer, voiture, appartement).\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en français, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Bonjour je voudrais reserver un billet de train pr Lyon du 12 au 15 pr mn entretien embauche svp",
+  "Salut tu peux me trouver un hotel a Bruxelles pour deux nuits la semaine pro ? Je monte pour le boulot.",
+  "bonjour, je cherche un vol pr londres le mois prochain pdt 3 smes pr mon stage de fin d etudes",
+  "Coucou, faut que je loue une voiture pr descendre a Marseille ce weekend voir ma grand mere malade",
+  "bonjour je dois aller a geneve pr une reunion urgente du 5 au 7, vs pouvez me reserver un hotel pas trop loin de la gare ?",
+  "Bonjour, je voudrais acheter un billet d'avion pr Berlin car je commence un nouveau boulot la bas le 1er",
+  "Salut, je cherche une location pr 4 jours a Bordeaux car je passe des examens pr mn diplome la bas",
+  "bonjour je voudrais reserver le TGV pr aller a toulouse la semaine prochaine pr des demarches administratives",
+  "Hello, je dois aller a Tunis pr voir mn pere a l hopital, vs pouvez me trouver un vol pr ce vendredi ? merci",
+  "bonjour, reservation d'une chambre d'hotes a Nantes pour 3 nuits car je vais visiter des clients",
+  "Bonjour nous aimerais reserver un sejour tout compris a Punta Cana pr nos vacances en amoureux en juillet",
+  "Salut! On cherche une location pr une semaine a Nice au mois d'aout pr se reposer avc les enfants",
+  "bonjour je voudrais un devis pour un circuit touristique au vietnam de 15 jours en novembre",
+  "Hello tu peux me trouver un hotel pr deux nuits a Barcelone le weekend du 14 fevrier pr un ptit weekend en amoureux ?",
+  "bonjour, je cherche un billet d'avion pr Tokyo pr mes vacances d'ete, depart le 10 juillet",
+  "Salut, on veut louer un chalet a la montagne pour les vacances de Noel avec des amis, t as des dispo ?",
+  "Bonjour, je voudrais reserver un week-end spa a Deauville du vendredi au dimanche pour souffler un peu",
+  "bonjour un billet pr rome du 3 au 7 avril pr du tourisme svp",
+  "Coucou, je cherche un camping avec piscine en Ardèche pour deux semaines en juillet stp",
+  "bonjour je veux reserver une croisiere en mediteranee pour mon voyage de noce au mois de mai"
+ ]
+}

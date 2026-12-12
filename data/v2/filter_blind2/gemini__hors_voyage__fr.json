@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "fr",
+ "created": "2026-12-12T14:30:07+00:00",
+ "prompt": "Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement.\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en français, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "Bonjour je voudrais reserver une chambre simple pour mon fils qui commence ses etudes a l universite de lyon, il doit y habiter toute l annee scolaire svp.",
+  "Salut c est pour louer la salle des fetes de la mairie pour notre mariage le mois prochain",
+  "Bonjour je veux acheter la voiture d occasion que vous vendez sur le boncoin elle est visible dans quelle ville ?",
+  "Bonjour je souhaite postuler pour un stage de trois mois dans votre agence j ai mis mon cv en piece jointe",
+  "Bonjour je voudrais reserver une place pour l entretien d embauche de demain matin a paris",
+  "Bonjour je veux louer un appartement vide pour y vivre a l annee avec ma famille",
+  "Bonjour je voudrais prendre un rdv chez le medecin generaliste de votre quartier car je suis malade",
+  "Bonjour je cherche un billet pour mon fils qui passe son concours de recrutement dans la fonction publique ici",
+  "Bonjour je voudrais reserver le grand salon de l hotel pour une reunion de travail de notre societe sans dormir sur place",
+  "Bonjour je veux acheter un terrain constructible a marseille vous avez des offres ?",
+  "Bonjour je cherche a louer un box ou un garage pour garer ma voiture tous les jours",
+  "Bonjour je veux acheter une maison avec un grand jardin dans le sud",
+  "Bonjour je postule pour l offre d emploi de comptable que vous avez publiee",
+  "Bonjour je souhaite reserver une table pour deux ce soir au restaurant",
+  "Bonjour c est pour une reparation de voiture au garage associe a votre agence",
+  "Bonjour je veux louer un local commercial pour ouvrir ma boulangerie dans la ville",
+  "Bonjour je voudrais reserver la salle de reunion pour un entretien de recrutement",
+  "Bonjour je cherche un logement a louer pour etudier sur place sans bouger de ma region",
+  "Bonjour je veux acheter un studio pour y habiter toute l annee",
+  "Bonjour je voudrais prendre un rdv avec votre conseiller pour ouvrir un compte pro"
+ ]
+}

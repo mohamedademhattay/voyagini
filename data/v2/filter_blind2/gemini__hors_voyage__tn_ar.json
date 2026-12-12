@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "tn_ar",
+ "created": "2026-12-12T14:30:23+00:00",
+ "prompt": "Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement.\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en dialecte tunisien (derja) en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "سلام بالله نحب نحجز اوتيل للعرس متاعي في قاعة الأفراح اللي في لافايات مش بش نسافرو نحبوه كان للنهار هكاكا",
+  "بربي عندي مقابلة عمل نهار الاثنين في الشركة اللي بحذا البستة و نحب نكري كرهبة لوفاج باش نمشي بيها و نرجع في نفس العشية ما غير باتان",
+  "صباح الخير، نحب نشري تذكرة قطار متاع صيف بسعر رخيص نعدي بيها السطاج متاعي متاع الماجستير في نفس الولاية من غير ما نبدل بلاصتي",
+  "سلام عليكم، نحب نعمل حجز في الغرفة الخاصة بالاجتماعات في الأوتيل خاطر عندي فورماسيون في نفس المدينة ما غير باتان جملة",
+  "بربي نحب نكري فيلا في الحمامات نسكن فيها أنا و مرتي ديمور زادة، يعني كراء طويل مش نهارين و نمشي",
+  "ألو، نحب نعمل تأشيرة باش نخدم في الخارج والا كيفاش؟ خاتر بعثولي دوسي بش نخدم في الشركة متاعهم البرا، زعمة تقبلوه؟",
+  "السلام عليكم، نحب نحجز بلاصة في مطعم الأوتيل لخمسين شخص خاطر عنا مؤتمر عمل للشركة متاعنا هنا في تونس العاصمة",
+  "مساء النور، نحب نشري تذكرة سفر للبلاد خاتر عندي كونكور متاع مناظرة وطنية في العاصمة، بسيف عليا نمشي ندوز و نجي في نهارها",
+  "بربي نحب نكري كرهبة نقل قاع لحوم بيضاء باش نوزع بيها السلع متاعي متاع الحانوت داخل نفس المدينة من غير سفر",
+  "سلام بالله فماش كرهبة للاكتراء بش نهز بيها العرسان نهار السبت العرس في نفس الحومة و نبقاو في البلاد؟",
+  "صباح الخير، نحب نعمل حجز في قاعة المحاضرات متاع الأوتيل عندي سيمينار مع الخدمة هنا في سوسة من غير ما نبات",
+  "بربي نحب نشري تذكرة طائرة باش نطلع نمثل تونس في بطولة الرياضة البرا، زعمة تقبلوا الدفع بالتقسيط؟",
+  "سلام عيش خويا، نحب نكري دار لمدة عام كامل في المرسى خاطرني تلقيت عرض عمل غادي و بش نستقر طول",
+  "ألو، نحب نعمل حجز لأوتيل في تونس العاصمة خاطر عندي تكوين مهني بش يمتد لشهر كامل في نفس الولاية",
+  "السلام، بالله نحب نكري كرهبة فخمة لخمسة ايام بش نقضي بيها شواشن العرس متاعي و ندور بيها في وسط لبلاد",
+  "مساء الخير، نحب نحجز طاولة في ريستوران الأوتيل عندي إفطار عمل مع حرفاء الخدمة هنا في صفاقس",
+  "بربي نحب نشري باص كامل للشركة خاطر عنا عمال جدد بش نهزوهم كل يوم للخدمة في نفس الولاية",
+  "سلام، عندي entretien دكتوراة في الجامعة و نحب نكري كرهبة نهار واحد نمشي نعمل بيه المقابلة و نروح",
+  "صباح الخير، نحب نعمل استشارة على تأشيرة العمل في الخارج خاتر وصلني عقد شغل رسمي من فرنسا",
+  "بربي نحب نكري غرفة في نزل في مدينتي خاطر الدار تقبض بالصيانة و نبقى ساكن غادي جمعية برك"
+ ]
+}

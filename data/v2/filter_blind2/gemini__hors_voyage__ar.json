@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "side": "hors_voyage",
+ "language": "ar",
+ "created": "2026-12-12T14:30:16+00:00",
+ "prompt": "Imagine 20 personnes qui écrivent par erreur à une agence de voyage pour un besoin qui N'EST PAS un voyage selon la règle ci-dessous, en employant des mots du voyage (voiture, hôtel, billet, louer, réserver, une ville) ou du travail (emploi, stage, entretien) sans aucun déplacement.\nRègle : est un VOYAGE toute demande qu'une agence de voyage traite (billet de transport vers une autre ville ou un autre pays, hôtel ou location pour quelques nuits, séjour, circuit, visa), QUEL QUE SOIT LE MOTIF (travail, santé, études, famille, commerce). N'est PAS un voyage : acheter ou vendre (voiture, maison, terrain), un logement où l'on vit, un service sur place (médecin, garage, salle, administration), un emploi, des études sans déplacement.\nÉcris le message de chacun, en arabe standard moderne, en caractères arabes, comme sur un téléphone : longueurs variées, quelques fautes, pas de numérotation.\nLe but (voyage ou non) doit être clair pour un humain.\nRéponds UNIQUEMENT avec ce JSON : {\"items\": [\"message 1\", \"message 2\", ...]}",
+ "items": [
+  "مرحباً، أريد حجز فندق عشاني أنا وعائلتي للعيش فيه بشكل دائم لأن بيتنا احترق.",
+  "سلام، بغيت استأجر سيارة كيا من عندكم بس باش نخدم بيها تاكسي في المدينة.",
+  "ممكن احجز تذكرة موعد عند الدكتور في المستشفى المركزي؟",
+  "السلام عليكم، عندي مقابلة عمل نهار الإثنين وخاصني ضروري نكري قاعة الاجتماعات ديالكم.",
+  "أهلاً، بغيت نشري ذيك السيارة الرياضية اللي معروضة للبيع عندكم في الوكالة.",
+  "مرحبا، هل يمكنني حجز غرفة في الفندق لمدة سنة كاملة لأدرس هنا دون السفر لمدينة أخرى؟",
+  "سلام عليكم، أبحث عن شقة للإيجار الشهري أستقر فيها أنا وزوجتي.",
+  "صباح الخير، أريد حجز تذكرة قطار لكي أذهب إلى المقاطعة لاستخراج وثائق إدارية.",
+  "مساء الخير، بغيت ندير حجز عندكم باش نصلح المحرك ديال الطوموبيل ف الكراج.",
+  "مرحباً، هل توظفون لديكم؟ أبحث عن فرصة عمل أو ستاد في وكالة الأسفار.",
+  "سلام، بغيت نكري واحد المحل تجاري تابع ليكم باش نفتح فيه حانوت ملابس.",
+  "أريد حجز تذكرة دخول إلى المتحف التاريخي الموجود في نفس مدينتي.",
+  "سلام عليكم، بغيت نحجز موعد مع مهندس ديكور باش يصمم ليا داري الجديدة.",
+  "مرحبا، هل يمكنني حجز طاولتي المفضلة في المطعم الليلة لعقد اجتماع عمل؟",
+  "السلام عليكم، أبحث عن حجز أرض للبيع في الضواحي لبناء منزل.",
+  "سلام، بغيت نكري قاعة العراس والاعراس تكون نهار السبت الجاي.",
+  "مرحبا، عندي استشارة قانونية هل تقدمون خدمات محاماة في الوكالة؟",
+  "السلام عليكم، أريد حجز موعد لصيانة مكيف الهواء في مكتبي.",
+  "سلام، بغيت نخلص فاتورة الماء والضوء واش كتقدموا هاد الخدمة؟",
+  "مرحبا، أبحث عن شقة للكراء السنوي أعيش فيها قرب مقر عملي الحالي."
+ ]
+}
