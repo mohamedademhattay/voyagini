@@ -1,0 +1,267 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "fr",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T14:33:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tataouine, Sousse, Kairouan, Japon, Tokyo, Dubaï, Zanzibar, Berlin, Lyon, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Quel est le prix d’un vol de Tunis à Berlin pour assister à une conférence le 15 juin ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche le tarif d’un billet pour un déplacement professionnel de Sousse à Dubaï du 3 au 10 juillet.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "3 au 10 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire le coût d’un vol vers Tokyo pour un entretien d’embauche, départ le 2 septembre ?",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "2 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un aller simple de Kairouan à Zanzibar pour une mission médicale du 20 au 27 août ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "20 au 27 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un billet d’avion de Tunis à Malaisie pour un stage qui commence le 1er octobre ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "1er octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux connaître le tarif d’un vol pour aller à Lyon afin de finaliser un contrat, départ prévu le 12 novembre.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "12 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût d’un vol de Sousse à Tokyo pour un rendez‑vous médical le 5 mai ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Prix du billet d’avion pour un déplacement de Tataouine à Berlin du 22 au 28 décembre, voyage d’affaires.",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "22 au 28 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Combien faut‑il prévoir pour un vol de Tunis à Dubaï pour un entretien d’embauche le 18 janvier ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "18 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tarif d’un vol pour aller à Zanzibar afin de rendre visite à ma mère à l’hôpital, départ le 30 mars.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "30 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un billet de Tunis à Tokyo pour un stage qui dure six mois, début le 1er février ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "six mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Coût du vol de Sousse à Berlin pour une réunion importante, départ prévu le 14 avril et retour le 20 avril.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "14 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "20 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel serait le prix d’un aller‑retour de Kairouan à Malaisie pour assister à un séminaire le 9 septembre ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "9 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître le tarif d’un vol de Tunis à Lyon pour un rendez‑vous administratif le 23 juin, pour deux personnes.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "23 juin",
+     "label": "DATE"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un billet d’avion de Tataouine à Tokyo pour un mariage familial, départ le 7 juillet ?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "7 juillet",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

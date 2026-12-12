@@ -1,0 +1,121 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "hotel_price",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T16:33:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_price » (catégorie accommodation) — prix d'une nuit d'hôtel.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_search, hotel_amenities.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Mahdia, Montréal, Genève, Prague, Doha, Sidi Bou Saïd, Égypte, Istanbul, Bangkok, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "bch n3raf thaman l nhar",
+   "entities": []
+  },
+  {
+   "text": "ch7al tkoun l 7ala fi Mahdia",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "b9adech l nuit?",
+   "entities": []
+  },
+  {
+   "text": "ch7al l prix l hotel fi Istanbul",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "a9dar n9ra 1500 dinars l nhar",
+   "entities": [
+    {
+     "text": "1500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chnowa thaman l chambre?",
+   "entities": []
+  },
+  {
+   "text": "l hotel b 800 € f Prague",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bch n7seb l prix l nhar f Sidi Bou Saïd",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ch7al thaman l 1 nuit?",
+   "entities": []
+  },
+  {
+   "text": "b9adech l nuit fi Genève",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "l prix l nhar b 1200 dinars",
+   "entities": [
+    {
+     "text": "1200 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "ch7al ykoun l thaman?",
+   "entities": []
+  },
+  {
+   "text": "thaman l 2 nuits f Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "bch n3raf l prix l nhar f Espagne",
+   "entities": [
+    {
+     "text": "Espagne",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ch7al b3id l nhar?",
+   "entities": []
+  }
+ ]
+}

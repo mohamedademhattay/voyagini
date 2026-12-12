@@ -1,0 +1,154 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T16:32:47+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Alger, Sousse, Bali, Maroc, Marseille, Prague, Oran, Marrakech, Le Caire, Cappadoce (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb vol Alger",
+   "entities": [
+    {
+     "text": "Alger",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "fliya l Bali",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "vol Marrakech 2",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "chek 5 days Oran",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "vol Casablanca?",
+   "entities": [
+    {
+     "text": "Casablanca",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3adhech flight Marseille",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "vol Prague b7",
+   "entities": [
+    {
+     "text": "Prague",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb vol Le Caire",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "vol Sousse 3 adults",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "b9a 1500 € vol",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "flight to Morocco",
+   "entities": [
+    {
+     "text": "Morocco",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "vol 7 days",
+   "entities": [
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "chek flight 2",
+   "entities": [
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb vol 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "vol?",
+   "entities": []
+  }
+ ]
+}

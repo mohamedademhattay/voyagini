@@ -1,0 +1,197 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "job_neg",
+ "rep": 1,
+ "created": "2026-12-12T14:32:58+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعرف إذا كان عندكم كرشية في الفطور متاعكم؟",
+   "entities": []
+  },
+  {
+   "text": "عندكم شيّة ولاّ برشة في كوجينة؟",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نجم نعمل طلبية للكمبو ديال الشاي بالنعناع؟",
+   "entities": []
+  },
+  {
+   "text": "قولي شنوما الأكلات الشعبية في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز دورة في الطبخ التونسي، تنجّموا تعاونوني؟",
+   "entities": []
+  },
+  {
+   "text": "شنوة السعر متاع كورس السوشي في تونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم عروض للرياضة في الصالة؟",
+   "entities": []
+  },
+  {
+   "text": "نستنى رد على سؤالي بخصوص حجز ورشة عمل للبرمجة",
+   "entities": []
+  },
+  {
+   "text": "نحب نتعلم الرقص الشرقي، عندكم صفوف قريب مني؟",
+   "entities": []
+  },
+  {
+   "text": "كم تكلفة جلسة تدليك في فندق 4 نجوم بتونس؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف وقت فتح المكتبة العامة في سوسة",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم إعلانات لتوظيف سائق تاكسي في الحمام؟",
+   "entities": [
+    {
+     "text": "الحمام",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نحجز قاعة للاجتماع في فندق في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نستأجر كايت لتصوير فيديو في سيدي بوسعيد",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم دليل لأفضل مطاعم السمك في القيروان؟",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة ساعات عمل الصيدلية في قرطاج؟",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا كان فندقكم يوفر صالة ألعاب رياضية للعضوية الشهرية",
+   "entities": []
+  },
+  {
+   "text": "كم سعر الكورس المتقدم لتعلم الفنون القتالية في تونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على إمكانية حجز مكان لتصوير عرس في منزل خاص بتونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف إذا كان عندكم خدمات صيانة للكمبيوتر في المرسى",
+   "entities": [
+    {
+     "text": "المرسى",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة الترتيبات المطلوبة لفتح حساب بنكي في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج معلومات عن برنامج تدريب للمعلمين في صفاقس",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم عروض لعضوية صالة الجيم في فندق في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسجل في دورة لتعلم اللغة الإنجليزية في تونس العاصمة",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم تكلفة حجز قاعة قهوة خاصة لعيد ميلاد في جربة؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

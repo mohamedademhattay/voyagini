@@ -1,0 +1,207 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "fr",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T14:33:30+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Istanbul, Bangkok, Sidi Bou Saïd, Tabarka, Bali, Montréal, Athènes, Budapest, Paris, Doha (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je souhaite réserver un vol pour Istanbul le 12 juin afin d’assister à une réunion d’affaires avec notre client.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me booker un billet vers Bangkok pour le 3 juillet, c’est pour un entretien d’embauche.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un vol pour Montréal le 22 août pour finaliser mon visa d’études.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservez-moi un vol aller‑retour à Athènes du 15 au 20 septembre, je pars pour le stage de recherche.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 20 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je dois me rendre à Doha le 5 mai pour une opération médicale, merci de me trouver le vol le plus tôt possible.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d’un vol pour Budapest le 10 octobre, c’est pour un rendez‑vous administratif.",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "10 octobre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un billet pour Paris le 2 novembre afin d’assister au mariage de ma cousine.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "2 novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me réserver un vol pour Sidi Bou Saïd le 18 décembre, je vais rendre visite à ma famille malade.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "18 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un vol pour Tabarka le 7 mars, c’est pour une mission de travail avec le client local.",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "7 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Réservez un vol pour Bali du 1er au 8 janvier, je participe à une conférence médicale.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 8 janvier",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je dois prendre un avion pour Istanbul le 14 avril, c’est une visite chez mon frère qui vient d’être opéré.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "14 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Un vol pour Bangkok le 30 septembre s’il vous plaît, j’ai un rendez‑vous important au consulat.",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    },
+    {
+     "text": "30 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un vol pour Montréal le 21 juin, je participe à un séminaire professionnel.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "21 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Merci de me programmer un vol vers Athènes le 9 février, j’ai une réunion de projet avec des partenaires grecs.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    },
+    {
+     "text": "9 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un billet pour Doha le 25 novembre afin de finaliser un contrat commercial.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "25 novembre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

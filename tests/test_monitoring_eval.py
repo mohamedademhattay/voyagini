@@ -40,3 +40,18 @@ def test_human_eval_report_and_agreement():
     assert r["n_notes"] == 10 and r["agreement"]["n_common"] == 5
     assert r["agreement"]["exact"] == 0.6 and r["agreement"]["within_1"] == 0.8
     assert weighted_kappa([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]) == 1.0
+
+
+def test_human_eval_sheets_are_imported(tmp_path, monkeypatch):
+    """Fiches remplies dans un tableur (kit d'évaluation) : lues, notes vides ignorées, accord calculé."""
+    import evaluation.human_eval_report as H
+    head = "id;message;langue;type;reponse_voyagini;mode;note;commentaire\n"
+    (tmp_path / "notes_amira.csv").write_text(head + "1;vol Rome;fr;vol;r;m;4;\n2;météo;fr;météo;r;m;5;\n3;x;fr;t;r;m;;\n",
+                                             encoding="utf-8-sig")
+    (tmp_path / "notes_sami.csv").write_text(head + "1;vol Rome;fr;vol;r;m;3;\n2;météo;fr;météo;r;m;5;ok\n",
+                                            encoding="utf-8-sig")
+    monkeypatch.setattr(H, "FICHES", tmp_path)
+    d = H.load_sheets()
+    assert len(d) == 4 and set(d.evaluator) == {"amira", "sami"}
+    out = H.report(d)
+    assert out["agreement"]["n_common"] == 2 and out["agreement"]["within_1"] == 1.0

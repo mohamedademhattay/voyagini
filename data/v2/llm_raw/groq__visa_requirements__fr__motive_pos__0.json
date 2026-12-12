@@ -1,0 +1,233 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "fr",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:33:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Maroc, La Mecque, Tunis, Londres, Doha, Hammamet, Le Caire, Médine, Montréal, Berlin (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je dois me rendre à Marrakech pour une réunion d'affaires le 12 mars, j'ai besoin d'un visa.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "12 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je participe à un stage à Berlin du 5 au 20 avril et je souhaite savoir si je dois prendre un visa.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "5 au 20 avril",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Mon entretien d'embauche à Londres est prévu le 18 juin, je dois vérifier les conditions de visa.",
+   "entities": [
+    {
+     "text": "Londres",
+     "label": "LOC"
+    },
+    {
+     "text": "18 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je me rends à Doha pour un rendez‑vous médical le mois prochain, j'ai besoin d'un visa d'entrée.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "le mois prochain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je vais à La Mecque en septembre pour un court séjour d'affaires de deux jours, je dois savoir si je peux voyager sans visa.",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    },
+    {
+     "text": "deux jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je dois prendre un vol à Tunis pour un stage de deux semaines en avril, est-il nécessaire d'avoir un visa ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "deux semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je me rends à Montréal pour un entretien d'embauche le 25 juillet, j'ai besoin d'un visa.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "25 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je participe à une conférence à Berlin du 1er au 5 novembre et je n'ai pas de visa, faut-il en obtenir un ?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 5 novembre",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je vais à Médine pour un séjour d'affaires de trois jours en septembre, il me faut un visa.",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "trois jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je me rends à Le Caire pour une réunion d'entreprise le 10 décembre, je veux savoir si un visa est nécessaire.",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "10 décembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je vais à Doha pour un rendez‑vous médical le 5 février, j'ai besoin d'un visa.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 février",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je dois faire un voyage d'affaires à Tunis pour une semaine en septembre, est un visa requis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "une semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je me rends à Marrakech le 3 juillet pour un entretien d'embauche, j'ai besoin de connaître les règles de visa.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je participe à un stage à Montréal du 15 au 30 septembre et je dois savoir si un visa est requis.",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "15 au 30 septembre",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {},
+  {
+   "text": "Je dois me rendre à Doha pour un rendez‑vous médical le 10 mars, je veux savoir si je dois prendre un visa d'entrée.",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "10 mars",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

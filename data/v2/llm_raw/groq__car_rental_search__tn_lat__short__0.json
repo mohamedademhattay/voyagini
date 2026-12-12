@@ -1,0 +1,132 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T16:33:09+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Marrakech, Bruxelles, Égypte, Maroc, Bangkok, Kélibia, Cappadoce, Thaïlande, Antalya (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "nheb karhba kbera",
+   "entities": []
+  },
+  {
+   "text": "karhba 3andkom?",
+   "entities": []
+  },
+  {
+   "text": "nheb nloca voiture 3la 5 jours",
+   "entities": [
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "kif n9adar 800 dinars",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom karhba f Oran?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "karhba b 1500 €",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "na7na 2 adults nhebou karhba",
+   "entities": [
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "karhba li b 7 days",
+   "entities": [
+    {
+     "text": "7 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "na7na famila 4",
+   "entities": [
+    {
+     "text": "famila 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "nheb karhba f Bangkok",
+   "entities": [
+    {
+     "text": "Bangkok",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "karhba f Kélibia",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "nheb nloca 3la 3 days",
+   "entities": [
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "karhba b 500 €",
+   "entities": [
+    {
+     "text": "500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "f Cappadoce nheb karhba",
+   "entities": [
+    {
+     "text": "Cappadoce",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "karhba 9adma",
+   "entities": []
+  }
+ ]
+}

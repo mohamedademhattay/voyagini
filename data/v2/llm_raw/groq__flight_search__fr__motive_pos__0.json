@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "fr",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T14:33:19+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Rome, Monastir, Bali, Bizerte, Marrakech, Sousse, Oran, Zanzibar, Vienne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche un vol pour Rome demain matin, car j'ai une réunion d'affaires à l'université.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "demain matin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me trouver un vol vers Dubaï le 15 juin pour assister à une conférence médicale ?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je dois me rendre à Vienne la semaine prochaine pour un entretien d'embauche, un vol le plus tôt possible serait idéal.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol est disponible pour Marrakech ce vendredi, j'ai un rendez‑vous administratif à 10h ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "ce vendredi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol direct pour Oran le 3 mars pour un stage de six mois, budget max 1200 €.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "six mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Besoin d'un vol pour Bizerte dès que possible, je dois aller à l'hôpital pour une opération urgente.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur vol pour Zanzibar le 22 juillet, je pars avec ma famille de 4 pour un mariage ?",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "22 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "famille de 4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Sousse le 10 avril afin de déposer des dossiers administratifs, seul voyageur.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "10 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "seul",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Cherche un vol low‑cost vers Bali du 1er au 10 août pour un projet professionnel, budget 800 € maximum.",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "1er au 10 août",
+     "label": "DATE"
+    },
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Je dois prendre un vol pour Monastir le 5 mai pour une réunion de travail, 2 adultes seront avec moi.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Un vol vers Rome le 12 septembre, s'il vous plaît, pour une visite chez un collègue malade.",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "12 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Recherche un vol pour Dubaï le 20 novembre, je pars en solo pour un séminaire d'entreprise.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "20 novembre",
+     "label": "DATE"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Quel vol proposez‑vous pour Marrakech le 30 juin afin d'assister à une formation professionnelle ?",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je veux un vol pour Oran du 2 au 9 mars, je serai avec mon conjoint, besoin de deux places.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "2 au 9 mars",
+     "label": "DATE"
+    },
+    {
+     "text": "deux places",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vol direct pour Zanzibar le 18 octobre, c'est pour une opération médicale de mon frère.",
+   "entities": [
+    {
+     "text": "Zanzibar",
+     "label": "LOC"
+    },
+    {
+     "text": "18 octobre",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

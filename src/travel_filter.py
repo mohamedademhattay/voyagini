@@ -31,10 +31,12 @@ NOVELTY_FILE = MODELS_DIR / "v2" / "novelty_if.joblib"
 # Règle derja (achat / vente) : en arabizi « nechri » (acheter) et « nekri » (louer) ne diffèrent que d'une lettre,
 # et le modèle binaire les confondait (pièges arabizi du test : 20 % rejetés par le modèle seul). Un verbe d'achat ou
 # de vente SANS objet de voyage -> hors voyage. Vérifiée sur tout le dataset étiqueté : 48 phrases touchées
-# (train, validation, test), toutes hors voyage, aucune demande de voyage.
+# (train, validation, test), toutes hors voyage, aucune demande de voyage. Complétée le 12/12 (« tadhkira », « tayer »...
+# en lettres latines) après le test aveugle n° 1, AVANT la mesure sur le test aveugle n° 2.
 BUY_SELL_RE = re.compile(r"\b(n[ie]?[cs]h?ri|nechri|nichri|nchri|neshri|nchrit|nbi3|nbia3|nbiaa|nbe3|"
                          r"نشري|نشريو|نبيع|نبيعو|شريت)\b", re.I)
-TRAVEL_OBJECT_RE = re.compile(r"(billet|bilet|ticket|tiket|tikit|vol\b|flight|tayara|tiyara|avion|s[ée]jour|package|"
+TRAVEL_OBJECT_RE = re.compile(r"(billet|bilet|ticket|tiket|tikit|tadhkira|tadhkra|ta?th?kra|tskr|vol\b|flight|tayara|"
+                              r"tiyara|tayyara|tayer|tayr|teyyara|tairah?|avion|s[ée]jour|package|"
                               r"pack\b|circuit|excursion|omra|3omra|voyage|safra|sfar|hotel|otel|nuit|lil|lila|"
                               r"تذكر|بيليي|طيار|رحل|سفر|عمرة|باكاج|أوتيل|فندق|ليل)", re.I)
 

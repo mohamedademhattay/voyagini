@@ -1,0 +1,247 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:33:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marrakech, Bali, Charm el-Cheikh, Tozeur, Le Caire, Espagne, Monastir, Vienne, Médine, Barcelone (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Need a car for a business trip to Marrakech next Monday for 3 days",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I will be at Barcelona for a job interview, can you arrange a rental car for me?",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car rental to go to Le Caire for a conference on 15th of July, budget 2500 €",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "15th of July",
+     "label": "DATE"
+    },
+    {
+     "text": "2500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "I need a car to drive to Vienne for a two-week internship, any options?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "two-week internship",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Rent a car for a 5-day business trip to Monastir, arrive 5th August",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "5-day business trip",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th August",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a car to take me to a medical appointment in Médine on 12/10",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "12/10",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a car for a family of 4 to visit my mother in Tozeur for a weekend, 20-22 June",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "family of 4",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "20-22 June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange a car for a 10-day study tour to Spain for me and my sister?",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "10-day study tour",
+     "label": "DURATION"
+    },
+    {
+     "text": "my sister",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a car for a short meeting in Charm el-Cheikh, leave on 3rd September, return the same day",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a vehicle to go to a wedding in Marrakech next month, budget 800 dinars",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need a car for a two-week internship in Vienne, depart 1st October",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "two-week internship",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I will drive to Monastir for a family reunion on 15-17 July, need a car",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15-17 July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Book me a car to go to Le Caire for a business trip, 4 days, 2 adults",
+   "entities": [
+    {
+     "text": "Le Caire",
+     "label": "LOC"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Rent a car for a 7-day medical check-up in Médine starting 22nd June",
+   "entities": [
+    {
+     "text": "Médine",
+     "label": "LOC"
+    },
+    {
+     "text": "7-day medical check-up",
+     "label": "DURATION"
+    },
+    {
+     "text": "22nd June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need a car to drive to Tozeur for a weekend family visit, leave Friday 5th August",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "weekend",
+     "label": "DURATION"
+    },
+    {
+     "text": "5th August",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

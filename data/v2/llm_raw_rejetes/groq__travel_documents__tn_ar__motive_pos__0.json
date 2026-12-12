@@ -1,0 +1,174 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:37:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bruxelles, Marseille, Malte, Londres, Tunis, Naples, Séville, Tozeur, Tabarka, Marrakech (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحِب نكمل مسيرتي في برلين و نحتاج نأخد الوثائق اللازمة، خاصة الجواز وسنحط التأمين على الرحلة",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس، حابة نروح للمستشفى في قصر سيدي بوسعيد لأخذ جراحة، يلزم جواز و بطاقة هوية",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "قصر سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي مقابلة عمل في باريس الأسبوع الجاي، محتاج جواز السفر و تأمين السفر، وش رايك",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "رح أزور عائلتي في مارسيليا للعيد، نحتاج جواز سفر و تأمين، يمكن نسيت بطاقة الهوية",
+   "entities": [
+    {
+     "text": "مارسيليا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عمري 25، نعمل فوري في شركة بوسطن، لازم نأخذ وثائق سفر، جواز و تأمين، منين نجم نطلّع؟",
+   "entities": []
+  },
+  {
+   "text": "سافرنا للمدن في إسبانيا، نحتاج جوازات وصور للوثائق، نحب نعملها في القنصلية",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في تونس، نحتاج نعمل بطاقة هوية جديدة باش نخرج للمدن في البرتغال",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "البرتغال",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في برتغال، نحتاج تأمين سفر للرجوع للمغرب بعد إجازة، عندي جواز ساري",
+   "entities": [
+    {
+     "text": "برتغال",
+     "label": "LOC"
+    },
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في الانتقال إلى لندن للعمل، أحتاج جواز سفر وتوثيق تأمين، وش رايكم؟",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مطلوب وثائق السفر من أجل إتمام دراسة في هانغتشو، أحتاج تأمين وتوثيق الجواز",
+   "entities": [
+    {
+     "text": "هانغتشو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "جواز السفر ساري حتى 2028، نحتاج نسجّل تأمين سفر لمدة شهرين قبل الإقلاع إلى تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "شهرين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس، نخطط نروح لملقة في سانت-تروبيز لعمل اجتماع عمل، نحتاج جواز، تأمين، وش بكم؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "سانت-تروبيز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي زيارة عائلية في نيس، نحتاج جواز سفر وتوثيق تأمين، كم يكلف ذلك؟",
+   "entities": [
+    {
+     "text": "نيس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "في تونس، نحتاج تأمين سفر للرحلة إلى دبي للمعسكر الطبي، جواز ساري",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "محتاج نأخذ بطاقة هوية وتوثيق تأمين، رح أروح للجامعة في إسبانيا في الربيع",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "الربيع",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

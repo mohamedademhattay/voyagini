@@ -1,4 +1,9 @@
-"""Rapport d'évaluation humaine (onglet « 📝 Évaluation » -> data/feedback/human_eval.csv).
+"""Rapport d'évaluation humaine.
+
+Deux sources de notes, réunies :
+- onglet « 📝 Évaluation » de l'interface -> data/feedback/human_eval.csv ;
+- fiches remplies dans un tableur -> evaluation/fiches/notes_<prenom>.csv (kit : scripts/prepare_human_eval.py,
+  docs/KIT_EVALUATION_HUMAINE.md).
 
 - Moyenne des notes (1 à 5) par évaluateur, par langue et par type de requête ; cible du cahier des charges ≥ 3,5.
 - Accord entre deux évaluateurs ayant noté les mêmes requêtes : accord exact, accord à ±1 point,
@@ -8,11 +13,26 @@ Les notes viennent uniquement de personnes : ce script ne produit aucune note lu
     python -m evaluation.human_eval_report
 """
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from src.config import FEEDBACK_DIR, REPORTS_DIR
+
+FICHES = Path(__file__).resolve().parent / "fiches"
+
+
+def load_sheets():
+    """Fiches notes_<prenom>.csv (séparateur « ; », colonnes du kit) -> format de human_eval.csv."""
+    frames = []
+    for f in sorted(FICHES.glob("notes_*.csv")):
+        d = pd.read_csv(f, sep=";", encoding="utf-8-sig", keep_default_na=False)
+        d = d[d["note"].astype(str).str.strip().isin(list("12345"))]
+        frames.append(pd.DataFrame({"evaluator": f.stem[len("notes_"):], "query": d["message"],
+                                    "language": d["langue"], "type": d["type"], "note": d["note"].astype(int),
+                                    "timestamp": d["id"].astype(str)}))
+    return pd.concat(frames, ignore_index=True) if frames else None
 
 
 def weighted_kappa(a, b, k=5):
@@ -50,10 +70,15 @@ def report(df):
 
 def main():
     path = FEEDBACK_DIR / "human_eval.csv"
-    if not path.exists():
-        print("Aucune évaluation humaine enregistrée : utiliser l'onglet « 📝 Évaluation » de l'interface.")
+    parts = [pd.read_csv(path)] if path.exists() else []
+    sheets = load_sheets()
+    if sheets is not None:
+        parts.append(sheets)
+    if not parts:
+        print("Aucune évaluation humaine : remplir evaluation/fiches/notes_<prenom>.csv (docs/KIT_EVALUATION_HUMAINE.md) "
+              "ou utiliser l'onglet « 📝 Évaluation » de l'interface.")
         return
-    out = report(pd.read_csv(path))
+    out = report(pd.concat(parts, ignore_index=True))
     (REPORTS_DIR / "v2").mkdir(parents=True, exist_ok=True)
     (REPORTS_DIR / "v2" / "human_eval.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))

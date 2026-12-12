@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "ground_transport",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:33:34+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Égypte, Monastir, Bizerte, Athènes, Sidi Bou Saïd, Douz, Kélibia, Istanbul, Nice (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need a train to go to Monastir for a business meeting next Monday.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you book me a bus from Istanbul to Athens for my conference on 12th September?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "Athens",
+     "label": "LOC"
+    },
+    {
+     "text": "12th September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m heading to Bizerte for a job interview; I need a ferry on the 5th of October.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "For my internship, I’ll travel from Nice to Monastir by bus on 1st March.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "1st March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need to catch a train to Sidi Bou Saïd for a family visit next weekend.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Going to Douz for a medical appointment, want the cheapest taxi from the airport.",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m traveling solo to Kélibia for a work seminar in two weeks; book a bus, please.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "two weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "solo",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a metro route from Tokyo to the business district on 20th November.",
+   "entities": [
+    {
+     "text": "Tokyo",
+     "label": "LOC"
+    },
+    {
+     "text": "20th November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I have a meeting in Egypt next month, need a ride from Cairo airport to the hotel.",
+   "entities": [
+    {
+     "text": "Egypt",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "My wife’s surgery is in Nice, and I’m taking the train tomorrow with my child.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    },
+    {
+     "text": "my child",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I will go to Monastir for a wedding; need a ferry on 15th January, 3 adults.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15th January",
+     "label": "DATE"
+    },
+    {
+     "text": "3 adults",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Planning a short trip to Bizerte for a client presentation; bus on 4th May, budget 500 dinars.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "4th May",
+     "label": "DATE"
+    },
+    {
+     "text": "500 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Going to Istanbul to attend a conference; I’ll take the metro, need schedule for 28th February.",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "28th February",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I have a family reunion in Sidi Bou Saïd on 22nd June, need a train that seats 4.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd June",
+     "label": "DATE"
+    },
+    {
+     "text": "4",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I’ll be in Monastir for a work project, need a taxi from the station next Friday, 2000 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

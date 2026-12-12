@@ -1,0 +1,182 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:36:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tabarka, Vienne, Sidi Bou Saïd, Amsterdam, Oran, Bali, Japon, Hammamet, Montréal, Thaïlande (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نسافر للـ Tabarka بش نرتب اجتماع مع الزبائن في الشهر الجاي",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاوز حجز في فندق في Vienne، لازم يكون في أقرب مطار، وعايز أكون هناك لمدة 5 أيام",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لـ Sidi Bou Saïd لزيارة عائلتي، نحتاج فندق قريب من المستشفى",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي مقابلة عمل في Amsterdam الشهر هذا، نحب نلقى إقامة لمدة أسبوع",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي للـ Oran لخطاب مع زملائي، نحب فندق في وسط المدينة",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج إقامة في فندق ببلجيكا (Hammamet) لفرصة تدريبية لمدة 3 شهور",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "3 شهور",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "مشي ل Monctrel من أجل دراسة في الكلية، نحب نكون في فندق قريب من الجامعة لمدة شهر",
+   "entities": [
+    {
+     "text": "Montréal",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عاوز نلجأ للـ Thailand للمعالجة الطبية، نحتاج فندق في المنطقة الجانبية",
+   "entities": [
+    {
+     "text": "Thaïlande",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز فندق في اليابان لزيارة عائلتي في عطلة نهاية الأسبوع",
+   "entities": [
+    {
+     "text": "اليابان",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت فندق في Bali لأجل إجازة عمل مع فريق من 4 أشخاص",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر لـ Vienne لمدرسة خاصة، نحتاج فندق لمدة 6 أيام مع خدمة الواي فاي",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "6 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "بغيت فندق في Tabarka باش نرتب اجتماع مع المدير العام في تاريخ 12 ديسمبر",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "12 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عاوز حجز فندق في Vienne للمشاركة في مؤتمر لمدة 10 أيام",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج إقامة في Sidi Bou Saïd لمدة يومين لزيارة عائلتي في المستشفى",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

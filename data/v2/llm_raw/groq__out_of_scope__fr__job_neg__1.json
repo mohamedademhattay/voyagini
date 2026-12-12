@@ -1,0 +1,322 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "job_neg",
+ "rep": 1,
+ "created": "2026-12-12T14:32:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je voudrais réserver une salle de réunion dans le centre-ville de Tunis pour un séminaire la semaine prochaine.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "la semaine prochaine",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Peux‑tu m’aider à trouver un cours de cuisine tunisienne près de l’aéroport de Monastir ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une agence de formation pour un stage en marketing ici à Sfax.",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le meilleur restaurant pour un dîner d’affaires à Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux organiser une réunion familiale à la maison de mes parents à Gabès ce vendredi.",
+   "entities": [
+    {
+     "text": "Gabès",
+     "label": "LOC"
+    },
+    {
+     "text": "ce vendredi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que vous proposez des services de comptabilité pour les petites entreprises à Kairouan ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un cabinet d’avocat à proximité de l’aéroport de Enfidha pour un rendez‑vous ce mois‑ci.",
+   "entities": [
+    {
+     "text": "Enfidha",
+     "label": "LOC"
+    },
+    {
+     "text": "ce mois‑ci",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous m’indiquer où trouver un bon coiffeur à Mahdia ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite louer un espace de coworking à Bizerte pour deux mois à partir du 1er juillet.",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    },
+    {
+     "text": "deux mois",
+     "label": "DURATION"
+    },
+    {
+     "text": "1er juillet",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un traducteur français‑arabe à Tunis pour une interview demain.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Cherchez‑vous un poste d’assistant administratif à l’agence de voyage de Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver une salle de sport à La Marsa pour un entraînement quotidien pendant un mois.",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    },
+    {
+     "text": "un mois",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une consultation médicale à Sfax le 15 août ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "15 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un professeur particulier de maths à Gafsa pour les cours du week‑end.",
+   "entities": [
+    {
+     "text": "Gafsa",
+     "label": "LOC"
+    },
+    {
+     "text": "du week‑end",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me recommander un bon magasin d’électronique à Tunis pour acheter un ordinateur portable ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’une salle de conférence à Nabeul pour 5 personnes le 10 septembre.",
+   "entities": [
+    {
+     "text": "Nabeul",
+     "label": "LOC"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "10 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un service de blanchisserie à proximité de l’aéroport de Djerba.",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une séance de coaching sportif à Monastir pour une heure ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais réserver un espace d’exposition à Kélibia pour une foire d’art le 3 juin.",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "3 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce qu’il y a des cours de danse traditionnelle à Sousse en été ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "été",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un job de serveur à l’hôtel de la plage à Hammamet pour la saison estivale.",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "saison estivale",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire où se trouve le bureau de poste le plus proche de l’aéroport de Tunis‑Carthage ?",
+   "entities": [
+    {
+     "text": "Tunis‑Carthage",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux organiser une séance photo à la médina de Tunis le 12 avril.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "12 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un abonnement mensuel à la salle de sport de Sfax ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "mensuel",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un service de garde d’enfants à proximité de l’aéroport de Enfidha pour le mois de novembre.",
+   "entities": [
+    {
+     "text": "Enfidha",
+     "label": "LOC"
+    },
+    {
+     "text": "novembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver une salle de réunion à La Marsa pour 8 personnes le 20 mars prochain.",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    },
+    {
+     "text": "8 personnes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "20 mars",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

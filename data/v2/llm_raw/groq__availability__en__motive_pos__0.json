@@ -1,0 +1,202 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "availability",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:33:55+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tataouine, Berlin, Malaisie, Hammamet, Japon, Budapest, Bruxelles, Bali, Douz, Tabarka (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to book a flight to Berlin for a business meeting next Wednesday and want to know if there are still seats available.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next Wednesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Will there be any conference rooms available in Tataouine on 15th May for a two-day workshop?",
+   "entities": [
+    {
+     "text": "Tataouine",
+     "label": "LOC"
+    },
+    {
+     "text": "15th May",
+     "label": "DATE"
+    },
+    {
+     "text": "two-day",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Can I still reserve a seat on a flight to Malaisie for my interview on 3rd July?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is there any availability for a hotel room in Hammamet for a weekend stay from Friday to Sunday?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "Friday to Sunday",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I am traveling to Japan next month for a study program—are there still seats left on any flights?",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any flights left to Budapest for a short business trip on 22nd September?",
+   "entities": [
+    {
+     "text": "Budapest",
+     "label": "LOC"
+    },
+    {
+     "text": "22nd September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight to Bruxelles for an administrative appointment on the 12th, can you check the seat availability?",
+   "entities": [
+    {
+     "text": "Bruxelles",
+     "label": "LOC"
+    },
+    {
+     "text": "12th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Is it possible to book a seat on a flight to Bali for a two-week internship starting 1st October?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "two-week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1st October",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Will there still be seats on a flight to Douz for a medical appointment next Friday?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "next Friday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any flights available to Tabarka for a family visit on the 25th of this month?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "25th of this month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I need a last‑minute flight to Berlin for a job interview on 18th March—what's the seat availability?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "18th March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you tell me if there are any seats left on a flight to Malaisie for my internship starting 10th July?",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "10th July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Are there still seats on a flight to Hammamet for a weekend family reunion on 5th June?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    },
+    {
+     "text": "5th June",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Do you have availability for a flight to Bali for a medical procedure on 3rd November?",
+   "entities": [
+    {
+     "text": "Bali",
+     "label": "LOC"
+    },
+    {
+     "text": "3rd November",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

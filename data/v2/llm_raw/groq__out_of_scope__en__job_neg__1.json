@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "job_neg",
+ "rep": 1,
+ "created": "2026-12-12T14:32:36+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you recommend a good recipe for Tunisian couscous?",
+   "entities": []
+  },
+  {
+   "text": "I need help debugging a Python script that reads CSV files from the airport's data feed.",
+   "entities": [
+    {
+     "text": "airport",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What are the best local banks in Tunis for opening a savings account?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Is there a yoga class schedule at the community center near the train station?",
+   "entities": [
+    {
+     "text": "train station",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want to purchase a new laptop, any suggestions for a model under 800 €?",
+   "entities": [
+    {
+     "text": "800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "How do I file my taxes for the 2024 fiscal year?",
+   "entities": []
+  },
+  {
+   "text": "Looking for a reliable plumber in Sfax to fix a leaking pipe.",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you book a meeting room for 3 people at the downtown office on March 15?",
+   "entities": [
+    {
+     "text": "March 15",
+     "label": "DATE"
+    },
+    {
+     "text": "3",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a list of vegetarian dishes that can be prepared at home for a family of four.",
+   "entities": [
+    {
+     "text": "family of four",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "What's the weather forecast for Djerba next weekend?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a good online course for learning French grammar?",
+   "entities": []
+  },
+  {
+   "text": "I'm looking for a gym membership plan that costs less than 1500 € per year.",
+   "entities": [
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Need advice on how to improve my tennis serve during practice sessions.",
+   "entities": []
+  },
+  {
+   "text": "Is there a pharmacy open late near the main square of Monastir?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Please help me find a reliable car mechanic in the area surrounding the airport terminal.",
+   "entities": [
+    {
+     "text": "airport terminal",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want to know the best ways to study for the upcoming math exam next Monday.",
+   "entities": [
+    {
+     "text": "next Monday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you suggest a good local bakery in Kairouan for buying fresh croissants?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a quiet coworking space in the city centre to work for a week.",
+   "entities": [
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Do you have any tips for maintaining a healthy diet while working from home?",
+   "entities": []
+  },
+  {
+   "text": "I need a list of affordable internet service providers in Tunis with packages under 50 €.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "50 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Could you recommend a good book on Tunisian history for a solo reader?",
+   "entities": []
+  },
+  {
+   "text": "Is there a dentist available for an emergency appointment tomorrow in Sousse?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "tomorrow",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What are the best strategies for preparing a presentation for my boss?",
+   "entities": []
+  },
+  {
+   "text": "Looking for a pet sitter in the neighborhood of La Marsa for my cat this weekend.",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    },
+    {
+     "text": "this weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you help me find a local artist who does custom portrait paintings in Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need a budget-friendly solution for home office furniture under 300 €.",
+   "entities": [
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "What are the health benefits of regular swimming in a community pool?",
+   "entities": []
+  }
+ ]
+}

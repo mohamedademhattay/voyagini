@@ -1,0 +1,137 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "job_neg",
+ "rep": 1,
+ "created": "2026-12-12T14:32:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد معرفة طريقة إعداد الكسكس التقليدي في المنزل، هل يمكنكم إرشادي؟",
+   "entities": []
+  },
+  {
+   "text": "كيف أستطيع حساب معادلة فيثاغورس بسرعة؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو نظام غذائي مناسب للرياضيين خلال شهر رمضان؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى نصائح لتعلم البرمجة بلغة بايثون للمبتدئين.",
+   "entities": []
+  },
+  {
+   "text": "هل يمكنكم توصية بكتاب حول تاريخ الفلسفة العربية؟",
+   "entities": []
+  },
+  {
+   "text": "أرغب في معرفة سعر بطاقة الائتمان الجديدة التي تقدمها المصارف التونسية.",
+   "entities": []
+  },
+  {
+   "text": "هل توجد دورة تدريبية في التسويق الرقمي تُعقد في تونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى معلومات حول كيفية فتح حساب بنكي للطلاب الأجانب في تونس.",
+   "entities": []
+  },
+  {
+   "text": "ما هو أفضل تطبيق لتتبع اللياقة البدنية على الهواتف الذكية؟",
+   "entities": []
+  },
+  {
+   "text": "هل يمكنكم إخباري بموعد بدء موسم الزراعة في سوسة هذا العام؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد تعلم أساسيات العزف على العود، هل توجد معاهد قريبة مني؟",
+   "entities": []
+  },
+  {
+   "text": "ما هي القوانين الجديدة المتعلقة بحماية البيانات الشخصية في الاتحاد الأوروبي؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى نصائح لإعداد امتحان اللغة الإنجليزية للثانوية العامة.",
+   "entities": []
+  },
+  {
+   "text": "هل تعرفون مطعمًا يقدم أطباق نباتية في بنزرت؟",
+   "entities": [
+    {
+     "text": "بنزرت",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة كيفية تحسين أداء محرك السيارة بعد صيانتها.",
+   "entities": []
+  },
+  {
+   "text": "هل توجد فرص تمويل للمشروعات الصغيرة في القيروان؟",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيف يمكنني تحسين مهاراتي في الكتابة الإبداعية؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو أفضل وقت لزيارة مكتبة تونس الوطنية للبحث عن مخطوطات قديمة؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى دليل لتعلم الرسم الرقمي على جهاز الوكtablet.",
+   "entities": []
+  },
+  {
+   "text": "هل يمكنكم إرشادي إلى طريقة طهي سمك القاروص على الطريقة التقليدية؟",
+   "entities": []
+  },
+  {
+   "text": "أرغب في معرفة تفاصيل برنامج المنح الدراسية للماجستير في جامعة المنار.",
+   "entities": []
+  },
+  {
+   "text": "ما هي الإجراءات اللازمة لتسجيل براءة اختراع في تونس؟",
+   "entities": []
+  },
+  {
+   "text": "هل يوجد دليل لتعلم اللغة الألمانية للمبتدئين عبر الإنترنت؟",
+   "entities": []
+  },
+  {
+   "text": "أحتاج إلى توصية بأفضل فيلم وثائقي عن الفضاء لعام 2023.",
+   "entities": []
+  },
+  {
+   "text": "كيف يمكنني تحسين جودة الاتصال بالإنترنت في المنزل؟",
+   "entities": []
+  }
+ ]
+}

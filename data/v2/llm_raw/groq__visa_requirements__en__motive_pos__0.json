@@ -1,0 +1,191 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:34:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Oran, Nice, Athènes, Italie, Berlin, Amsterdam, Londres, Djerba, Budapest, Bizerte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to travel to Paris next week for a business meeting and I'm not sure if I need a visa.",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Will I require a visa to go to Oran for an interview with a client on March 15th?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "March 15th",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Planning to attend a conference in Amsterdam for a month; do I need a visa?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "a month",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I'm heading to Berlin for a short training course; is a visa mandatory?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I have to go to Nice for a medical appointment in December; should I apply for a visa?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "December",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Going to Djerba next summer for a job interview; do I need a visa?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "next summer",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Visiting family in Bizerte for a wedding, will a visa be required?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need to travel to Athènes for an internship; is a visa necessary?",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I'm going to Italy for a week to finalize a contract; will I need a visa?",
+   "entities": [
+    {
+     "text": "Italy",
+     "label": "LOC"
+    },
+    {
+     "text": "a week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I plan to visit my mother at the hospital in Nice during the first week of November; do I need a visa?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "the first week of November",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I'll be in Berlin for a short trip to attend a business seminar; is a visa required?",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I am going to London next month for a job interview; do I need a visa?",
+   "entities": [
+    {
+     "text": "London",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Traveling to Djerba in March for a medical procedure; do I need a visa?",
+   "entities": [
+    {
+     "text": "Djerba",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Heading to Amsterdam for a week-long training program; will a visa be necessary?",
+   "entities": [
+    {
+     "text": "Amsterdam",
+     "label": "LOC"
+    },
+    {
+     "text": "a week-long training program",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I need to go to Oran for a conference in the spring; is a visa required?",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "the spring",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "weather_current",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T16:33:15+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « weather_current » (catégorie weather) — météo actuelle d'une ville.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : weather_forecast.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Bizerte, Kairouan, Médine, Malte, Malaisie, Italie, Lisbonne, Tozeur, Genève, Kélibia (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "shnowa el météo?",
+   "entities": []
+  },
+  {
+   "text": "chnowa l'9a7?",
+   "entities": []
+  },
+  {
+   "text": "chna7ss el jaww fi Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andkom ta7did l'7al?",
+   "entities": []
+  },
+  {
+   "text": "chnowa el jaww leyoum?",
+   "entities": []
+  },
+  {
+   "text": "el weather f Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "shnowa el ta7ri?",
+   "entities": []
+  },
+  {
+   "text": "chna9oul 3la l'jaww f Tozeur?",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el weather f Malte?",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chnoa el jaww?",
+   "entities": []
+  },
+  {
+   "text": "el météo f Lisboa?",
+   "entities": [
+    {
+     "text": "Lisboa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "chna9oul 3la el weather?",
+   "entities": []
+  },
+  {
+   "text": "chna7ss f Medine?",
+   "entities": [
+    {
+     "text": "Medine",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "el jaww f Genève tawa?",
+   "entities": [
+    {
+     "text": "Genève",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "shnowa el météo?",
+   "entities": []
+  }
+ ]
+}

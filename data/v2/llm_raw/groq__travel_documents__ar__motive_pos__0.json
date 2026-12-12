@@ -1,0 +1,163 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:35:47+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Thaïlande, Vienne, Grèce, Bruxelles, Le Caire, Sidi Bou Saïd, Japon, Alger, Oran, Malaisie (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج إلى نسخة من جواز سفري لتأدية اجتماع عمل في باريس في نهاية الشهر الجاري.",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية الشهر الجاري",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "لدي موعد مع مستشار قانوني في فيينا وأريد التأكد أن هويتي الوطنية سليمة.",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى جزر جزر الإيوين في الجونة لتدريب عملي، أحتاج إلى تأمين سفر.",
+   "entities": [
+    {
+     "text": "جزر الإيوين في الجونة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأستأجر عربة في تونس العاصمة لإكمال الإجراءات في مكتب القنصلية، هل أحتاج تأشيرة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "مريضتي في ميدان الدار البيضاء، أحتاج إلى إذن الوالدين لتأخذ جواز سفري معًا.",
+   "entities": [
+    {
+     "text": "ميدان الدار البيضاء",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى سيول لامتحان شهادة في التخصص، هل أستطيع استخدام بطاقة الهوية بدلاً من الجواز؟",
+   "entities": [
+    {
+     "text": "سيول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأكون في مراكش لأسبوع، أحتاج إلى نسخة من تأشيرة الدراسة التي حصلت عليها.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تأمين سفر للمؤتمر في براغ، هل يوجد أي استثناء للموظفين؟",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أخطط للذهاب إلى الدار البيضاء لرؤية الأمهات في مستشفى، أريد التأكد من صحة وثائق السفر.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى بيروت لدراسة اللغة الفرنسية لمدة شهرين، أحتاج إلى تأشيرة طالب.",
+   "entities": [
+    {
+     "text": "بيروت",
+     "label": "LOC"
+    },
+    {
+     "text": "شهرين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أنا وسيرتي الصحية في كندا، أحتاج إلى تأشيرة دخول موقت للزواج في إسطنبول.",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى مدينة دبي لعرض منتجاتي للشركات الخليجية، أحتاج إلى نسخة من جواز السفر وملف التعريف.",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى بوسطن للتدريب على مهارات البيع، أحتاج إلى تأمين سفر، وأتساءل عن عدد الغيوم.",
+   "entities": [
+    {
+     "text": "بوسطن",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى نواكشوط لتجهيز أوراق العمل، أحتاج إلى تأشيرة عمل.",
+   "entities": [
+    {
+     "text": "نواكشوط",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى برينسيت لإجراء مقابلة عمل في شركة تقنية، أحتاج إلى تأكيد هويتي الوطنية.",
+   "entities": [
+    {
+     "text": "برينسيت",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

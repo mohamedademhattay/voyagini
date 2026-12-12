@@ -1,0 +1,250 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:33:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Monastir, Lyon, Espagne, Charm el-Cheikh, Paris, Lisbonne, Vienne, Montréal, Oran, Istanbul (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to fly from Monastir to Lyon for a business meeting next Wednesday.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "next Wednesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you book me a flight to Lisbonne for my internship that starts on 1st September?",
+   "entities": [
+    {
+     "text": "Lisbonne",
+     "label": "LOC"
+    },
+    {
+     "text": "1st September",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I'm going to attend a medical appointment in Charm el-Cheikh on 15 February, can you find the cheapest flight?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "15 February",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I have a job interview in Paris next month, could you search for flights from Monastir?",
+   "entities": [
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need to travel to Istanbul for a conference from 10 to 14 May, what are the flight options?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "10 to 14 May",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a flight to Oran for a family emergency on 5th of August, only one adult.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    },
+    {
+     "text": "5th of August",
+     "label": "DATE"
+    },
+    {
+     "text": "one adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "My wedding in Vienne is on 20 July, I want to fly from Monastir on 15 July with two travelers.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "20 July",
+     "label": "DATE"
+    },
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "15 July",
+     "label": "DATE"
+    },
+    {
+     "text": "two travelers",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "I need a flight to Montreal for a study program starting 1 November, single traveler.",
+   "entities": [
+    {
+     "text": "Montreal",
+     "label": "LOC"
+    },
+    {
+     "text": "1 November",
+     "label": "DATE"
+    },
+    {
+     "text": "single traveler",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Seeking a flight from Lyon to Paris for a quick meeting next Tuesday.",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "Paris",
+     "label": "LOC"
+    },
+    {
+     "text": "next Tuesday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I have to go to Spain for a client presentation in March, budget around 2000 € for the flight.",
+   "entities": [
+    {
+     "text": "Spain",
+     "label": "LOC"
+    },
+    {
+     "text": "March",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Planning a trip from Monastir to Lyon for a 5 days training program, need flight details.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Need to fly to Vienne on 12th September for an interview, only one person traveling.",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "12th September",
+     "label": "DATE"
+    },
+    {
+     "text": "one person traveling",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Book me a flight to Charm el-Cheikh for a surgery scheduled on 22 January, with my wife.",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "22 January",
+     "label": "DATE"
+    },
+    {
+     "text": "my wife",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a flight from Monastir to Istanbul next week for a business conference, budget 1500 €.",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "next week",
+     "label": "DATE"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

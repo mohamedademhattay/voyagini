@@ -1,0 +1,258 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_booking",
+ "language": "ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:34:54+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_booking » (catégorie booking) — réserver une chambre d'hôtel (acte de réservation).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, availability, booking_conditions, cancellation_modification, hotel_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tunis, Barcelone, Kairouan, Djerba, Marrakech, Espagne, Canada, Rome, Charm el-Cheikh, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج إلى حجز غرفة فندق في تونس للموعد المقرر في 15 مارس لإجراء مقابلة عمل مهم.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن فندق في الدار البيضاء لأسبوع، لأغراض الدراسة في المغرب، مع ميزانية لا تتجاوز 1200 يورو.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    },
+    {
+     "text": "1200 يورو",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سوف أقوم برحلة إلى كفر الشيخ لتجهيز مستندات للجامعة، أحتاج إقامتك لمدة ثلاثة أيام مع شخص واحد.",
+   "entities": [
+    {
+     "text": "كفر الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "شخص واحد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أريد حجز فندق في مراكش لأنني سأنزل في 10 أغسطس لأجل مقابلة عمل مع شركة إسبانية.",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إقامة فندقية في دجربة لمدة أسبوعين لتلقي علاج طبي متقدم، لا أستطيع أن أذهب وحدي.",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    },
+    {
+     "text": "يذهب وحدي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "سوف أزور تونس العاصمة للموعد الحكومي في 5 سبتمبر، أحتاج إلى فندق لليلة واحدة.",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "5 سبتمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن إقامة فندقية في كايرووان لأغراض زيارة عائلية، مع ميزانية 800 دينار تونسي للثلاثة أيام القادمة.",
+   "entities": [
+    {
+     "text": "كايرووان",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار تونسي",
+     "label": "BUDGET"
+    },
+    {
+     "text": "ثلاثة أيام القادمة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى مدريد للقاء عمل في 22 يوليو، أريد فندقاً في المدينة لثلاث ليالي.",
+   "entities": [
+    {
+     "text": "مدريد",
+     "label": "LOC"
+    },
+    {
+     "text": "22 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "ثلاث ليالي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج حجز فندق في تشارم الشيخ لمدة أسبوع لتجهيز أوراق البكالوريوس في الخارج.",
+   "entities": [
+    {
+     "text": "تشارم الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى كندا للمرحلة الدراسية، أحتاج فندقاً في فانكوفر لمدة شهر مع أفراد العائلة.",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "فانكوفر",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    },
+    {
+     "text": "فرد العائلة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن فندق في رومية لتناول اجتماع عمل في 18 أكتوبر، مع ميزانية 2000 يورو لشخصين.",
+   "entities": [
+    {
+     "text": "رومية",
+     "label": "LOC"
+    },
+    {
+     "text": "18 أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "2000 يورو",
+     "label": "BUDGET"
+    },
+    {
+     "text": "شخصين",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج فندقاً في الدار البيضاء للموعد مع الطبيب في 30 نوفمبر، مع مدة إقامة يومين، مع ميزانية 700 دينار.",
+   "entities": [
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    },
+    {
+     "text": "30 نوفمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    },
+    {
+     "text": "700 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى تشارم الشيخ للزواج في 12 ديسمبر، أحتاج فندقًا في المدينة لمدة 5 أيام مع عائلتي.",
+   "entities": [
+    {
+     "text": "تشارم الشيخ",
+     "label": "LOC"
+    },
+    {
+     "text": "12 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "عائلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إقامة في دجربة لأغراض الجراحة في 4 فبراير، مع 2 شخص، بميزانية 300 دينار.",
+   "entities": [
+    {
+     "text": "دجربة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 فبراير",
+     "label": "DATE"
+    },
+    {
+     "text": "2 شخص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "300 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

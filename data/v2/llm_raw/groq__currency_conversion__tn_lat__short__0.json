@@ -1,0 +1,147 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "currency_conversion",
+ "language": "tn_lat",
+ "style": "short",
+ "rep": 0,
+ "created": "2026-12-12T16:33:22+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « currency_conversion » (catégorie currency) — convertir un montant d'une devise à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : exchange_rate.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », « une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nLes lieux ne sont pas nécessaires.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "chnowa 5dinars l euro?",
+   "entities": [
+    {
+     "text": "5dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "b9a9 1000 tnd fl dollar",
+   "entities": [
+    {
+     "text": "1000 tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7asb l pound men 300 €",
+   "entities": [
+    {
+     "text": "300 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nbadel 2500 dinar l dollar",
+   "entities": [
+    {
+     "text": "2500 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "cch 20 euros?",
+   "entities": [
+    {
+     "text": "20 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "t3awenni b conversion 1500 tnd",
+   "entities": [
+    {
+     "text": "1500 tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "kif nbadl 75 € l dinar",
+   "entities": [
+    {
+     "text": "75 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9ollek 500$ l tnd",
+   "entities": [
+    {
+     "text": "500$",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "7ab n3ref 200 dinar l pound",
+   "entities": [
+    {
+     "text": "200 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "chekoun y3ref 30 euros fi dinar?",
+   "entities": [
+    {
+     "text": "30 euros",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "bghit n3raf conversion 1000 $",
+   "entities": [
+    {
+     "text": "1000 $",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andkom rate 50 tnd l euro?",
+   "entities": [
+    {
+     "text": "50 tnd",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "c7al 10 € fel dinar",
+   "entities": [
+    {
+     "text": "10 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "9addesh 2000 dinar fl dollar?",
+   "entities": [
+    {
+     "text": "2000 dinar",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "nbadel 75£ l tnd",
+   "entities": [
+    {
+     "text": "75£",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

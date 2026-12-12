@@ -1,0 +1,179 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "travel_documents",
+ "language": "en",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:34:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « travel_documents » (catégorie documents) — passeport, carte d'identité, assurance voyage, autorisation parentale.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : visa_requirements.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Malte, Tozeur, Athènes, Malaisie, Nice, Berlin, Oran, Dubaï, Marrakech, Espagne (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "I need to book a flight to Berlin for a business meeting next Thursday and bring my passport and ID for travel.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "next Thursday",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Can you arrange travel to Malaisie for my internship starting in July, and I’ll need my passport and travel insurance details.",
+   "entities": [
+    {
+     "text": "Malaisie",
+     "label": "LOC"
+    },
+    {
+     "text": "July",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m traveling to Nice to meet my mother for a hospital appointment and I should bring my passport, ID, and parental consent if required.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "hospital appointment",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m headed to Marrakech for a wedding ceremony and need a copy of my passport, ID, and a parent’s permission letter for my daughter.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m booking a trip to Malte to attend an interview in the city next month, so I need my passport, ID, and a travel insurance policy.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    },
+    {
+     "text": "next month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’ll be in Tozeur for a conference from 5 days, and I’d like to bring my passport, ID, and proof of travel insurance.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m planning to go to Oran to handle a visa renewal, so I’ll need my passport, ID, and a letter of authority from my employer.",
+   "entities": [
+    {
+     "text": "Oran",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m traveling to Dubaï for a family reunion and I must bring my passport, ID, and a parental consent form for my child.",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need to get to Barcelona for an academic conference, but I’m not sure if I need my passport or just my ID. Also, my travel insurance should be valid.",
+   "entities": [
+    {
+     "text": "Barcelona",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’ll be going to Berlin for a job interview, so I’m bringing my passport, ID, and a travel insurance card. I’ll stay for one week.",
+   "entities": [
+    {
+     "text": "Berlin",
+     "label": "LOC"
+    },
+    {
+     "text": "one week",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "My daughter is moving to Tozeur for a training program next spring, and I need to pack her passport, ID, and a parental consent letter for her travel.",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "next spring",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I’m heading to Malte for a medical appointment and need to bring my passport, ID, and proof of travel insurance before I travel.",
+   "entities": [
+    {
+     "text": "Malte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m booking a flight to Nice for a business trip that will last 10 days, and I’ll bring my passport, ID, and travel insurance documents.",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "10 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "I’m going to Athènes to visit a relative in the hospital and I’ll need my passport, ID, and a letter of consent from my spouse.",
+   "entities": [
+    {
+     "text": "Athènes",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I’m travelling to Marrakech for a job interview and I’ll need my passport, ID and a parent’s permission letter for my son.",
+   "entities": [
+    {
+     "text": "Marrakech",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

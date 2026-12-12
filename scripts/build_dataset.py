@@ -214,7 +214,7 @@ def main():
                 "test_v1" if r.get("v1_split") == "test" else "train")
     groups = sorted({r["group"] for r in uniq if r["source"] == "llm_generated" and not r["style"].startswith("test")})
     by_intent = collections.defaultdict(list)
-    late = [g for g in groups if any(f"__{x}__" in g for x in ("hard_neg", "hard_pos", "short"))]  # ajoutés après coup : tirage à part, pour ne pas
+    late = [g for g in groups if any(f"__{x}__" in g for x in ("hard_neg", "hard_pos", "short", "motive_pos", "job_neg"))]  # ajoutés après coup : tirage à part, pour ne pas
     for g in groups:                                       # changer le split des exemples déjà existants
         if g not in late:
             by_intent[g.split("__")[1]].append(g)
@@ -222,7 +222,7 @@ def main():
     for intent, gs in by_intent.items():
         rng.shuffle(gs)
         val_groups |= set(gs[:max(1, round(len(gs) * 0.1))])
-    for k, style in enumerate(["hard_neg", "hard_pos", "short"]):  # un tirage indépendant par style ajouté
+    for k, style in enumerate(["hard_neg", "hard_pos", "short", "motive_pos", "job_neg"]):  # un tirage indépendant par style ajouté
         gs = [g for g in late if f"__{style}__" in g]
         random.Random(SEED + 1 + k).shuffle(gs)
         val_groups |= set(gs[:max(1, round(len(gs) * 0.15))]) if gs else set()

@@ -1,0 +1,211 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "car_rental_search",
+ "language": "ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:35:31+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Dubaï, Vienne, Médine, Prague, Lisbonne, Istanbul, Bali, Malaisie, Sousse, Doha (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أريد استئجار سيارة للذهاب إلى دبي لزيارة عمل في يوم 15 أغسطس",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سوف أذهب إلى وينا للمقابلات، أحتاج سيارة لمدة خمسة أيام",
+   "entities": [
+    {
+     "text": "وينا",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى سيارة للرحلة إلى مدينتي في السعودية، موعدي في الأسبوع المقبل",
+   "entities": [
+    {
+     "text": "مادين",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أنا في مسار دراسات عليا في براغ، أريد سيارة لإقضاء أسبوع",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سأستأجر سيارة لتغادير لسبونة بعد اجتماع عمل في نهاية شهر سبتمبر",
+   "entities": [
+    {
+     "text": "سبونة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن سيارة للإقامة في اسطنبول لأعمال تجارية، 2 أشخاص",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة لرحلة إلى بالي قبل بدء التدريب لمدة شهر",
+   "entities": [
+    {
+     "text": "بالي",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أطلب سيارة من مالايا للرحلة إلى اجتماع في الرياض، 800 دينار",
+   "entities": [
+    {
+     "text": "مالايا",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "أريد استئجار سيارة في سوسة للرحلة إلى زيارة عائلية، 4 أفراد",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "سأستأجر سيارة لرحلة إلى الدوحة لتسليم مستندات، موعد في 10 سبتمبر",
+   "entities": [
+    {
+     "text": "الدوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 سبتمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أبحث عن سيارة للذهاب إلى دبي لأعمال في الربع الأول من السنة",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "الربع الأول من السنة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد سيارة لرحلة إلى اسطنبول من أجل مقابلة عمل، 1 شخص",
+   "entities": [
+    {
+     "text": "اسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "1 شخص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة للذهاب إلى براغ للمحاضرات لمدة أسبوعين",
+   "entities": [
+    {
+     "text": "براغ",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج سيارة للإقامة في سوسة للقاء العائلة في نهاية شهر أغسطس",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "نهاية شهر أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أستأجر سيارة لتغطية رحلة إلى دبي لعرض مشروع، 2 أشخاص، 1500 €",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أشخاص",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

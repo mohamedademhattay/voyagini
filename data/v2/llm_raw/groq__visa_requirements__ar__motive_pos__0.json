@@ -1,0 +1,178 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "visa_requirements",
+ "language": "ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:35:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Grèce, Istanbul, Oran, Malte, Amsterdam, Zanzibar, Canada, Sousse, Douz, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "أحتاج إلى معرفة متطلبات الحصول على تأشيرة للعمل في أثينا هذا الأسبوع.",
+   "entities": [
+    {
+     "text": "أثينا",
+     "label": "LOC"
+    },
+    {
+     "text": "هذا الأسبوع",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى إسطنبول للقاء أحد الزملاء في شركة جديدة، أحتاج إلى معرفة ما إذا كان عليّ تأشيرة؟",
+   "entities": [
+    {
+     "text": "إسطنبول",
+     "label": "LOC"
+    },
+    {
+     "text": "شركة جديدة",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أرغب في الحصول على تأشيرة لدخول مالطا لزيارة عائلتي هناك في الأسبوع المقبل.",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع المقبل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "سأسافر إلى أونان للعمل على مشروع برمجة، هل أحتاج إلى تأشيرة؟",
+   "entities": [
+    {
+     "text": "أونان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لزيارة سوسة لإجراء مقابلة عمل مع شركة تقنية، أحتاج لمعرفة متطلبات التأشيرة.",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لتأشيرة للذهاب إلى كندا لإجراء دراسة في جامعة متميزة خلال الفصل الدراسي القادم.",
+   "entities": [
+    {
+     "text": "كندا",
+     "label": "LOC"
+    },
+    {
+     "text": "الفصل الدراسي القادم",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أريد إقتراب من زوجتي في دوز لإجراء علاج جراحي، هل هناك شرط تأشيرة؟",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سأذهب إلى تاتويني للقاء أحد أصدقائي لأجتماع عائلي، أحتاج معلومات عن تأشيرة الدخول.",
+   "entities": [
+    {
+     "text": "تاتويني",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى تأشيرة للذهاب إلى زنجبار لإجراء تدريب مهني مدته شهر.",
+   "entities": [
+    {
+     "text": "زنجبار",
+     "label": "LOC"
+    },
+    {
+     "text": "مدته شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى أمستردام لأداء مسابقة رياضية مع فريق من 3 أشخاص، هل أحتاج تأشيرة؟",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أشخاص",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "أخطط لزيارة إيطاليا لإجراء مقابلة عمل في مطار برينسيتو، أحتاج إلى معرفة متطلبات التأشيرة.",
+   "entities": [
+    {
+     "text": "إيطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "مطار برينسيتو",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد التقدم لتأشيرة لزيارة تونس لإجراء دراسة في جامعة قرطاج، أحتاج إلى تفاصيل حول الإجراءات.",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "جامعة قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "سفر إلى صربيا لزيارة عائلتي في ديسمبر، ما هو الحد الأدنى لتأشيرة الدخول؟",
+   "entities": [
+    {
+     "text": "صربيا",
+     "label": "LOC"
+    },
+    {
+     "text": "ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج لتأشيرة للذهاب إلى المغرب لإجراء مقابلة عمل في شهر أبريل، هل هناك أي رسوم؟",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أبريل",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -57,6 +57,12 @@ STYLES = {
                 "touristique ou de déplacement doit être clair (vacances, week-end, nuits, séjour, visite, aller à...)",
     "short": "messages TRÈS COURTS (2 à 6 mots), vagues, comme un premier message tapé vite : « je cherche un hôtel », "
              "« une voiture à louer », « c'est combien la nuit ? », « quel temps fait-il ? » ; souvent sans lieu ni date",
+    "motive_pos": "vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien "
+                  "d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une "
+                  "autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message "
+                  "(« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées",
+    "job_neg": "messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, "
+               "avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville)",
     "test_hardneg": "mélange réaliste de pièges : messages qui empruntent le vocabulaire du voyage et citent une ville, "
                     "mais dont le but est sans rapport avec un voyage ; courts et longs, quelques fautes",
     "test": "mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; "
@@ -105,6 +111,12 @@ OOS_HARD_HINT = ("Pièges hors voyage, chacun avec une ville (Sousse, Sfax, Tuni
                  "de location de voiture pour un séjour ni de visite touristique : ce serait du voyage.")
 
 
+OOS_JOB_HINT = ("Pièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un "
+                "hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage "
+                "à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat "
+                "ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.")
+
+
 def neighbours(intent):
     cat = INTENT_TO_CAT[intent]
     same = [i for i in INTENTS[cat] if i != intent]
@@ -124,7 +136,8 @@ def call_key(provider, intent, lang, style, rep):
 def generate_one(client, intent, lang, style, rep, n, max_tokens=6000):
     rng = random.Random(hashlib.md5(f"{intent}{lang}{style}{rep}".encode()).hexdigest())
     if intent == "out_of_scope":
-        hint = OOS_HARD_HINT if style in ("hard_neg", "test_hardneg") else OOS_HINT
+        hint = OOS_JOB_HINT if style == "job_neg" else (
+            OOS_HARD_HINT if style in ("hard_neg", "test_hardneg") else OOS_HINT)
     elif INTENT_TO_CAT[intent] in ("conversation", "currency"):
         hint = "Les lieux ne sont pas nécessaires."
     else:

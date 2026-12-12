@@ -1,0 +1,315 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "job_neg",
+ "rep": 0,
+ "created": "2026-12-12T14:32:08+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville).\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage SANS déplacement : postuler ou chercher un emploi (y compris dans une agence, un hôtel, un aéroport), stage ou études dans sa propre ville, inscription, salle de réunion ou de mariage à réserver sur place, rendez-vous local (médecin, banque, administration), logement à l'année, achat ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Pouvez-vous me dire comment réserver une salle de réunion à l'agence du centre-ville ?",
+   "entities": [
+    {
+     "text": "agence",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un créneau au bureau de l'aéroport pour une réunion d'affaires, c'est possible ?",
+   "entities": [
+    {
+     "text": "aéroport",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Comment contacter le service client d'une agence pour organiser un atelier de cuisine locale ?",
+   "entities": [
+    {
+     "text": "agence",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais connaître les procédures pour réserver un espace de travail dans le hall de l'hôtel du port, sans y dormir.",
+   "entities": [
+    {
+     "text": "hôtel",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est-il possible de louer une salle de conférence à la gare de Tunis pour mon équipe ?",
+   "entities": [
+    {
+     "text": "gare de Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif pour réserver le salon d'événement de l'agence de Sousse le 15 juin ?",
+   "entities": [
+    {
+     "text": "agence de Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "15 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver un bureau partagé à l'aéroport international de Monastir pour la journée de demain.",
+   "entities": [
+    {
+     "text": "aéroport international de Monastir",
+     "label": "LOC"
+    },
+    {
+     "text": "demain",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez-vous me dire s'il y a un espace de coworking à l'hôtel de Mahdia à réserver ?",
+   "entities": [
+    {
+     "text": "hôtel de Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux organiser une séance de formation dans la salle de réunion de l'agence de Bizerte, quelles sont les disponibilités ?",
+   "entities": [
+    {
+     "text": "agence de Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Est-ce que l'agence du centre commercial de La Marsa propose la location d'une salle pour un séminaire ?",
+   "entities": [
+    {
+     "text": "agence du centre commercial de La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à réserver un poste de travail au hall de l'aéroport de Enfidha pour une demi-journée.",
+   "entities": [
+    {
+     "text": "aéroport de Enfidha",
+     "label": "LOC"
+    },
+    {
+     "text": "une demi-journée",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Comment réserver le salon de l'hôtel de Gammarth pour une réunion sans hébergement ?",
+   "entities": [
+    {
+     "text": "hôtel de Gammarth",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût de la location d'une salle de conférence à l'agence de Sfax pour deux personnes ?",
+   "entities": [
+    {
+     "text": "agence de Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "deux personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je voudrais bloquer le créneau du 10 juillet au hall de l'aéroport de Tunis pour une présentation ?",
+   "entities": [
+    {
+     "text": "10 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "aéroport de Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Existe-t-il une salle de réunion disponible à l'hôtel de Kairouan pour le mois de septembre ?",
+   "entities": [
+    {
+     "text": "hôtel de Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me fournir les tarifs pour réserver un espace de travail à l'agence de Nabeul pendant trois heures ?",
+   "entities": [
+    {
+     "text": "agence de Nabeul",
+     "label": "LOC"
+    },
+    {
+     "text": "trois heures",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite organiser un atelier de team‑building à la salle de l'aéroport de Tozeur, quelles sont les options ?",
+   "entities": [
+    {
+     "text": "aéroport de Tozeur",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix pour réserver le petit salon de l'hôtel de Djerba pour une séance de formation ?",
+   "entities": [
+    {
+     "text": "hôtel de Djerba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je recherche une salle de réunion à l'agence de Gabès pour le 22 août, merci de me répondre rapidement.",
+   "entities": [
+    {
+     "text": "agence de Gabès",
+     "label": "LOC"
+    },
+    {
+     "text": "22 août",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Est‑ce que le hall de l'aéroport de Tabarka propose la location d'une salle de travail pour une équipe de 5 personnes ?",
+   "entities": [
+    {
+     "text": "aéroport de Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "5 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Je veux réserver le salon de l'hôtel de Le Bardo pour une réunion de deux heures, sans nuitée.",
+   "entities": [
+    {
+     "text": "hôtel de Le Bardo",
+     "label": "LOC"
+    },
+    {
+     "text": "deux heures",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif pour une salle de conférence à l'agence de Carthage le 3 mars ?",
+   "entities": [
+    {
+     "text": "agence de Carthage",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mars",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Comment puis‑je bloquer le petit espace de travail dans le hall de l'aéroport de Zarzis pour demain après‑midi ?",
+   "entities": [
+    {
+     "text": "aéroport de Zarzis",
+     "label": "LOC"
+    },
+    {
+     "text": "demain après‑midi",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche à louer une salle de réunion à l'hôtel de Sousse pour un cours de cuisine, sans hébergement.",
+   "entities": [
+    {
+     "text": "hôtel de Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Pouvez‑vous me dire si l'agence de Medjez el Baba propose une salle de réunion disponible le 1er juin ?",
+   "entities": [
+    {
+     "text": "agence de Medjez el Baba",
+     "label": "LOC"
+    },
+    {
+     "text": "1er juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Je souhaite réserver le petit salon de l'aéroport de Gabès pour une interview de 30 minutes.",
+   "entities": [
+    {
+     "text": "aéroport de Gabès",
+     "label": "LOC"
+    },
+    {
+     "text": "30 minutes",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le coût de la location d'un espace de travail à l'hôtel de Sidi Bouzid pour trois personnes ?",
+   "entities": [
+    {
+     "text": "hôtel de Sidi Bouzid",
+     "label": "LOC"
+    },
+    {
+     "text": "trois personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "flight_search",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:36:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Doha, Sousse, Turquie, Santorin, Naples, Japon, Espagne, Nice, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نسافر لرايوم من 12 حتى 15 مارس باش نكون في المعادلات المالية مع البنك",
+   "entities": [
+    {
+     "text": "12 حتى 15 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "رايوم",
+     "label": "LOC"
+    },
+    {
+     "text": "المعدلات المالية مع البنك",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بدي نروح لسانتورين في الصيف باش نعمل تعاقد مع شركة جديدة",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "في الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نسافر للندن باش نعمل اجتماع مع زملائي، من 3 إلى 5 أيام",
+   "entities": [
+    {
+     "text": "الندن",
+     "label": "LOC"
+    },
+    {
+     "text": "من 3 إلى 5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "حاب نسافر لسانتورين في أكتوبر لنجتمع مع صديق من أمريكا",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "في أكتوبر",
+     "label": "DATE"
+    },
+    {
+     "text": "أمريكا",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج نروح لسانتورين باش نكمل دراستي في الجامعة",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "الجامعة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نروح لسانتورين في رمضان مع عايلتي",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "في رمضان",
+     "label": "DATE"
+    },
+    {
+     "text": "عايلتي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نخطط نسافر لسانتورين من 20 إلى 30 أغسطس باش نعمل مقابلة عمل",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "من 20 إلى 30 أغسطس",
+     "label": "DATE"
+    },
+    {
+     "text": "مقابلة عمل",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نريد نروح لسانتورين باش نروح للعميل الكبير",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "العميل الكبير",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نسافر لسانتورين في العيد الكبير للقاء الأصدقاء",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "العيد الكبير",
+     "label": "DATE"
+    },
+    {
+     "text": "الأصدقاء",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نسافر لسانتورين من 1 حتى 7 يناير باش نعمل مشروع",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "من 1 حتى 7 يناير",
+     "label": "DATE"
+    },
+    {
+     "text": "مشروع",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نسافر لسانتورين باش نكون في المؤتمر الدولي",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "المؤتمر الدولي",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر لسانتورين مع عائلتي 4 أفراد للقاء عيادتنا الطبية",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أفراد",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "العيادة الطبية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بغيت نروح لسانتورين باش نعمل مشروع دراسات حول الطاقة",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "مشروع دراسات",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحب نسافر لسانتورين في ربيع 2025 باش نعمل مقابلة مع شركة أجنبي",
+   "entities": [
+    {
+     "text": "سانتورين",
+     "label": "LOC"
+    },
+    {
+     "text": "ربيع 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "شركة أجنبي",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

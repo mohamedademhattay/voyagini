@@ -1,0 +1,187 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "intent": "hotel_search",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-12T16:36:49+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « hotel_search » (catégorie accommodation) — chercher un hôtel ou un hébergement.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_price, hotel_amenities, hotel_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Égypte, Bruxelles, Douz, Tabarka, Le Caire, Séville, Mahdia, Paris, Amsterdam, Thaïlande (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نلقى فندق في الدوز للزيارة لعائلتي اللي تقريبا في الصيف",
+   "entities": [
+    {
+     "text": "الدوّز",
+     "label": "LOC"
+    },
+    {
+     "text": "الصيف",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي اجتماع مهم في باريس غدوة، نحب نلقى إقامة مريحة",
+   "entities": [
+    {
+     "text": "باريس",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش أعمل مرحلة في بريسلز الأسبوع الجاي، نحتاج فندق للراحة",
+   "entities": [
+    {
+     "text": "بريسلز",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "راني في تونس، وعاود باش نمشي لمصر الشهر الجاي باش نلقى فندق",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي موعد طبي في تايلاند، نحب نلقا فندق بجوار المستشفى",
+   "entities": [
+    {
+     "text": "تايلاند",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا ندرس في سبلانغ، حبيت نلقا فندق قريب للجامعة",
+   "entities": [
+    {
+     "text": "سبلانغ",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نروح لجوهر لندرس، نحتاج فندق بميزانية 1200 دينار",
+   "entities": [
+    {
+     "text": "جوهر",
+     "label": "LOC"
+    },
+    {
+     "text": "1200 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "عندي عمل في دوز، نحب فندق مع خدمة الواي فاي",
+   "entities": [
+    {
+     "text": "دوز",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي مقابلة في لا كاير الأسبوع الجاي، نحب نلقى فندق مزيان",
+   "entities": [
+    {
+     "text": "لا كاير",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نخرج لالتاج في ستبيل، نحتاج فندق بمدة خمسة أيام",
+   "entities": [
+    {
+     "text": "ستبيل",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "راني في تونس، حبيت نلقى فندق في ماهديا لأسبوع",
+   "entities": [
+    {
+     "text": "ماهديا",
+     "label": "LOC"
+    },
+    {
+     "text": "أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي رحلة عمل في أمستردام، نحتاج فندق ييجي قريب للكيوبس",
+   "entities": [
+    {
+     "text": "أمستردام",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي للدوّار لندرس في سيفيل، نحب فندق مع مطعم",
+   "entities": [
+    {
+     "text": "سيفيل",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أنا في تونس، نحب نلقى فندق في طاباركا لليلة واحدة",
+   "entities": [
+    {
+     "text": "طاباركا",
+     "label": "LOC"
+    },
+    {
+     "text": "ليلة واحدة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي اجتماع في طوكيو، نحب نلقى فندق بميزانية 800 دينار",
+   "entities": [
+    {
+     "text": "طوكيو",
+     "label": "LOC"
+    },
+    {
+     "text": "800 دينار",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}
