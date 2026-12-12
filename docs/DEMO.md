@@ -32,5 +32,7 @@ Onglet 📊 Modèles ou `docs/RAPPORT_FINAL.md` : avant / après avec intervalle
 stabilité sur 4 graines, ablation du filtre, test aveugle, analyse d'erreurs.
 
 ## Limite à montrer honnêtement (si on vous la demande)
-`Nheb nemchi l Djerba fi décembre m3a marti` : l'intention (flight_search, 49 %) est hésitante et l'entité DATE
-attrape « 3a marti » (« avec ma femme ») : l'arabizi reste la langue la plus difficile (exactitude 52 % sur le test).
+- `Nheb nemchi l Djerba fi décembre m3a marti` : l'intention (flight_search, 49 %) est hésitante ; l'arabizi reste la
+  langue la plus difficile (exactitude 52 % sur le test). Les entités sont justes (Djerba, décembre) depuis le
+  nettoyage des entités coupées au milieu d'un mot.
+- Test aveugle du filtre : les voyages d'affaires ou d'études sont encore trop souvent refusés (rapport, section 5.3).

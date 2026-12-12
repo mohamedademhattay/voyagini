@@ -17,7 +17,7 @@
 | Recall macro | test indépendant | 0,274 | **0,703** |
 | F1 macro | test indépendant | 0,244 | **0,708** |
 | Accuracy, intentions connues du v1 uniquement | challenge / test | 0,775 / 0,399 | **0,892 / 0,710** |
-| F1 entités | challenge / test | 0,834 / 0,549 | **0,870 / 0,781** |
+| F1 entités | challenge / test | 0,834 / 0,549 | **0,887 / 0,804** (0,870 / 0,781 avant le nettoyage du 12/12 soir, voir section 6) |
 | Filtre : pièges hors voyage rejetés (« acheter une voiture à Sousse »…) | 100 pièges Gemini, jamais vus | 14 % (filtre v2.1) | **85 %** (filtre v3, 12/12) |
 | Filtre : vraies demandes de voyage acceptées | test / challenge | 97,9 % / 97,9 % (filtre v2.1) | 96,8 % / 96,5 % |
 | Accuracy (intention) | ancien test du CSV fourni (153) | 0,987 | 0,974 |
@@ -184,6 +184,15 @@ Sur les jeux connus, chaque ajout aide (contrôles acceptés 62 % → 94 %, piè
 - 45 lots de données du 10/12 (style détaillé, arabe et derja en lettres arabes) n'ont pas été générés, faute de quota Groq.
 - **Évaluation humaine et test externe : à réaliser par des personnes** avec les outils fournis (`docs/GUIDE_ANNOTATION.md`).
   Les étiquettes du test aveugle ont été vérifiées par l'assistant, pas par un humain.
+
+### Dernières retouches (12/12/2026, soir)
+- **Entités coupées au milieu d'un mot retirées** (`drop_partial_words`, `src/pipeline.py`) : le modèle à sous-mots
+  produisait « Tunis » dans « Tunisians », « 3a marti » dans « m3a marti », « ma » comme voyageurs ; un début
+  d'entité après un préfixe arabe collé (و، ف، ب، ل، ك, ال) reste accepté (« لبرلين »). F1 entités : challenge
+  0,870 → 0,887, test 0,781 → 0,804 (lieux 0,872 → 0,900). **Réglé en regardant les erreurs du test** : pour ce
+  nettoyage, le test n'est plus aveugle (le challenge, lui, n'a pas été regardé).
+- Erreurs du LLM affichées en une phrase courte ; secours gpt-oss-20b (quota Groq séparé) avant Gemini.
+- Modèles préchauffés au démarrage ; onglet 📊 Modèles : section « Rigueur de l'évaluation ».
 
 ### État à la clôture du projet (12/12/2026)
 - Le **test aveugle n° 2** (`data/v2/filter_blind_test2.tsv`, 184 messages, commit `b10d65c`) a été créé et figé

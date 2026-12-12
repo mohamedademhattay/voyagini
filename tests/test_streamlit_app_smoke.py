@@ -137,7 +137,7 @@ def test_tools_without_api_keys(monkeypatch, fake_hotels):
     assert calls == ["https://api.frankfurter.dev/v2/rate/eur/tnd", "https://api.open-meteo.com/v1/forecast"]
     successes = " ".join(str(c.args[0]) for c in st.success.call_args_list)
     assert "335.00 TND" in successes and "Frankfurter" in successes
-    assert st.metric.call_args.args[1:] == ("21 °C", "partiellement nuageux")
+    assert ("21 °C", "partiellement nuageux") in [c.args[1:] for c in st.metric.call_args_list]
     st.warning.assert_not_called()
 
 

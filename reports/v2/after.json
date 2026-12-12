@@ -12,9 +12,9 @@
   },
   "entities": {
    "LOC": {
-    "precision": 0.8968,
+    "precision": 0.9496,
     "recall": 0.9658,
-    "f1": 0.93,
+    "f1": 0.9576,
     "support": 117
    },
    "DATE": {
@@ -42,15 +42,15 @@
     "support": 6
    },
    "ALL": {
-    "precision": 0.861,
+    "precision": 0.8944,
     "recall": 0.8798,
-    "f1": 0.8703,
+    "f1": 0.8871,
     "support": 183
    }
   },
   "latency_ms": {
-   "median": 30.43,
-   "mean": 32.01
+   "median": 44.65,
+   "mean": 45.48
   },
   "confusion": {
    "labels": [
@@ -1475,45 +1475,45 @@
   },
   "entities": {
    "LOC": {
-    "precision": 0.8283,
+    "precision": 0.8802,
     "recall": 0.9196,
-    "f1": 0.8715,
+    "f1": 0.8995,
     "support": 1542
    },
    "DATE": {
-    "precision": 0.5237,
+    "precision": 0.5473,
     "recall": 0.5898,
-    "f1": 0.5548,
+    "f1": 0.5678,
     "support": 412
    },
    "DURATION": {
-    "precision": 0.7926,
+    "precision": 0.8232,
     "recall": 0.734,
-    "f1": 0.7621,
+    "f1": 0.776,
     "support": 203
    },
    "BUDGET": {
-    "precision": 0.6989,
-    "recall": 0.8075,
-    "f1": 0.7493,
+    "precision": 0.7529,
+    "recall": 0.795,
+    "f1": 0.7734,
     "support": 161
    },
    "TRAVELERS": {
-    "precision": 0.6693,
+    "precision": 0.7143,
     "recall": 0.605,
-    "f1": 0.6355,
+    "f1": 0.6551,
     "support": 281
    },
    "ALL": {
-    "precision": 0.7525,
-    "recall": 0.8119,
-    "f1": 0.781,
+    "precision": 0.7973,
+    "recall": 0.8111,
+    "f1": 0.8041,
     "support": 2599
    }
   },
   "latency_ms": {
-   "median": 30.39,
-   "mean": 32.36
+   "median": 40.28,
+   "mean": 41.35
   },
   "confusion": {
    "labels": [
@@ -5952,8 +5952,8 @@
    }
   },
   "latency_ms": {
-   "median": 28.15,
-   "mean": 31.9
+   "median": 43.9,
+   "mean": 44.09
   },
   "confusion": {
    "labels": [

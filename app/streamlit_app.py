@@ -70,14 +70,26 @@ STAR_COLORS = {5: [231, 0, 19], 4: [11, 79, 138], 3: [20, 163, 184]}
 # ================================================================== utilitaires
 @st.cache_resource
 def load_pipeline():
-    return TravelAgentPipeline.load()
+    pipe = TravelAgentPipeline.load()
+    try:  # préchauffage : charge le modèle binaire du filtre et initialise le GPU dès le démarrage,
+        pipe.analyze("bonjour, un hôtel à Djerba")  # pour que le premier vrai message réponde vite
+    except Exception:  # noqa: BLE001  le préchauffage ne doit jamais empêcher l'app de démarrer
+        pass
+    return pipe
 
 
 @st.cache_resource
 def load_retriever():
     """Base documentaire du RAG ; None si l'index n'a pas encore été construit."""
     from src.rag import INDEX, Retriever
-    return Retriever() if INDEX.exists() else None
+    if not INDEX.exists():
+        return None
+    r = Retriever()
+    try:
+        r.search("visa Canada")  # préchauffage de l'encodeur du RAG
+    except Exception:  # noqa: BLE001
+        pass
+    return r
 
 
 def load_hotels():
@@ -426,6 +438,46 @@ with st.sidebar.expander("👤 Mon profil (mémoire entre les visites)"):
 # ================================================================== en-tête + onglets
 # Bannière complète sur l'écran d'accueil, compacte pendant la conversation (plus de place pour le chat).
 st.markdown(style.hero(compact=bool(messages)), unsafe_allow_html=True)
+def _report(name):
+    path = config.REPORTS_DIR / "v2" / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def rigor_section():
+    """Rigueur de l'évaluation : significativité, stabilité, test aveugle du filtre, ablation, erreurs."""
+    st.subheader("🔬 Rigueur de l'évaluation")
+    stats, seeds, blind = _report("statistics.json"), _report("seed_stability.json"), _report("filter_blind_eval.json")
+    if stats:
+        c1, c2 = st.columns(2)
+        for col, key, label in ((c1, "challenge_v2", "Challenge écrit à la main"), (c2, "test_gen", "Test indépendant")):
+            s = stats[key]
+            col.metric(f"{label} : accuracy après", f"{s['apres']['accuracy']:.1%}",
+                       f"+{s['ecart_apres_moins_avant']['accuracy']:.1%} vs avant")
+            lo, hi = s["apres"]["ic95_accuracy"]
+            col.caption(f"IC 95 % [{lo:.1%} ; {hi:.1%}] · McNemar p = {s['mcnemar']['p_value']:.1e} "
+                        f"({s['mcnemar']['seul_apres_juste']} phrases où seul le v2 a raison, "
+                        f"{s['mcnemar']['seul_avant_juste']} où seul le v1 a raison)")
+    if seeds and "resume" in seeds:
+        r = seeds["resume"]
+        st.markdown(f"**Stabilité sur {len(seeds['runs'])} graines aléatoires** : F1 test "
+                    f"{r['test_f1_macro']['moyenne']:.3f} ± {r['test_f1_macro']['ecart_type']:.3f}, challenge "
+                    f"{r['challenge_f1_macro']['moyenne']:.3f} ± {r['challenge_f1_macro']['ecart_type']:.3f} "
+                    "(écart dû au hasard bien plus petit que le gain).")
+    if blind:
+        with st.expander("Test aveugle du filtre voyage / hors voyage (créé après les réglages, mesuré une fois)"):
+            st.dataframe(pd.DataFrame([{"filtre": k, "voyages acceptés": f"{v['rappel_voyage']:.0%}",
+                                        "hors voyage rejetés": f"{v['rappel_hors_voyage']:.0%}",
+                                        "exactitude": f"{v['accuracy']:.0%}"} for k, v in blind["filtres"].items()]),
+                         hide_index=True, width="stretch")
+            st.caption("Limite assumée : le filtre en service refuse trop de voyages d'affaires, d'études ou de santé "
+                       "sur ce jeu ; voir docs/RAPPORT_FINAL.md, section 5.3.")
+    for name, title in (("filter_ablation.md", "Ablation du filtre"), ("error_analysis.md", "Analyse d'erreurs")):
+        path = config.REPORTS_DIR / "v2" / name
+        if path.exists():
+            with st.expander(title):
+                st.markdown(path.read_text(encoding="utf-8"))
+
+
 tab_chat, tab_map, tab_dest, tab_tools, tab_docs, tab_models, tab_eval, tab_stats = st.tabs(
     ["💬 Chat", "🗺️ Carte des hôtels", "🌍 Destinations", "🧰 Outils", "📚 Documents", "📊 Modèles", "📝 Évaluation",
      "📈 Suivi"])
@@ -744,6 +796,7 @@ with tab_models:
         path = config.REPORTS_DIR / "v2" / name
         if path.exists():
             st.markdown(path.read_text(encoding="utf-8"))
+    rigor_section()
     figs = sorted((config.REPORTS_DIR / "v2" / "figures").glob("*.png"))
     for i in range(0, len(figs), 2):
         cols = st.columns(2)

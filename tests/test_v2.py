@@ -478,3 +478,19 @@ def test_llm_errors_are_shown_briefly_and_groq_falls_back_to_its_small_model(mon
     assert [(c.provider, c.model) for c in chain][:1] == [("groq", "openai/gpt-oss-20b")]
     assert chain[1].provider == "gemini"
     assert all(c.provider != "groq" for c in fallback_clients("groq", "openai/gpt-oss-20b"))
+
+
+def test_entities_cut_inside_a_word_are_dropped_but_arabic_prefixes_are_kept():
+    from src.pipeline import drop_partial_words
+    t = "Do Tunisians need a visa?"
+    assert drop_partial_words(t, [{"text": "Tunis", "label": "LOC", "start": 3, "end": 8}]) == []
+    t = "Nheb nemchi fi décembre m3a marti"
+    assert drop_partial_words(t, [{"text": "3a marti", "label": "DATE", "start": 25, "end": 33}]) == []
+    t = "on part avec ma femme"
+    assert drop_partial_words(t, [{"text": "ma", "label": "TRAVELERS", "start": 13, "end": 15}]) == []
+    t = "رحلة لبرلين لشخصين"  # « à Berlin », « pour deux personnes » : préfixe ل collé, entités justes
+    ents = [{"text": "برلين", "label": "LOC", "start": 6, "end": 11},
+            {"text": "شخصين", "label": "TRAVELERS", "start": 13, "end": 18}]
+    assert drop_partial_words(t, ents) == ents
+    t = "سفرة بسبعة أيام"  # fragment coupé au milieu de « بسبعة » : retiré
+    assert drop_partial_words(t, [{"text": "بعة أيام", "label": "DURATION", "start": 7, "end": 15}]) == []

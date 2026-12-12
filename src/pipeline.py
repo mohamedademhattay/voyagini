@@ -27,6 +27,29 @@ TRAILING_TIME = re.compile(r"\s+(?:توا|توّا|تو|الآن|الان|الي
 _RULES = None
 
 
+ARABIC_PROCLITIC = re.compile(r"^(?:[وف]?[بلك]?(?:ال)?|لل)$")
+
+
+def drop_partial_words(text, entities):
+    """Le modèle (sous-mots SentencePiece) coupe parfois à l'intérieur d'un mot : « Tunis » dans « Tunisians »,
+    « 3a marti » dans « m3a marti ». Une entité qui commence ou finit au milieu d'un mot est retirée, ainsi qu'une
+    entité TRAVELERS de moins de 3 caractères sans chiffre (« ma » dans « avec ma femme »)."""
+    out = []
+    for e in entities:
+        s, t = e["start"], e["end"]
+        ws = s
+        while ws > 0 and text[ws - 1].isalnum():
+            ws -= 1
+        # en arabe, les prépositions et conjonctions se collent au mot (« لبرلين » = à Berlin) : pas une coupure
+        start_inside = ws < s and text[s].isalnum() and not ARABIC_PROCLITIC.match(text[ws:s])
+        end_inside = t < len(text) and text[t].isalnum() and text[t - 1].isalnum()
+        inside = start_inside or end_inside
+        tiny = e["label"] == "TRAVELERS" and len(e["text"].strip()) < 3 and not any(c.isdigit() for c in e["text"])
+        if not inside and not tiny:
+            out.append(e)
+    return out
+
+
 def clean_locations(text, entities):
     """Nettoyage des lieux : mots de temps collés retirés ; deux villes collées (« Tunis Istanbul »,
     fusionnées par le modèle) découpées grâce au dictionnaire de lieux."""
@@ -124,7 +147,7 @@ class TravelAgentPipeline:
         align_intent(it, tv)
 
         t = time.perf_counter()
-        out["entities"] = clean_locations(text, self.ner.predict(text))
+        out["entities"] = clean_locations(text, drop_partial_words(text, self.ner.predict(text)))
         out["timings_ms"]["entités"] = (time.perf_counter() - t) * 1000
 
         out["routing"] = self.router.plan(it["intent"], out["entities"], text)

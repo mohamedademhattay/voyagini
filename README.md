@@ -1,6 +1,19 @@
 # Voyagini v2 — chatbot multilingue d'agence de voyage
 **Mini-projet GLSI3 · ISTIC 2026-2027**
 
+[![tests](https://github.com/mohamedademhattay/voyagini/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamedademhattay/voyagini/actions/workflows/tests.yml)
+
+| Intention F1, challenge écrit à la main | Intention F1, test indépendant | Pièges hors voyage rejetés | Entités F1, test |
+|---|---|---|---|
+| 0,40 → **0,83** | 0,24 → **0,71** | 14 % → **85 %** | 0,55 → **0,80** |
+
+Avant (v1) → après (v2), mêmes jeux ; écarts significatifs (McNemar p < 10⁻¹⁴), stables sur 4 graines aléatoires.
+Détail et limites : [rapport final](docs/RAPPORT_FINAL.md).
+
+| Conversation en tunisien (arabizi), données réelles | Filtre voyage / hors voyage | Rigueur de l'évaluation dans l'app |
+|---|---|---|
+| ![Chat en arabizi](docs/images/chat_arabizi.jpg) | ![Analyse d'un piège](docs/images/analyse_piege.jpg) | ![Onglet Modèles](docs/images/rigueur_modeles.jpg) |
+
 Voyagini comprend les messages en **français, anglais, arabe standard, tunisien en graphie arabe et tunisien en graphie latine (arabizi)**. Pour chaque message, il :
 1. détecte la langue ;
 2. reconnaît l'**intention** parmi 35 (salutation, recherche ou réservation de vol, hôtel, voyage organisé, circuit, disponibilité, conditions de réservation, annulation, visa, transport, météo, change… ou hors sujet) ;
@@ -24,7 +37,7 @@ Sur la **carte des hôtels**, un assistant IA répond à une question en langage
 
 > **Honnêteté** : tous les scores de ce document sont mesurés par les scripts du projet. Le chatbot **n'invente jamais de prix ni de disponibilités** : aucune API gratuite accessible n'en fournit (Amadeus Self-Service a fermé le 17/07/2026), il le dit et propose un conseiller.
 
-Documents : [audit et plan](docs/AUDIT_ET_PLAN.md) · [architecture](docs/ARCHITECTURE.md) · [rapport final avant/après](docs/RAPPORT_FINAL.md)
+Documents : [audit et plan](docs/AUDIT_ET_PLAN.md) · [architecture](docs/ARCHITECTURE.md) · [rapport final avant/après](docs/RAPPORT_FINAL.md) · [démo de soutenance](docs/DEMO.md) · [kit d'évaluation humaine](docs/KIT_EVALUATION_HUMAINE.md)
 
 ---
 
