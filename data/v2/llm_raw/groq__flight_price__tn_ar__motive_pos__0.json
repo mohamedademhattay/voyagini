@@ -1,0 +1,207 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:08:12+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Santorin, Dubaï, Rome, Bruxelles, Londres, Vienne, Oran, Hammamet, Bizerte, Bangkok (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "قَدّاش تَكْلِفْ تَذْكِرَة طِيَار لِرُوم لِمُقابَلَة عَمَل غَدَا",
+   "entities": [
+    {
+     "text": "رُوم",
+     "label": "LOC"
+    },
+    {
+     "text": "غَدَا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف السعر تَذْكِرَة الطّيّار لِدُبَي لتَجْدِيد الفيزا في 2 أسبوع",
+   "entities": [
+    {
+     "text": "دُبَي",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم يخرّج تذْكِرة طيارة لسَنتُورين للقاء عائلتي في شهر مارس؟",
+   "entities": [
+    {
+     "text": "سَنتُورين",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر لبروكسِل للمعايدة، شنوّة سعر الطيارة للثلاثة أيام الجاية؟",
+   "entities": [
+    {
+     "text": "بروكسِل",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاثة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تَكلف طيارة من تونس لِفِينَا للندوة العلمية في 15 مارس؟",
+   "entities": [
+    {
+     "text": "فِينَا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر الطيارة لِلندن للمتابعة الطبية في الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم تَكلف تذْكِرة الطيارة للغداء مع شريك العمل في أوران الأسبوع القادم؟",
+   "entities": [
+    {
+     "text": "أوران",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع القادم",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تَكلف طيارة للمعايدة في هامامات لتسليم وثائق إدارية في شهر مايو؟",
+   "entities": [
+    {
+     "text": "هامامات",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج معرفة سعر الطيارة من تونس لبنقوك للقاء مدير الشركة في 10 أيام",
+   "entities": [
+    {
+     "text": "بنقوك",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر الطيارة لِبَانكوك للستاج في شركة تقنية في شهر أغسطس؟",
+   "entities": [
+    {
+     "text": "بانكوك",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أغسطس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش تَكلف طيارة من تونس للفيينا للمتابعة الطبية للوالد في 3 أسابيع؟",
+   "entities": [
+    {
+     "text": "فيينا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف تكلفة تذْكِرة طيارة للقاء أمي في المستشفى في سُبْحَة في 2 أيام",
+   "entities": [
+    {
+     "text": "سُبْحَة",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "كم تَكلف طيارة لِبرشلونة للزواج من صديقي في شهر يونيو؟",
+   "entities": [
+    {
+     "text": "برشلونة",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "قَدّاش يَكُون الثمن لطَيارة من تونس لبِزرَت للقاء أستاذ الجامعة في 4 أيام؟",
+   "entities": [
+    {
+     "text": "بزرَت",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على سعر طيارة إلى لندن لعمل مقابلة عمل في أول أسبوع من أكتوبر",
+   "entities": [
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "أول أسبوع من أكتوبر",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

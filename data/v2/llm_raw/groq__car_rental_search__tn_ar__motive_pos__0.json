@@ -1,0 +1,235 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "car_rental_search",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:08:32+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « car_rental_search » (catégorie car_rental) — louer une voiture.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : car_rental_price.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Antalya, Lyon, Douz, Doha, Dubaï, Égypte, Malte, Maroc, Malaisie, Tozeur (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نكري كرهبة نهار الاثنين للسفر لدوّار لعمل مع شركة في تونس، الرجاء توفير سيارة للثلاث أيام",
+   "entities": [
+    {
+     "text": "الاثنين",
+     "label": "DATE"
+    },
+    {
+     "text": "دوّار",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل رحلة عمل لدوبي، يلزمني كرهبة من المطار للقاء في 3 أيام",
+   "entities": [
+    {
+     "text": "دوبي",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستاج في ليون ونحتاج كرهبة من 10 إلى 15 جوانب للمدّة متاع شهر",
+   "entities": [
+    {
+     "text": "ليون",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي لمطار أنطاليا للقاء عمل، نحب نكري سكوتر لنهار واحد",
+   "entities": [
+    {
+     "text": "أنطاليا",
+     "label": "LOC"
+    },
+    {
+     "text": "نهار واحد",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب كرهبة للرحلة الطبية لمرضى في المغرب، نحتاجها من 5 مارس إلى 12 مارس",
+   "entities": [
+    {
+     "text": "المغرب",
+     "label": "LOC"
+    },
+    {
+     "text": "5 مارس",
+     "label": "DATE"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نمشي للدوكتر في طبرقة، يلزمني كرهبة للنهار كامل",
+   "entities": [
+    {
+     "text": "طبرقة",
+     "label": "LOC"
+    },
+    {
+     "text": "النهار كامل",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج كرهبة للقاء مع شريك تجاري في دوحة من 20 إلى 22 مارس",
+   "entities": [
+    {
+     "text": "دوحة",
+     "label": "LOC"
+    },
+    {
+     "text": "20",
+     "label": "DATE"
+    },
+    {
+     "text": "22 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نكري سيفت لتسهيل التنقُّل للعيادة في مالطا يوم 15 أبريل",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "15 أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نعمل مقابلة عمل في القاهرة، يلزمني كرهبة من المطار للمدينة لمدة يومين",
+   "entities": [
+    {
+     "text": "القاهرة",
+     "label": "LOC"
+    },
+    {
+     "text": "يومين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستاج في توزر ونحتاج وسيلة نقل من 1 جويلية إلى 10 جويلية",
+   "entities": [
+    {
+     "text": "توزر",
+     "label": "LOC"
+    },
+    {
+     "text": "1 جويلية",
+     "label": "DATE"
+    },
+    {
+     "text": "10 جويلية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نزور عائلة في دوار للعيد، يلزمني كرهبة لخمسة أيام",
+   "entities": [
+    {
+     "text": "دوار",
+     "label": "LOC"
+    },
+    {
+     "text": "خمسة أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج كرهبة للرحلة الإدارية في مراكش من 3 إلى 5 ماي",
+   "entities": [
+    {
+     "text": "مراكش",
+     "label": "LOC"
+    },
+    {
+     "text": "3",
+     "label": "DATE"
+    },
+    {
+     "text": "5 ماي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نروح للدوام في دبي ونحب سيارة للثلاث أيام الأولى",
+   "entities": [
+    {
+     "text": "دبي",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستعد للامتحان في مالايزيا، نحب كرهبة من 12 إلى 14 يونيو",
+   "entities": [
+    {
+     "text": "مالايزيا",
+     "label": "LOC"
+    },
+    {
+     "text": "12",
+     "label": "DATE"
+    },
+    {
+     "text": "14 يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب كرهبة للذهاب للعمليات الجراحية في طرسسين من 2 إلى 6 مارس",
+   "entities": [
+    {
+     "text": "طرسسين",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "DATE"
+    },
+    {
+     "text": "6 مارس",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

@@ -50,7 +50,6 @@ BINARY_DIR = MODELS_DIR / "v2" / "travel_binary"
 class TravelFilter:
     name = "Classifieur d'intentions (classe out_of_scope)"
     binary_name = "Modèle binaire voyage / hors voyage (e5-small fine-tuné)"
-    fusion_name = "Modèle binaire + classifieur d'intentions (fusion {w:.0%} / {wi:.0%})"
 
     def __init__(self, use_isolation_forest=False, intent_model=None, use_binary=True, binary_dir=BINARY_DIR):
         self.use_isolation_forest = use_isolation_forest
@@ -83,18 +82,62 @@ class TravelFilter:
                 self._encoder = EncoderFeatures(self._novelty["encoder"])
         return self._novelty
 
+    MODES = {
+        "fusion_if": "Modèle binaire + Isolation Forest (fusion {w:.0%} / {wi:.0%})",
+        "fusion_intent": "Modèle binaire + classifieur d'intentions (fusion {w:.0%} / {wi:.0%})",
+        "binaire_ou_if": "Modèle binaire OU Isolation Forest",
+    }
+
+    @property
+    def mode(self):
+        """Décision du filtre : choix de l'utilisateur (barre latérale), sinon celui de filter_config.json."""
+        if getattr(self, "_mode", None):
+            return self._mode
+        self.binary()
+        return self.binary_config.get("decision", "fusion_intent")
+
+    @mode.setter
+    def mode(self, value):
+        self._mode = value if value in self.MODES else None
+
+    def a_if(self, text):
+        """Degré d'anomalie Isolation Forest dans [0, 1] (représentation du modèle binaire)."""
+        import numpy as np
+        nov = self._load()
+        X = self.binary().embed([text])
+        if nov.get("pca") is not None:
+            X = nov["pca"].transform(X)
+        s = nov["forest"].score_samples(X)
+        return float(1.0 - np.searchsorted(nov["ref_scores"], s, side="left")[0] / len(nov["ref_scores"]))
+
     def predict_one(self, text, intent_result):
         if self.use_binary:
-            p = float(self.p_hors_voyage([text])[0])
-            fu = self.binary_config.get("fusion_intent")
-            if fu and "p_out_of_scope" in intent_result:  # fusion choisie sur la validation
-                p_int = float(intent_result["p_out_of_scope"])
-                p = fu["w_binaire"] * p + (1 - fu["w_binaire"]) * p_int
-                t, name = fu["threshold"], self.fusion_name.format(w=fu["w_binaire"], wi=1 - fu["w_binaire"])
+            p_bin = float(self.p_hors_voyage([text])[0])
+            cfg, mode = self.binary_config, self.mode
+            comb = cfg.get("combination", {})
+            if mode in ("fusion_if", "binaire_ou_if") and not (self.available and "ref_scores" in self._load()):
+                mode = "fusion_intent"  # Isolation Forest absent : repli
+            if mode == "fusion_if":
+                c = comb["fusion"]
+                a = self.a_if(text)
+                p, t = c["w_binaire"] * p_bin + (1 - c["w_binaire"]) * a, c["threshold"]
+                name = self.MODES[mode].format(w=c["w_binaire"], wi=1 - c["w_binaire"])
+            elif mode == "binaire_ou_if":
+                a = self.a_if(text)
+                t = cfg["threshold_p_hors_voyage"]
+                p = 1.0 if a >= comb["binaire_ou_if"]["threshold_a_if"] else p_bin
+                name = self.MODES[mode]
             else:
-                t, name = self.binary_config["threshold_p_hors_voyage"], self.binary_name
+                fu = cfg.get("fusion_intent")
+                if fu and "p_out_of_scope" in intent_result:
+                    p = fu["w_binaire"] * p_bin + (1 - fu["w_binaire"]) * float(intent_result["p_out_of_scope"])
+                    t, name = fu["threshold"], self.MODES["fusion_intent"].format(w=fu["w_binaire"], wi=1 - fu["w_binaire"])
+                else:
+                    p, t, name = p_bin, cfg["threshold_p_hors_voyage"], self.binary_name
             out = {"is_travel": p < t, "score": round(1.0 - p, 4), "threshold": round(1.0 - t, 4),
-                   "decision": name, "atypical": False}
+                   "decision": name, "mode": mode, "atypical": False}
+            if mode != "fusion_intent":
+                out["a_if"] = round(a, 4)
             if out["is_travel"] and buy_sell_rule(text):
                 # la règle tranche : score voyage 0 (celui du modèle est gardé à part pour l'affichage)
                 out.update(is_travel=False, score_model=out["score"], score=0.0,

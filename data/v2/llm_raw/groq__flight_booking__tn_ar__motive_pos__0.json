@@ -1,0 +1,219 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_booking",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:08:07+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_booking » (catégorie booking) — réserver un billet d'avion (acte de réservation, pas une simple recherche).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : hotel_booking, availability, booking_conditions, cancellation_modification, flight_search.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Tokyo, Lyon, Barcelone, Sidi Bou Saïd, Djerba, Berlin, Médine, Égypte, Marseille, Malte (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نحجز تذكرة طيران لبرلين نهار الجمعة الجاية على خاطر عندي مقابلة شغل",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "الجمعة الجاية",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نطير لتوكيوا باش نحضر مؤتمر تقني في 12 مارس",
+   "entities": [
+    {
+     "text": "توكيوا",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي عملية في المستشفى في ميدان، نحب حجز طيارة لميدي على نهار السبت",
+   "entities": [
+    {
+     "text": "ميدي",
+     "label": "LOC"
+    },
+    {
+     "text": "السبت",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نمشي للمدرسة في مالطا للستاج، الرحلة تكون في 3 أسابيع",
+   "entities": [
+    {
+     "text": "مالطا",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستعد لزيارة عائلة في سيدي بوسعيد، نحب نطير غدوة الصباح",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة الصباح",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل حجوزات طيران لبارسيلونا للقاء شريك تجاري في 20 أبريل",
+   "entities": [
+    {
+     "text": "بارسيلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "20 أبريل",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "عندي استشارة طبية في ميدان، نحب حجز طيارة لليون نهار الاثنين",
+   "entities": [
+    {
+     "text": "ميدان",
+     "label": "LOC"
+    },
+    {
+     "text": "الاثنين",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر لتونس للقاء حكومي في 15 مايو، يلزم طيران مباشر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "15 مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج طيارة لبرلين باش نلحق اجتماع في 2 أيام",
+   "entities": [
+    {
+     "text": "برلين",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز طيارة لبارسيلونا مع زميلي في 1 يوليو للقاء مشروع",
+   "entities": [
+    {
+     "text": "بارسيلونا",
+     "label": "LOC"
+    },
+    {
+     "text": "1 يوليو",
+     "label": "DATE"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "حجز طيارة لمدن على خاطر عندي دورة تدريبية في 10 أيام الجايين",
+   "entities": [
+    {
+     "text": "مدن",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نطير لمصر للقاء طبي في 5 أيام، ميزانية ما فوق 2000 جنيه",
+   "entities": [
+    {
+     "text": "مصر",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 جنيه",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "باش نحجز طيارة للمالطي للمعايدة العائلية في 25 ديسمبر مع عائلتي (3 أفراد)",
+   "entities": [
+    {
+     "text": "المالطي",
+     "label": "LOC"
+    },
+    {
+     "text": "25 ديسمبر",
+     "label": "DATE"
+    },
+    {
+     "text": "3 أفراد",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج طيارة لسيدي بوسعيد باش نحضر حفل زواج في 2 أسبوعين",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوعين",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز طيارة لتوكيوا للمتابعة الطبية في 8 أيام الجايين",
+   "entities": [
+    {
+     "text": "توكيوا",
+     "label": "LOC"
+    },
+    {
+     "text": "8 أيام",
+     "label": "DURATION"
+    }
+   ]
+  }
+ ]
+}

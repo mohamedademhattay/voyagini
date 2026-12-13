@@ -194,6 +194,29 @@ Sur les jeux connus, chaque ajout aide (contrôles acceptés 62 % → 94 %, piè
 - Erreurs du LLM affichées en une phrase courte ; secours gpt-oss-20b (quota Groq séparé) avant Gemini.
 - Modèles préchauffés au démarrage ; onglet 📊 Modèles : section « Rigueur de l'évaluation ».
 
+### Décision du filtre : fusion binaire + Isolation Forest (13/12/2026, choix de l'utilisateur)
+L'utilisateur a demandé que l'Isolation Forest participe à la décision. Trois combinaisons, toutes réglées sur la
+validation, ont été mesurées (`python -m evaluation.filter_if_options`, `reports/v2/filter_if_options.md` ; le test
+aveugle n° 2 n'a pas été utilisé) :
+
+Voyages acceptés / hors voyage rejetés (et F1 macro quand les deux classes sont présentes).
+
+| Jeu | filtre actuel (binaire + intentions + règle) | binaire OU Isolation Forest | fusion binaire + Isolation Forest | filtre actuel OU Isolation Forest |
+|---|---|---|---|---|
+| validation | voyage 100% / hors 95% · F1 0.981 | voyage 99% / hors 97% · F1 0.966 | voyage 100% / hors 94% · F1 0.978 | voyage 99% / hors 97% · F1 0.966 |
+| test | voyage 97% / hors 88% · F1 0.792 | voyage 89% / hors 93% · F1 0.637 | voyage 97% / hors 82% · F1 0.777 | voyage 89% / hors 93% · F1 0.637 |
+| test_hardneg | voyage — / hors 85% | voyage — / hors 90% | voyage — / hors 73% | voyage — / hors 93% |
+| challenge | voyage 96% / hors 92% · F1 0.933 | voyage 86% / hors 97% · F1 0.848 | voyage 97% / hors 89% · F1 0.932 | voyage 86% / hors 97% · F1 0.848 |
+| controles | voyage 94% / hors — | voyage 69% / hors — | voyage 94% / hors — | voyage 69% / hors — |
+| aveugle_1 | voyage 59% / hors 78% · F1 0.643 | voyage 42% / hors 88% · F1 0.569 | voyage 67% / hors 74% · F1 0.675 | voyage 41% / hors 88% · F1 0.558 |
+
+**Mode par défaut retenu : fusion 0,9 × P_binaire + 0,1 × anomalie Isolation Forest ≥ 0,85**, plus la règle derja.
+Sur la validation, la fusion avec le classifieur d'intentions restait légèrement devant (F1 0,981 contre 0,978) ;
+la fusion avec l'Isolation Forest accepte en revanche mieux les vrais voyages sur le test aveugle n° 1 (67 % contre
+59 %), au prix de moins de pièges rejetés (73 % contre 85 % sans la règle ; 76 % avec). « Binaire OU Isolation Forest »
+a été écarté comme défaut : il refuse 11 % des vrais voyages du test. Les trois modes restent sélectionnables dans
+la barre latérale (🌲 Filtre voyage / hors voyage).
+
 ### État à la clôture du projet (12/12/2026)
 - Le **test aveugle n° 2** (`data/v2/filter_blind_test2.tsv`, 184 messages, commit `b10d65c`) a été créé et figé
   avant toute correction, puis **n'a pas été utilisé** : il reste disponible, vierge, pour mesurer une future version.

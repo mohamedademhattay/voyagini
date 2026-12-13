@@ -1,0 +1,227 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "ground_transport",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:08:27+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « ground_transport » (catégorie transport) — train, bus, louage, ferry, métro ou meilleur moyen d'aller d'une ville à une autre.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_price, flight_status, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Lyon, Londres, Médine, Bruxelles, Malte, Le Caire, Montréal, Lisbonne, Prague, Tataouine (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نمشي بالقطار من تونس للّيون على خاطر عندي اجتماع عمل يوم 12 مارس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الليون",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نركب الباص لتونس العاصمة باش نزور أمي في المستشفى الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى التاكسي من مطار تونس إلى مطار برسلز لعملية إدارية في 3 أيام",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "برسلز",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نمشي بالمترو من تونس للدار البيضاء لتدريب عملي في شركة جديدة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الدار البيضاء",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قادر توريلي أقرب قطار للبرادع لزيارة خالي المريض في 5 أيام",
+   "entities": [
+    {
+     "text": "البرادع",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب ناخذ الفيري من سوسة لتونس للقاء أستاذي في الجامعة الشهر الجاي",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الشهر الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نلقى باص مباشر لتونس-لندن للوظيفة الجديدة متاعي في 2 أسابيع؟",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "لندن",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسابيع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستفسر على القطار من تونس لتونس العاصمة باش نحضر دورة تدريبية في 10 أيام",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    },
+    {
+     "text": "10 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نمشي بالقطار للطبري لزيارة عمي المريض قبل العيد",
+   "entities": [
+    {
+     "text": "الطبري",
+     "label": "LOC"
+    },
+    {
+     "text": "العيد",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نتنقل بلفاريه من تونس لتونس للمتابعة مع طبيبي في مستشفى خاص",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نستنى الباص من سوسة لتونس للقاء مدير المشروع في 4 أيام",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "4 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف أقرب ميكروباص من تونس للمدن القريبة باش نروح للجامعات في تونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي وقتاش يخرج الفيري من سوسة لتونس لزيارة ختي في المستشفى الأسبوع الجاي",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نتنقل بقطار من تونس للبرادع لتسليم مستندات للدار الضريبية في 3 أيام",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    },
+    {
+     "text": "البرادع",
+     "label": "LOC"
+    },
+    {
+     "text": "3 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "قادر توريلي باص سريع من تونس لتونس للذهاب لمقابلة عمل في المدينة الجديدة",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

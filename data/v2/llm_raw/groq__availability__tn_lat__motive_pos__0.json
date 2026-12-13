@@ -1,0 +1,275 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "availability",
+ "language": "tn_lat",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:10:40+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « availability » (catégorie booking) — disponibilité : reste-t-il des places, des chambres, du stock pour une date.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_booking, hotel_booking, booking_conditions, cancellation_modification.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Mahdia, Canada, Santorin, Séville, Italie, Douz, Doha, Japon, Istanbul, Kairouan (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andkom chi places f Mahdia le 12/09/2025 pour le boulot?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "12/09/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ref kifesh n7ajz hotel f Istanbul 3la 3 ayyam li jayin, 7it 3andi entretien d'embauche",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Yajik t3ayet 3la 5 places f Douz men 1 juillet 2025, 7it fami t3ayet liha pour le mariage",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "1 juillet 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3rif si 3andkom chambre f Séville men 15-20 Oct 2025, 2 adultes, li njiw fi stage",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 Oct 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom disponibilité f Canada pour 3 weeks men 10 March 2025, 7it ndir visite médicale",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "3 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "10 March 2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n7ajz chi places f Japan le 25/12/2025 pour operation chirurgicale",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "25/12/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "N9adar n3awd n7awes 7aja f Doha men 5 feb 2025, 1 personne, li njiw fi rendez-vous administratif",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "5 feb 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chi stock f Santorin le 02/06/2025? Njiw m3a 4 personnes pour réunion d'affaire",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "02/06/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf ssi l availability f Italia 20/07/2025, 3 ayyam, 2 adultes, li ndir conférence",
+   "entities": [
+    {
+     "text": "Italia",
+     "label": "LOC"
+    },
+    {
+     "text": "20/07/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 ayyam",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Kif n7ajz place f Kairouan men 10 May 2025 3la 2 weeks, 7it ndir visite à ma mère à l'hôpital",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    },
+    {
+     "text": "10 May 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chi disponibilité f Mahdia men 1/08/2025, 1 personne, li njiw pour dîplomatie",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    },
+    {
+     "text": "1/08/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ref kifesh n9dar n7ajz chambre f Séville le 30/09/2025, 3 jours, 2 adultes, li ndir stage",
+   "entities": [
+    {
+     "text": "Séville",
+     "label": "LOC"
+    },
+    {
+     "text": "30/09/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref availability f Douz men 12/11/2025, 5 days, 1 adult, li ndir réunion d'affaires",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "12/11/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andkom chi places f Istanbul le 07/04/2025, 2 weeks, 3 personnes, li njiw pour formation professionnelle",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "07/04/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "3 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bghit n3ref si fama stock f Canada le 15/02/2025, 1 week, 2 adultes, li ndir entretien d'embauche",
+   "entities": [
+    {
+     "text": "Canada",
+     "label": "LOC"
+    },
+    {
+     "text": "15/02/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

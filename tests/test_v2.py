@@ -494,3 +494,42 @@ def test_entities_cut_inside_a_word_are_dropped_but_arabic_prefixes_are_kept():
     assert drop_partial_words(t, ents) == ents
     t = "سفرة بسبعة أيام"  # fragment coupé au milieu de « بسبعة » : retiré
     assert drop_partial_words(t, [{"text": "بعة أيام", "label": "DURATION", "start": 7, "end": 15}]) == []
+
+
+def test_filter_modes_with_isolation_forest(tmp_path, monkeypatch):
+    """Trois décisions : fusion binaire + IF (défaut), fusion binaire + intentions, binaire OU IF."""
+    import numpy as np
+    from src import travel_filter as TF
+
+    class FakeBinary:
+        labels = ["hors_voyage", "voyage"]
+
+        def predict_proba(self, texts):
+            return np.array([[0.80, 0.20]] * len(texts))  # binaire : plutôt hors voyage
+
+        def embed(self, texts):
+            return np.zeros((len(texts), 4), dtype=np.float32)
+
+    class FakeForest:
+        def score_samples(self, X):
+            return np.array([0.0])  # très normal -> a_if = 0
+    nov = tmp_path / "nov.joblib"
+    nov.write_bytes(b"x")
+    monkeypatch.setattr(TF, "NOVELTY_FILE", nov)
+    (tmp_path / "filter_config.json").write_text("{}", encoding="utf-8")  # contenu injecté ci-dessous
+    f = TF.TravelFilter(binary_dir=tmp_path)
+    f._binary = FakeBinary()
+    f.binary_config = {"threshold_p_hors_voyage": 0.9, "decision": "fusion_if",
+                       "fusion_intent": {"w_binaire": 0.5, "threshold": 0.5},
+                       "combination": {"fusion": {"w_binaire": 0.9, "threshold": 0.85},
+                                       "binaire_ou_if": {"threshold_a_if": 0.99}}}
+    f._novelty = {"forest": FakeForest(), "pca": None, "ref_scores": np.array([-1.0, -0.5]), "features": "binary_fine_tune"}
+    it = {"intent": "hotel_search", "p_out_of_scope": 0.1}
+    r = f.predict_one("un hôtel", it)  # 0,9 x 0,8 + 0,1 x 0 = 0,72 < 0,85 -> voyage
+    assert r["mode"] == "fusion_if" and r["is_travel"] and r["a_if"] == 0.0 and "Isolation Forest" in r["decision"]
+    f.mode = "fusion_intent"  # 0,5 x 0,8 + 0,5 x 0,1 = 0,45 < 0,5 -> voyage
+    assert f.predict_one("un hôtel", it)["mode"] == "fusion_intent"
+    f.mode = "binaire_ou_if"  # binaire 0,8 < 0,9 et IF normal -> voyage
+    assert f.predict_one("un hôtel", it)["is_travel"]
+    f.mode = "inconnu"  # valeur invalide : retour au choix de la configuration
+    assert f.mode == "fusion_if"

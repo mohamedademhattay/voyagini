@@ -1,0 +1,283 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_price",
+ "language": "tn_lat",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:09:29+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_price » (catégorie transport) — prix d'un billet d'avion.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_search, flight_status, ground_transport, airport_transfer.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Charm el-Cheikh, La Mecque, Tozeur, Vienne, Lyon, Douz, Tunis, Égypte, Grèce, Dubaï (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Nheb n3ref chnowa thaman t-tiket 3la vol lil Charm el-Cheikh bch n7adhir 3la l'conference l'jayya fi 12/05/2025?",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "12/05/2025",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Bch n5od ticket l'Vienne le 3 mars 2024 3la 2 personnes, 3andkom prix bel dinar?",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mars 2024",
+     "label": "DATE"
+    },
+    {
+     "text": "2 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa thaman t-tiket l'Douz 7asb l'operation ta3 ommi? 5 jours ba3d l'hospitalisation",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 jours",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Mouch nheb n7az ticket lil Lyon 9ariba men l'office, 1 semaine, budget 1500 €",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    },
+    {
+     "text": "1500 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "1",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besh n3mel reservation lil vol l'La Mecque le 20 juin 2025, famma tarif 800 dinars?",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "20 juin 2025",
+     "label": "DATE"
+    },
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3raf thaman ticket l'Tunis 7it 3andi interview le 15/04/2025, 2 adultes",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "15/04/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa l-price lil vol lil Grèce le 10 juillet, 3adri nji b'3 family?",
+   "entities": [
+    {
+     "text": "Grèce",
+     "label": "LOC"
+    },
+    {
+     "text": "10 juillet",
+     "label": "DATE"
+    },
+    {
+     "text": "3 family",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bash n9adar n7seb l-budget lil vol lil Dubaï 2 weeks after, 2 weeks, 2000 €?",
+   "entities": [
+    {
+     "text": "Dubaï",
+     "label": "LOC"
+    },
+    {
+     "text": "2 weeks",
+     "label": "DURATION"
+    },
+    {
+     "text": "2000 €",
+     "label": "BUDGET"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf thaman t-tiket lil Tozeur le 01/09/2024, bch n3mel stage, 1 personne",
+   "entities": [
+    {
+     "text": "Tozeur",
+     "label": "LOC"
+    },
+    {
+     "text": "01/09/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "1 personne",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa l-price lil vol lil Égypte le 25/12/2024, 3 jours, 1 adult",
+   "entities": [
+    {
+     "text": "Égypte",
+     "label": "LOC"
+    },
+    {
+     "text": "25/12/2024",
+     "label": "DATE"
+    },
+    {
+     "text": "3 jours",
+     "label": "DURATION"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Bch n7az ticket lil Lyon 5/11/2025 lil réunion d'affaires, 2 adultes, budget 1200 €",
+   "entities": [
+    {
+     "text": "Lyon",
+     "label": "LOC"
+    },
+    {
+     "text": "5/11/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "1200 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3raf thaman lil vol lil Vienne le 30/03/2025, 1 week, 1800 €",
+   "entities": [
+    {
+     "text": "Vienne",
+     "label": "LOC"
+    },
+    {
+     "text": "30/03/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 week",
+     "label": "DURATION"
+    },
+    {
+     "text": "1800 €",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa l-price lil vol lil Tunis le 07/08/2025 lil rendez-vous médical, 1 adult?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "07/08/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Besh n7oth ticket lil Douz le 15/02/2025 3adri nji b 4 personnes lil mariage, thaman?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "15/02/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "4 personnes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3arf thaman lil vol lil La Mecque le 22/04/2025, 3 days, budget 900 €",
+   "entities": [
+    {
+     "text": "La Mecque",
+     "label": "LOC"
+    },
+    {
+     "text": "22/04/2025",
+     "label": "DATE"
+    },
+    {
+     "text": "3 days",
+     "label": "DURATION"
+    },
+    {
+     "text": "900 €",
+     "label": "BUDGET"
+    }
+   ]
+  }
+ ]
+}

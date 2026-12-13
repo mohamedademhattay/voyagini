@@ -213,7 +213,8 @@ def render_analysis(res):
     if tv:  # module de filtrage voyage / hors voyage
         line = (f"**Filtre voyage / hors voyage** : {'✅ voyage' if tv['is_travel'] else '⛔ hors voyage'} "
                 f"(score voyage {tv['score']:.2f}, décision : {tv['decision']})"
-                + (f" · score du modèle seul {tv['score_model']:.2f}" if "score_model" in tv else ""))
+                + (f" · score du modèle seul {tv['score_model']:.2f}" if "score_model" in tv else "")
+                + (f" · 🌲 anomalie Isolation Forest {tv['a_if']:.2f}" if "a_if" in tv else ""))
         if "isolation_forest" in tv:
             f = tv["isolation_forest"]
             line += (f" · 🌲 Isolation Forest : score {f['score']:.3f} (seuil {f['threshold']:.3f}) → "
@@ -375,16 +376,23 @@ st.sidebar.caption("API : météo " + ("OpenWeatherMap" if os.environ.get("OPENW
                    + " · Nominatim · Wikipedia · OSM · vols "
                    + ("✅ Aviationstack" if os.environ.get("AVIATIONSTACK_API_KEY") else "⚪ (clé Aviationstack absente)"))
 
+FILTER_MODES = {"fusion_if": "Binaire + Isolation Forest (par défaut)",
+                "fusion_intent": "Binaire + classifieur d'intentions",
+                "binaire_ou_if": "Binaire OU Isolation Forest (plus strict)"}
 with st.sidebar.expander("🌲 Filtre voyage / hors voyage"):
+    filter_mode = st.selectbox("Décision du filtre", list(FILTER_MODES), format_func=FILTER_MODES.get, key="filter_mode",
+                               help="Mesures de chaque mode : reports/v2/filter_if_options.md. Binaire OU Isolation "
+                                    "Forest rejette plus de pièges mais refuse ~11 % des vrais voyages du test.")
     use_if = st.toggle("Second avis : Isolation Forest", value=False, key="use_if",
-                       help="Désactivé par défaut : il n'améliore pas le filtre en validation (reports/v2/novelty.json). "
-                            "Activé, un désaccord avec le classifieur déclenche une demande de précision.")
+                       help="Activé, un désaccord (filtre : voyage, Isolation Forest : atypique) déclenche une "
+                            "demande de précision au lieu d'une réponse.")
 try:
     pipe = load_pipeline()
 except FileNotFoundError:
     st.error("Modèles introuvables. Lancez d'abord :  python scripts/build_dataset.py  puis  python scripts/train_nlu.py")
     st.stop()
 pipe.filter.use_isolation_forest = use_if
+pipe.filter.mode = filter_mode
 hotels_df, hotels_date = load_hotels()
 retriever = load_retriever()
 bot = Voyagini(pipe, llm, hotels=hotels_df, fallbacks=fallbacks, retriever=retriever)

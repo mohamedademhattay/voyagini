@@ -4,8 +4,9 @@ Rien n'est réglé sur ce jeu : les seuils et la fusion viennent de models/v2/tr
 fixés avant sa création. Comparés : filtre en service (fusion + règle derja), ses composants seuls, et
 l'ancien filtre (classifieur d'intentions du 11/12, si son dossier est fourni).
 
-    python -m evaluation.filter_blind_eval [--ancien chemin/vers/intent_ft_e5_du_11_12]
-Sortie : reports/v2/filter_blind_eval.json
+    python -m evaluation.filter_blind_eval [--ancien chemin/vers/intent_ft_e5_du_11_12]   (test aveugle n° 1)
+    python -m evaluation.filter_blind_eval --version 2                                   (n° 2, mesure unique)
+Sortie : reports/v2/filter_blind_eval.json (n° 1) ou filter_blind_eval2.json (n° 2)
 """
 import json
 import sys
@@ -32,7 +33,9 @@ def detail(y, pred, langs):
 
 
 def main():
-    df = pd.read_csv(DATA_V2 / "filter_blind_test.tsv", sep="\t", keep_default_na=False)
+    v2 = "--version" in sys.argv and sys.argv[sys.argv.index("--version") + 1] == "2"
+    df = pd.read_csv(DATA_V2 / ("filter_blind_test2.tsv" if v2 else "filter_blind_test.tsv"), sep="\t",
+                     keep_default_na=False)
     texts, langs = list(df.text), list(df.language)
     y = np.array(df.label == "voyage")
     f = TravelFilter()
@@ -58,7 +61,7 @@ def main():
     errs = [{"text": t, "label": "voyage" if a else "hors_voyage", "langue": l}
             for t, a, p, l in zip(texts, y, fused & ~rule, langs) if a != p]
     res["erreurs_filtre_en_service"] = errs
-    (ROOT / "reports" / "v2" / "filter_blind_eval.json").write_text(json.dumps(res, ensure_ascii=False, indent=1,
+    (ROOT / "reports" / "v2" / ("filter_blind_eval2.json" if v2 else "filter_blind_eval.json")).write_text(json.dumps(res, ensure_ascii=False, indent=1,
                                                                                default=float), encoding="utf-8")
     for name, r in res["filtres"].items():
         print(f"{name:52} acc {r['accuracy']:.3f}  voyage acceptés {r['rappel_voyage']:.3f}  "

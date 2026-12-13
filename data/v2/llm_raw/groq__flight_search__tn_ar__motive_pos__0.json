@@ -1,0 +1,207 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "flight_search",
+ "language": "tn_ar",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:08:02+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « flight_search » (catégorie transport) — chercher un vol ou des vols entre deux villes.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : flight_price, flight_status, ground_transport, airport_transfer, flight_booking.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Rome, Doha, Sousse, Turquie, Santorin, Naples, Japon, Espagne, Nice, Charm el-Cheikh (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "نحب نعمل flight من تونس لRome لنهار 12 مارس على خاطر عندي مقابلة عمل",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "12 مارس",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستحق نلقى طيارة لDoha في أول نهار في شهر مايو باش نعمل مؤتمر",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر مايو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "محتاج نطير لسوسة غدوة للمتابعة مع المريض في المستشفى",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نحجز flight لTurkey لثلاث أيام للstage متاعي",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "ثلاث أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "عندي حجز طيارة لSantorin الأسبوع الجاي للزفاف",
+   "entities": [
+    {
+     "text": "Santorin",
+     "label": "LOC"
+    },
+    {
+     "text": "الأسبوع الجاي",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب flight من تونس إلى Nice لنهار 20 يونيو للقاء طبيب",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "20 يونيو",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نستنى طيارة لNaples في 2 أسبوع للقاء عائلتي",
+   "entities": [
+    {
+     "text": "Naples",
+     "label": "LOC"
+    },
+    {
+     "text": "2 أسبوع",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحب flight لJapan في شهر أڨست للدرسة",
+   "entities": [
+    {
+     "text": "Japan",
+     "label": "LOC"
+    },
+    {
+     "text": "شهر أڨست",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نسافر لإسبانيا غدوة للموعد الرسمي مع الشركة",
+   "entities": [
+    {
+     "text": "إسبانيا",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوة",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب flight لCharm el-Cheikh للثلاث أيام الجاية للزيارة",
+   "entities": [
+    {
+     "text": "Charm el-Cheikh",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاث أيام الجاية",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستنى طيارة لRome في 15 ديسمبر للمعاينة الطبية",
+   "entities": [
+    {
+     "text": "Rome",
+     "label": "LOC"
+    },
+    {
+     "text": "15 ديسمبر",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل flight لDoha للثلاث اسابيع القادمة للمتابعة مع الزبائن",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "الثلاث اسابيع القادمة",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نحتاج نلقى طيارة لSousse غدوا لعملية جراحية",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "غدوا",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "باش نحجز flight لTurkey في 5 أيام للامتحان النهائي",
+   "entities": [
+    {
+     "text": "Turkey",
+     "label": "LOC"
+    },
+    {
+     "text": "5 أيام",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "نستحق flight لNice نهار 1 مارس للموعد مع محامى",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 مارس",
+     "label": "DATE"
+    }
+   ]
+  }
+ ]
+}

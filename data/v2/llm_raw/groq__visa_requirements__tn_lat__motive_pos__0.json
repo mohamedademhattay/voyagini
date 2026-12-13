@@ -1,0 +1,227 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "visa_requirements",
+ "language": "tn_lat",
+ "style": "motive_pos",
+ "rep": 0,
+ "created": "2026-12-13T13:11:05+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « visa_requirements » (catégorie documents) — visa nécessaire ou non, démarches de visa.\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : travel_documents.\n\nÉcris 15 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : vraies demandes de VOYAGE dont le motif n'est PAS le tourisme : voyage d'affaires, réunion, entretien d'embauche dans une autre ville, stage ou études ailleurs, rendez-vous médical ou opération dans une autre ville, démarche administrative, visite à la famille, mariage ; le motif est dit dans le message (« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nQuand un lieu est utile, choisis parmi : Marseille, Douz, Tabarka, Doha, Istanbul, Nice, Antalya, Égypte, Kélibia, New York (en les écrivant dans la langue et l'alphabet du message).\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Sbah el khir, 3andi réunion à Marseille le 12 juin, chnowa les exigences de visa?",
+   "entities": [
+    {
+     "text": "Marseille",
+     "label": "LOC"
+    },
+    {
+     "text": "12 juin",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref si visa nécessaire pour le stage à Istanbul pendant 3 mois, wchoua el wra9et li bech njibhom?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "3 mois",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bach n7adhir l'entretien d'embauche à Nice, 5 avril jey, kif n9adar n9adem visa?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "5 avril",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mra m3aya 2 adultes bech nrouhou l'hôpital fi Doha le 20 mai, chnowa les démarches de visa?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "20 mai",
+     "label": "DATE"
+    },
+    {
+     "text": "2 adultes",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "3andek info 3la visa l'Antalya 7asb el COVID, bech n3mel 10 ayyam?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "10 ayyam",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bach nzour 3ayleti fi Kélibia, mouch touriste, juste visite familiale, 2 semaines, chnoua el visa?",
+   "entities": [
+    {
+     "text": "Kélibia",
+     "label": "LOC"
+    },
+    {
+     "text": "2 semaines",
+     "label": "DURATION"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    }
+   ]
+  },
+  {
+   "text": "Rani bech n3mel business trip l'New York 15-20 March, chnoua el visa w el documents?",
+   "entities": [
+    {
+     "text": "New York",
+     "label": "LOC"
+    },
+    {
+     "text": "15-20 March",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Mouhim, 5 days workshop fi Douz, w n7eb n3raf les formalités de visa?",
+   "entities": [
+    {
+     "text": "Douz",
+     "label": "LOC"
+    },
+    {
+     "text": "5 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bach nji l'Egypte 30 juin le 3 avril, 1 semaine, w n7eb n3raf visa requirements?",
+   "entities": [
+    {
+     "text": "Egypte",
+     "label": "LOC"
+    },
+    {
+     "text": "30 juin le 3 avril",
+     "label": "DATE"
+    },
+    {
+     "text": "1 semaine",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Mabrouk 3la l'visa, nheb n3raf kif n7ot 800 dinars w n3mel le paiement?",
+   "entities": [
+    {
+     "text": "800 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andi meeting fi Tabarka le 2 septembre, chnowa el visa li n7taj?",
+   "entities": [
+    {
+     "text": "Tabarka",
+     "label": "LOC"
+    },
+    {
+     "text": "2 septembre",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Rani bech n7adhir conference à Istanbul, 2 personnes, 4 days, chnoua el visa?",
+   "entities": [
+    {
+     "text": "Istanbul",
+     "label": "LOC"
+    },
+    {
+     "text": "2",
+     "label": "TRAVELERS"
+    },
+    {
+     "text": "4 days",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3ref si visa required lil stage fi Nice, start 1 June, duration 6 months?",
+   "entities": [
+    {
+     "text": "Nice",
+     "label": "LOC"
+    },
+    {
+     "text": "1 June",
+     "label": "DATE"
+    },
+    {
+     "text": "6 months",
+     "label": "DURATION"
+    }
+   ]
+  },
+  {
+   "text": "Bach nrouh l'hôpital à Doha 10/12/2024, w 3a9l mouch 3andhom visa, chnowa el process?",
+   "entities": [
+    {
+     "text": "Doha",
+     "label": "LOC"
+    },
+    {
+     "text": "10/12/2024",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3mel business trip l'Antalya le 15 fevrier, 1 adult, bech n7taj visa?",
+   "entities": [
+    {
+     "text": "Antalya",
+     "label": "LOC"
+    },
+    {
+     "text": "15 fevrier",
+     "label": "DATE"
+    },
+    {
+     "text": "1 adult",
+     "label": "TRAVELERS"
+    }
+   ]
+  }
+ ]
+}

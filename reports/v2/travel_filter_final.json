@@ -1,31 +1,31 @@
 {
  "validation": {
   "n": 1382,
-  "accuracy": 0.9913,
-  "rappel_voyage": 0.9983,
-  "rappel_hors_voyage": 0.9459,
-  "f1_hors_voyage": 0.9669
+  "accuracy": 0.9899,
+  "rappel_voyage": 0.9975,
+  "rappel_hors_voyage": 0.9405,
+  "f1_hors_voyage": 0.9613
  },
  "test": {
   "n": 2048,
-  "accuracy": 0.9658,
-  "rappel_voyage": 0.9683,
-  "rappel_hors_voyage": 0.8833,
-  "f1_hors_voyage": 0.6023
+  "accuracy": 0.9644,
+  "rappel_voyage": 0.9688,
+  "rappel_hors_voyage": 0.8167,
+  "f1_hors_voyage": 0.5731
  },
  "test_hardneg": {
   "n": 100,
-  "accuracy": 0.85,
+  "accuracy": 0.76,
   "rappel_voyage": null,
-  "rappel_hors_voyage": 0.85,
-  "f1_hors_voyage": 0.9189
+  "rappel_hors_voyage": 0.76,
+  "f1_hors_voyage": 0.8636
  },
  "challenge": {
   "n": 180,
   "accuracy": 0.9556,
-  "rappel_voyage": 0.965,
-  "rappel_hors_voyage": 0.9189,
-  "f1_hors_voyage": 0.8947
+  "rappel_voyage": 0.972,
+  "rappel_hors_voyage": 0.8919,
+  "f1_hors_voyage": 0.8919
  },
  "controles": {
   "n": 16,
