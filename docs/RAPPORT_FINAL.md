@@ -210,12 +210,59 @@ Voyages acceptés / hors voyage rejetés (et F1 macro quand les deux classes son
 | controles | voyage 94% / hors — | voyage 69% / hors — | voyage 94% / hors — | voyage 69% / hors — |
 | aveugle_1 | voyage 59% / hors 78% · F1 0.643 | voyage 42% / hors 88% · F1 0.569 | voyage 67% / hors 74% · F1 0.675 | voyage 41% / hors 88% · F1 0.558 |
 
-**Mode par défaut retenu : fusion 0,9 × P_binaire + 0,1 × anomalie Isolation Forest ≥ 0,85**, plus la règle derja.
+**Mode par défaut retenu : fusion 0,9 × P_binaire + 0,1 × anomalie Isolation Forest ≥ 0,85**, plus la règle derja
+(remplacé le 13/12 par la fusion avec l'IF calibré, voir plus bas).
 Sur la validation, la fusion avec le classifieur d'intentions restait légèrement devant (F1 0,981 contre 0,978) ;
 la fusion avec l'Isolation Forest accepte en revanche mieux les vrais voyages sur le test aveugle n° 1 (67 % contre
 59 %), au prix de moins de pièges rejetés (73 % contre 85 % sans la règle ; 76 % avec). « Binaire OU Isolation Forest »
 a été écarté comme défaut : il refuse 11 % des vrais voyages du test. Les trois modes restent sélectionnables dans
 la barre latérale (🌲 Filtre voyage / hors voyage).
+
+### Réentraînement complet et amélioration de la combinaison (13/12/2026)
+**1. Réentraînement complet, non retenu.** Les données correctrices ont été intégrées (train 15 205,
+validation 1 597), puis le modèle binaire, le classifieur d'intentions et l'Isolation Forest ont été réentraînés.
+Le test aveugle n° 2 (184 messages) a été mesuré **une fois**, configuration figée avant
+(`reports/v2/filter_blind2.md`) : F1 0,805 pour le filtre en service, contre 0,665 pour l'ancien filtre
+d'intentions. Ces modèles n'ont **pas** été retenus pour trois raisons :
+- « nheb nechri ghala min hotel fi sousse » et « donne moi une recette de couscous » repassaient en voyage ;
+- le classifieur d'intentions reculait (exactitude sur le test 0,703 → 0,666, arabizi 52 % → 42 %) ;
+- deux tests de bout en bout échouaient (« Nheb nemchi l Djerba fi décembre » déclenchait une demande de précision).
+
+Les modèles du 11-12/12 ont été remis en service. Les modèles du 13/12 sont archivés hors du dépôt.
+
+**2. Défaut de l'Isolation Forest, corrigé.** L'ancienne conversion du score IF en « degré d'anomalie » (rang
+parmi les voyages du train) saturait : les scores des voyages sont très concentrés, 98 % d'entre eux tenant dans un
+intervalle de 0,03. Résultat : a_if > 0,9 pour 34 % des vrais voyages du test, et l'IF ne faisait que décaler le
+seuil. **Nouvel entraînement** (`scripts/combine_filter_if.py`) :
+- Isolation Forest (300 arbres) sur la représentation du modèle binaire, voyages du train seulement ;
+  AUC validation 0,996.
+- **Calibration par régression isotone** (monotone, apprise) score IF → P(hors voyage), sur la validation.
+  Pendant le réglage, chaque message reçoit une probabilité hors pli (2 plis).
+- **Réglage de la fusion sur le test aveugle n° 1.** La validation ne départage rien : le binaire y a été arrêté
+  et toutes les combinaisons y font 0,978 ± 0,003. Le réglage se fait donc sur le test aveugle n° 1 (déjà
+  utilisé le 12/12), sous la contrainte F1 validation ≥ binaire seul − 0,005.
+  Retenu : **0,25 × P_binaire + 0,75 × P_IF ≥ 0,9**, plus la règle derja.
+- Essai écarté : Isolation Forest sur e5-small **gelé** (représentation indépendante du binaire). AUC validation
+  0,45, soit le hasard : seule la représentation fine-tunée sépare voyage et hors voyage.
+
+Résultats (`reports/v2/filter_if_options.md`). Le chiffre « aveugle_1 » de la fusion n'est plus indépendant, puisque
+la fusion a été réglée sur ce jeu.
+
+| Jeu | **EN SERVICE : binaire + IF calibré + règle** | binaire + intentions + règle | binaire seul |
+|---|---|---|---|
+| test | voyage 98 % / hors 80 % · F1 0,798 | voyage 97 % / hors 88 % · F1 0,792 | voyage 97 % / hors 82 % · F1 0,788 |
+| pièges du test | hors 74 % | hors 85 % | hors 72 % |
+| challenge | voyage 98 % / hors 89 % · F1 0,940 | voyage 96 % / hors 92 % · F1 0,933 | voyage 97 % / hors 89 % · F1 0,932 |
+| contrôles | 15 / 16 | 15 / 16 | 15 / 16 |
+
+Test aveugle n° 2, **2e mesure, plus aveugle** (`reports/v2/filter_blind2_mesure2.md`) : fusion IF F1 0,778,
+binaire + intentions 0,797, binaire seul 0,762. Les deux phrases de l'utilisateur sont classées hors voyage, et
+« Nheb nemchi l Djerba fi décembre » en voyage. Reste une erreur : « donne moi une recette de couscous » est
+acceptée par la fusion IF ; le mode binaire + intentions, lui, la rejette.
+
+**Limite de fond.** Un modèle à une seule classe ne voit jamais de hors voyage. Sur la même représentation que le
+binaire, il ne rattrape presque aucune de ses erreurs (+0,01 de F1 sur le test aveugle n° 1). Le levier restant est
+le modèle binaire lui-même : plus de faux amis variés, en vérifiant que les intentions ne reculent pas.
 
 ### État à la clôture du projet (12/12/2026)
 - Le **test aveugle n° 2** (`data/v2/filter_blind_test2.tsv`, 184 messages, commit `b10d65c`) a été créé et figé

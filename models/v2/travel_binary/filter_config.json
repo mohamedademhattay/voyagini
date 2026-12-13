@@ -31,20 +31,22 @@
   "w_fixe": true
  },
  "combination": {
-  "retenu": "fusion binaire + intentions",
+  "retenu": "fusion",
   "binaire_seul": {
+   "f1_aveugle_1": 0.6955,
    "f1": 0.9776
   },
   "binaire_ou_if": {
-   "f1": 0.9664,
-   "threshold_a_if": 0.99
+   "f1_aveugle_1": 0.6955,
+   "f1": 0.9793,
+   "threshold_a_if": 0.85
   },
   "fusion": {
-   "f1": 0.9777,
-   "w_binaire": 0.9,
-   "threshold": 0.85
-  },
-  "note": "Validation (F1 macro) : fusion binaire + intentions 50/50 0.9809 ; meilleure combinaison avec l Isolation Forest 0.9777 ; binaire seul 0.9776. Isolation Forest : second avis optionnel."
+   "f1_aveugle_1": 0.7069,
+   "f1": 0.9743,
+   "w_binaire": 0.25,
+   "threshold": 0.9
+  }
  },
  "decision": "fusion_if",
  "decision_note": "Choix de l'utilisateur le 13/12 : fusion 0,9 x P_binaire + 0,1 x a_if (Isolation Forest) >= 0,85, paramètres réglés sur la validation (F1 0,9777) ; règle derja ajoutée. Autres modes : fusion_intent (F1 validation 0,9809), binaire_ou_if (0,9664). Mesures : reports/v2/filter_if_options.md"

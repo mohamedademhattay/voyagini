@@ -8,16 +8,19 @@
  },
  "validation": {
   "binaire_seul": {
+   "f1_aveugle_1": 0.6955,
    "f1": 0.9776
   },
   "binaire_ou_if": {
-   "f1": 0.9664,
-   "threshold_a_if": 0.99
+   "f1_aveugle_1": 0.6955,
+   "f1": 0.9793,
+   "threshold_a_if": 0.85
   },
   "fusion": {
-   "f1": 0.9777,
-   "w_binaire": 0.9,
-   "threshold": 0.85
+   "f1_aveugle_1": 0.7069,
+   "f1": 0.9743,
+   "w_binaire": 0.25,
+   "threshold": 0.9
   }
  },
  "retenu": "fusion",
@@ -65,68 +68,24 @@
   "binaire_ou_if": {
    "validation": {
     "n": 1382,
-    "accuracy": 0.9841,
-    "rappel_voyage": 0.9866,
-    "rappel_hors_voyage": 0.9676,
-    "f1_hors_voyage": 0.9421
-   },
-   "test": {
-    "n": 2048,
-    "accuracy": 0.8906,
-    "rappel_voyage": 0.8893,
-    "rappel_hors_voyage": 0.9333,
-    "f1_hors_voyage": 0.3333
-   },
-   "test_hardneg": {
-    "n": 100,
-    "accuracy": 0.9,
-    "rappel_voyage": null,
-    "rappel_hors_voyage": 0.9,
-    "f1_hors_voyage": 0.9474
-   },
-   "challenge": {
-    "n": 180,
-    "accuracy": 0.8833,
-    "rappel_voyage": 0.8601,
-    "rappel_hors_voyage": 0.973,
-    "f1_hors_voyage": 0.7742
-   },
-   "controles": {
-    "n": 16,
-    "accuracy": 0.6875,
-    "rappel_voyage": 0.6875,
-    "rappel_hors_voyage": null,
-    "f1_hors_voyage": 0.0,
-    "rejetes": [
-     "je veux louer une voiture à Sousse pour mes vacances",
-     "nheb nekri karhba fi sousse lel weekend",
-     "nheb n7jez hotel fi sousse 3 lyali",
-     "acheter un billet d'avion Tunis Paris",
-     "c'est combien la nuit ?"
-    ]
-   }
-  },
-  "fusion": {
-   "validation": {
-    "n": 1382,
-    "accuracy": 0.9899,
-    "rappel_voyage": 0.9975,
+    "accuracy": 0.9906,
+    "rappel_voyage": 0.9983,
     "rappel_hors_voyage": 0.9405,
-    "f1_hors_voyage": 0.9613
+    "f1_hors_voyage": 0.964
    },
    "test": {
     "n": 2048,
-    "accuracy": 0.9644,
-    "rappel_voyage": 0.9688,
+    "accuracy": 0.9663,
+    "rappel_voyage": 0.9708,
     "rappel_hors_voyage": 0.8167,
-    "f1_hors_voyage": 0.5731
+    "f1_hors_voyage": 0.5868
    },
    "test_hardneg": {
     "n": 100,
-    "accuracy": 0.73,
+    "accuracy": 0.72,
     "rappel_voyage": null,
-    "rappel_hors_voyage": 0.73,
-    "f1_hors_voyage": 0.8439
+    "rappel_hors_voyage": 0.72,
+    "f1_hors_voyage": 0.8372
    },
    "challenge": {
     "n": 180,
@@ -134,6 +93,46 @@
     "rappel_voyage": 0.972,
     "rappel_hors_voyage": 0.8919,
     "f1_hors_voyage": 0.8919
+   },
+   "controles": {
+    "n": 16,
+    "accuracy": 0.9375,
+    "rappel_voyage": 0.9375,
+    "rappel_hors_voyage": null,
+    "f1_hors_voyage": 0.0,
+    "rejetes": [
+     "acheter un billet d'avion Tunis Paris"
+    ]
+   }
+  },
+  "fusion": {
+   "validation": {
+    "n": 1382,
+    "accuracy": 0.9906,
+    "rappel_voyage": 0.9983,
+    "rappel_hors_voyage": 0.9405,
+    "f1_hors_voyage": 0.964
+   },
+   "test": {
+    "n": 2048,
+    "accuracy": 0.9702,
+    "rappel_voyage": 0.9754,
+    "rappel_hors_voyage": 0.8,
+    "f1_hors_voyage": 0.6115
+   },
+   "test_hardneg": {
+    "n": 100,
+    "accuracy": 0.71,
+    "rappel_voyage": null,
+    "rappel_hors_voyage": 0.71,
+    "f1_hors_voyage": 0.8304
+   },
+   "challenge": {
+    "n": 180,
+    "accuracy": 0.9611,
+    "rappel_voyage": 0.979,
+    "rappel_hors_voyage": 0.8919,
+    "f1_hors_voyage": 0.9041
    },
    "controles": {
     "n": 16,

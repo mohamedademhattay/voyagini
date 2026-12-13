@@ -1,6 +1,14 @@
 {
  "validation": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
+   "n": 1382,
+   "accuracy": 0.9906,
+   "rappel_voyage": 0.9983,
+   "rappel_hors_voyage": 0.9405,
+   "f1_hors_voyage": 0.964,
+   "f1_macro": 0.9793
+  },
+  "binaire + intentions + règle": {
    "n": 1382,
    "accuracy": 0.9913,
    "rappel_voyage": 0.9983,
@@ -8,33 +16,33 @@
    "f1_hors_voyage": 0.9669,
    "f1_macro": 0.9809
   },
-  "binaire OU Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 1382,
-   "accuracy": 0.9841,
-   "rappel_voyage": 0.9866,
-   "rappel_hors_voyage": 0.9676,
-   "f1_hors_voyage": 0.9421,
-   "f1_macro": 0.9664
+   "accuracy": 0.9906,
+   "rappel_voyage": 0.9983,
+   "rappel_hors_voyage": 0.9405,
+   "f1_hors_voyage": 0.964,
+   "f1_macro": 0.9793
   },
-  "fusion binaire + Isolation Forest": {
+  "binaire seul": {
    "n": 1382,
    "accuracy": 0.9899,
-   "rappel_voyage": 0.9975,
-   "rappel_hors_voyage": 0.9405,
-   "f1_hors_voyage": 0.9613,
-   "f1_macro": 0.9777
-  },
-  "filtre actuel OU Isolation Forest": {
-   "n": 1382,
-   "accuracy": 0.9841,
-   "rappel_voyage": 0.9866,
-   "rappel_hors_voyage": 0.9676,
-   "f1_hors_voyage": 0.9421,
-   "f1_macro": 0.9664
+   "rappel_voyage": 0.9983,
+   "rappel_hors_voyage": 0.9351,
+   "f1_hors_voyage": 0.9611,
+   "f1_macro": 0.9776
   }
  },
  "test": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
+   "n": 2048,
+   "accuracy": 0.9702,
+   "rappel_voyage": 0.9754,
+   "rappel_hors_voyage": 0.8,
+   "f1_hors_voyage": 0.6115,
+   "f1_macro": 0.798
+  },
+  "binaire + intentions + règle": {
    "n": 2048,
    "accuracy": 0.9658,
    "rappel_voyage": 0.9683,
@@ -42,63 +50,63 @@
    "f1_hors_voyage": 0.6023,
    "f1_macro": 0.7922
   },
-  "binaire OU Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 2048,
-   "accuracy": 0.8906,
-   "rappel_voyage": 0.8893,
-   "rappel_hors_voyage": 0.9333,
-   "f1_hors_voyage": 0.3333,
-   "f1_macro": 0.6369
-  },
-  "fusion binaire + Isolation Forest": {
-   "n": 2048,
-   "accuracy": 0.9644,
-   "rappel_voyage": 0.9688,
+   "accuracy": 0.9663,
+   "rappel_voyage": 0.9708,
    "rappel_hors_voyage": 0.8167,
-   "f1_hors_voyage": 0.5731,
-   "f1_macro": 0.7773
+   "f1_hors_voyage": 0.5868,
+   "f1_macro": 0.7846
   },
-  "filtre actuel OU Isolation Forest": {
+  "binaire seul": {
    "n": 2048,
-   "accuracy": 0.8906,
-   "rappel_voyage": 0.8893,
-   "rappel_hors_voyage": 0.9333,
-   "f1_hors_voyage": 0.3333,
-   "f1_macro": 0.6369
+   "accuracy": 0.9673,
+   "rappel_voyage": 0.9718,
+   "rappel_hors_voyage": 0.8167,
+   "f1_hors_voyage": 0.5939,
+   "f1_macro": 0.7884
   }
  },
  "test_hardneg": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
+   "n": 100,
+   "accuracy": 0.74,
+   "rappel_voyage": null,
+   "rappel_hors_voyage": 0.74,
+   "f1_hors_voyage": 0.8506
+  },
+  "binaire + intentions + règle": {
    "n": 100,
    "accuracy": 0.85,
    "rappel_voyage": null,
    "rappel_hors_voyage": 0.85,
    "f1_hors_voyage": 0.9189
   },
-  "binaire OU Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 100,
-   "accuracy": 0.9,
+   "accuracy": 0.75,
    "rappel_voyage": null,
-   "rappel_hors_voyage": 0.9,
-   "f1_hors_voyage": 0.9474
+   "rappel_hors_voyage": 0.75,
+   "f1_hors_voyage": 0.8571
   },
-  "fusion binaire + Isolation Forest": {
+  "binaire seul": {
    "n": 100,
-   "accuracy": 0.73,
+   "accuracy": 0.72,
    "rappel_voyage": null,
-   "rappel_hors_voyage": 0.73,
-   "f1_hors_voyage": 0.8439
-  },
-  "filtre actuel OU Isolation Forest": {
-   "n": 100,
-   "accuracy": 0.93,
-   "rappel_voyage": null,
-   "rappel_hors_voyage": 0.93,
-   "f1_hors_voyage": 0.9637
+   "rappel_hors_voyage": 0.72,
+   "f1_hors_voyage": 0.8372
   }
  },
  "challenge": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
+   "n": 180,
+   "accuracy": 0.9611,
+   "rappel_voyage": 0.979,
+   "rappel_hors_voyage": 0.8919,
+   "f1_hors_voyage": 0.9041,
+   "f1_macro": 0.9399
+  },
+  "binaire + intentions + règle": {
    "n": 180,
    "accuracy": 0.9556,
    "rappel_voyage": 0.965,
@@ -106,15 +114,7 @@
    "f1_hors_voyage": 0.8947,
    "f1_macro": 0.9333
   },
-  "binaire OU Isolation Forest": {
-   "n": 180,
-   "accuracy": 0.8833,
-   "rappel_voyage": 0.8601,
-   "rappel_hors_voyage": 0.973,
-   "f1_hors_voyage": 0.7742,
-   "f1_macro": 0.8478
-  },
-  "fusion binaire + Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 180,
    "accuracy": 0.9556,
    "rappel_voyage": 0.972,
@@ -122,47 +122,55 @@
    "f1_hors_voyage": 0.8919,
    "f1_macro": 0.932
   },
-  "filtre actuel OU Isolation Forest": {
+  "binaire seul": {
    "n": 180,
-   "accuracy": 0.8833,
-   "rappel_voyage": 0.8601,
-   "rappel_hors_voyage": 0.973,
-   "f1_hors_voyage": 0.7742,
-   "f1_macro": 0.8478
+   "accuracy": 0.9556,
+   "rappel_voyage": 0.972,
+   "rappel_hors_voyage": 0.8919,
+   "f1_hors_voyage": 0.8919,
+   "f1_macro": 0.932
   }
  },
  "controles": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
    "n": 16,
    "accuracy": 0.9375,
    "rappel_voyage": 0.9375,
    "rappel_hors_voyage": null,
    "f1_hors_voyage": 0.0
   },
-  "binaire OU Isolation Forest": {
-   "n": 16,
-   "accuracy": 0.6875,
-   "rappel_voyage": 0.6875,
-   "rappel_hors_voyage": null,
-   "f1_hors_voyage": 0.0
-  },
-  "fusion binaire + Isolation Forest": {
+  "binaire + intentions + règle": {
    "n": 16,
    "accuracy": 0.9375,
    "rappel_voyage": 0.9375,
    "rappel_hors_voyage": null,
    "f1_hors_voyage": 0.0
   },
-  "filtre actuel OU Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 16,
-   "accuracy": 0.6875,
-   "rappel_voyage": 0.6875,
+   "accuracy": 0.9375,
+   "rappel_voyage": 0.9375,
+   "rappel_hors_voyage": null,
+   "f1_hors_voyage": 0.0
+  },
+  "binaire seul": {
+   "n": 16,
+   "accuracy": 0.9375,
+   "rappel_voyage": 0.9375,
    "rappel_hors_voyage": null,
    "f1_hors_voyage": 0.0
   }
  },
  "aveugle_1": {
-  "filtre actuel (binaire + intentions + règle)": {
+  "EN SERVICE : binaire + IF + règle": {
+   "n": 181,
+   "accuracy": 0.7182,
+   "rappel_voyage": 0.7236,
+   "rappel_hors_voyage": 0.7069,
+   "f1_hors_voyage": 0.6165,
+   "f1_macro": 0.6969
+  },
+  "binaire + intentions + règle": {
    "n": 181,
    "accuracy": 0.6519,
    "rappel_voyage": 0.5935,
@@ -170,29 +178,21 @@
    "f1_hors_voyage": 0.5882,
    "f1_macro": 0.6434
   },
-  "binaire OU Isolation Forest": {
+  "binaire OU IF + règle": {
    "n": 181,
-   "accuracy": 0.5691,
-   "rappel_voyage": 0.4228,
-   "rappel_hors_voyage": 0.8793,
-   "f1_hors_voyage": 0.5667,
-   "f1_macro": 0.569
-  },
-  "fusion binaire + Isolation Forest": {
-   "n": 181,
-   "accuracy": 0.6906,
-   "rappel_voyage": 0.6667,
+   "accuracy": 0.7017,
+   "rappel_voyage": 0.6829,
    "rappel_hors_voyage": 0.7414,
-   "f1_hors_voyage": 0.6056,
-   "f1_macro": 0.6755
+   "f1_hors_voyage": 0.6143,
+   "f1_macro": 0.6855
   },
-  "filtre actuel OU Isolation Forest": {
+  "binaire seul": {
    "n": 181,
-   "accuracy": 0.558,
-   "rappel_voyage": 0.4065,
-   "rappel_hors_voyage": 0.8793,
-   "f1_hors_voyage": 0.5604,
-   "f1_macro": 0.558
+   "accuracy": 0.7127,
+   "rappel_voyage": 0.6992,
+   "rappel_hors_voyage": 0.7414,
+   "f1_hors_voyage": 0.6232,
+   "f1_macro": 0.6955
   }
  }
 }

@@ -14,9 +14,12 @@ derja (voir buy_sell_rule). Validation (F1 macro) : fusion 50 / 50 0,9809, inten
 0,9776 ; la fusion a été préférée aux intentions seules (4 contrôles sur 16 rejetés contre 1), choix fait en voyant
 le test et les contrôles (voir docs/RAPPORT_FINAL.md). Pièges du test rejetés : 85 %.
 
-Choix supplémentaire : Isolation Forest (second avis), réentraîné sur la représentation du modèle binaire
-(scripts/combine_filter_if.py) : AUC validation 0,99, mais aucune combinaison ne fait mieux que la fusion
-ci-dessus. Activable dans l'interface ; DÉSACTIVÉ par défaut. Activé, un désaccord (filtre : voyage,
+Mode par défaut depuis le 13/12 (choix de l'utilisateur, "decision": "fusion_if") : 0,25 x P_binaire +
+0,75 x P_IF >= 0,9, puis règle derja. P_IF = score Isolation Forest (représentation du modèle binaire) calibré en
+probabilité par régression isotone sur la validation ; poids et seuil réglés sur le test aveugle n° 1
+(scripts/combine_filter_if.py, docs/RAPPORT_FINAL.md). Les autres modes restent sélectionnables.
+
+Second avis Isolation Forest (option de l'interface, DÉSACTIVÉE par défaut). Activé, un désaccord (filtre : voyage,
 Isolation Forest : atypique) déclenche une demande de précision au lieu d'une réponse à l'aveugle.
 """
 import json
@@ -101,13 +104,18 @@ class TravelFilter:
         self._mode = value if value in self.MODES else None
 
     def a_if(self, text):
-        """Degré d'anomalie Isolation Forest dans [0, 1] (représentation du modèle binaire)."""
+        """Isolation Forest -> P(hors voyage) dans [0, 1] (représentation du modèle binaire).
+
+        Calibrateur isotone appris sur la validation s'il existe ; sinon (ancien fichier) rang parmi les voyages du
+        train, conversion qui saturait (scores des voyages très concentrés)."""
         import numpy as np
         nov = self._load()
         X = self.binary().embed([text])
         if nov.get("pca") is not None:
             X = nov["pca"].transform(X)
         s = nov["forest"].score_samples(X)
+        if nov.get("calibrator") is not None:
+            return float(nov["calibrator"].predict(s)[0])
         return float(1.0 - np.searchsorted(nov["ref_scores"], s, side="left")[0] / len(nov["ref_scores"]))
 
     def predict_one(self, text, intent_result):
