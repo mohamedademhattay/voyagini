@@ -63,6 +63,10 @@ STYLES = {
                   "(« pour le boulot », « pour mon stage », « pour voir ma mère à l'hôpital ») ; longueurs variées",
     "job_neg": "messages SANS AUCUN déplacement ni hébergement temporaire, sur le travail, les études ou la vie locale, "
                "avec des mots qui font penser au voyage (agence, réserver, billet, hôtel, aéroport, une ville)",
+    "everyday_neg": "messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : "
+                    "recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, "
+                    "vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, "
+                    "prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs",
     "test_hardneg": "mélange réaliste de pièges : messages qui empruntent le vocabulaire du voyage et citent une ville, "
                     "mais dont le but est sans rapport avec un voyage ; courts et longs, quelques fautes",
     "test": "mélange réaliste : messages courts et longs, quelques fautes, vocabulaire varié ; "
@@ -117,6 +121,12 @@ OOS_JOB_HINT = ("Pièges hors voyage SANS déplacement : postuler ou chercher un
                 "ou vente. JAMAIS de billet de transport vers une autre ville ni d'hôtel pour y dormir : ce serait un voyage.")
 
 
+OOS_EVERYDAY_HINT = ("Pièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et "
+                     "« acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix "
+                     "d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de "
+                     "vacances ni de visite touristique : ce serait du voyage.")
+
+
 def neighbours(intent):
     cat = INTENT_TO_CAT[intent]
     same = [i for i in INTENTS[cat] if i != intent]
@@ -136,7 +146,7 @@ def call_key(provider, intent, lang, style, rep):
 def generate_one(client, intent, lang, style, rep, n, max_tokens=6000):
     rng = random.Random(hashlib.md5(f"{intent}{lang}{style}{rep}".encode()).hexdigest())
     if intent == "out_of_scope":
-        hint = OOS_JOB_HINT if style == "job_neg" else (
+        hint = OOS_EVERYDAY_HINT if style == "everyday_neg" else OOS_JOB_HINT if style == "job_neg" else (
             OOS_HARD_HINT if style in ("hard_neg", "test_hardneg") else OOS_HINT)
     elif INTENT_TO_CAT[intent] in ("conversation", "currency"):
         hint = "Les lieux ne sont pas nécessaires."

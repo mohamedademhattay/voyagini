@@ -1,0 +1,185 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "everyday_neg",
+ "rep": 0,
+ "created": "2026-12-14T18:37:41+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "يا خوي, اليوم نحب نطيب كسكوس بالحمص, شنية المكونات اللازمة؟",
+   "entities": []
+  },
+  {
+   "text": "قالي صاحب المحل في سوسة يبيع برتقال طازج ب 2 دينار للكيلو",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل برك مع صلصة طماطم في الدار, يلزمنا شنوّة زيت زيتون؟",
+   "entities": []
+  },
+  {
+   "text": "قمت نشري دڨاڨ في السوق بالمنستير، السعر كان 5 دنانير للكيلو",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "يا جماعة, نحب نعرف ثمن خبز القهوة في مقهى القهوة بالمنزل",
+   "entities": []
+  },
+  {
+   "text": "كيفاش نعمل عجينة البريك في الدار، يلزمنا شوية دقيق وماء",
+   "entities": []
+  },
+  {
+   "text": "عندي مشكل في التكييف في شقتي بقرطاج، شنوّة نعمل؟",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "اليوم شريت بطاطا في السوق, السعر 3 دنانير للكيلو",
+   "entities": []
+  },
+  {
+   "text": "قوليلي شنوّة أحسن طريقة لتقشير الفلفل الحار في الكوجينة",
+   "entities": []
+  },
+  {
+   "text": "نحب نعمل شربة حوت مع الخضرة، يلزمني شنوّة توابل؟",
+   "entities": []
+  },
+  {
+   "text": "قمت بشراء هاتف جديد من محل سامسونغ في سوسة، السعر 450 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "بشري ليك من فضلك شاي أخضر من القنينة، وزن 250غ",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف ثمن سلطة الفواكه في مطعم النخلة بتونس",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندي عائلة صغيرة ونحب نطيب ملوخية، شنوّة المقادير؟",
+   "entities": []
+  },
+  {
+   "text": "قمت بشراء عسل طبيعي من سوق الجمل في سوسة، سعره 8 دينار للجرام",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف كم يكلف صيانة الغسالة في البيت؟",
+   "entities": []
+  },
+  {
+   "text": "قالي الصديق إنو برشا زيتون في السوق بحي باب سويقة، السعر 10 دينار للكيلو",
+   "entities": [
+    {
+     "text": "باب سويقة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل عصير برتقال طبيعي، شنوّة الكمية المطلوبة؟",
+   "entities": []
+  },
+  {
+   "text": "قمت بشراء شاي بالحليب من البقالة في جربة، الثمن 2 دينار",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم طماطم مستوردة في السوبر ماركت؟ السعر؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعرف ثمن صيانة السباكة في منزل بحي المرزق",
+   "entities": [
+    {
+     "text": "المرزق",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قمت بشراء فواكه موسمية من سوق القيروان، التفاح ب 3 دينار للكيلو",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل بريك بالبيض، شنوّة طريقة التحضير؟",
+   "entities": []
+  },
+  {
+   "text": "قالي صاحب المحل في سوسة يبيع عسل السدر ب 12 دينار للجرام",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري طقم ملابس للأطفال من محل ملابس في سوسة، السعر تقريباً 200 دينار",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قمت بشراء حليب طازج من السوبر ماركت في تونس، السعر 1.5 دينار لللتر",
+   "entities": [
+    {
+     "text": "تونس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف كفاش نحضر شربة العدس في الدار",
+   "entities": []
+  }
+ ]
+}

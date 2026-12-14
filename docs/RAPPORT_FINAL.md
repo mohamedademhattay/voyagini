@@ -264,6 +264,27 @@ acceptée par la fusion IF ; le mode binaire + intentions, lui, la rejette.
 binaire, il ne rattrape presque aucune de ses erreurs (+0,01 de F1 sur le test aveugle n° 1). Le levier restant est
 le modèle binaire lui-même : plus de faux amis variés, en vérifiant que les intentions ne reculent pas.
 
+### Nouveau réentraînement ciblé (14/12/2026), non retenu
+Ajout de ~260 pièges de la vie courante (style `everyday_neg` : recettes, courses, achats au souk ou à la
+boutique d'un hôtel), puis réentraînement du binaire, des intentions et de l'Isolation Forest calibré.
+**Critères fixés avant la mesure** : vos phrases et « Nheb nemchi l Djerba » bien classées en mode par défaut,
+et ni le filtre ni les intentions ne reculent sur le test.
+
+| | En service | Réentraîné le 14/12 |
+|---|---|---|
+| Filtre en service, test (F1) | 0,798 | 0,741 |
+| Pièges du test rejetés | 74 % | 79 % |
+| Challenge filtre (F1) | 0,940 | 0,949 |
+| Contrôles | 15 / 16 | 14 / 16 |
+| « nheb nechri ghala min hotel fi sousse » | hors voyage ✔ | voyage ✘ |
+| « recette de couscous » | voyage ✘ | hors voyage ✔ |
+| Intentions, exactitude test / challenge | 0,703 / 0,844 | 0,683 / 0,800 |
+
+Les critères ne sont pas remplis : **les modèles en service restent ceux du 11-12/12**. Les données générées
+sont gardées à part (`data/v2/llm_raw_non_integres/`, avec la raison). Deux réentraînements successifs ont
+déplacé les erreurs au lieu de les réduire. Pour progresser, il faudrait des données étiquetées par des humains
+ou un test externe, plutôt que plus de données générées.
+
 ### État à la clôture du projet (12/12/2026)
 - Le **test aveugle n° 2** (`data/v2/filter_blind_test2.tsv`, 184 messages, commit `b10d65c`) a été créé et figé
   avant toute correction, puis **n'a pas été utilisé** : il reste disponible, vierge, pour mesurer une future version.

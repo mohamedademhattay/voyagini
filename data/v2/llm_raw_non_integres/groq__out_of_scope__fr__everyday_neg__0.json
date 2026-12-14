@@ -1,0 +1,248 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "everyday_neg",
+ "rep": 0,
+ "created": "2026-12-14T18:37:26+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche une bonne recette de couscous aux légumes pour ce soir, tu as une idée ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le prix du kilo de dattes au souk de Sfax aujourd'hui ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J'aimerais savoir combien coûte une brik à la cantine du quartier de La Marsa.",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Peux‑tu me dire si le supermarché Carrefour à Tunis propose du thé à la menthe bio ?",
+   "entities": [
+    {
+     "text": "Carrefour",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter un nouveau téléphone Samsung, tu sais où je peux le trouver à Hammamet ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une salade niçoise au café du bord du lac à Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je dois réparer la fuite sous l’évier de ma cuisine, tu as un plombier recommandé à Mahdia ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une paire de sandales en cuir au marché de Kairouan ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’aimerais préparer une ojja aux œufs ce week‑end, tu as la liste des ingrédients ?",
+   "entities": []
+  },
+  {
+   "text": "Quel est le prix du pain frais à la boulangerie du centre-ville de Sfax ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une boutique où acheter des épices marocaines à Tunis, tu connais un bon magasin ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un kilogramme de pommes au marché de Gammarth ?",
+   "entities": [
+    {
+     "text": "Gammarth",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un nouveau chargeur pour mon ordinateur portable, où le trouver à La Goulette ?",
+   "entities": [
+    {
+     "text": "La Goulette",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’un kebab au restaurant du coin à Monastir ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux préparer une chakchouka, mais je ne sais pas où acheter les poivrons à Sousse.",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une boîte de biscuits à la pistache au supermarché Géant à Sfax ?",
+   "entities": [
+    {
+     "text": "Géant",
+     "label": "LOC"
+    },
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un tailleur pour faire réparer mon costume, tu sais où à Tunis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une portion de frites dans le fast‑food du centre commercial de La Marsa ?",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter des dattes Deglet Nour, où est le meilleur vendeur à Kairouan ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un ticket de cinéma à l’ancienne salle de Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’une nouvelle casserole antiadhésive, tu sais où en trouver à Hammamet ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un kilo de tomates au marché de Monastir ce matin ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux savoir si le café du coin à Sfax propose du lait d’amande.",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’une robe d’été au magasin du souk de Kairouan ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une pièce de rechange pour ma machine à laver, où l’acheter à La Goulette ?",
+   "entities": [
+    {
+     "text": "La Goulette",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un plateau de fruits exotiques au supermarché Carrefour de Tunis ?",
+   "entities": [
+    {
+     "text": "Carrefour",
+     "label": "LOC"
+    },
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

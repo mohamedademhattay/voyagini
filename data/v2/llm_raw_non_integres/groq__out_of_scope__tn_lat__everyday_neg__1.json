@@ -1,0 +1,176 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_lat",
+ "style": "everyday_neg",
+ "rep": 1,
+ "created": "2026-12-14T18:38:25+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andek t3ref chnowa a3mel brik bel 7out fil souk ta3 Sousse?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B7al ma 9olt, nheb n3ref thaman el couscous fil makla el jdida fil centre-ville de Tunis.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el prix mta3 dattek el 9adima li 3andhom fel Marché Central?",
+   "entities": []
+  },
+  {
+   "text": "N7eb neshri l'khobz w el fawakeh w n3ayet lel 3asfour fi Mahdia, 9oulili bch9a 7aja?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sbah el khir, chnowa el 5asra mta3 el téléfone jdida li 3andkom fil boutique ta3 l'hotel?",
+   "entities": []
+  },
+  {
+   "text": "Famma 5allat t7eb t7ot fel matbakh? Nheb n3raf recette el ojja b chwaya 7rira.",
+   "entities": []
+  },
+  {
+   "text": "Chnowa thaman el 3assir el fresch li bech ncherchouh fi souk El Khabib, 7ab n3aref le prix?",
+   "entities": []
+  },
+  {
+   "text": "3andi wahda 3ala l'7al, 7abb n9adar chnoua l'kima fel café d'El Menzah?",
+   "entities": [
+    {
+     "text": "El Menzah",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb na3ref thaman l'kouskous bel7mar w l'khodra fil restaurant el khouda fi Sfax?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa el tarif ta3 l'khobz el 3aadi li n9der n9awdouh men el souk el 3arbi?",
+   "entities": []
+  },
+  {
+   "text": "Bghit neshri l'kandila w l'khodra fil marché du samedi fil Gafsa, chnowa el prix?",
+   "entities": [
+    {
+     "text": "Gafsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sbah el khir, 3andkom l'kouskous b l'khodra w 7out? 9oulili bch n3raf el thaman.",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3ref chnoua el tarif ta3 el brika b l'kebda fil restaurant ta3 la plage à Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnoua el thaman mta3 l'khobz el taboun fil bakery li 3andhoum 3and l'3asfour?",
+   "entities": []
+  },
+  {
+   "text": "3andek el 7alba t3ref chnoua el prix ta3 el 3asfour fil souk el kbir fi Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B5ir, 3andi s3ib n5ou l'kouskous m3a l'7out, 7ab n3aref el thaman fel restaurant el qdim fil medina?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n9ra el recette ta3 el ojja b l'khal w l'khodra, kif n9dar n9oum bel preparation?",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el thaman ta3 el bakkal li yb3a fruits w vegetables fel marché el youm?",
+   "entities": []
+  },
+  {
+   "text": "3andkom el 3asfour el jadid li yjib el kess? 9oulili bch n9dar n'khod?",
+   "entities": []
+  },
+  {
+   "text": "Bghit n3ref prix el café el ma9tou3 fi café du coin ta3 Monastir?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Sbah el khir, n7eb n3raf thaman el brik bel jben w l'khobz fil boucherie el 9dim?",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el prix ta3 el kouskous bel khodra fel restaurant el jadid fi Sousse?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andek l'khobz li ykoun ma3a l'7out fil souk el 3arbi? 9oulili chnoua el thaman?",
+   "entities": []
+  },
+  {
+   "text": "Nheb n3raf thaman el 3asfour el m9addam fel café el 7amra fi Sfax?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch neshri l'khodra w l'fawakih fil Marché de la Ville, 9oulili chnoua el prix li yjib?",
+   "entities": []
+  },
+  {
+   "text": "Chnowa el thaman mta3 el brika bel 7out w l'khodra li na9dhar fil restaurant el 3aadi fil centre de Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_lat",
+ "style": "everyday_neg",
+ "rep": 0,
+ "created": "2026-12-14T18:37:48+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien écrit en lettres latines (arabizi) avec les chiffres 3, 7, 9, 5, ex. « nheb nemchi l Djerba », « b9adech », « 3andkom ».\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "3andek tawajjah li brik ma3a 7out f souk el Menzah?",
+   "entities": [
+    {
+     "text": "Menzah",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n3ref thaman el couscous f el supermarché du centre-ville, bch n7seb budget 30 dinars.",
+   "entities": [
+    {
+     "text": "centre-ville",
+     "label": "LOC"
+    },
+    {
+     "text": "30 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa a9al 7aja n9adar n9iha f souk El Jomaa lyoum?",
+   "entities": [
+    {
+     "text": "souq El Jomaa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "B3id 3la 14/12, nheb n3mel ojja b batata w felfel, chnowa el prix?",
+   "entities": [
+    {
+     "text": "14/12",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Tawa nheb neshri smartphone jdida men boutique el hôtel, chnowa el 3ard?",
+   "entities": [
+    {
+     "text": "boutique el hôtel",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7asbik t9oul liya kifeh najem n9awed l'frite f darna bel 5 dinars?",
+   "entities": []
+  },
+  {
+   "text": "Mouch nheb n7ebs el 7alib, nheb n3rif thaman l'9ahwa f quartier El Menzah 2.",
+   "entities": [
+    {
+     "text": "El Menzah",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N9ollik 5et m3a 3admiya, 3andna 3 9ahwa w 2 s7ab fi souk El Barka.",
+   "entities": [
+    {
+     "text": "souq El Barka",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n9ra el recette ta3 couscous bil kar9 w l9am7, fama video?",
+   "entities": []
+  },
+  {
+   "text": "Ch7al thaman l'khobz el 9adim fi el marché el kbir?",
+   "entities": [
+    {
+     "text": "marché el kbir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andek tounesna fel souk? nheb n7seb chhal n7azz flous?",
+   "entities": []
+  },
+  {
+   "text": "Nheb na9ra f kitab ta3 math, fama 7ajet l'2?",
+   "entities": []
+  },
+  {
+   "text": "Fih 5 minutes t3allem el pizza b 7out, n9adar n3mlha f maison?",
+   "entities": []
+  },
+  {
+   "text": "Mouch 3andi mazel, nheb n9ra 3la sport w l'fitnes f Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "7asbik t5alli el makla b 3la l'3id, chnowa thaman l'kous kous?",
+   "entities": []
+  },
+  {
+   "text": "Bch n9i l'kouskous bel7am w lkhodra, 2 djem3a, chnowa thaman?",
+   "entities": []
+  },
+  {
+   "text": "Fama wahed yjib l'khobz bel 3asr f el souk el jdid?",
+   "entities": [
+    {
+     "text": "souq el jdid",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n7ot l'jeld f cuisine b 4 dinars, 9edh ykoun thaman?",
+   "entities": [
+    {
+     "text": "4 dinars",
+     "label": "BUDGET"
+    }
+   ]
+  },
+  {
+   "text": "3andek ma3lomat 3la prix l'ojja bel bechamel f el quartier Sidi Bou Saïd?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa thaman l'khodra el tazra3a fl marché el kbir?",
+   "entities": [
+    {
+     "text": "marché el kbir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "N7eb n3mel salad ta3 tomat w felfel, bech n3rf kifeh n9dar n9oul thaman?",
+   "entities": []
+  },
+  {
+   "text": "Bch n3ayet li 7ad ma3a l'phone jdida f boutique El Menzah, chnowa el prix?",
+   "entities": [
+    {
+     "text": "El Menzah",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "3andek tawajjah li l'kouskous bel 7out w lkhodra, w thaman?",
+   "entities": []
+  },
+  {
+   "text": "Fama wahed ybaye3 l'kleb fl souk, nheb n3ref el thaman bel dinar?",
+   "entities": [
+    {
+     "text": "souk",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Nheb n9ra 3la l'health w fitness f Tunis, fama cours?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Chnowa thaman el kebda fl restaurant el jdid 3la 7out?",
+   "entities": [
+    {
+     "text": "restaurant el jdid",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Bch n3ml taziz lil 5ar9a, chnowa thaman l'blasa?",
+   "entities": []
+  }
+ ]
+}

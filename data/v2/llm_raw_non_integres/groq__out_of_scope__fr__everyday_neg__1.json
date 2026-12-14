@@ -1,0 +1,226 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "fr",
+ "style": "everyday_neg",
+ "rep": 1,
+ "created": "2026-12-14T18:37:52+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en français.\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Je cherche une bonne recette de couscous au poulet pour le dîner ce soir.",
+   "entities": []
+  },
+  {
+   "text": "Quel est le prix du kilogramme de dattes au souk de Tunis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter une nouvelle télécommande pour la salle de bain, tu sais où je peux la trouver à Sfax ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Peux‑tu me donner la liste des ingrédients pour préparer une ojja aux œufs ?",
+   "entities": []
+  },
+  {
+   "text": "Combien coûte une boîte de céréales Kellogg's au supermarché du centre commercial de La Marsa ?",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un réparateur pour ma machine à laver, tu connais un bon artisan à Bizerte ?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’une pizza Margherita au restaurant Le Petit Café du quartier de Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un vendeur de tissus en lin au marché de Sidi Bou Saïd pour faire des rideaux.",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un kilo de tomates au marché central de Monastir ?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un nouveau chargeur pour mon téléphone, où puis‑je en acheter un à Ariana ?",
+   "entities": [
+    {
+     "text": "Ariana",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix moyen d’un sac de pommes de terre au supermarché Géant du centre de Hammamet ?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux préparer un plat de bricks aux crevettes, tu as une bonne recette ?",
+   "entities": []
+  },
+  {
+   "text": "Combien coûte un kilo d’olives vertes au marché de Kairouan ?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un réparateur pour réparer mon réfrigérateur à Gafsa, des recommandations ?",
+   "entities": [
+    {
+     "text": "Gafsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix d’un café latte au Café du Port à Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter des épices pour tajine, où les trouve‑t‑on le plus frais à Mahdia ?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte un kilo de carottes bio au magasin Bio Market de Tunis ?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche une boutique qui vend des téléphones reconditionnés à Nabeul.",
+   "entities": [
+    {
+     "text": "Nabeul",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le tarif d’un croissant au petit‑déjeuner du café du coin à Sfax ?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux préparer un gâteau au miel, tu as la recette exacte ?",
+   "entities": []
+  },
+  {
+   "text": "Combien coûte une paire de chaussures de marche au centre commercial de La Marsa ?",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je cherche un plombier pour réparer une fuite d’eau dans ma cuisine à Tunis.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Quel est le prix du kilo de raisins secs au marché de Zaghouan ?",
+   "entities": [
+    {
+     "text": "Zaghouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Je veux acheter une nouvelle veste en cuir, où est le meilleur magasin à Sousse ?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Combien coûte une boîte de thé à la menthe au magasin du quartier de Sidi Bou Saïd ?",
+   "entities": [
+    {
+     "text": "Sidi Bou Saïd",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "J’ai besoin d’un nouveau four à micro‑ondes, tu sais où le trouver à Gabès ?",
+   "entities": [
+    {
+     "text": "Gabès",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "en",
+ "style": "everyday_neg",
+ "rep": 1,
+ "created": "2026-12-14T18:37:57+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en anglais.\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "Can you give me a recipe for traditional Tunisian couscous with lamb?",
+   "entities": []
+  },
+  {
+   "text": "I need to know the price of fresh dates at the Souk in Tunis this weekend.",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    },
+    {
+     "text": "this weekend",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "What's the best way to make brik with egg and tuna at home?",
+   "entities": []
+  },
+  {
+   "text": "Do you have the opening hours of the market in Sousse on Saturdays?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    },
+    {
+     "text": "Saturdays",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "I want to buy a new smartphone from the electronics store near my apartment, any recommendations?",
+   "entities": []
+  },
+  {
+   "text": "How much does a kilogram of carrots cost at the Carrefour in La Marsa?",
+   "entities": [
+    {
+     "text": "La Marsa",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Could you suggest a quick ojja recipe for a busy evening?",
+   "entities": []
+  },
+  {
+   "text": "What is the average price for a pair of jeans in the boutique on Avenue Habib Bourguiba?",
+   "entities": [
+    {
+     "text": "Avenue Habib Bourguiba",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I'm looking for a vegetarian tagine recipe using local Tunisian vegetables.",
+   "entities": []
+  },
+  {
+   "text": "Do you know the price of a latte at the coffee shop near my office in Gammarth?",
+   "entities": [
+    {
+     "text": "Gammarth",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Need a simple dessert using orange blossom water, any ideas?",
+   "entities": []
+  },
+  {
+   "text": "How long does it take to bake a traditional Tunisian baklava?",
+   "entities": []
+  },
+  {
+   "text": "Can I get a list of ingredients for a fresh salad with olives and feta from the market in Bizerte?",
+   "entities": [
+    {
+     "text": "Bizerte",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "What's the cost of a bottle of olive oil at the grocery store in Hammamet?",
+   "entities": [
+    {
+     "text": "Hammamet",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I want to repair a leaking faucet in my kitchen, any local plumber recommendations?",
+   "entities": []
+  },
+  {
+   "text": "Is there a discount on fresh fish at the fish market in Sfax this month?",
+   "entities": [
+    {
+     "text": "Sfax",
+     "label": "LOC"
+    },
+    {
+     "text": "this month",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Could you tell me the price of a ticket for a local theater performance in Kairouan?",
+   "entities": [
+    {
+     "text": "Kairouan",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Looking for a recipe to make spicy harissa paste at home, can you help?",
+   "entities": []
+  },
+  {
+   "text": "How much does a fresh bunch of mint cost at the market in Mahdia?",
+   "entities": [
+    {
+     "text": "Mahdia",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Do you have the schedule for the weekly farmers' market in Monastir?",
+   "entities": [
+    {
+     "text": "Monastir",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "I need a good recipe for baked fish with lemon and herbs for dinner tonight.",
+   "entities": []
+  },
+  {
+   "text": "What's the price of a fresh baguette at the bakery near my house in Sousse?",
+   "entities": [
+    {
+     "text": "Sousse",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "Can you recommend a cheap Wi‑Fi router for my apartment in Tunis?",
+   "entities": [
+    {
+     "text": "Tunis",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "How much should I budget for a month's supply of laundry detergent in a Tunisian supermarket?",
+   "entities": []
+  },
+  {
+   "text": "Is there a special offer on tomatoes at the market in Nabeul this week?",
+   "entities": [
+    {
+     "text": "Nabeul",
+     "label": "LOC"
+    },
+    {
+     "text": "this week",
+     "label": "DATE"
+    }
+   ]
+  },
+  {
+   "text": "Need advice on fixing a stuck door hinge in my home, any DIY tips?",
+   "entities": []
+  }
+ ]
+}

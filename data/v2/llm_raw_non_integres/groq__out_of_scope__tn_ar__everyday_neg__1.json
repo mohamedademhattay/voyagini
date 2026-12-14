@@ -1,0 +1,205 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "tn_ar",
+ "style": "everyday_neg",
+ "rep": 1,
+ "created": "2026-12-14T18:38:14+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en dialecte tunisien (derja) écrit en caractères arabes, ex. « نحب نمشي لجربة » , « قداش » , « باش ».\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "شنوة أحسن طريقة باش نطيب الكسكوس للعيد؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نعمل بركوكش بالسمك، تنصحني بالمقادير؟",
+   "entities": []
+  },
+  {
+   "text": "قادر نلقى الفلفل الحار في سوق سكرة ولا لازمني نمشي للمارشي؟",
+   "entities": [
+    {
+     "text": "سوق سكرة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قيمة الطماطم في سوسة اليوم صارت 2.5 دينار للكيلو",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "عندكم شي برشة دُقن للحمص في مطعم الحيّ؟",
+   "entities": []
+  },
+  {
+   "text": "نحب نشري هاتف سامسونغ جالاكسي في جربة، شنو السعر؟",
+   "entities": [
+    {
+     "text": "جربة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "البارح شريت كعبة دڨاڨ في سوق الباي، ثمنها كان 3 دينار",
+   "entities": [
+    {
+     "text": "سوق الباي",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي في بيتنا السقف، شنو أحسن شركة صيانة في المنستير؟",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نطيب العجة التونسية بالبيض والبطاطا؟",
+   "entities": []
+  },
+  {
+   "text": "حبيت نعرف سعر شاي النعناع في كافيه الحي بقرطاج",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قوليلي وقتاش يفتح سوق المطار في تونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعمل بريك بالبيض، وين نجّم نلقى العجينة الجاهزة؟",
+   "entities": []
+  },
+  {
+   "text": "المعجنات في مخبزة الصباح في سيدي بوزيد طيبة برشا",
+   "entities": [
+    {
+     "text": "سيدي بوزيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قيمة زيت الزيتون في السوق اليوم 5 دينار للليتر",
+   "entities": []
+  },
+  {
+   "text": "عندكم برشا تفاح في الفرانج، شنو الأسعار؟",
+   "entities": []
+  },
+  {
+   "text": "باش نعمل شربة فريك، نحتاج قيسان من الفريك ومرق لحم",
+   "entities": []
+  },
+  {
+   "text": "نقّصلي في الحذاء، شنو أقرب محل تصليح في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "شنوة أحسن محل باش نلقى ملابس صيفية في العاصمة؟",
+   "entities": [
+    {
+     "text": "العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشري دڨاڨ للملفوف في سوسة، شنو الكمية اللازمة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "قيمة القهوة في كافيه البستان بقرطاج صارت 2 دينار",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نتعلم نعمل صحن مشوي بالسمك، شنو الخضرة اللازمة؟",
+   "entities": []
+  },
+  {
+   "text": "البارح شريت دڨاڨ من محل في سيدي بوسعيد، الثمن كان 4 دينار",
+   "entities": [
+    {
+     "text": "سيدي بوسعيد",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نعرف سعر علبة حليب في السوبر ماركت بصفاقس",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نقّصلي في المطبخ، شنو أقرب شركة صيانة في القيروان؟",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كيفاش نعمل بريك بالجمبري في مطبخي؟",
+   "entities": []
+  },
+  {
+   "text": "قيمة الدارجة في سوق الميناء بصفاقس 3 دينار للكيلو",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "نحب نشتري فواكه للسلطة، شنو أحسن محل في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}

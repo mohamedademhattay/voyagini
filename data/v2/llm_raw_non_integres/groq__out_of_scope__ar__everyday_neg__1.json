@@ -1,0 +1,206 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "intent": "out_of_scope",
+ "language": "ar",
+ "style": "everyday_neg",
+ "rep": 1,
+ "created": "2026-12-14T18:38:01+00:00",
+ "prompt": "Tu crées un jeu de données pour entraîner le classifieur d'intentions du chatbot d'une agence de voyage tunisienne.\n\nIntention à illustrer : « out_of_scope » (catégorie out_of_scope) — question sans rapport avec le voyage (cuisine à la maison, maths, santé, sport, informatique, politique...).\nPour bien délimiter l'intention, voici les intentions voisines qu'il ne faut PAS produire : aucune.\n\nÉcris 25 messages DIFFÉRENTS qu'un client enverrait, en arabe standard moderne (fusha), en caractères arabes.\nStyle : messages de la VIE QUOTIDIENNE sans aucun déplacement, souvent avec une ville ou un lieu cité : recettes et cuisine (couscous, brik, ojja...), courses et achats (fruits, dattes, légumes, vêtements, téléphone) au souk, au marché, au supermarché ou dans la boutique d'un hôtel, prix d'un produit, restaurant ou café de son quartier, réparations à la maison ; courts et longs.\nVarie les longueurs, les tournures, le vocabulaire et le début des phrases. Ne numérote pas.\nPièges hors voyage de la vie courante (ajout du 14/12, erreurs « recette de couscous » et « acheter des dattes / de la marchandise à l'hôtel ») : cuisine, courses, achats de produits, prix d'un article, restaurant du quartier, maison. JAMAIS de nuit d'hôtel, de billet, de location de vacances ni de visite touristique : ce serait du voyage.\nPour chaque message, liste les entités présentes, en recopiant EXACTEMENT le texte tel qu'il apparaît dans le message.\nÉtiquettes possibles : LOC (ville, pays, région, aéroport), DATE (date, mois, saison, jour), DURATION (durée : « 5 jours », « une semaine »), BUDGET (montant d'argent avec ou sans devise : « 1500 € », « 800 dinars »), TRAVELERS (nombre de personnes : « 2 adultes », « en famille de 4 », « seul »). Liste vide s'il n'y en a pas.\n\nRéponds UNIQUEMENT avec ce JSON :\n{\"items\": [{\"text\": \"...\", \"entities\": [{\"text\": \"...\", \"label\": \"LOC\"}]}]}",
+ "items": [
+  {
+   "text": "هل يمكنك إخباري بسعر الكسكوس في محل السوق بصفاقس اليوم؟",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد وصفة للبرقوق المملح مع لحم الضأن، هل لديك طريقة تحضير؟",
+   "entities": []
+  },
+  {
+   "text": "كم تكلفة كيلو الطماطم في السوبر ماركت بقرطاج؟",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء هاتف جديد، ما هو سعر أحدث موديل في محل الهواتف بولاية المنستير؟",
+   "entities": [
+    {
+     "text": "المنستير",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تعرف كم سعر برغرة القهوة في مقهى الحديقة بوسط المدينة؟",
+   "entities": []
+  },
+  {
+   "text": "أريد أن أطبخ Ojja بالبيض والفلفل الحار، ما هي المكونات الدقيقة؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو وزن كيلو الدنّيات في السوق الشعبي بالمنطقة الشرقية؟",
+   "entities": [
+    {
+     "text": "المنطقة الشرقية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنني معرفة سعر صابون الغسيل في المتجر القريب من منزلنا في سوسة؟",
+   "entities": [
+    {
+     "text": "سوسة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء ملابس شتوية، ما هو متوسط سعر جاكيت صوف في البوتيك بقرية القلعة؟",
+   "entities": [
+    {
+     "text": "القلعة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تعرف طريقة تحضير الفطيرة التقليدية مع الجبن في البيت؟",
+   "entities": []
+  },
+  {
+   "text": "كم يكلف كيلو الفلفل الأخضر في سوق الخضار بجمّاية؟",
+   "entities": [
+    {
+     "text": "جمّاية",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر علبة الحليب في السوبر ماركت القريب من مكتبي في تونس العاصمة.",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هي تكلفة إصلاح صنبور المطبخ في منزلي ببلدية المنزلة؟",
+   "entities": [
+    {
+     "text": "المنزلة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك إخباري بكمية الأرز المطلوبة لعمل كبسة لخمسة أشخاص؟",
+   "entities": []
+  },
+  {
+   "text": "كم سعر صحن البريك بالبيض والجمبري في مطعم البحر قرب شاطئ الحمامات؟",
+   "entities": [
+    {
+     "text": "الحمامات",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء ليمون لعمل عصير، ما هو سعر الكيلو في سوق المنزه؟",
+   "entities": [
+    {
+     "text": "المنزه",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "ما هو سعر شاحنة نقل أثاث مستعملة في معرض السيارات بقرطاج؟",
+   "entities": [
+    {
+     "text": "قرطاج",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد وصفة سريعة لتحضير شوربة العدس مع الخضار، هل لديك طريقة؟",
+   "entities": []
+  },
+  {
+   "text": "كم تكلفة صيانة مكيف الهواء في شقتي في منطقة النزهة؟",
+   "entities": [
+    {
+     "text": "النزهة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل تعرف كم سعر علبة القهوة الفورية في المتجر القريب من جامع الزيتونة؟",
+   "entities": []
+  },
+  {
+   "text": "ما هو سعر كيلو الفواكه المتنوعة في سوق بئر السبع اليوم؟",
+   "entities": [
+    {
+     "text": "بئر السبع",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أحتاج إلى شراء شاحنة صغيرة لنقل البضائع، ما هو متوسط السعر في معرض السيارات بتونس العاصمة؟",
+   "entities": [
+    {
+     "text": "تونس العاصمة",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "كم سعر صحن الكسكسي باللحم في مطعم العائلة بولاية القيروان؟",
+   "entities": [
+    {
+     "text": "القيروان",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "أريد معرفة سعر صابون اليدين في صيدلية الحي بصفاقس.",
+   "entities": [
+    {
+     "text": "صفاقس",
+     "label": "LOC"
+    }
+   ]
+  },
+  {
+   "text": "هل يمكنك إعطائي وصفة لتحضير الشاي الأخضر مع نعناع في المنزل؟",
+   "entities": []
+  },
+  {
+   "text": "كم يكلف إصلاح باب شباك المطبخ في منزلي بجمّاية؟",
+   "entities": [
+    {
+     "text": "جمّاية",
+     "label": "LOC"
+    }
+   ]
+  }
+ ]
+}
