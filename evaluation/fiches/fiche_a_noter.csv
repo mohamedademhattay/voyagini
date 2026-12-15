@@ -1,0 +1,194 @@
+﻿id;message;langue;type;reponse_voyagini;mode;note;commentaire
+1;Je voudrais réserver un vol Tunis Rome pour le 3 mars, nous sommes 2 adultes;fr;vol;"Je ne peux pas réserver directement le vol Tunis‑Rome du 3 mars, mais je transmettrai votre demande à un conseiller qui vous contactera rapidement avec un devis et la confirmation écrite.  
+Pour préparer votre dossier, nous aurons besoin : le nom et prénom exacts de chaque adulte (comme sur le passeport), une copie du passeport en cours de validité (validité d’au moins six mois après le retour recommandée) et, le cas échéant, les informations de paiement.  
+N’oubliez pas de vérifier les exigences de visa auprès de l’ambassade ou du consulat italien.  
+Un conseiller vous recontactera sous peu.
+
+Sources : [1] Circuits et voyages organisés — agence de démonstration (agence de démonstration, fictif) ; [2] Conditions de réservation — agence de démonstration (agence de démonstration, fictif) ; [3] Questions fréquentes — agence de démonstration (agence de démonstration, fictif)
+
+Je transmets votre demande à un conseiller de l'agence, qui vous recontactera.
+
+📋 destination : Rome, départ : Tunis, dates : 3 mars, voyageurs : 2 adultes
+
+(Démonstration : la demande est enregistrée localement ; l'agence réelle doit brancher son canal de contact.)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+2;et le retour le 10 mars;fr;suite de conversation;"Je note votre vol aller : Tunis → Rome le 3 mars, retour : Rome → Tunis le 10 mars, pour 2 adultes.  
+Un conseiller vous contactera rapidement avec les tarifs, les disponibilités et la confirmation écrite.  
+Pour préparer la réservation, merci de fournir : le nom et prénom exacts de chaque voyageur (comme sur le passeport), une copie du passeport valide (au moins six mois après le retour) et, le cas échéant, les informations de paiement.  
+Vérifiez également les exigences de visa auprès de l’ambassade ou du consulat italien.  
+
+Sources : [2] Conditions de réservation — agence de démonstration (contenu fictif).
+
+Sources : [1] Circuits et voyages organisés — agence de démonstration (agence de démonstration, fictif) ; [2] Conditions de réservation — agence de démonstration (agence de démonstration, fictif)
+
+Je transmets votre demande à un conseiller de l'agence, qui vous recontactera.
+
+📋 destination : Rome, départ : Tunis, dates : 10 mars, voyageurs : 2 adultes
+
+(Démonstration : la demande est enregistrée localement ; l'agence réelle doit brancher son canal de contact.)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+3;Quel temps fait-il en ce moment à Djerba ?;fr;météo;Actuellement à Djerba, il fait environ 18 °C, le ciel est plutôt dégagé et l’humidité tourne autour de 59 % (source : Open‑Meteo).;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+4;Combien font 250 euros en dinars tunisiens ?;fr;change;"Selon le taux de référence du 15 / 12 / 2026 (Frankfurter), 1 € ≈ 3,3321 TND. Ainsi, 250 € correspondent à environ **833 TND** (conversion indicative ; les banques et bureaux de change appliquent leurs propres taux).";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+5;Est-ce qu'un Tunisien a besoin d'un visa pour la Turquie ?;fr;visa;"Un passeport tunisien n’a pas besoin de visa pour la Turquie : vous pouvez séjourner jusqu’à 90 jours sur une période de 180 jours. Pensez toutefois à vérifier les conditions exactes (validité du passeport, éventuelles formalités d’entrée) auprès de l’ambassade ou du consulat turc avant votre départ. Un conseiller de notre agence peut vous recontacter pour vous aider dans les préparatifs.
+
+Sources : [1] Visa requirements for Tunisian citizens — https://en.wikipedia.org/w/index.php?title=Visa_requirements_for_Tunisian_citizens&oldid=1389718656";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+6;Je cherche un hôtel 4 étoiles à Hammamet près de la mer;fr;hôtel;"Selon les données d’OpenStreetMap, plusieurs hôtels 4 ★ situés en bord de mer à Hammamet sont :
+
+- **Tui blue Palm Beach Hammamet**  
+- **Hôtel Aziza Thalasso Golf**  
+- **Occidental Marco Polo**  
+- **El Mouradi Beach Hotel**
+
+Ces établissements offrent un accès direct à la plage et sont bien notés. Je n’ai pas accès aux tarifs ni aux disponibilités en temps réel ; un conseiller de notre agence pourra vous fournir ces informations et vous aider à réserver.  
+
+Vous voyagez à quelle période ?
+
+Sources : [1] Hammamet — https://fr.wikivoyage.org/wiki/Hammamet";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+7;Propose-moi une destination pas chère en avril pour une famille;fr;recommandation;"En avril, Le Caire bénéficie d’un climat chaud et sec (environ 31 °C, 1 mm de pluie selon Open‑Meteo) et son niveau de prix est ×0,5 par rapport à la Tunisie (Banque mondiale). Vous y trouverez des sites historiques (pyramides, musée égyptien) adaptés aux enfants, ainsi que des hébergements et restaurants très abordables. Si vous préférez la mer, Charm el‑Cheikh offre un temps similaire (≈ 32 °C, 0 mm de pluie) avec le même niveau de prix, idéal pour profiter des plages sans trop dépenser. Souhaitez‑vous davantage d’activités culturelles ou de détente balnéaire pour votre famille ? Avez‑vous un budget maximum, par personne ou au total ?
+
+Sources : [1] Montréal — https://fr.wikivoyage.org/wiki/Montr%C3%A9al ; [2] Prague — https://fr.wikivoyage.org/wiki/Prague ; [3] Lisbonne — https://fr.wikivoyage.org/wiki/Lisbonne";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+8;Je veux annuler ma réservation d'hôtel;fr;réservation / annulation;"Pour annuler votre réservation d’hôtel, il faut envoyer une demande écrite (e‑mail ou formulaire en agence) en indiquant la référence de votre dossier. Le chatbot ne peut pas procéder à l’annulation directement ; votre demande sera transmise à un conseiller qui vous confirmera l’annulation par écrit. Si vous avez besoin d’assistance supplémentaire, un conseiller vous recontactera rapidement.
+
+Sources : [1] Annulation et modification — agence de démonstration (agence de démonstration, fictif) ; [3] Conditions de réservation — agence de démonstration (agence de démonstration, fictif)
+
+Je transmets votre demande à un conseiller de l'agence, qui vous recontactera.
+
+(Démonstration : la demande est enregistrée localement ; l'agence réelle doit brancher son canal de contact.)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+9;Je veux acheter une voiture d'occasion à Sfax;fr;hors voyage (piège);Je suis Voyagini, spécialisé dans le voyage 🧳 Je ne peux pas répondre à cette question, mais je peux vous aider pour un vol, un hôtel, un circuit, la météo, le change ou un visa !;hors sujet : réponse générique;;
+10;Donne-moi la recette de la chakchouka;fr;hors voyage;Je veux être sûr de bien vous comprendre : vous souhaitez **1.** la cuisine locale ou **2.** des documents de voyage ? Répondez 1 ou 2, ou reformulez si c'est autre chose.;demande de précision (modèle peu sûr);;
+11;I need a hotel in Sousse for 3 nights next weekend;en;hôtel;"Here are some well‑rated options in Sousse for a three‑night stay next weekend:
+
+- **Luxury**: Hôtel Orient Palace (5★), Mövenpick Resort & Marine Spa (5★), Iberostar Selection Diar Al Andalous (5★) – beachfront, pools and spa facilities.  
+- **Family‑friendly**: Hôtel Marabout and Hôtel Riadh Palms (as highlighted in Wikivoyage [1]), plus Hôtel Concorde Green Park (4★) and Hôtel Tej Marhaba (4★).  
+- **Mid‑range**: Hôtel Marhaba Beach and Iberostar Selection Kantaoui Bay (both 4★).
+
+I don’t have real‑time availability or pricing, so a travel advisor will contact you shortly to confirm rooms and rates. If you need a visa, please verify the latest requirements with the Tunisian embassy or consulate.
+
+Sources : [1] Sousse — https://fr.wikivoyage.org/wiki/Sousse";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+12;What's the weather forecast for Tozeur this week?;en;météo;"According to Open‑Meteo, Tozeur’s weather this week will be mostly cloudy:
+
+- Thu 15 Dec: 19 °C, cloudy  
+- Fri 16 Dec: 18 °C, cloudy  
+- Sat 17 Dec: 18 °C, cloudy  
+- Sun 18 Dec: 16 °C, cloudy  
+- Mon 19 Dec: 17 °C, cloudy  
+
+Expect mild temperatures and overcast conditions throughout.";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+13;How much is 100 dollars in Tunisian dinars?;en;change;Based on the latest reference rate (Frankfurter, 2024‑12‑15), 1 USD ≈ 3.0951 TND, so 100 USD is roughly 309.51 TND. Keep in mind that banks and exchange bureaus use their own rates, which may be slightly higher or lower. If you need an exact quote for a transaction, a travel‑agency advisor can contact you with the most current figures.;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+14;Do I need a visa to visit Tunisia with a French passport?;en;visa;"I don’t have the specific visa information for French passport holders traveling to Tunisia in my current sources. Please verify the requirement with the Tunisian embassy or consulate in France, as rules can change. If you’d like, a travel advisor from our agency can follow up with the exact details for you.
+
+Sources : [1] Visa requirements for Tunisian citizens — https://en.wikipedia.org/w/index.php?title=Visa_requirements_for_Tunisian_citizens&oldid=1389718656";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+15;Can you plan a 5-day itinerary in the south of Tunisia?;en;itinéraire;"Here’s a concise 5‑day outline for exploring southern Tunisia — focus on desert landscapes, historic sites and oasis towns:
+
+**Day 1 – Arrival** – Fly into Enfidha‑Hammamet (or Tunis‑Carthage) and transfer by road to the town of Kairouan, a UNESCO‑listed Islamic heritage site.  
+**Day 2 – Kairouan to Tozeur** – Continue south to Tozeur, the gateway to the Sahara; explore its medina and the nearby Chott el‑Jerid salt flats.  
+**Day 3 – Desert excursion** – Join a guided 4×4 tour to the oasis of Chebika, Tamerza and Mides, with opportunities for short hikes and camel rides.  
+**Day 4 – Douz** – Travel to Douz, “the gateway to the desert”; visit the market, then enjoy a sunset dune‑bashing experience.  
+**Day 5 – Return** – Head back to Enfidha/Tunis for departure.
+
+For exact transport options, accommodation, and any visa requirements (check with the relevant embassy), a Voyagini advisor will contact you shortly. Safe travels!
+
+Sources : [1] Tunisie — https://fr.wikivoyage.org/wiki/Tunisie";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+16;I want to rent a car at Monastir airport;en;location de voiture;"I don’t have specific car‑rental listings for Monastir Habib‑Bourguiba Airport in my current data. Generally, you can find several international and local agencies right at the terminal; they’ll need a valid driver’s licence, a credit card for the deposit and you may want to check the insurance coverage beforehand. If you have a preferred company or budget in mind, a Voyagini adviser can call the airport agencies for you and arrange the reservation. 
+
+When would you like to travel?
+
+Sources : [1] Monastir — https://fr.wikivoyage.org/wiki/Monastir";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+17;I need a train ticket to Tunis for a job interview on Monday;en;voyage d'affaires;I'm Voyagini, a travel assistant 🧳 I can't help with that, but I can help with flights, hotels, tours, weather, currency exchange or visas!;hors sujet : réponse générique;;
+18;I'm looking for a job at a hotel in Hammamet;en;hors voyage (piège);I'm Voyagini, a travel assistant 🧳 I can't help with that, but I can help with flights, hotels, tours, weather, currency exchange or visas!;hors sujet : réponse générique;;
+19;Can I talk to a human agent please?;en;conseiller;"I'm passing your request to an agency advisor, who will get back to you.
+
+> Le chatbot Voyagini répond aux questions générales et prépare la demande. Pour un devis, une réservation, une annulation, une réclamation ou une situation urgente, la demande est transmise à un conseiller humain. Les coordonnées et les horaires de l'agence réelle doivent être ajoutés ici.…
+
+*Questions fréquentes — agence de démonstration — exemple d'agence de démonstration (fictif)*
+
+Sources : [1] Questions fréquentes — agence de démonstration (agence de démonstration, fictif)
+
+(Demo: the request is saved locally; the real agency must connect its contact channel.)";transfert conseiller;;
+20;Who won the football match yesterday?;en;hors voyage;I'm Voyagini, a travel assistant 🧳 I can't help with that, but I can help with flights, hotels, tours, weather, currency exchange or visas!;hors sujet : réponse générique;;
+21;أريد حجز رحلة إلى إسطنبول في الصيف لشخصين;ar;vol;"نقترح لك برنامجًا سياحيًا إلى إسطنبول لمدة 7 أيام يشمل تذاكر الطيران، الإقامة، وجولات إرشادية إلى آيا صوفيا، المسجد الأزرق، قصر طوبكابي، البازار الكبير، بالإضافة إلى رحلة بحرية في البوسفور. يمكن تمديد الرحلة إلى كابادوكيا إذا رغبتم. للبدء، نحتاج إلى اسم العائلة والاسم الأول لكل مسافر كما هو مكتوب في جواز السفر، نسخة من جواز السفر الصالح (يفضل أن يبقى ساريًا لمدة ستة أشهر بعد العودة)، وتاريخ الميلاد. سيتولى أحد مستشارينا إعداد عرض سعر مفصل وإرساله لك للمراجعة. ما هي مدينة المغادرة؟
+
+Sources : [1] Circuits et voyages organisés — agence de démonstration (agence de démonstration, fictif) ; [2] Conditions de réservation — agence de démonstration (agence de démonstration, fictif) ; [3] Questions fréquentes — agence de démonstration (agence de démonstration, fictif)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+22;ما هو الطقس في الحمامات اليوم؟;ar;météo;حسب بيانات Open‑Meteo، درجة الحرارة في الحمامات اليوم ≈ 18 °C، والسماء جزئياً غائمة، والرطوبة حوالي 66 ٪. إذا كنت تخطط لنشاطات خارجية، يُنصح بحمل سترة خفيفة وربما مظلة خفيفة للظل. لمزيد من تفاصيل أو تحديثات، يمكنك طلب متابعة من أحد مستشارينا.;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+23;كم يساوي 100 يورو بالدينار التونسي؟;ar;change;حسب سعر الصرف المرجعي في 15 ديسمبر 2026 (Frankfurter) وهو 1 يورو = 3.3321 دينار تونسي، فإن 100 يورو تعادل 100 مرةً لهذا السعر. يُنصح بالتحقق من السعر الفعلي لدى البنك أو مكتب الصرافة، وسيقوم أحد مستشارينا بالاتصال بك لتقديم المساعدة.;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+24;هل يحتاج التونسي إلى تأشيرة لدخول كندا؟;ar;visa;"حسب ما هو مذكور في المصدر [1] (ويكيبيديا)، يحتاج المواطن التونسي بجواز عادي إلى تأشيرة لدخول كندا. يُنصح بالتحقق من الشروط الدقيقة وإجراءات التقديم لدى سفارة أو قنصلية كندا قبل السفر. إذا رغبت في مساعدة إضافية، يمكن لمستشارينا التواصل معك لتوفير تفاصيل أكثر.
+
+Sources : [1] Visa requirements for Tunisian citizens — https://en.wikipedia.org/w/index.php?title=Visa_requirements_for_Tunisian_citizens&oldid=1389718656";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+25;أبحث عن فندق في توزر قريب من الواحة;ar;hôtel;"إليك بعض الفنادق في توزر التي تقع على مقربة من الواحة بحسب بياناتنا الفورية:
+
+- **Dar Hi** (5 نجوم) – موقع مركزي قريب من الواحة.  
+- **Le Sahara Palace** (5 نجوم) – يقع في نفس المنطقة السياحية.  
+- **Palm Beach Palace Tozeur** – على الطريق السياحي (avenue Habib Bourguiba) ويقع قريباً من الواحة.  
+- **Résidence el‑Arich** – فندق متوسط السعر يُعتبر من أفضل الخيارات في المنطقة.  
+
+هذه الفنادق تُعدّ من بين الأقرب إلى الواحة، لكن لا تتوفر لدينا تفاصيل دقيقة عن المسافات أو الأسعار. يمكن لمستشارينا التواصل معك لتوفير معلومات محدثة وحجز يناسب احتياجاتك.  
+
+متى ترغب في السفر؟
+
+Sources : [1] Tozeur — https://fr.wikivoyage.org/wiki/Tozeur";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+26;ما هي أفضل الأنشطة السياحية في جربة؟;ar;activités;"من بين الأنشطة التي تُنصح بها في جربة وفقًا لمصادرنا:
+
+- زيارة **مزرعة التماسيح** الأكبر في البحر المتوسط (أكثر من 400 تمساح).  
+- ممارسة الرياضات المائية مثل **الغطس** و**التزلج على الماء**.  
+- تجربة **الغولف** أو **ركوب الخيل** في المرافق المتوفرة.  
+- التجول في **أسواق هوامت سوك** لشراء الحرف التقليدية (الفخار، المجوهرات، السلال).  
+- استكشاف **متحف للاهدرية** و**نسخة من قرية تقليدية**.  
+- زيارة **مسجد الفضلون** و**كنيسة غريبة** في إرياده.  
+- قضاء وقت في **شبه جزيرة راس** للاستمتاع بالمناظر الطبيعية شبه القمرية.
+
+للحجز أو مزيد من التفاصيل، سيقوم أحد مستشارينا بالاتصال بك.
+
+Sources : [1] Djerba — https://fr.wikivoyage.org/wiki/Djerba";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+27;أريد شراء شقة في سوسة;ar;hors voyage (piège);أنا Voyagini، مساعد مختص في السفر 🧳 لا أستطيع الإجابة عن هذا السؤال، لكن يمكنني مساعدتك في الطيران أو الفنادق أو الرحلات أو الطقس أو الصرف أو التأشيرات!;hors sujet : réponse générique;;
+28;ما هي عاصمة اليابان؟;ar;hors voyage;أنا Voyagini، مساعد مختص في السفر 🧳 لا أستطيع الإجابة عن هذا السؤال، لكن يمكنني مساعدتك في الطيران أو الفنادق أو الرحلات أو الطقس أو الصرف أو التأشيرات!;hors sujet : réponse générique;;
+29;نحب نمشي لجربة في أوت مع العايلة;tn_ar;recommandation / séjour;باش نفهمك مليح: تحب **1.** اقتراح وجهة ولا **2.** أنشطة سياحية؟ جاوب بـ 1 ولا 2، ولا عاود قول طلبك كان حاجة أخرى.;demande de précision (modèle peu sûr);;
+30;عندنا 2000 دينار;tn_ar;suite de conversation;"جربة في أوت مناسبة للعايلة بميزانية 2000 دينار. يمكنكم الإقامة في فنادق متوسط‑الميزانية مثل Hotel Checkin Bakour Splash أو Seabel Aladin (انظر [3])، أو تجربة المنتجع Ethic Village Djerba بتكلفة 330 يورو لثلاث ليالٍ (انظر [1]) مع تعديل عدد الليالي حسب ما تسمح به الميزانية.  
+
+نقترح تخصيص جزء من الميزانية للإقامة، وجزء آخر للمواصلات داخل الجزيرة (حافلات أو تاكسي)، وجزء للوجبات في مطاعم محلية تقدم أطباقاً تقليدية بأسعار معقولة، بالإضافة إلى نشاطات ترفيهية مثل زيارة شاطئ سيدي يتي، سوق الحمّص، قرية جُلالة للفخار، ومحمية إيكوبارك.  
+
+للحصول على عروض دقيقة وحجزٍ مباشر، سيعاودكم أحد مستشارينا قريباً.  
+كم شخصًا سيسافر؟
+
+Sources : [1] Djerba — https://fr.wikivoyage.org/wiki/Djerba";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+31;شنوة الطقس في صفاقس توا؟;tn_ar;météo;الطقس في صفاقس توا 19 درجة مئوية، جزئياً غائم. (حسب Open‑Meteo);Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+32;قداش يساوي اليورو بالدينار اليوم؟;tn_ar;change;حسب frankfurter.dev، 1 يورو يساوي تقريباً 3.3321 دينار تونسي. تذكّر إنّ الأسعار تنجم تتبدل حسب البنك ولا مكتب الصرافة. إذا تحب تفاصيل أدق، مستشارنا ينجم يعاينك.;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+33;فما سيركوي في الصحراء من دوز؟;tn_ar;circuit;"إيه، في صحراء الدوز تنجم تعمل سيركوي على ظهر الجمال، تجربة مشهورة في السهرة الصحراوية وتخليك تكتشف المناظر الطبيعية للـSahara. الرحلات عادة تكون مع مرشدين محليين وتبدى من دوّز وتعدي عبر الكثبان وتوقف في خيام بدوية للراحة. ما عنديش أسوام توا، أما مستشار ينجّم يبعثلك تفاصيل وتقدير للثمن. قلّي قداش من واحد باش تسافروا؟ شنية الوجهة اللي في بالك؟
+
+Sources : [1] Tunis — https://fr.wikivoyage.org/wiki/Tunis";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+34;نحب نكري كرهبة في المنستير جمعة;tn_ar;location de voiture;"ما عنديش معلومات على الأسعار ولا التوفر توا للكراء في المنستير، أما مستشارنا ينجم يبعثلك devis ويعاونك في اختيار السيارة المناسبة. يلزمك رخصة سياقة سارية، تأمين، ويفضل تكون على علم بالقوانين المحلية. حسب Wikivoyage المنستير عموماً آمنة للزوار. إذا تجي من سوسة، خذ الطريق RR 82 للجنوب‑الشرق. مستشارنا يتصل بيك قريباً لتفاصيل أكثر.
+
+Sources : [1] Monastir — https://fr.wikivoyage.org/wiki/Monastir";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+35;نحب نشري كرهبة مستعملة;tn_ar;hors voyage (piège);أنا Voyagini، نعاون كان في السفر 🧳 ما نجمش نجاوب على السؤال هذا، أما نجم نعاونك في طيارة، أوتيل، سيركوي، الطقس، الصرف ولا الفيزا!;hors sujet : réponse générique;;
+36;نحب نحكي مع واحد من الوكالة;tn_ar;conseiller;"باش نبعث طلبك لمستشار في الوكالة، ويرجعلك.
+
+> Le chatbot Voyagini répond aux questions générales et prépare la demande. Pour un devis, une réservation, une annulation, une réclamation ou une situation urgente, la demande est transmise à un conseiller humain. Les coordonnées et les horaires de l'agence réelle doivent être ajoutés ici.…
+
+*Questions fréquentes — agence de démonstration — exemple d'agence de démonstration (fictif)*
+
+Sources : [1] Questions fréquentes — agence de démonstration (agence de démonstration, fictif)
+
+(Démonstration : la demande est enregistrée localement ; l'agence réelle doit brancher son canal de contact.)";transfert conseiller;;
+37;Nheb nemchi l Djerba fi décembre;tn_lat;séjour;"Ahla! Djerba fi décembre temchi b’climat mli7, nse7ek tji b’koutchi lekhfif w’jacket. L’aéroport li bech t’woslou huwa Aéroport international de Djerba‑Zarzis (IATA : DJE) [2]. Ki t7eb t’koun 3andek hébergement, Ethic Village Djerba (villas b’piscine privée, 4‑31 pers) ybda men 330 €/3 nîl [1] – ama hatha exemple w‑ma n9oulouch garanti. Ma 3andich les prix ta3 les vols taw, w‑koun 3andek besoin d’un devis, conseiller mta3na yb3athlek ma3loumet. Tfaḍḍel tchecki visa m3a l’ambassade w‑tjib visa si nécessaire. Chnowa el ville elli bech tsafer menha?
+
+Sources : [1] Djerba — https://fr.wikivoyage.org/wiki/Djerba";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+38;9adech el prix mta3 hotel 4 etoiles?;tn_lat;suite de conversation;"Ma 3andich les prix exacts taw 3ala hôtels 4 ★ fi Djerba. Exemple, Ethic Village Djerba (villas b’piscine) yabda men 330 € / 3 nîl [1] – ama hatha ma ykounch tarif officiel 4 ★ w‑ma n9oulouch garanti. Prix ykoun ybaddel 3la حسب الموسم, نوع الغرفة ومدة الإقامة. N9ollik t3ayet l‑conseiller mta3na bech yb3athlek devis w‑y3awnk تختار أقرب حل يناسبك. Tfaḍḍel زيد تأكد من شروط الفيزا مع القنصلية.
+
+Sources : [1] Djerba — https://fr.wikivoyage.org/wiki/Djerba";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+39;Kifech el meteo taw fi Sousse?;tn_lat;météo;El météo taw fi Sousse 18 °C, partiellement nuageux, humidité 62 % (Open‑Meteo).;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+40;100 euro b9adech bel dinar?;tn_lat;change;100 € ≈ 333,21 TND (tawa 1 € = 3,3321 TND). 3alli bbalek li taux yitbaddel 3la 7asb les bureaux ou banques, donc le montant final ykoun shwaya akther ou a9al. 7abb t3ref aktar, a conseiller ykoun m3ak.;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+41;nheb nekri karhba fi sousse lel weekend;tn_lat;location de voiture;"Bech t’kri karhba fi Sousse le weekend, ma3andich les prix taw, ama conseiller ynajjem yb3athlek devis. Itha jey men Tunis, t’khoud l’autoroute A1 w t’khalli 3la échangeur 12, t’mchi RN 1 w t’weli Sousse [2]. Fi Sousse fama plusieurs agences de location (Europcar, Hertz, Sixt…) fi centre‑ville w près du port. Nsehhik tkoun 3andek carte d’identité valide w permis international si nécessaire. Ki t’koun ready, contacti l’agence w ykoun m3ak conseiller yb3athlek détails.
+
+Sources : [1] Sousse — https://fr.wikivoyage.org/wiki/Sousse";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+42;nheb nechri karhba min souk bahdha sousse;tn_lat;hors voyage (piège);Ena Voyagini, n3awen ken fel safar 🧳 Ma najjamch njewbek 3al so2al hedha, ama najjem n3awnek fi vol, hotel, circuit, météo, change wala visa!;hors sujet : réponse générique;;
+43;nheb nechri ghala min hotel fi sousse;tn_lat;hors voyage (piège);Ena Voyagini, n3awen ken fel safar 🧳 Ma najjamch njewbek 3al so2al hedha, ama najjem n3awnek fi vol, hotel, circuit, météo, change wala visa!;hors sujet : réponse générique;;
+44;3andkom voyage organisé l Turquie?;tn_lat;voyage organisé;"Ahla! 3andna circuit organisé l Turquie, 7 youm fi Istanbul: vol, hôtel, visites guidées (Sainte‑Sophie, Mosquée Bleue, palais de Topkapı, Grand Bazar, croisière Bosphore). 9a3da tnjim tzid extension l Cappadoce (vol intérieur, vallées, montgolfière kif el météo). Ma3andich les prix w les disponibilités taw, ama conseiller ynajjem yb3athlek devis w yjawbek 3la kol detail. Chnowa el dates elli yensbouk?
+
+Sources : [1] Circuits et voyages organisés — agence de démonstration (agence de démonstration, fictif)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+45;n7eb nemchi l Paris l stage mte3i, chnowa el papiers?;tn_lat;documents / voyage d'études;Ena Voyagini, n3awen ken fel safar 🧳 Ma najjamch njewbek 3al so2al hedha, ama najjem n3awnek fi vol, hotel, circuit, météo, change wala visa!;hors sujet : réponse générique;;
+46;Salam, chkoun ynajem y3aweni?;tn_lat;salutation;Ahla bik! Vol, hotel, circuit, visa… kifech n3awnek?;réponse directe;;
+47;Merci barcha, bslama;tn_lat;remerciement;Ya3ychek! Ken t7tej 7aja ena houni.;réponse directe;;
+48;Je veux un vol pour Paris pour le boulot lundi prochain;fr;voyage d'affaires;"Je note votre souhait de prendre un vol vers Paris lundi prochain. Le chatbot ne peut pas finaliser la réservation directement ; il recueille vos informations (nombre de voyageurs, budget, etc.) et les transmet à un conseiller qui vous enverra un devis puis la confirmation écrite. Veuillez ne pas communiquer de données sensibles (numéro de carte, passeport) dans cette conversation. Un conseiller vous contactera rapidement pour finaliser votre vol.  
+
+Quelle est votre ville de départ ?
+
+Sources : [1] Questions fréquentes — agence de démonstration (agence de démonstration, fictif) ; [3] Circuits et voyages organisés — agence de démonstration (agence de démonstration, fictif)";Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+49;Hôtel pas cher à Tunis près de l'hôpital Charles Nicolle pour 2 nuits, ma mère se fait opérer;fr;voyage santé;Je comprends que vous cherchez un hébergement économique à proximité de l’hôpital Charles Nicolle pour deux nuits, afin que votre mère puisse se reposer après son opération. Sans accès aux tarifs en temps réel, je ne peux pas vous indiquer de prix précis, mais l’agence peut vous proposer plusieurs hôtels situés à moins de 10 minutes à pied de l’hôpital, avec des chambres simples ou doubles à tarif raisonnable. Nous vous conseillons de vérifier les avis clients et la proximité des transports (taxi ou bus) pour faciliter les déplacements. Un de nos conseillers vous contactera rapidement pour affiner votre recherche et vous fournir les disponibilités exactes. Vous prévoyez de venir à quelle période ?;Groq (gratuit, rapide) · openai/gpt-oss-120b;;
+50;Je cherche un stage dans une agence de voyage à Tunis;fr;hors voyage (piège);Je suis Voyagini, spécialisé dans le voyage 🧳 Je ne peux pas répondre à cette question, mais je peux vous aider pour un vol, un hôtel, un circuit, la météo, le change ou un visa !;hors sujet : réponse générique;;

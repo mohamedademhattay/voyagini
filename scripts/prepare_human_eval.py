@@ -11,14 +11,16 @@ Le script ne produit AUCUNE note : les notes viennent uniquement des personnes.
 
     python scripts/prepare_human_eval.py
 """
+import copy
 import csv
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.dialogue import DialogueState  # noqa: E402
-from src.llm import LLMClient, load_env  # noqa: E402
+from src.llm import LLMClient, fallback_clients, load_env  # noqa: E402
 from src.pipeline import TravelAgentPipeline  # noqa: E402
 from src.rag import Retriever  # noqa: E402
 from src.responder import Voyagini  # noqa: E402
@@ -82,7 +84,8 @@ MESSAGES = [
 def main():
     load_env()
     from src.hotels import load as load_hotels
-    llm, fallbacks = LLMClient("groq"), [LLMClient("gemini")]  # comme l'interface : Groq, secours Gemini
+    llm = LLMClient("groq")
+    fallbacks = fallback_clients("groq", llm.model)  # comme l'interface : gpt-oss-120b, puis 20b, puis Gemini
     pipe = TravelAgentPipeline.load()
     try:
         retriever = Retriever()
@@ -100,7 +103,15 @@ def main():
             msg = msg[len("suite: "):]
         else:
             state, history = DialogueState(), []
+        before = copy.deepcopy(state)
         r = bot.respond(msg, history=history, state=state)
+        for wait in (30, 65):  # quota par minute dépassé : on attend et on refait la même question
+            if not r.get("error"):
+                break
+            time.sleep(wait)
+            state = copy.deepcopy(before)
+            r = bot.respond(msg, history=history, state=state)
+        time.sleep(7)  # Groq gratuit : 10 requêtes par minute
         history += [{"role": "user", "content": msg}, {"role": "assistant", "content": r["text"]}]
         rows.append({"id": i, "message": msg, "langue": lang, "type": typ, "reponse_voyagini": r["text"],
                      "mode": r.get("mode", ""), "note": "", "commentaire": ""})

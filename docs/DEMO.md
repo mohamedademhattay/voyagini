@@ -1,7 +1,7 @@
 # Démo de soutenance (≈ 3 minutes)
 
 Lancer `lancer_projet.bat` (ou `streamlit run app/streamlit_app.py`), ouvrir http://localhost:8501.
-Résultats vérifiés le 12/12/2026 avec les modèles en service (`python -m evaluation...` pour les chiffres).
+Résultats vérifiés le 15/12/2026 avec les modèles en service, filtre en mode par défaut (binaire + Isolation Forest) (`python -m evaluation...` pour les chiffres).
 
 ## 1. Comprendre (onglet 💬 Chat, mode « 🔎 Analyser ») — 1 min
 | Message | Ce que l'on montre |
@@ -18,8 +18,9 @@ Résultats vérifiés le 12/12/2026 avec les modèles en service (`python -m eva
 | `nheb nechri karhba min souk bahdha sousse` | ⛔ hors voyage (acheter une voiture) |
 | `nheb nekri karhba fi sousse lel weekend` | ✅ voyage (louer une voiture pour le week-end) : une seule lettre de différence |
 | `nheb nechri ghala min hotel fi sousse` | ⛔ hors voyage |
-| `donne moi une recette de couscous` | ⛔ hors voyage, refus poli sans appeler le LLM |
-Dire : 14 % → 85 % des pièges rejetés ; test aveugle (créé après les réglages) : limites expliquées dans le rapport.
+| `Je cherche un stage à Tunis` | ⛔ hors voyage (emploi, pas de déplacement), refus poli sans appeler le LLM |
+| `Je veux acheter une voiture d'occasion à Sfax` | ⛔ hors voyage (même piège en français) |
+Dire : 14 % → 74 % des pièges rejetés (85 % en mode binaire + intentions, sélectionnable dans la barre latérale) ; test aveugle (créé après les réglages) : limites expliquées dans le rapport.
 
 ## 3. Répondre avec des données réelles (mode « Voyagini répond ») — 1 min
 - `Convertis 100 euros en dinars tunisiens` : taux réel du jour (Frankfurter), chiffre vérifié contre la source.
@@ -32,6 +33,8 @@ Onglet 📊 Modèles ou `docs/RAPPORT_FINAL.md` : avant / après avec intervalle
 stabilité sur 4 graines, ablation du filtre, test aveugle, analyse d'erreurs.
 
 ## Limite à montrer honnêtement (si on vous la demande)
+- `donne moi une recette de couscous` : acceptée en mode par défaut, car elle tombe dans l'intention voyage
+  `local_food` (gastronomie locale), une vraie zone grise. Le mode « binaire + intentions » la rejette.
 - `Nheb nemchi l Djerba fi décembre m3a marti` : l'intention (flight_search, 49 %) est hésitante ; l'arabizi reste la
   langue la plus difficile (exactitude 52 % sur le test). Les entités sont justes (Djerba, décembre) depuis le
   nettoyage des entités coupées au milieu d'un mot.
